@@ -71,7 +71,8 @@ and band ordering. P1-06 connects the schemas to repository-wide validation.
 
 **Context** Valid field shapes can still produce ambiguous marking or inconsistent content.
 **Decision** Use Zod refinements for relationships within one document, with diagnostics on
-the offending fields. Reuse exact decimal totals for blueprint part marks. For a choice
-exam, the blueprint total still sums all offered sections.
+the offending fields. Exam sections default to compulsory. For choice exams, `chooseN`
+selects a proper subset of equal-mark optional sections. Exact decimal totals cover parts,
+self-marked key points and the sections a learner must answer.
 **Consequences** Editors retain structural constraints and descriptions. P1-06 resolves
 references across files and connects the schemas to the build pipeline.

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { Cite } from './cite.ts';
-import { reportDuplicates, Text } from './fields.ts';
+import { hasTotal, reportDuplicates, Text } from './fields.ts';
 import {
   checkSkillOutcomes,
   OutcomeId,
@@ -104,22 +104,86 @@ export const AnswerSpec = z.discriminatedUnion(
       .describe(
         'Choice option IDs must be unique. Correct IDs must appear in the options, with exactly one when multiple is false.',
       ),
-    z.strictObject({
-      type: z.literal('blank'),
-      accept: z.array(Text).min(1),
-      normalise: z
-        .array(z.enum(['case', 'whitespace', 'plural', 'hyphen']))
-        .default(['case', 'whitespace']),
-    }),
-    z.strictObject({
-      type: z.literal('order'),
-      items: z.array(Text).min(2),
-      scoring: z.enum(['exact', 'lcs']).default('lcs'),
-    }),
-    z.strictObject({
-      type: z.literal('match'),
-      pairs: z.array(z.tuple([Text, Text])).min(2),
-    }),
+    z
+      .strictObject({
+        type: z.literal('blank'),
+        accept: z.array(Text).min(1).meta({
+          uniqueItems: true,
+          description: 'List each exact accepted answer once.',
+        }),
+        normalise: z
+          .array(z.enum(['case', 'whitespace', 'plural', 'hyphen']))
+          .default(['case', 'whitespace']),
+      })
+      .superRefine(({ accept }, ctx) => {
+        reportDuplicates(
+          accept,
+          (value) => value,
+          (value, index) => {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['accept', index],
+              message: `Accepted blank answer "${value}" is already listed.`,
+            });
+          },
+        );
+      }),
+    z
+      .strictObject({
+        type: z.literal('order'),
+        items: z.array(Text).min(2).meta({
+          uniqueItems: true,
+          description: 'Items to order must be unique.',
+        }),
+        scoring: z.enum(['exact', 'lcs']).default('lcs'),
+      })
+      .superRefine(({ items }, ctx) => {
+        reportDuplicates(
+          items,
+          (item) => item,
+          (item, index) => {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['items', index],
+              message: `Ordering item "${item}" is already listed.`,
+            });
+          },
+        );
+      }),
+    z
+      .strictObject({
+        type: z.literal('match'),
+        pairs: z
+          .array(z.tuple([Text, Text]))
+          .min(2)
+          .describe(
+            'Left keys must be unique and right values must be unique.',
+          ),
+      })
+      .superRefine(({ pairs }, ctx) => {
+        reportDuplicates(
+          pairs,
+          ([left]) => left,
+          ([left], index) => {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['pairs', index, 0],
+              message: `Left match key "${left}" is already used.`,
+            });
+          },
+        );
+        reportDuplicates(
+          pairs,
+          ([, right]) => right,
+          ([, right], index) => {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['pairs', index, 1],
+              message: `Right match value "${right}" is already used.`,
+            });
+          },
+        );
+      }),
     z.strictObject({
       type: z.literal('notation'),
       expr: Text,
@@ -128,18 +192,36 @@ export const AnswerSpec = z.discriminatedUnion(
       unit: Text,
       sigFigs: z.int().positive(),
     }),
-    z.strictObject({
-      type: z.literal('hotspot'),
-      diagram: Text,
-      targets: z.array(z.strictObject({ id: Text, label: Text })),
-    }),
+    z
+      .strictObject({
+        type: z.literal('hotspot'),
+        diagram: Text,
+        targets: z
+          .array(z.strictObject({ id: Text, label: Text }))
+          .min(1, 'A hotspot answer needs at least one target.')
+          .describe('Target IDs must be unique.'),
+      })
+      .superRefine(({ targets }, ctx) => {
+        reportDuplicates(
+          targets,
+          ({ id }) => id,
+          ({ id }, index) => {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['targets', index, 'id'],
+              message: `Hotspot target ID "${id}" is already used.`,
+            });
+          },
+        );
+      }),
     z.strictObject({ type: z.literal('grid-sketch'), generator: Text }),
     z.strictObject({
       type: z.literal('self-marked'),
       modelAnswer: Text,
       keyPoints: z
         .array(z.strictObject({ text: Text, marks: z.number().positive() }))
-        .min(1),
+        .min(1)
+        .describe('Key-point marks must sum exactly to the owning step marks.'),
     }),
   ],
   { error: 'Expected a supported answer type.' },
@@ -158,7 +240,7 @@ export const Step = z
       .default([]),
     workedSolution: Text,
   })
-  .superRefine(({ id, misconceptions }, ctx) => {
+  .superRefine(({ id, marks, answer, misconceptions }, ctx) => {
     reportDuplicates(
       misconceptions,
       (misconception) => misconception.id,
@@ -170,6 +252,19 @@ export const Step = z
         });
       },
     );
+    if (
+      answer.type === 'self-marked' &&
+      !hasTotal(
+        answer.keyPoints.map((point) => point.marks),
+        marks,
+      )
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['answer', 'keyPoints'],
+        message: `Key-point marks for self-marked step "${id}" must sum to its ${String(marks)} marks.`,
+      });
+    }
   });
 
 export const QuestionTemplate = z

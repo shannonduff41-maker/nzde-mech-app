@@ -90,7 +90,7 @@ const choice = {
   ],
   correct: ['a'],
 };
-const blank = { type: 'blank', accept: ['sample'] };
+const blank = { type: 'blank', accept: ['sample', 'Sample'] };
 const order = { type: 'order', items: ['first', 'second'] };
 const match = {
   type: 'match',
@@ -122,6 +122,18 @@ const step = {
   marks: 1,
   answer: numeric,
   workedSolution: 'Add the two lengths.',
+};
+const selfMarkedStep = {
+  ...step,
+  id: 'explain',
+  marks: 0.3,
+  answer: {
+    ...selfMarked,
+    keyPoints: [
+      { text: 'First point', marks: 0.1 },
+      { text: 'Second point', marks: 0.2 },
+    ],
+  },
 };
 const nextStep = { ...step, id: 'second', followThrough: ['first'] };
 const misconception = {
@@ -165,6 +177,70 @@ const blueprint = {
   },
   sections: [section],
   formulaSheet: 'formula-sheet.mdx',
+};
+
+function examSections(
+  paperCode: string,
+  compulsoryMarks: readonly number[],
+  optionalMarks: readonly number[],
+) {
+  return [...compulsoryMarks, ...optionalMarks].map((marks, index) => ({
+    id: `Q${String(index + 1)}`,
+    title: `Sample section ${String(index + 1)}`,
+    marks,
+    ...(index >= compulsoryMarks.length ? { compulsory: false } : {}),
+    outcomes: [`${paperCode}.LO1`],
+    parts: [
+      {
+        pool: [
+          `${paperCode}.m01.t.sample-item`,
+          `${paperCode}.m01.t.other-item`,
+        ],
+        marks,
+      },
+    ],
+  }));
+}
+
+const examBlueprintFixtures = [
+  {
+    name: 'DE5302',
+    paperCode: 'DE5302',
+    compulsoryMarks: [],
+    optionalMarks: [10, 10, 10, 10, 10, 10, 10, 10],
+    chooseN: 7,
+    totalMarks: 70,
+  },
+  {
+    name: 'DE5301-2024',
+    paperCode: 'DE5301',
+    compulsoryMarks: [70],
+    optionalMarks: [15, 15, 15],
+    chooseN: 2,
+    totalMarks: 100,
+  },
+  {
+    name: 'DE6302',
+    paperCode: 'DE6302',
+    compulsoryMarks: [20],
+    optionalMarks: [10, 10, 10, 10, 10, 10],
+    chooseN: 5,
+    totalMarks: 70,
+  },
+  {
+    name: 'DE4101',
+    paperCode: 'DE4101',
+    compulsoryMarks: [10, 8, 7, 15, 10, 10, 10, 15, 8, 7],
+    optionalMarks: [],
+    chooseN: undefined,
+    totalMarks: 100,
+  },
+];
+const decimalChoiceBlueprint = {
+  ...blueprint,
+  rules: { ...blueprint.rules, answerAll: false, chooseN: 3 },
+  sections: examSections(code, [0.2], [0.1, 0.1, 0.1, 0.1]),
+  totalMarks: 0.5,
 };
 const bands = [80, 65, 50, 40, 0].map((minPercent) => ({
   minPercent,
@@ -256,7 +332,10 @@ describe('valid content fixture', () => {
     expect(LessonFrontmatter.parse(frontmatter)).toEqual(frontmatter);
     expect(Module.parse(moduleData).checkpoint.passPercent).toBe(80);
     expect(Cite.parse(citation)).toEqual(citation);
-    expect(ExamBlueprint.parse(blueprint)).toEqual(blueprint);
+    expect(ExamBlueprint.parse(blueprint)).toEqual({
+      ...blueprint,
+      sections: [{ ...section, compulsory: true }],
+    });
     expect(QuestionTemplate.parse(question)).toMatchObject({
       revision: 1,
       derived: {},
@@ -303,6 +382,7 @@ describe('valid content fixture', () => {
     for (const answer of [match, notation, hotspot, sketch, selfMarked]) {
       expect(AnswerSpec.parse(answer)).toEqual(answer);
     }
+    expect(Step.parse(selfMarkedStep).marks).toBe(0.3);
     const parsed = QuestionTemplate.parse(question);
     expectTypeOf(parsed).toEqualTypeOf<QuestionTemplate>();
     expectTypeOf(parsed.revision).toEqualTypeOf<number>();
@@ -328,8 +408,38 @@ describe('valid content fixture', () => {
     ];
     expect(
       ExamBlueprint.parse({ ...blueprint, sections, totalMarks: 0.9 }).sections,
-    ).toEqual(sections);
+    ).toEqual(sections.map((entry) => ({ ...entry, compulsory: true })));
+    expect(ExamBlueprint.parse(decimalChoiceBlueprint).totalMarks).toBe(0.5);
   });
+
+  it.each(examBlueprintFixtures)(
+    'parses the $name exam structure from CURRICULUM',
+    ({ paperCode, compulsoryMarks, optionalMarks, chooseN, totalMarks }) => {
+      const rules =
+        chooseN === undefined
+          ? blueprint.rules
+          : { ...blueprint.rules, answerAll: false, chooseN };
+      const parsed = ExamBlueprint.parse({
+        ...blueprint,
+        paper: paperCode,
+        totalMarks,
+        rules,
+        sections: examSections(paperCode, compulsoryMarks, optionalMarks),
+      });
+      expect(parsed.rules).toEqual(rules);
+      expect(parsed.durationMinutes).toBe(180);
+      expect(parsed.readingMinutes).toBe(10);
+      expect(parsed.totalMarks).toBe(totalMarks);
+      const required = parsed.sections.filter((entry) => entry.compulsory);
+      const optional = parsed.sections.filter((entry) => !entry.compulsory);
+      expect(required.map(({ marks }) => marks)).toEqual(compulsoryMarks);
+      expect(optional.map(({ marks }) => marks)).toEqual(optionalMarks);
+      const attempted = [...required, ...optional.slice(0, chooseN ?? 0)];
+      expect(attempted.reduce((total, { marks }) => total + marks, 0)).toBe(
+        totalMarks,
+      );
+    },
+  );
 
   it('accepts boundary values for reading time, choice count, study dates and rubric bands', () => {
     expect(
@@ -337,6 +447,7 @@ describe('valid content fixture', () => {
         ...blueprint,
         readingMinutes: blueprint.durationMinutes,
         rules: { ...blueprint.rules, answerAll: false, chooseN: 1 },
+        sections: examSections(code, [], [5, 5]),
       }).rules.chooseN,
     ).toBe(1);
     expect(
@@ -617,7 +728,7 @@ describe('invalid content fixtures', () => {
       ExamBlueprint,
       { ...blueprint, totalMarks: 6 },
       ['totalMarks'],
-      /Blueprint section marks must sum to totalMarks/,
+      /"DE6101d" blueprint lists totalMarks as 6, but compulsory section marks \(5\) must sum to that total/,
     ],
     [
       'blueprint pool size',
@@ -789,6 +900,77 @@ describe('document-level authoring rules', () => {
       'Single-choice answers need exactly one correct option ID. Found "a", "b".',
     ],
     [
+      'duplicate accepted blank answer',
+      AnswerSpec,
+      { ...blank, accept: ['sample', 'sample'] },
+      ['accept', 1],
+      'Accepted blank answer "sample" is already listed.',
+    ],
+    [
+      'duplicate ordering item',
+      AnswerSpec,
+      { ...order, items: ['first', 'first'] },
+      ['items', 1],
+      'Ordering item "first" is already listed.',
+    ],
+    [
+      'duplicate left match key',
+      AnswerSpec,
+      {
+        ...match,
+        pairs: [
+          ['first', 'a'],
+          ['first', 'b'],
+        ],
+      },
+      ['pairs', 1, 0],
+      'Left match key "first" is already used.',
+    ],
+    [
+      'duplicate right match value',
+      AnswerSpec,
+      {
+        ...match,
+        pairs: [
+          ['first', 'a'],
+          ['second', 'a'],
+        ],
+      },
+      ['pairs', 1, 1],
+      'Right match value "a" is already used.',
+    ],
+    [
+      'hotspot without targets',
+      AnswerSpec,
+      { ...hotspot, targets: [] },
+      ['targets'],
+      'A hotspot answer needs at least one target.',
+    ],
+    [
+      'duplicate hotspot target ID',
+      AnswerSpec,
+      {
+        ...hotspot,
+        targets: [...hotspot.targets, { id: 'a', label: 'Second' }],
+      },
+      ['targets', 1, 'id'],
+      'Hotspot target ID "a" is already used.',
+    ],
+    [
+      'self-marked key-point marks above the owning step marks',
+      QuestionTemplate,
+      { ...question, steps: [{ ...selfMarkedStep, marks: 0.2 }] },
+      ['steps', 0, 'answer', 'keyPoints'],
+      'Key-point marks for self-marked step "explain" must sum to its 0.2 marks.',
+    ],
+    [
+      'self-marked key-point marks decimal near miss',
+      Step,
+      { ...selfMarkedStep, marks: 0.30000000000000004 },
+      ['answer', 'keyPoints'],
+      'Key-point marks for self-marked step "explain" must sum to its 0.30000000000000004 marks.',
+    ],
+    [
       'duplicate step',
       QuestionTemplate,
       { ...question, steps: [step, step] },
@@ -882,24 +1064,102 @@ describe('document-level authoring rules', () => {
       ExamBlueprint,
       { ...blueprint, rules: { ...blueprint.rules, chooseN: 1 } },
       ['rules', 'chooseN'],
-      `Remove chooseN from the "${code}" blueprint when answerAll is true.`,
+      `Remove chooseN (1) from the "${code}" blueprint when answerAll is true.`,
+    ],
+    [
+      'non-compulsory section with answerAll',
+      ExamBlueprint,
+      { ...blueprint, sections: examSections(code, [], [5]) },
+      ['sections', 0, 'compulsory'],
+      `Section "Q1" (5 marks) in the "${code}" blueprint must be compulsory when answerAll is true.`,
     ],
     [
       'missing chooseN',
       ExamBlueprint,
-      { ...blueprint, rules: { ...blueprint.rules, answerAll: false } },
+      {
+        ...blueprint,
+        sections: examSections(code, [], [5, 5]),
+        rules: {
+          ...blueprint.rules,
+          answerAll: false,
+        },
+      },
       ['rules', 'chooseN'],
-      `Set chooseN in the "${code}" blueprint when answerAll is false.`,
+      `Set chooseN in the "${code}" blueprint when answerAll is false (2 optional sections).`,
     ],
     [
-      'chooseN above section count',
+      'choice exam without optional sections',
       ExamBlueprint,
       {
         ...blueprint,
-        rules: { ...blueprint.rules, answerAll: false, chooseN: 2 },
+        rules: { ...blueprint.rules, answerAll: false, chooseN: 1 },
+      },
+      ['sections'],
+      `The "${code}" blueprint has 0 optional sections. Set compulsory to false on at least one section when answerAll is false.`,
+    ],
+    [
+      'chooseN below one',
+      ExamBlueprint,
+      {
+        ...decimalChoiceBlueprint,
+        rules: { ...decimalChoiceBlueprint.rules, chooseN: 0 },
       },
       ['rules', 'chooseN'],
-      `ChooseN (2) exceeds the number of sections (1) in the "${code}" blueprint.`,
+      `ChooseN (0) in the "${code}" blueprint must be a whole number of at least 1.`,
+    ],
+    [
+      'fractional chooseN',
+      ExamBlueprint,
+      {
+        ...decimalChoiceBlueprint,
+        rules: { ...decimalChoiceBlueprint.rules, chooseN: 1.5 },
+      },
+      ['rules', 'chooseN'],
+      `ChooseN (1.5) in the "${code}" blueprint must be a whole number of at least 1.`,
+    ],
+    [
+      'chooseN equal to optional count',
+      ExamBlueprint,
+      {
+        ...decimalChoiceBlueprint,
+        rules: { ...decimalChoiceBlueprint.rules, chooseN: 4 },
+      },
+      ['rules', 'chooseN'],
+      `ChooseN (4) in the "${code}" blueprint must be less than the optional section count (4). Use answerAll with compulsory sections to require every section.`,
+    ],
+    [
+      'chooseN above optional count',
+      ExamBlueprint,
+      {
+        ...decimalChoiceBlueprint,
+        rules: { ...decimalChoiceBlueprint.rules, chooseN: 5 },
+      },
+      ['rules', 'chooseN'],
+      `ChooseN (5) in the "${code}" blueprint must be less than the optional section count (4). Use answerAll with compulsory sections to require every section.`,
+    ],
+    [
+      'unequal optional section marks',
+      ExamBlueprint,
+      {
+        ...decimalChoiceBlueprint,
+        sections: examSections(code, [0.2], [0.1, 0.1, 0.15, 0.1]),
+      },
+      ['sections', 3, 'marks'],
+      `Optional section "Q4" in the "${code}" blueprint has 0.15 marks. It must match the 0.1 marks of optional section "Q2".`,
+    ],
+    [
+      'choice exam total counts all offered marks',
+      ExamBlueprint,
+      { ...decimalChoiceBlueprint, totalMarks: 0.6 },
+      ['totalMarks'],
+      `The "${code}" blueprint lists totalMarks as 0.6, but compulsory section marks (0.2) plus 3 optional sections at 0.1 marks each must sum to that total.`,
+    ],
+    [
+      'choice exam total decimal near miss',
+      ExamBlueprint,
+      { ...decimalChoiceBlueprint, totalMarks: 0.5000000000000001 },
+      ['totalMarks'],
+      `The "${code}" blueprint lists totalMarks as 0.5000000000000001, but compulsory section marks (0.2) plus 3 optional sections at 0.1 marks each must sum to that total.`,
     ],
     [
       'reading time above duration',
@@ -1228,14 +1488,45 @@ describe('JSON Schema export', () => {
         assessment: { description: 'Assessment weights must sum to 100.' },
       },
     });
-    expect(schemas.get('exam-blueprint.json')).toMatchObject({
+    const examSchema = schemas.get('exam-blueprint.json');
+    expect(examSchema).toMatchObject({
       properties: {
         totalMarks: {
-          description: 'The sum of all section marks must equal totalMarks.',
+          description:
+            'The exact sum of compulsory section marks plus chooseN times the common optional section mark.',
         },
-        sections: { items: { properties: { parts: { minItems: 1 } } } },
+        rules: {
+          properties: {
+            answerAll: {
+              description:
+                'When true, every section is compulsory and chooseN is omitted.',
+            },
+            chooseN: {
+              type: 'integer',
+              minimum: 1,
+              description:
+                'Required when answerAll is false. Choose at least one and fewer than the number of optional sections.',
+            },
+          },
+        },
+        sections: {
+          items: {
+            properties: {
+              compulsory: { type: 'boolean', default: true },
+              parts: { minItems: 1 },
+            },
+          },
+        },
       },
     });
+    expect(examSchema).not.toHaveProperty(
+      'properties.sections.items.required',
+      expect.arrayContaining(['compulsory']),
+    );
+    expect(examSchema).not.toHaveProperty(
+      'properties.rules.required',
+      expect.arrayContaining(['chooseN']),
+    );
     expect(schemas.get('self-assessment-rubric.json')).toMatchObject({
       properties: {
         bands: {
