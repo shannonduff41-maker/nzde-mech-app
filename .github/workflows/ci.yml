@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-ubuntu-24.04-${{ hashFiles('pnpm-lock.yaml') }}
+      # Ubuntu 24.04 blocks unprivileged user namespaces via AppArmor, which stops the
+      # Playwright-provided Chromium used by Lighthouse from starting its sandbox.
+      # Re-enable them instead of running Chromium with --no-sandbox.
+      - name: Allow the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run pnpm verify
+        id: verify
+        run: pnpm verify
+        env:
+          VERIFY_INSTALL_PLAYWRIGHT: '1'
+      - name: Upload Playwright report and screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
+      - name: Upload unit coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-coverage
+          path: coverage/
+          if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
+      - name: Upload content coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-coverage
+          path: reports/coverage.md
+          if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: reports/lighthouse/
+          if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}

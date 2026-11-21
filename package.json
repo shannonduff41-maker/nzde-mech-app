@@ -20,7 +20,7 @@
     "build": "pnpm content:validate && vite build",
     "e2e": "pnpm build && playwright test",
     "lhci": "lhci autorun",
-    "verify": "corepack enable && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:coverage && pnpm content:validate && pnpm content:report && pnpm build && pnpm e2e && pnpm lhci"
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "mathjs": "^15.2.0",
