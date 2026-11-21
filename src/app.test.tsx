@@ -4,6 +4,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -53,8 +54,10 @@ test('keeps the study hierarchy and indicates the current page and section', asy
 
   fireEvent.click(within(breadcrumbs).getByRole('link', { name: 'Module' }));
   await within(main).findByRole('heading', { level: 1, name: 'Module' });
-  expect(document.activeElement).toBe(main);
-  expect(document.title).toBe('Module | Diploma Mech');
+  await waitFor(() => {
+    expect(document.activeElement).toBe(main);
+    expect(document.title).toBe('Module | Diploma Mech');
+  });
 });
 
 test('shows a recovery link inside the shell after a route fails', async () => {
