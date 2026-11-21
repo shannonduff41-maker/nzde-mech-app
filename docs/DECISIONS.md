@@ -97,6 +97,8 @@ references across files and connects the schemas to the build pipeline.
 
 ## ADR-0011 — Backup compatibility and conflict resolution — 22 November 2026 — Accepted
 
-**Context** ARCHITECTURE §10 specifies merge by ID and timestamp and migration of older backups. There is no previously released backup format.
-**Decision** Retain the local record on timestamp ties. Check SHA-256 over UTF-8 JSON with sorted object keys and original array order, covering every envelope field except the checksum. Accept a v0 envelope with the same fields and a tables object that omits evidence. Validate and check the original v0 file before rebuilding its evidence.
-**Consequences** Merge replays evidence from the surviving attempts. Replace preserves the validated snapshot and its keys. Attempts retain the credit awarded at marking time so rebuilding remains possible after a content change.
+**Context** Local numeric keys can coincide across devices. Older pre-release databases and backups carry only those keys.
+**Decision** Keep local numeric keys and add unique-indexed UUIDs for new rows. Identify evidence by attempt identity and skill. Merge unions immutable events and uses `updatedAt` for matching editable rows, with local ties. A submitted exam takes precedence over an in-progress copy.
+**Decision** Check SHA-256 over UTF-8 JSON with sorted object keys and original array order, covering all envelope fields except the checksum. Validate the original v0 and v1 envelopes before deriving repeatable identities from their records. Rebuild omitted v0 evidence.
+**Consequences** Existing copies of an identical numeric-only legacy record receive the same identity. The old format cannot distinguish identical rows created independently or link different edits of an old row. V2 records retain identity across edits, export and import.
+**Consequences** Merge rebuilds evidence from all saved attempts. Replace preserves the validated snapshot and keys. Attempts retain the credit awarded at marking time so rebuilding works across content changes.

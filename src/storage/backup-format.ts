@@ -1,9 +1,15 @@
 import { z } from 'zod';
 
-import { rebuildEvidenceRows } from './evidence';
-import { backupTables, contentVersionId, timestamp } from './schema';
+import { checksum } from './checksum';
+import { migrateLegacyTables, legacyTables } from './legacy-storage';
+import {
+  backupTables,
+  contentVersionId,
+  hasEvidenceReferences,
+  timestamp,
+} from './schema';
 
-export const backupVersion = 1;
+export const backupVersion = 2;
 export const backupFormat = 'diploma-mech-backup';
 
 const fields = {
@@ -17,12 +23,17 @@ const formats = z.discriminatedUnion('version', [
   z.strictObject({
     ...fields,
     version: z.literal(0),
-    tables: backupTables.omit({ evidence: true }),
+    tables: legacyTables.omit({ evidence: true }),
+  }),
+  z.strictObject({
+    ...fields,
+    version: z.literal(1),
+    tables: legacyTables,
   }),
   z.strictObject({
     ...fields,
     version: z.literal(backupVersion),
-    tables: backupTables,
+    tables: backupTables.refine(hasEvidenceReferences),
   }),
 ]);
 
@@ -30,25 +41,6 @@ const header = z.object({ format: fields.format, version: z.int() });
 
 /** A readable diagnosis for a backup file that could not be validated. */
 export class BackupFileError extends Error {}
-
-/** Hash UTF-8 JSON with recursively sorted object keys. Array order is significant. */
-export async function checksum(value: unknown) {
-  const canonical = JSON.stringify(value, (_key, child: unknown) => {
-    if (child === null || typeof child !== 'object' || Array.isArray(child))
-      return child;
-    const entries: [string, unknown][] = Object.entries(child);
-    return Object.fromEntries(
-      entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
-    );
-  });
-  const bytes = await crypto.subtle.digest(
-    'SHA-256',
-    new TextEncoder().encode(canonical),
-  );
-  return Array.from(new Uint8Array(bytes), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('');
-}
 
 /** Validate the original format and checksum before upgrading a backup in memory. */
 export async function readBackup(json: string) {
@@ -68,7 +60,7 @@ export async function readBackup(json: string) {
     );
   }
   const { version } = identification.data;
-  if (version !== 0 && version !== backupVersion) {
+  if (version !== 0 && version !== 1 && version !== backupVersion) {
     throw new BackupFileError(
       'This backup version isn’t supported. Try the version of Diploma Mech that created it.',
     );
@@ -95,11 +87,13 @@ export async function readBackup(json: string) {
 
   const { exportedAt, contentVersion } = payload;
   const tables =
-    payload.version === 0
-      ? {
-          ...payload.tables,
-          evidence: rebuildEvidenceRows(payload.tables.attempts),
-        }
-      : payload.tables;
+    payload.version === backupVersion
+      ? payload.tables
+      : await migrateLegacyTables(payload.tables);
+  if (!backupTables.refine(hasEvidenceReferences).safeParse(tables).success) {
+    throw new BackupFileError(
+      'This backup has missing or invalid data. Try another backup file.',
+    );
+  }
   return { exportedAt, contentVersion, version, tables };
 }

@@ -1,11 +1,21 @@
+import type { StudyDatabase } from './db';
 import type { Attempt, Evidence } from './schema';
 
-/** Project the saved mark and mastery credit onto each distinct skill covered by an attempt. */
-export function evidenceFromAttempt(attempt: Attempt): Omit<Evidence, 'id'>[] {
+type EvidenceEvent = Omit<Evidence, 'id'>;
+
+export function evidenceUid(attemptUid: string, skillId: string) {
+  return `${attemptUid}:${skillId}`;
+}
+
+/** Project the stored mark and mastery credit onto each distinct skill covered by an attempt. */
+export function evidenceFromAttempt(
+  attempt: Omit<Attempt, 'id'>,
+): EvidenceEvent[] {
   return [
     ...new Set([attempt.skillId, ...(attempt.additionalSkills ?? [])]),
   ].map((skillId) => ({
-    attemptId: attempt.id,
+    uid: evidenceUid(attempt.uid, skillId),
+    attemptUid: attempt.uid,
     skillId,
     loId: skillId.slice(0, skillId.lastIndexOf('.')),
     templateId: attempt.templateId,
@@ -18,10 +28,17 @@ export function evidenceFromAttempt(attempt: Attempt): Omit<Evidence, 'id'>[] {
   }));
 }
 
-/** Regenerate the evidence projection from the latest stored attempts in primary-key order. */
-export function rebuildEvidenceRows(attempts: readonly Attempt[]): Evidence[] {
-  return [...attempts]
-    .sort((left, right) => left.id - right.id)
-    .flatMap(evidenceFromAttempt)
-    .map((event, index) => ({ ...event, id: index + 1 }));
+/** Regenerate the evidence projection, retaining the numeric key of each surviving event. */
+export async function rebuildEvidence(
+  table: StudyDatabase['evidence'],
+  attempts: readonly Attempt[],
+) {
+  const keys = new Map((await table.toArray()).map(({ uid, id }) => [uid, id]));
+  const rows = attempts.flatMap(evidenceFromAttempt).map((event) => {
+    const id = keys.get(event.uid);
+    return id === undefined ? event : { ...event, id };
+  });
+  await table.clear();
+  await table.bulkAdd(rows);
+  return rows.length;
 }

@@ -14,3 +14,4 @@
 - Kept phone navigation below the scrollable content so it cannot cover links or keyboard focus.
 - Added SI quantity parsing, conversion and NZ formatting, including rotational speed, ohms, explicit temperature differences and coherent SI display in engineering and scientific notation. Enforced a first-load JavaScript budget.
 - Added local study storage and Settings controls to download a checked backup, preview and restore it by merging or replacing records, and rebuild mastery evidence from saved attempts.
+- Backup merge preserves study history from multiple devices even when their local record numbers coincide. Settings previews how many records a merge will add, update and keep.

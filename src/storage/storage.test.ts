@@ -1,8 +1,10 @@
 // @vitest-environment node
+import Dexie from 'dexie';
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 
-import { backupFormat, checksum, readBackup } from './backup-format';
+import { backupFormat, readBackup } from './backup-format';
+import { checksum } from './checksum';
 import { StudyDatabase } from './db';
 import { exportBackup } from './export';
 import { prepareImport } from './import';
@@ -41,7 +43,7 @@ const mark: BackupTables['attempts'][number]['mark'] = {
   durationMs: 1230,
 };
 
-const attempt: Omit<BackupTables['attempts'][number], 'id'> = {
+const attempt: Omit<BackupTables['attempts'][number], 'id' | 'uid'> = {
   templateId,
   seed: 42,
   contentVersion: 'sample-content',
@@ -139,6 +141,34 @@ async function seed() {
   await repo.meta.setContentVersionSeen('sample-content', new Date(at));
 }
 
+function legacySnapshot(tables: BackupTables) {
+  function withoutUid<Row extends { uid: string }>(
+    original: Row,
+  ): Omit<Row, 'uid'> {
+    const row: Omit<Row, 'uid'> & { uid?: string } = { ...original };
+    delete row.uid;
+    return row;
+  }
+  const { attempts, evidence, reviewLog, checkpoints, exams, notes, drafts } =
+    tables;
+  return {
+    ...tables,
+    attempts: attempts.map(withoutUid),
+    evidence: evidence.map(({ attemptUid, ...row }) => ({
+      ...withoutUid(row),
+      attemptId: attempts.find(({ uid }) => uid === attemptUid)?.id,
+    })),
+    reviewLog: reviewLog.map(withoutUid),
+    checkpoints: checkpoints.map(withoutUid),
+    exams: exams.map(withoutUid),
+    notes: notes.map(withoutUid),
+    drafts: drafts.map(withoutUid),
+    meta: tables.meta.map((row) =>
+      row.key === 'schemaVersion' ? { ...row, value: 1 } : row,
+    ),
+  };
+}
+
 async function backup() {
   return exportBackup('sample-content', db, new Date(at));
 }
@@ -150,16 +180,17 @@ async function sign(payload: Record<string, unknown>) {
   });
 }
 
-test('registers the v1 tables, indexes and typed repository entry points', async () => {
+test('registers the v2 tables, indexes and typed repository entry points', async () => {
   await seed();
-  expect(db.verno).toBe(1);
-  expect(await repo.meta.get('schemaVersion')).toMatchObject({ value: 1 });
+  expect(db.verno).toBe(2);
+  expect(await repo.meta.get('schemaVersion')).toMatchObject({ value: 2 });
   expect(db.evidence.schema.indexes.map(({ name }) => name)).toEqual([
+    'uid',
     'skillId',
     'loId',
     'at',
   ]);
-  expect(await repo.attempts.byTemplate(templateId, at, at)).toEqual([
+  expect(await repo.attempts.byTemplate(templateId, at, at)).toMatchObject([
     { ...attempt, id: 1 },
   ]);
   expect(await repo.attempts.byOutcome(loId)).toHaveLength(1);
@@ -175,6 +206,60 @@ test('registers the v1 tables, indexes and typed repository entry points', async
   expect(await repo.notes.list()).toEqual([]);
 });
 
+test('upgrades an existing v1 database in place and identifies its v1 backup rows the same way', async () => {
+  await seed();
+  await backup();
+  const original = legacySnapshot(await snapshot());
+  const options = { indexedDB: new IDBFactory(), IDBKeyRange };
+  const previous = new Dexie('pre-release-storage', options);
+  previous.version(1).stores({
+    profile: 'id',
+    attempts: '++id,[templateId+at],loId,skillId',
+    evidence: '++id,skillId,loId,at',
+    cards: 'cardId',
+    reviewLog: '++id,cardId',
+    lessonProgress: 'lessonId',
+    checkpoints: '++id,moduleId',
+    exams: '++id,paper',
+    notes: '++id,lessonId',
+    drafts: '++id',
+    meta: 'key',
+  });
+  await previous.transaction('rw', previous.tables, async () => {
+    await Promise.all(
+      Object.entries(original).map(([name, rows]) =>
+        previous.table(name).bulkAdd(rows),
+      ),
+    );
+  });
+  previous.close();
+
+  const upgraded = new StudyDatabase(previous.name, options);
+  try {
+    const legacyFile = await sign({
+      format: backupFormat,
+      version: 1,
+      exportedAt: at,
+      contentVersion: 'sample-content',
+      tables: original,
+    });
+    const imported = (await readBackup(legacyFile)).tables;
+    expect(await upgraded.attempts.toArray()).toStrictEqual(imported.attempts);
+    expect(await upgraded.evidence.toArray()).toStrictEqual(imported.evidence);
+    expect(await upgraded.notes.toArray()).toStrictEqual(imported.notes);
+    expect(await upgraded.meta.get('schemaVersion')).toMatchObject({
+      value: 2,
+    });
+    const preview = await prepareImport(legacyFile, upgraded);
+    expect(preview.mergeCounts).toMatchObject({ added: 0, updated: 0 });
+    await preview.apply('merge');
+    expect(await upgraded.attempts.count()).toBe(1);
+    expect(await upgraded.notes.count()).toBe(1);
+  } finally {
+    await upgraded.delete();
+  }
+});
+
 test('export → wipe → preview → replace reproduces all eleven tables exactly', async () => {
   await seed();
   const file = await backup();
@@ -185,7 +270,7 @@ test('export → wipe → preview → replace reproduces all eleven tables exact
   });
   const preview = await prepareImport(file.json, db);
   expect(preview).toMatchObject({
-    version: 1,
+    version: 2,
     exportedAt: at,
     contentVersion: 'sample-content',
   });
@@ -226,7 +311,7 @@ describe('backup file verification', () => {
     ],
     [
       'unsupported version',
-      (json: string) => json.replace('"version": 1', '"version": 3'),
+      (json: string) => json.replace('"version": 2', '"version": 3'),
       'This backup version isn’t supported.',
     ],
     [
@@ -244,46 +329,79 @@ describe('backup file verification', () => {
     expect(await snapshot()).toStrictEqual(before);
   });
 
-  test('rejects duplicate IDs even if the checksum matches', async () => {
-    await seed();
-    const { tables } = await readBackup((await backup()).json);
-    const signed = await sign({
-      format: backupFormat,
-      version: 1,
-      exportedAt: at,
-      contentVersion: 'sample-content',
-      tables: { ...tables, notes: [...tables.notes, ...tables.notes] },
-    });
-    await expect(prepareImport(signed, db)).rejects.toThrow(
-      'This backup has missing or invalid data.',
-    );
-  });
+  const invalidTables = {
+    'duplicate local keys': (tables: BackupTables) => ({
+      ...tables,
+      notes: [...tables.notes, ...tables.notes],
+    }),
+    'duplicate stable identities': (tables: BackupTables) => ({
+      ...tables,
+      notes: [
+        ...tables.notes,
+        ...tables.notes.map((row) => ({ ...row, id: row.id + 1 })),
+      ],
+    }),
+    'evidence with missing attempts': (tables: BackupTables) => ({
+      ...tables,
+      attempts: [],
+    }),
+  };
 
-  test('checks the original v0 checksum and rebuilds omitted evidence before import', async () => {
-    await seed();
-    const all = await snapshot();
-    const { evidence, ...tables } = all;
-    const legacy = await sign({
-      format: backupFormat,
-      version: 0,
-      exportedAt: at,
-      contentVersion: 'sample-content',
-      tables,
-    });
-    await expect(
-      prepareImport(legacy.replace('Check the direction.', 'Edited note'), db),
-    ).rejects.toThrow('changed or is damaged');
-    await db.attempts.clear();
-    const preview = await prepareImport(legacy, db);
-    expect(preview.version).toBe(0);
-    expect(preview.counts).toContainEqual({
-      label: 'Evidence events',
-      count: 2,
-    });
-    await preview.apply('replace');
-    expect(await repo.evidence.list()).toStrictEqual(evidence);
-    expect(await snapshot()).toStrictEqual(all);
-  });
+  test.each(Object.entries(invalidTables))(
+    'rejects %s even if the checksum matches',
+    async (_name, corrupt) => {
+      await seed();
+      const { tables } = await readBackup((await backup()).json);
+      const signed = await sign({
+        format: backupFormat,
+        version: 2,
+        exportedAt: at,
+        contentVersion: 'sample-content',
+        tables: corrupt(tables),
+      });
+      await expect(prepareImport(signed, db)).rejects.toThrow(
+        'This backup has missing or invalid data.',
+      );
+    },
+  );
+
+  test.each([0, 1])(
+    'checks the original v%i checksum and upgrades numeric-only identities repeatably',
+    async (version) => {
+      await seed();
+      const all = await snapshot();
+      const legacy = legacySnapshot(all);
+      const { evidence, ...withoutEvidence } = legacy;
+      const file = await sign({
+        format: backupFormat,
+        version,
+        exportedAt: at,
+        contentVersion: 'sample-content',
+        tables:
+          version === 0 ? withoutEvidence : { ...withoutEvidence, evidence },
+      });
+      await expect(
+        prepareImport(file.replace('Check the direction.', 'Edited note'), db),
+      ).rejects.toThrow('changed or is damaged');
+      const preview = await prepareImport(file, db);
+      expect(preview.version).toBe(version);
+      expect(preview.upgraded).toBe(true);
+      expect(preview.counts).toContainEqual({
+        label: 'Evidence events',
+        count: 2,
+      });
+      await preview.apply('replace');
+      const restored = await snapshot();
+      expect(legacySnapshot(restored)).toStrictEqual(legacy);
+      expect(restored.attempts[0]?.uid).toMatch(/^legacy-/);
+      expect(restored.evidence.map(({ attemptUid }) => attemptUid)).toEqual([
+        restored.attempts[0]?.uid,
+        restored.attempts[0]?.uid,
+      ]);
+      await (await prepareImport(file, db)).apply('merge');
+      expect(await snapshot()).toStrictEqual(restored);
+    },
+  );
 
   test('uses canonical JSON regardless of whitespace and key order', async () => {
     expect(await checksum({ b: 2, a: { d: 4, c: 3 } })).toBe(
@@ -296,69 +414,196 @@ describe('backup file verification', () => {
 });
 
 test('merge uses the newest record by timestamp, keeps local ties and adds missing keys', async () => {
-  await repo.notes.save({ ...note, id: 1, text: 'Incoming newer' });
-  await repo.notes.save({ ...note, id: 2, text: 'Incoming older' });
-  await repo.notes.save({ ...note, id: 3, text: 'Incoming tie' });
-  await repo.notes.save({ ...note, id: 4, text: 'Incoming only' });
-  await repo.attempts.add(attempt);
+  const newerId = await repo.notes.save({ ...note, text: 'Incoming newer' });
+  const olderId = await repo.notes.save({ ...note, text: 'Incoming older' });
+  const tiedId = await repo.notes.save({ ...note, text: 'Incoming tie' });
+  const removedId = await repo.notes.save({ ...note, text: 'Incoming only' });
+  const attemptId = await repo.attempts.add(attempt);
   const file = await backup();
   await repo.notes.save({
     ...note,
-    id: 1,
+    id: newerId,
     updatedAt: earlier,
     text: 'Local older',
   });
   await repo.notes.save({
     ...note,
-    id: 2,
+    id: olderId,
     updatedAt: later,
     text: 'Local newer',
   });
-  await repo.notes.save({ ...note, id: 3, text: 'Local tie' });
-  await repo.notes.remove(4);
-  await repo.notes.save({ ...note, id: 5, text: 'Local only' });
-  await db.attempts.put({ ...attempt, id: 1, at: later, masteryCredit: 0.75 });
+  await repo.notes.save({ ...note, id: tiedId, text: 'Local tie' });
+  await repo.notes.remove(removedId);
+  await repo.notes.save({ ...note, text: 'Local only' });
+  await db.attempts.update(attemptId, { at: earlier, masteryCredit: 0.75 });
 
   const merge = await prepareImport(file.json, db);
+  expect(merge.mergeCounts).toEqual({ added: 1, updated: 3, kept: 7 });
   await merge.apply('merge');
   expect((await repo.notes.list()).map(({ text }) => text)).toEqual([
     'Incoming newer',
     'Local newer',
     'Local tie',
-    'Incoming only',
     'Local only',
+    'Incoming only',
   ]);
   expect(await repo.evidence.list()).toMatchObject([
-    { masteryCredit: 0.75, at: later },
-    { masteryCredit: 0.75, at: later },
+    { masteryCredit: 0.75, at: earlier },
+    { masteryCredit: 0.75, at: earlier },
   ]);
   const once = await snapshot();
   await merge.apply('merge');
   expect(await snapshot()).toStrictEqual(once);
 });
 
-test('replace rolls back all writes if one store fails', async () => {
+test('merges independent device histories with colliding numeric IDs and is idempotent', async () => {
   await seed();
-  const preview = await prepareImport((await backup()).json, db);
-  await repo.notes.save({ ...note, text: 'Keep this local note' });
-  const before = await snapshot();
-  db.drafts.hook('creating', () => {
-    throw new Error('Simulated storage failure');
+  const phone = new StudyDatabase('test-storage', {
+    indexedDB: new IDBFactory(),
+    IDBKeyRange,
   });
-  await expect(preview.apply('replace')).rejects.toThrow(
-    'Simulated storage failure',
-  );
-  expect(await snapshot()).toStrictEqual(before);
+  const remote = createRepositories(phone);
+  try {
+    expect(await remote.attempts.add({ ...attempt, seed: 7, at: later })).toBe(
+      1,
+    );
+    expect(
+      await remote.reviewLog.save({ cardId, log: { rating: 4 }, at: later }),
+    ).toBe(1);
+    expect(
+      await remote.notes.save({
+        ...note,
+        text: 'Phone note',
+        updatedAt: later,
+      }),
+    ).toBe(1);
+    expect(
+      await remote.drafts.save({
+        caseId: 'workshop',
+        artefactId: 'summary',
+        text: 'Phone draft',
+        updatedAt: later,
+      }),
+    ).toBe(1);
+    expect(
+      await remote.checkpoints.save({
+        moduleId: 'DE4101.m01',
+        percent: 95,
+        passed: true,
+        at: later,
+      }),
+    ).toBe(1);
+    expect(
+      await remote.exams.save({
+        paper: 'DE4101',
+        mockId: 'mock-a',
+        phase: 'writing',
+        remainingMs: 20000,
+        contentVersion: 'sample-content',
+        seed: 7,
+        responses: {},
+        updatedAt: later,
+      }),
+    ).toBe(1);
+    const file = await exportBackup('sample-content', phone, new Date(later));
+    const imported = (await readBackup(file.json)).tables;
+    const local = await snapshot();
+    const merge = await prepareImport(file.json, db);
+    expect(await snapshot()).toStrictEqual(local);
+    await merge.apply('merge');
+
+    const combined = await snapshot();
+    for (const table of [
+      'attempts',
+      'reviewLog',
+      'checkpoints',
+      'exams',
+      'notes',
+      'drafts',
+    ] satisfies (keyof BackupTables)[]) {
+      expect(combined[table]).toEqual([
+        ...local[table],
+        ...imported[table].map((row) => ({ ...row, id: 2 })),
+      ]);
+    }
+    expect(combined.evidence).toEqual([
+      ...local.evidence,
+      ...imported.evidence.map((row) => ({ ...row, id: row.id + 2 })),
+    ]);
+    expect(await repo.evidence.rebuild()).toBe(4);
+    expect(await snapshot()).toStrictEqual(combined);
+    await merge.apply('merge');
+    expect(await snapshot()).toStrictEqual(combined);
+  } finally {
+    await phone.delete();
+  }
 });
 
+test('preserves matching immutable events and a submitted exam when merging', async () => {
+  await seed();
+  const pending = await backup();
+  await db.reviewLog.update(1, { at: earlier, log: { rating: 1 } });
+  await db.checkpoints.update(1, { at: earlier, percent: 70 });
+  await db.exams.update(1, {
+    updatedAt: earlier,
+    phase: 'submitted',
+    results: { first: mark },
+  });
+  const submitted = await backup();
+  await (await prepareImport(pending.json, db)).apply('merge');
+  expect(await repo.reviewLog.get(1)).toMatchObject({
+    at: earlier,
+    log: { rating: 1 },
+  });
+  expect(await repo.checkpoints.get(1)).toMatchObject({
+    at: earlier,
+    percent: 70,
+  });
+  expect(await repo.exams.get(1)).toMatchObject({
+    phase: 'submitted',
+    results: { first: mark },
+  });
+
+  await (await prepareImport(pending.json, db)).apply('replace');
+  await (await prepareImport(submitted.json, db)).apply('merge');
+  expect(await repo.exams.get(1)).toMatchObject({
+    phase: 'submitted',
+    results: { first: mark },
+  });
+});
+
+test.each(['merge', 'replace'] satisfies ('merge' | 'replace')[])(
+  '%s rolls back all writes if one store fails',
+  async (mode) => {
+    await seed();
+    const preview = await prepareImport((await backup()).json, db);
+    await repo.notes.save({
+      ...note,
+      id: 1,
+      updatedAt: earlier,
+      text: 'Restore this local note on rollback',
+    });
+    await repo.drafts.remove(1);
+    const before = await snapshot();
+    db.drafts.hook('creating', () => {
+      throw new Error('Simulated storage failure');
+    });
+    await expect(preview.apply(mode)).rejects.toThrow(
+      'Simulated storage failure',
+    );
+    expect(await snapshot()).toStrictEqual(before);
+  },
+);
+
 test('rebuild is repeatable and restores skill evidence using the saved mastery credit', async () => {
-  await repo.attempts.add(attempt);
+  const id = await repo.attempts.add(attempt);
+  const saved = await repo.attempts.get(id);
   await db.evidence.clear();
   expect(await repo.evidence.rebuild()).toBe(2);
   const evidence = await repo.evidence.list();
   expect(evidence).toMatchObject([
     {
-      attemptId: 1,
+      attemptUid: saved?.uid,
       skillId,
       loId,
       scoreFraction: 0.5,
@@ -367,7 +612,7 @@ test('rebuild is repeatable and restores skill evidence using the saved mastery 
       at,
     },
     {
-      attemptId: 1,
+      attemptUid: saved?.uid,
       skillId: 'DE4101.LO2.s01',
       loId: 'DE4101.LO2',
       scoreFraction: 0.5,

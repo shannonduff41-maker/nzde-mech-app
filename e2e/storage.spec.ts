@@ -7,15 +7,20 @@ import type { Page, TestInfo } from '@playwright/test';
 
 const note = {
   id: 1,
+  uid: 'a639c92a-e853-4fe5-9960-55c719049b33',
   lessonId: 'DE4101.m01.l01',
   text: 'Remember to draw the free-body diagram.',
   bookmarked: true,
   updatedAt: '2026-11-22T00:00:00.000Z',
 };
 
-async function changeTestData(page: Page, action: 'seed' | 'wipe') {
+async function changeTestData(
+  page: Page,
+  action: 'seed' | 'wipe',
+  notes = [note],
+) {
   await page.evaluate(
-    ({ action, note }) =>
+    ({ action, notes }) =>
       new Promise<void>((resolve, reject) => {
         const request = indexedDB.open('diploma-mech');
         request.onerror = () => {
@@ -27,8 +32,13 @@ async function changeTestData(page: Page, action: 'seed' | 'wipe') {
           const db = request.result;
           const stores = Array.from(db.objectStoreNames);
           const tx = db.transaction(stores, 'readwrite');
-          if (action === 'seed') tx.objectStore('notes').add(note);
-          else for (const name of stores) tx.objectStore(name).clear();
+          if (action === 'seed') {
+            const store = tx.objectStore('notes');
+            store.clear();
+            for (const row of notes) store.add(row);
+          } else {
+            for (const name of stores) tx.objectStore(name).clear();
+          }
           tx.oncomplete = () => {
             db.close();
             resolve();
@@ -42,7 +52,7 @@ async function changeTestData(page: Page, action: 'seed' | 'wipe') {
           };
         };
       }),
-    { action, note },
+    { action, notes },
   );
 }
 
@@ -146,6 +156,74 @@ test('download a backup, wipe browser data and restore a saved note through Sett
       .getByRole('status'),
   ).toHaveText('Evidence rebuilt from saved attempts. 0 events available.');
   expect(external).toEqual([]);
+});
+
+test('previews added, updated and kept records before merging a backup', async ({
+  page,
+}, testInfo) => {
+  const newer = { ...note, text: 'Newer backup note' };
+  const tie = {
+    ...note,
+    id: 2,
+    uid: 'a639c92a-e853-4fe5-9960-55c719049b34',
+    text: 'Backup copy with the same timestamp',
+  };
+  const fromBackup = {
+    ...note,
+    id: 3,
+    uid: 'a639c92a-e853-4fe5-9960-55c719049b35',
+    text: 'Backup-only note',
+  };
+  const localOnly = {
+    ...fromBackup,
+    uid: 'a639c92a-e853-4fe5-9960-55c719049b36',
+    text: 'Local-only note',
+  };
+  await page.goto('/settings');
+  await expect(page.getByText('None yet')).toBeVisible();
+  await changeTestData(page, 'seed', [newer, tie, fromBackup]);
+  const saved = await download(page, testInfo, 'merge-source.json');
+  await changeTestData(page, 'seed', [
+    {
+      ...newer,
+      id: 4,
+      updatedAt: '2026-11-21T00:00:00.000Z',
+      text: 'Older local note',
+    },
+    { ...tie, text: 'Local copy with the same timestamp' },
+    localOnly,
+  ]);
+
+  await page.getByLabel('Import a backup').setInputFiles(saved);
+  const dialog = page.getByRole('dialog', { name: 'Preview backup' });
+  const summary = dialog.getByRole('region', { name: 'Merge preview' });
+  async function expectCount(label: string, count: string) {
+    await expect(
+      summary.locator('dl > div').filter({ hasText: label }).locator('dd'),
+    ).toHaveText(count);
+  }
+  await expectCount('Records to add', '1');
+  await expectCount('Records to update', '1');
+  await expectCount('Records to keep', '5');
+  await attachScreenshot(page, testInfo, 'merge-preview');
+
+  await dialog.getByRole('radio', { name: /^Replace/ }).check();
+  await expect(summary).toBeHidden();
+  await dialog.getByRole('radio', { name: /^Merge/ }).check();
+  await dialog.getByRole('button', { name: 'Merge backup' }).click();
+  await expect(dialog).toBeHidden();
+  const mergedFile = await download(page, testInfo, 'merged.json');
+  const merged = await readFile(mergedFile, 'utf8');
+  for (const text of [
+    newer.text,
+    fromBackup.text,
+    localOnly.text,
+    'Local copy with the same timestamp',
+  ]) {
+    expect(merged).toContain(text);
+  }
+  expect(merged).not.toContain('Older local note');
+  expect(merged).not.toContain(tie.text);
 });
 
 test('a damaged file shows a readable error and the preview reflows at 320 px', async ({

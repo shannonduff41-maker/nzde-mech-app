@@ -201,7 +201,7 @@ export function StorageSettings() {
                   {localDate.format(new Date(preview.exportedAt))}
                 </time>
                 .
-                {preview.version === 0 &&
+                {preview.upgraded &&
                   ' This older backup will be upgraded during import.'}
               </p>
               <dl className={styles.counts}>
@@ -226,8 +226,8 @@ export function StorageSettings() {
                   <span>
                     Merge{' '}
                     <small>
-                      Add records from the backup and keep the newest copy of
-                      each record. Ties keep the copy on this device.
+                      Combine study history and use the newest edits. Tied edits
+                      keep the copy on this device.
                     </small>
                   </span>
                 </label>
@@ -249,6 +249,31 @@ export function StorageSettings() {
                   </span>
                 </label>
               </fieldset>
+              {mode === 'merge' && (
+                <section aria-labelledby="merge-summary-heading">
+                  <h3 id="merge-summary-heading">Merge preview</h3>
+                  <dl className={styles.counts}>
+                    <div>
+                      <dt>Records to add</dt>
+                      <dd>
+                        {preview.mergeCounts.added.toLocaleString('en-NZ')}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Records to update</dt>
+                      <dd>
+                        {preview.mergeCounts.updated.toLocaleString('en-NZ')}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Records to keep</dt>
+                      <dd>
+                        {preview.mergeCounts.kept.toLocaleString('en-NZ')}
+                      </dd>
+                    </div>
+                  </dl>
+                </section>
+              )}
               <div className={styles.storageActions}>
                 <Button
                   disabled={busy}

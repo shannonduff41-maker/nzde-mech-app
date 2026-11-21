@@ -1,8 +1,13 @@
 import Dexie from 'dexie';
 
-import { backupFormat, backupVersion, checksum } from './backup-format';
+import { backupFormat, backupVersion } from './backup-format';
+import { checksum } from './checksum';
 import { studyDatabase } from './repositories';
-import { backupTables, contentVersionId } from './schema';
+import {
+  backupTables,
+  contentVersionId,
+  hasEvidenceReferences,
+} from './schema';
 
 const filenameDate = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Pacific/Auckland',
@@ -47,7 +52,9 @@ export function exportBackup(
       version: backupVersion,
       exportedAt,
       contentVersion: versionSeen,
-      tables: backupTables.parse(Object.fromEntries(snapshot)),
+      tables: backupTables
+        .refine(hasEvidenceReferences)
+        .parse(Object.fromEntries(snapshot)),
     };
 
     const sha256 = await Dexie.waitFor(checksum(payload));

@@ -1,6 +1,6 @@
 import { requestPersistence } from './browser-storage';
 import { StudyDatabase } from './db';
-import { evidenceFromAttempt, rebuildEvidenceRows } from './evidence';
+import { evidenceFromAttempt, rebuildEvidence } from './evidence';
 import {
   attemptInput,
   cardRow,
@@ -46,6 +46,34 @@ function writableRepository<Row, Key, Insert>(
   };
 }
 
+function identifiedRepository<
+  Row extends { id: number; uid: string },
+  Stored extends { uid: string },
+  Insert extends { id?: number | undefined },
+>(
+  table: Table<Row, number, Stored>,
+  schema: z.ZodType<Insert>,
+  materialise: (record: Omit<Insert, 'id'>, uid: string) => NoInfer<Stored>,
+) {
+  return {
+    ...readRepository<Row, number, Stored>(table),
+    async save(input: Insert) {
+      const { id, ...record } = parseRecord(schema, input);
+      const key = await table.db.transaction('rw', table, async () => {
+        if (id === undefined)
+          return table.add(materialise(record, crypto.randomUUID()));
+        const existing = await table.get(id);
+        if (!existing) throw new Error('The study record no longer exists.');
+        await table.put({ ...materialise(record, existing.uid), id });
+        return id;
+      });
+      void requestPersistence();
+      return key;
+    },
+    remove: (key: number) => table.delete(key),
+  };
+}
+
 const generatedId = { id: rowId.optional() };
 
 /** Create typed repositories. Attempt and evidence writes share one transaction. */
@@ -64,13 +92,16 @@ export function createRepositories(db: StudyDatabase) {
       bySkill: (skillId: string) =>
         db.attempts.where('skillId').equals(skillId).toArray(),
       async add(input: z.infer<typeof attemptInput>) {
-        const attempt = parseRecord(attemptInput, input);
+        const attempt = {
+          ...parseRecord(attemptInput, input),
+          uid: crypto.randomUUID(),
+        };
         const id = await db.transaction(
           'rw',
           [db.attempts, db.evidence],
           async () => {
             const id = await db.attempts.add(attempt);
-            await db.evidence.bulkAdd(evidenceFromAttempt({ ...attempt, id }));
+            await db.evidence.bulkAdd(evidenceFromAttempt(attempt));
             return id;
           },
         );
@@ -86,36 +117,53 @@ export function createRepositories(db: StudyDatabase) {
         db.evidence.where('loId').equals(loId).toArray(),
       async rebuild() {
         return db.transaction('rw', [db.attempts, db.evidence], async () => {
-          const rows = rebuildEvidenceRows(await db.attempts.toArray());
-          await db.evidence.clear();
-          await db.evidence.bulkAdd(rows);
-          return rows.length;
+          return rebuildEvidence(db.evidence, await db.attempts.toArray());
         });
       },
     },
     cards: writableRepository(db.cards, cardRow),
     reviewLog: {
-      ...writableRepository(db.reviewLog, reviewLogRow.extend(generatedId)),
+      ...identifiedRepository(
+        db.reviewLog,
+        reviewLogRow.omit({ uid: true }).extend(generatedId),
+        (record, uid) => ({ ...record, uid }),
+      ),
       byCard: (cardId: string) =>
         db.reviewLog.where('cardId').equals(cardId).toArray(),
     },
     lessonProgress: writableRepository(db.lessonProgress, lessonProgressRow),
     checkpoints: {
-      ...writableRepository(db.checkpoints, checkpointRow.extend(generatedId)),
+      ...identifiedRepository(
+        db.checkpoints,
+        checkpointRow.omit({ uid: true }).extend(generatedId),
+        (record, uid) => ({ ...record, uid }),
+      ),
       byModule: (moduleId: string) =>
         db.checkpoints.where('moduleId').equals(moduleId).toArray(),
     },
     exams: {
-      ...writableRepository(db.exams, examRow.extend(generatedId)),
+      ...identifiedRepository(
+        db.exams,
+        examRow.omit({ uid: true }).extend(generatedId),
+        (record, uid) => ({ ...record, uid }),
+      ),
       byPaper: (paper: string) =>
         db.exams.where('paper').equals(paper).toArray(),
     },
     notes: {
-      ...writableRepository(db.notes, noteRow.extend(generatedId)),
+      ...identifiedRepository(
+        db.notes,
+        noteRow.omit({ uid: true }).extend(generatedId),
+        (record, uid) => ({ ...record, uid }),
+      ),
       byLesson: (lessonId: string) =>
         db.notes.where('lessonId').equals(lessonId).toArray(),
     },
-    drafts: writableRepository(db.drafts, draftRow.extend(generatedId)),
+    drafts: identifiedRepository(
+      db.drafts,
+      draftRow.omit({ uid: true }).extend(generatedId),
+      (record, uid) => ({ ...record, uid }),
+    ),
     meta: {
       ...readRepository(db.meta),
       async setContentVersionSeen(value: string, now = new Date()) {
