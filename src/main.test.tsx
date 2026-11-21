@@ -6,7 +6,7 @@ beforeEach(() => {
   vi.resetModules();
 });
 
-test('the application entry point renders the hello route', async () => {
+test('the application entry point renders the dashboard in the shell', async () => {
   const root = document.createElement('div');
   root.id = 'root';
   document.body.append(root);
@@ -15,11 +15,14 @@ test('the application entry point renders the hello route', async () => {
     await import('./main');
   });
 
-  const heading = await within(screen.getByRole('main')).findByRole('heading', {
+  const heading = await screen.findByRole('heading', {
     level: 1,
     name: 'Diploma Mech',
   });
   expect(heading.textContent).toBe('Diploma Mech');
+  expect(
+    within(screen.getByRole('main')).getByRole('heading', { level: 1 }),
+  ).toBe(heading);
 });
 
 test('the application entry point reports a missing root', async () => {
