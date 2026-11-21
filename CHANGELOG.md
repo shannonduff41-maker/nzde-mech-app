@@ -6,3 +6,4 @@
 - Added the Diploma Mech scaffold, including a hello route and local development and verification commands.
 - Added an SVG favicon so the app no longer requests a missing icon, and made the smoke test and Lighthouse fail on 4xx/5xx responses and console errors.
 - Added Zod schemas for curriculum content and the assessment studio. `pnpm content:validate` generates JSON Schemas for VS Code autocomplete.
+- Added reproducible seeded parameter sampling and a unit-aware expression engine with cached compilation and source diagnostics.

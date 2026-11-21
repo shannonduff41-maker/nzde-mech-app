@@ -449,17 +449,34 @@ locked:
 
 ### 6.1 Random
 
-`sfc32` seeded from a 32-bit seed and a stream key (`hash(templateId + seed)`). Helpers:
-`range(min,max,step)`, `choice`, `shuffle` (Fisher–Yates), `niceNumber`. **No `Math.random`.**
-Item instances are reproducible from `(templateId, seed, contentVersion)`.
+`seedFrom(templateId, seed)` returns an `Rng` for an unsigned 32-bit seed. It hashes the
+template ID and seed into four `sfc32` state words. `rng.next()` draws from [0, 1) and
+`rng.int(min, max)` samples inclusive safe-integer bounds without modulo bias. The interval
+may contain at most 2⁵³ values. `rng.range(min, max, step)` samples an inclusive decimal
+step grid starting at `min`, then rounds the selected grid point to a JavaScript number.
+`rng.choice(values)` samples a non-empty list and `rng.shuffle(values)` returns a new
+Fisher–Yates permutation. `rng.niceNumber(min, max)` samples the 1–2–5 series within positive
+bounds. Invalid intervals and empty candidate sets raise `RangeError`.
+`rng.fork(key)` starts a deterministic child stream from the parent's stream key and is
+independent of how many values the parent has drawn. Item instances are reproducible from
+`(templateId, seed, contentVersion)`. **No `Math.random`.**
 
 ### 6.2 Expression sandbox
 
-A dedicated `mathjs.create(all)` instance with `import`, `createUnit` (except at boot),
-`evaluate` (nested), `parse` and `simplify` disabled for content use. A whitelist of
-functions: arithmetic, `sqrt`, `pow`, trig (degrees via `deg` unit), `asin`/`acos`/`atan2`,
-`log`, `log10`, `exp`, `abs`, `min`, `max`, `round`, `pi`, `e`, unit ops and `to`.
-Expressions are parsed once at build and compiled.
+`compileExpression(source, file?)` parses, validates and compiles each distinct expression
+once per process. Content validation calls it at build time, and runtime consumers can reuse
+the compiled expression's `evaluate(scope?)` method with new bindings. The scope accepts
+numeric, boolean, string and mathjs `Unit` values, including `$stepId` bindings. Use
+`quantity(value, unit)` to attach a built-in unit to a numeric parameter.
+
+The dedicated `mathjs.create(all)` instance disables `import`, `createUnit`, nested
+`evaluate`, `parse` and `simplify` for content. Only scalar literals, symbols, parentheses,
+arithmetic, comparisons, logical operators and named calls to `sqrt`, `pow`, `sin`, `cos`,
+`tan`, `asin`, `acos`, `atan2`, `log`, `log10`, `exp`, `abs`, `min`, `max`, `round`,
+`unit` and `to` are accepted. Built-in symbols are `pi`, `e`, booleans and unit names.
+For example, `sin(30 deg)` uses degrees and `18 kN to N` converts force. Errors identify
+the caller's file, the source expression and a one-based character position. Failures
+without token information use the start of the expression.
 
 ### 6.3 Template instantiation
 
