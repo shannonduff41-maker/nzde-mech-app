@@ -98,8 +98,15 @@ src/pwa     (service worker registration, update UX)
 ## 3. Content schema
 
 Zod schemas in `src/content/schema/` are the single source of truth. TS types are
-`z.infer<>`. `pnpm content:validate` also exports JSON Schema to `reports/schema/*.json`, so
-editors get autocomplete.
+`z.infer<>`. Import the schema and its inferred type by name from `src/content/schema/index.ts`.
+`pnpm content:validate` exports JSON Schema Draft 2020-12 to `reports/schema/*.json`. The
+workspace VS Code settings associate those generated files with the content JSON paths.
+The export describes author inputs, including optional fields that Zod fills with defaults.
+Zod checks relationships within one document and reports issues on the offending fields.
+These include ID ownership and uniqueness, choice options, step dependencies, dates, rubric
+coverage and exact decimal mark totals. The JSON Schemas describe these rules for authors.
+P1-06 adds the §4 pipeline for references across files. Lesson frontmatter has an export for
+use after extracting it from MDX.
 
 ### 3.1 Identifiers
 
@@ -204,7 +211,7 @@ export const AnswerSpec = z.discriminatedUnion('type', [
   z.object({ type: z.literal('order'), items: z.array(z.string()).min(2), scoring: z.enum(['exact','lcs']).default('lcs') }),
   z.object({ type: z.literal('match'), pairs: z.array(z.tuple([z.string(), z.string()])).min(2) }),
   z.object({ type: z.literal('notation'), expr: z.string(), check: z.string(), form: z.enum(['scientific','engineering','prefix']), unit: z.string(), sigFigs: z.number().int() }),
-  z.object({ type: z.literal('hotspot'), diagram: z.string(), targets: z.array(z.object({ id: z.string(), label: z.string() })) }),
+  z.object({ type: z.literal('hotspot'), diagram: z.string(), targets: z.array(z.object({ id: z.string(), label: z.string() })).min(1) }),
   z.object({ type: z.literal('grid-sketch'), generator: z.string() }),   // TS generator supplies expected geometry
   z.object({ type: z.literal('self-marked'), modelAnswer: z.string(), keyPoints: z.array(z.object({ text: z.string(), marks: z.number() })).min(1) }),
 ]);
@@ -243,6 +250,10 @@ export const QuestionTemplate = z.object({
   calculator: z.boolean().default(true),
 });
 ```
+
+Ordering items, match keys on the left, match values on the right and hotspot target IDs
+must each be unique within their own list. Blank answers reject exact duplicate accepted
+strings. The step checks that self-marked key-point marks sum exactly to its marks.
 
 ### 3.3 Example template (DE4101, stress and strain)
 
@@ -360,16 +371,71 @@ from `constants.json`, which the validator checks.
 ```ts
 export const ExamBlueprint = z.object({
   paper: PaperCode,
-  durationMinutes: z.number(), readingMinutes: z.number(),
-  totalMarks: z.number(),
-  rules: z.object({ answerAll: z.boolean(), chooseN: z.number().optional(), closedBook: z.boolean(), calculator: z.literal('approved-scientific') }),
+  durationMinutes: z.number().positive(), readingMinutes: z.number().nonnegative(),
+  totalMarks: z.number().positive(),
+  rules: z.object({
+    answerAll: z.boolean(), chooseN: z.number().optional(), // checked as a positive integer
+    closedBook: z.boolean(), calculator: z.literal('approved-scientific'),
+  }),
   sections: z.array(z.object({
-    id: z.string(), title: z.string(), marks: z.number(), outcomes: z.array(z.string()),
-    parts: z.array(z.object({ pool: z.array(z.string()).min(2), marks: z.number() })), // template pools
+    id: z.string(), title: z.string(), marks: z.number().positive(),
+    compulsory: z.boolean().default(true), outcomes: z.array(OutcomeId),
+    parts: z.array(z.object({ pool: z.array(TemplateId).min(2), marks: z.number().nonnegative() })).min(1),
   })),
   formulaSheet: z.string(),
-}).refine(b => sum(b.sections.map(s => s.marks)) === b.totalMarks);
+}).superRefine((blueprint, ctx) => {
+  // After checking the section and selection rules below:
+  const compulsory = blueprint.sections.filter(section => section.compulsory);
+  const optional = blueprint.sections.filter(section => !section.compulsory);
+  const attempted = [...compulsory, ...optional.slice(0, blueprint.rules.chooseN ?? 0)];
+  if (!hasTotal(attempted.map(section => section.marks), blueprint.totalMarks)) {
+    ctx.addIssue({ code: 'custom', path: ['totalMarks'], message: 'Attempted marks must sum to totalMarks.' });
+  }
+});
 ```
+
+Section IDs are unique. Each section has one or more parts whose marks sum exactly to its
+marks. With `answerAll: true`, every section is compulsory and `chooseN` is omitted. With
+`answerAll: false`, the learner answers every compulsory section and exactly `chooseN`
+optional sections. Include at least one optional section and set `chooseN` to a whole number
+from 1 up to but excluding the optional section count. All optional sections carry the same
+marks.
+
+`totalMarks` is the sum of compulsory section marks plus `chooseN` times the common optional
+section mark. Validation gives `hasTotal` one mark value per attempted section to keep the
+decimal arithmetic exact. For example, CURRICULUM Part E gives DE5302 as 7 of 8 at 10 marks
+each (70 total), DE5301 in 2024 as 70 compulsory plus 2 of 3 at 15 marks each (100 total) and
+DE6302 as 20 compulsory plus 5 of 6 at 10 marks each (70 total).
+`readingMinutes` cannot exceed `durationMinutes`.
+
+### 3.6 Shared catalogues and cards
+
+- `programme.json` holds `code`, `title`, `provider`, total `credits`, and a `papers` list.
+  Each paper entry has `code`, `order`, `credits` and `prerequisites`. The optional
+  `creditPrerequisite` gives `minimumCredits` and `minimumLevel` for a credit-count gate.
+- `books.json` maps book IDs to records with `title`, `authors` and optional `year`, `edition`,
+  `publisher` and `pageOffsetNote`.
+- `cards.json` is a list of cards with `id`, `lesson` and `kind`. A `concept` card has `front`,
+  `back` and an optional `accept` list for typed recall. A `template` card has a `template` ID.
+- `mastery.json` holds percentage thresholds for mastered, working, checkpoint, mock and mock
+  section scores. It also holds the required mock count, recent exam-evidence age, evidence
+  limit and half-life, all four difficulty weights, the lowest-skill multiplier, the hint credit
+  multiplier and the self-marked credit cap.
+- `misconceptions.json` maps misconception IDs to a `description` and a `fixLesson` ID.
+  `glossary.json` maps entry IDs to `term`, `definition` and optional `cite` references.
+- `constants.json` maps names under `values` to `value`, `unit` and `source`. Its `tables` map
+  names to a `source`, column `units` and `rows` keyed by column name. Table cells can be text
+  or numbers. This allows label columns and numeric lookup columns in the same row.
+
+### 3.7 Assessment studio
+
+`content/<PAPER_CODE>/studio/cases/*.json` holds case files with `id`, `title`, `brief`,
+`fictional: true` and an `artefacts` list. Each artefact has `id`, `title`, `prompt`, outcome and
+skill IDs, `autoChecks`, a self-assessment `rubric` and an `exemplar`. Auto-checks can specify
+word-count bounds, a required section heading, subject line, greeting, request sentence,
+sign-off, citations or figure captions. Each rubric has exactly five `bands`, each with a
+unique `label`, `minPercent` and `descriptor`. Minimum percentages decrease from the top
+band (at most 100%) to the bottom band (0%).
 
 ## 4. Content build pipeline
 
@@ -401,14 +467,32 @@ locked:
 
 - `parseQuantity("12.5 kN/m")`, `parseQuantity("200000 Pa")`, `"8 N/mm^2"`, `"8 N·mm⁻²"`,
   `"8 N mm-2"`, `"20 °C"`, `"293 K"`, `"1.2e3 W"`, `"0.72 nW"`. Accept `·`, `*`, space, `^`,
-  Unicode superscripts, `µ` and `u`, and `deg`/`°`.
-- Custom units: `tonne (t) = 1000 kg`, `mmHg = 133.322 Pa`, `mH2O`/`m head` (with a
-  ρg-dependent conversion handled explicitly in content, not silently), `kWh = 3.6 MJ`,
-  `unit` (electricity unit = kWh).
-- Temperatures: absolute (°C/K offset) versus difference (`delta_degC`), with explicit APIs.
+  Unicode superscripts, `µ` and `u`, `deg`/`°`, and both Unicode ohm characters
+  (`Ω` and `Ω`), including SI prefixes. It returns a mathjs `Unit` for a
+  unit-bearing value or a number for a bare value or explicit unit `1`.
+- Custom units: `tonne (t) = 1000 kg` (with `kt`, `Mt` and `Gt` as the supported
+  prefixed forms), `mmHg = 133.322 Pa`, `kWh = 3.6 MJ`, `unit` (electricity unit = kWh),
+  `rev = 2π rad` and `rpm = 1 rev/min` (also `r/min`). See ADR-0010 for conversion factors. For
+  `mH2O` or `m head`, represent head in metres and calculate pressure using the
+  fluid density and gravity specified in the content.
+- `convertQuantity(q, unit)` checks dimensions and returns an unrounded
+  quantity in the target unit. Unit `1` yields the scalar value of a dimensionless quantity.
+- Absolute temperatures use °C or K with an affine conversion. Differences use
+  `temperatureDelta(value, scale)` or input such as `delta 5 K`, `5 delta_degC` and `5 ΔK`.
+  Use `addTemperatureDelta(absolute, difference)` to add them in the original absolute scale.
+  Direct conversion between absolute temperatures and differences, and addition of two
+  absolutes through that API, are errors.
+- Parse, convert and format reject non-finite values, including conversion overflow.
 - `formatQuantity(q, { unit, sigFigs, notation: 'engineering'|'scientific'|'fixed' })` uses
-  NZ formatting (thin-space groups, × 10ⁿ, `°C` with a space).
-- `isEngineeringNotation(str)`, `isScientificNotation(str)` for notation items.
+  NZ formatting (thin-space groups, × 10ⁿ, the minus sign `−` and `Ω` for ohms).
+  Display temperature differences as `K` or `°C`. To enter a difference, use an explicit
+  delta form. The default is fixed notation with up to three significant figures and
+  no redundant fractional zeros. With engineering or scientific notation and no target
+  unit, display in coherent SI units (including `kg` for mass). For example,
+  `0.72 nW` displays as `720 × 10⁻¹² W` and `12.5 kN/m` as `12.5 × 10³ N/m` in
+  engineering notation. An explicit target unit takes precedence.
+- `isEngineeringNotation(str)`, `isScientificNotation(str)` require a valid quantity with
+  an explicit exponent and a normalised mantissa. Zero uses exponent zero.
 - 100% of the public API is covered by tests, including property tests that
   convert-there-and-back is the identity within 1e-12.
 
@@ -434,10 +518,11 @@ independent of how many values the parent has drawn. Item instances are reproduc
 once per process. Content validation calls it at build time, and runtime consumers can reuse
 the compiled expression's `evaluate(scope?)` method with new bindings. The scope accepts
 numeric, boolean, string and mathjs `Unit` values, including `$stepId` bindings. Use
-`quantity(value, unit)` to attach a built-in unit to a numeric parameter.
+`quantity(value, unit)` to attach a shared unit to a numeric parameter.
 
-The dedicated `mathjs.create(all)` instance disables `import`, `createUnit`, nested
-`evaluate`, `parse` and `simplify` for content. Only scalar literals, symbols, parentheses,
+The shared mathjs instance in `src/engine/math.ts` uses a reduced factory set and disables
+`import`, `createUnit`, nested `evaluate`, `parse` and `simplify` for content.
+Only scalar literals, symbols, parentheses,
 arithmetic, comparisons, logical operators and named calls to `sqrt`, `pow`, `sin`, `cos`,
 `tan`, `asin`, `acos`, `atan2`, `log`, `log10`, `exp`, `abs`, `min`, `max`, `round`,
 `unit` and `to` are accepted. Built-in symbols are `pi`, `e`, booleans and unit names.
@@ -659,7 +744,9 @@ superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, d
 `MasteryRing`, `CreditTracker`, `Heatmap`. Each has unit tests and an axe test.
 
 Performance: route-level code splitting, KaTeX CSS loaded once, and fonts subset with
-`font-display: swap`. Avoid layout shift (diagrams have a fixed aspect ratio).
+`font-display: swap`. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks
+that each entry and its static imports total at most 200 000 bytes of gzip JavaScript and
+that none of those chunks contain mathjs (ADR-0010).
 
 ## 13. Testing strategy
 

@@ -66,3 +66,31 @@ labelled example study path with placeholder data. Keep the theme in a single lo
 preference so it can apply as the shell mounts.
 **Consequences** The catalogue can replace the example links as it becomes available. The
 selected theme persists on the device when browser storage is available.
+
+## ADR-0008 — Content authoring schemas — 21 November 2026 — Accepted
+
+**Context** ARCHITECTURE §3 gives core shapes. The shared catalogues and studio data are
+described in prose. Hosted CI and the content pipeline have separate roadmap tasks.
+**Decision** Use strict Zod authoring objects and the shared catalogue and studio shapes in
+ARCHITECTURE §§3.6–3.7. Export JSON Schema with Zod's built-in converter. Compare mark and
+weight totals using the decimal representation of each parsed number.
+**Consequences** Editors accept omitted defaults. Zod checks cross-field rules such as sums
+and band ordering. P1-06 connects the schemas to repository-wide validation.
+
+## ADR-0009 — Document-level content validation — 22 November 2026 — Accepted
+
+**Context** Valid field shapes can still produce ambiguous marking or inconsistent content.
+**Decision** Use Zod refinements for relationships within one document, with diagnostics on
+the offending fields. Exam sections default to compulsory. For choice exams, `chooseN`
+selects a proper subset of equal-mark optional sections. Exact decimal totals cover parts,
+self-marked key points and the sections a learner must answer.
+**Consequences** Editors retain structural constraints and descriptions. P1-06 resolves
+references across files and connects the schemas to the build pipeline.
+
+## ADR-0010 — Units conventions and first-load JavaScript budget — 22 November 2026 — Accepted
+
+**Context** Practice and content validation share an expression engine, and the app shell needs a small initial download.
+**Decision** Share one restricted mathjs instance built from the expression whitelist's factories. Load browser consumers of maths through lazy routes or dynamic imports. The Vite build walks each entry's static imports and fails on any mathjs module or more than 200 000 bytes of gzip JavaScript.
+**Decision** Define 1 t as exactly 1000 kg and 1 kWh (one electricity unit) as exactly 3 600 000 J, using 1000 W × 3600 s. Use 133.322 Pa per mmHg, the rounded factor in NIST SP 811 §5 and REVIEW A4. The conventional product 13 595.1 kg/m³ × 9.80665 m/s² × 0.001 m gives 133.322387415 Pa. See [BIPM SI Brochure](https://www.bipm.org/en/si-brochure-9), [NIST SP 811 Ch 5](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si) and [NBSIR 81-2401](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir81-2401.pdf).
+**Decision** Register `kt`, `Mt` and `Gt` explicitly for prefixed tonnes. One revolution is a full turn, `2π rad`, and one minute is exactly `60 s`, so `1 rpm = 2π/60 rad/s`.
+**Consequences** The same factors apply in expressions and student input. Hydrostatic head requires the fluid density and gravity in the content calculation. Standalone Kelvin and Celsius values are absolute and temperature differences use explicit symbols or constructors.
