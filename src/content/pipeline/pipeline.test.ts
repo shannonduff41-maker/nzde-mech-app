@@ -1,0 +1,408 @@
+// @vitest-environment node
+import { execFile } from 'node:child_process';
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  symlink,
+  writeFile,
+} from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { performance } from 'node:perf_hooks';
+import { promisify } from 'node:util';
+
+import { build, createServer } from 'vite';
+import { afterEach, describe, expect, it } from 'vitest';
+import { z } from 'zod';
+
+import { seedFrom } from '../../engine/random.ts';
+import { QuestionTemplate } from '../schema/index.ts';
+import { contentPlugin } from '../vite-plugin-content.ts';
+import { validateContent, writeCoverage } from './index.ts';
+
+const repo = resolve(import.meta.dirname, '../../..');
+const sample = join(repo, 'content/_sample');
+const fixtureRoot = join(repo, 'test/fixtures/content-bad');
+const read = (path: string) => readFile(path, 'utf8');
+const run = promisify(execFile);
+const contains = (text: string): unknown => expect.stringContaining(text);
+const temp: string[] = [];
+const overrides = z
+  .array(
+    z.strictObject({
+      file: z.string(),
+      target: z.string(),
+      message: z.string(),
+      reported: z.string().optional(),
+    }),
+  )
+  .parse(JSON.parse(await read(join(fixtureRoot, 'index.json'))));
+const templatePath =
+  'DE0000/modules/m01-motion/templates/speed-and-distance.json';
+
+async function workspace(production = false) {
+  const dir = await mkdtemp(join(tmpdir(), 'diploma-content-'));
+  temp.push(dir);
+  const root = join(dir, 'content');
+  const fixture = production ? root : join(root, '_sample');
+  await cp(sample, fixture, { recursive: true });
+  if (production) {
+    const templates = join(root, 'DE0000/modules/m01-motion/templates');
+    await Promise.all(
+      (await readdir(templates)).map(async (file) => {
+        const path = join(templates, file);
+        await writeFile(
+          path,
+          (await read(path)).replaceAll('content/_sample/', 'content/'),
+        );
+      }),
+    );
+  }
+  return { dir, root, fixture };
+}
+
+afterEach(async () => {
+  await Promise.all(
+    temp.splice(0).map((dir) => rm(dir, { recursive: true, force: true })),
+  );
+});
+
+describe('shared validator', () => {
+  it('validates the entire sample with stable content version and complete outcome trace', async () => {
+    const { dir, root, fixture } = await workspace();
+    const initial = await validateContent(root);
+    expect(initial.errors).toEqual([]);
+    expect(initial.templates).toBe(3);
+    expect(initial.catalogue.papers.size).toBe(0);
+    expect(initial.coverage).toMatchObject([
+      {
+        sample: true,
+        outcomes: [
+          {
+            id: 'DE0000.LO1',
+            lessons: ['DE0000.m01.l01'],
+            templates: [
+              'DE0000.m01.t.acceleration-notation',
+              'DE0000.m01.t.speed-and-distance',
+              'DE0000.m01.t.speed-concept',
+            ],
+            checkpoints: ['DE0000.m01'],
+            examSections: ['motion'],
+            gaps: [],
+          },
+        ],
+      },
+    ]);
+    await writeCoverage(dir, initial.coverage, true);
+    expect(await read(join(dir, 'coverage.md'))).toContain('✔ 3');
+    expect(JSON.parse(await read(join(dir, 'coverage.json')))).toEqual(
+      initial.coverage,
+    );
+    expect((await validateContent(root)).contentVersion).toBe(
+      initial.contentVersion,
+    );
+    await writeFile(join(fixture, 'README.md'), 'A change to the content tree');
+    expect((await validateContent(root)).contentVersion).not.toBe(
+      initial.contentVersion,
+    );
+  });
+
+  it.each(overrides)(
+    'rejects $file at its source location',
+    async ({ file, target, message, reported }) => {
+      const { root, fixture } = await workspace();
+      await cp(join(fixtureRoot, file), join(fixture, target));
+      const { errors } = await validateContent(root);
+      expect(
+        errors.some(
+          (error) =>
+            error.startsWith(`content/_sample/${reported ?? target}:`) &&
+            error.includes(message),
+        ),
+        errors.join('\n'),
+      ).toBe(true);
+      expect(
+        errors.every((error) => /^content\/.*:\d+ \[[^\]]+\]/u.test(error)),
+      ).toBe(true);
+    },
+  );
+
+  it('reports the exact JSON and YAML source line', async () => {
+    const { root, fixture } = await workspace();
+    await cp(
+      join(fixtureRoot, 'schema.json'),
+      join(fixture, 'DE0000/paper.json'),
+    );
+    await cp(
+      join(fixtureRoot, 'mdx-schema.mdx'),
+      join(fixture, 'DE0000/modules/m01-motion/l01-motion.mdx'),
+    );
+    const { errors } = await validateContent(root);
+    expect(errors).toContain(
+      'content/_sample/DE0000/paper.json:10 [assessment] Assessment weights must sum to 100.',
+    );
+    expect(
+      errors.some((error) =>
+        error.includes('l01-motion.mdx:6 [frontmatter.minutes]'),
+      ),
+    ).toBe(true);
+  });
+
+  it('accepts physically meaningful zero', async () => {
+    const { root, fixture } = await workspace();
+    const file = join(fixture, templatePath);
+    const text = await read(file);
+    await writeFile(
+      file,
+      text
+        .replace('"expr": "v"', '"expr": "start_speed - start_speed"')
+        .replace('sqrt(start_speed^2 + 2*a*s)', '0*a*t')
+        .replace('"nonZero": true', '"nonZero": false')
+        .replace('start_speed + $speed', 'start_speed + $speed + v'),
+    );
+    expect((await validateContent(root)).errors).toEqual([]);
+  });
+
+  it('checks the specific seed selected by WorkedExample', async () => {
+    const { root, fixture } = await workspace();
+    const file = join(fixture, templatePath);
+    const source = await read(file);
+    const rng = seedFrom('DE0000.m01.t.speed-and-distance', 2026);
+    let sentinel: number;
+    // Use the declared parameter order and resample under the same speed cap.
+    for (;;) {
+      const start = rng.choice([2, 3]);
+      const a = rng.choice([1, 2]);
+      const t = rng.range(2, 6, 1);
+      sentinel = rng.range(1, 1e9, 1);
+      if (start + a * t <= 12) break;
+    }
+    const template = QuestionTemplate.parse(JSON.parse(source));
+    const answer = template.steps[0]?.answer;
+    if (answer?.type !== 'numeric')
+      throw new Error('Expected a numeric first step.');
+    template.params.n = { kind: 'range', min: 1, max: 1e9, step: 1 };
+    answer.expr = `v + (0/(n-${String(sentinel)}))*v`;
+    await writeFile(file, JSON.stringify(template));
+    expect(
+      (await validateContent(root)).errors.some((error) =>
+        error.includes('seed 2026: Expected a finite numeric quantity'),
+      ),
+    ).toBe(true);
+    const lesson = join(fixture, 'DE0000/modules/m01-motion/l01-motion.mdx');
+    await writeFile(
+      lesson,
+      (await read(lesson)).replace('seed={2026}', 'seed={1}'),
+    );
+    expect((await validateContent(root)).errors).toEqual([]);
+  });
+
+  it(
+    'checks the 200-template production budget with all 500 seeds per template',
+    { timeout: 25_000 },
+    async () => {
+      const { root, fixture } = await workspace(true);
+      const source = await read(join(fixture, templatePath));
+      const directory = join(fixture, 'DE0000/modules/m01-motion/templates');
+      await Promise.all(
+        Array.from({ length: 197 }, (__, i) => {
+          const id = `benchmark-${String(i)}`;
+          return writeFile(
+            join(directory, `${id}.json`),
+            source
+              .replace('t.speed-and-distance', `t.${id}`)
+              .replace(/\bv\b/gu, `benchSpeed${String(i)}`),
+          );
+        }),
+      );
+      const start = performance.now();
+      const result = await validateContent(root);
+      const elapsed = performance.now() - start;
+      expect(result.errors).toEqual([]);
+      expect(result.templates).toBe(200);
+      process.stdout.write(
+        `P1-06 benchmark: 200 templates × 500 seeds in ${(elapsed / 1000).toFixed(3)} s (limit 20 s).\n`,
+      );
+      expect(elapsed).toBeLessThan(20_000);
+    },
+  );
+
+  it('rejects unregistered content files and symbolic links', async () => {
+    const { root, fixture } = await workspace();
+    await writeFile(join(fixture, 'unknown.json'), '{}');
+    await writeFile(join(fixture, 'DE0000/unregistered.json'), '{}');
+    await symlink(join(fixture, templatePath), join(fixture, 'external.json'));
+    const { errors } = await validateContent(root);
+    for (const message of [
+      'Symbolic links are not supported',
+      'Unknown content file layout',
+      'Unknown content file or paper directory',
+    ]) {
+      expect(errors.some((error) => error.includes(message))).toBe(true);
+    }
+  });
+});
+
+describe('command and Vite integration', () => {
+  it('writes both reports and exits unsuccessfully for complete coverage gaps', async () => {
+    const { dir, fixture } = await workspace();
+    await cp(
+      join(fixtureRoot, 'complete-lo-gap.json'),
+      join(fixture, 'DE0000/paper.json'),
+    );
+    await expect(
+      run(process.execPath, [join(repo, 'scripts/content-report.ts')], {
+        cwd: dir,
+      }),
+    ).rejects.toMatchObject({
+      code: 1,
+      stderr: contains('has coverage gaps'),
+    });
+    expect(await read(join(dir, 'reports/coverage.md'))).toContain(
+      '✖ `DE0000.LO2`',
+    );
+    expect(await read(join(dir, 'reports/coverage.json'))).toContain(
+      '"DE0000.LO2"',
+    );
+  });
+
+  it(
+    'fails pnpm build through the real Vite config on bad content',
+    { timeout: 20_000 },
+    async () => {
+      const { dir, fixture } = await workspace();
+      await cp(
+        join(fixtureRoot, 'answer-dimension.json'),
+        join(fixture, templatePath),
+      );
+      await expect(
+        run('pnpm', ['build', dir, '--config', join(repo, 'vite.config.ts')], {
+          cwd: repo,
+        }),
+      ).rejects.toMatchObject({
+        code: 1,
+        stderr: contains('Dimension mismatch. Expected "m/s", got "s".'),
+      });
+    },
+  );
+
+  it(
+    'serves an eager index and emits only dynamic paper payloads',
+    { timeout: 15_000 },
+    async () => {
+      const { dir, root } = await workspace(true);
+      await cp(sample, join(root, '_sample'), { recursive: true });
+      await mkdir(join(root, 'DE0001'));
+      const planned = z
+        .record(z.string(), z.unknown())
+        .parse(JSON.parse(await read(join(root, 'DE0000/paper.json'))));
+      await writeFile(
+        join(root, 'DE0001/paper.json'),
+        JSON.stringify({
+          ...planned,
+          code: 'DE0001',
+          status: 'planned',
+          order: 2,
+          modules: [],
+          outcomes: [
+            {
+              id: 'DE0001.LO1',
+              text: 'A planned outcome.',
+              skills: [
+                {
+                  id: 'DE0001.LO1.s01',
+                  text: 'A planned skill.',
+                  bloom: 'apply',
+                },
+              ],
+            },
+          ],
+          assessment: [
+            {
+              kind: 'internal',
+              weightPercent: 100,
+              label: 'Internal',
+              outcomes: ['DE0001.LO1'],
+            },
+          ],
+        }),
+      );
+      await rm(join(root, '_shared/programme.json'));
+      const entry = join(dir, 'main.js');
+      await writeFile(
+        entry,
+        `export { contentIndex, loadPaper } from 'virtual:content/index';`,
+      );
+      const plugin = contentPlugin();
+      const server = await createServer({
+        root: dir,
+        configFile: false,
+        plugins: [plugin],
+        server: { middlewareMode: true, hmr: false },
+      });
+      try {
+        const api = await server.ssrLoadModule(entry);
+        const exposed = z
+          .object({
+            contentIndex: z.object({
+              papers: z.array(z.object({ code: z.string() })),
+            }),
+            loadPaper: z.custom<(code: string) => Promise<unknown>>(
+              (value) => typeof value === 'function',
+            ),
+          })
+          .parse(api);
+        expect(exposed.contentIndex.papers.map(({ code }) => code)).toEqual([
+          'DE0000',
+          'DE0001',
+        ]);
+        expect(await exposed.loadPaper('DE0000')).toMatchObject({
+          paper: { code: 'DE0000' },
+          lessons: {
+            'DE0000.m01.l01': {
+              frontmatter: { minutes: 10 },
+              mdx: contains('<WorkedExample'),
+            },
+          },
+          blueprint: { paper: 'DE0000' },
+          mocks: { 'mock-a': { sections: [{ id: 'motion' }] } },
+        });
+        await expect(exposed.loadPaper('absent')).resolves.toBeUndefined();
+      } finally {
+        await server.close();
+      }
+
+      const result = await build({
+        root: dir,
+        configFile: false,
+        plugins: [contentPlugin()],
+        logLevel: 'silent',
+        build: { write: false, lib: { entry, formats: ['es'] } },
+      });
+      const output = Array.isArray(result) ? result[0] : result;
+      if (!output || !('output' in output))
+        throw new Error('Expected a single Rollup output.');
+      const entryChunk = output.output.find(
+        (chunk) => chunk.type === 'chunk' && chunk.isEntry,
+      );
+      if (entryChunk?.type !== 'chunk')
+        throw new Error('Expected a library entry.');
+      expect(entryChunk.imports).toEqual([]);
+      expect(entryChunk.dynamicImports).toHaveLength(2);
+      expect(entryChunk.code).not.toContain('leading trolley');
+      expect(
+        output.output.some(
+          (chunk) =>
+            chunk.type === 'chunk' && chunk.code.includes('leading trolley'),
+        ),
+      ).toBe(true);
+      expect(await read(join(dir, 'reports/coverage.json'))).toContain(
+        'DE0001.LO1',
+      );
+    },
+  );
+});

@@ -1,0 +1,13 @@
+{
+  "sections": [
+    {
+      "id": "motion",
+      "items": [
+        {
+          "template": "DE0000.m01.t.speed-and-distance",
+          "seed": 900
+        }
+      ]
+    }
+  ]
+}

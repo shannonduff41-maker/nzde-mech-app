@@ -1,0 +1,12 @@
+{
+  "displacement": {
+    "term": "Displacement",
+    "definition": "The signed change in position.",
+    "cite": [
+      {
+        "book": "bird-sme",
+        "section": "Uniformly accelerated motion"
+      }
+    ]
+  }
+}

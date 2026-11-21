@@ -91,7 +91,7 @@ src/pwa     (service worker registration, update UX)
 │  ├─ ui/   tokens.css  components/ (Button, Card, Tabs, Dialog, Calculator, UnitInput, Timer…)
 │  └─ routes/ dashboard/ paper/ module/ lesson/ practice/ review/ exam/ formula-book/ search/ settings/ dev/
 ├─ e2e/   *.spec.ts  routes.ts
-├─ reports/ (generated, git-ignored except coverage.md committed per release)
+├─ reports/ (generated and git-ignored, published as CI artefacts)
 └─ public/ icons, manifest assets, self-hosted fonts (STIX Two, Source Sans 3)
 ```
 
@@ -105,7 +105,7 @@ The export describes author inputs, including optional fields that Zod fills wit
 Zod checks relationships within one document and reports issues on the offending fields.
 These include ID ownership and uniqueness, choice options, step dependencies, dates, rubric
 coverage and exact decimal mark totals. The JSON Schemas describe these rules for authors.
-P1-06 adds the §4 pipeline for references across files. Lesson frontmatter has an export for
+The §4 pipeline checks references across files. Lesson frontmatter has an export for
 use after extracting it from MDX.
 
 ### 3.1 Identifiers
@@ -457,8 +457,37 @@ band (at most 100%) to the bottom band (0%).
 6. Generate `reports/coverage.json` (outcome → skills → lessons → templates → checkpoint →
    exam sections).
 
-The same functions power `scripts/content-validate.ts`, so CI and build share one
-implementation.
+All three entry points share `src/content/pipeline/`. `content:report` writes the JSON
+matrix and a Markdown matrix with outcome and skill rows, including for incomplete papers.
+Complete-paper gaps fail validation, reporting and builds. Both reports are generated
+artefacts (ADR-0011). The fictional `content/_sample/` tree uses the same layout and rules,
+with its own `_shared/` directory and no references to or from the programme catalogue.
+
+`src/content/load.ts` exposes the eager index and `loadPaper(code)` for runtime consumers.
+The index carries the programme, paper metadata and content version. Each dynamic paper
+module exports `paperContent` with ordered modules, lesson frontmatter and MDX source,
+templates, cards, exam data, studio cases and generator modules. Reference catalogues load
+with the papers that use them. MDX rendering lands in P1-13
+and the generator contract and harness land in P1-09.
+
+Authoring notes:
+
+- Module lesson files and blueprint formula sheets use paths relative to their metadata
+  file. Prefix fixture and other file paths with `content/` for content-root-relative paths.
+  MDX relative links are checked against the current catalogue, including local MDX heading
+  anchors. External links are checked without network requests.
+- Fixed mocks list `sections` with an `id` and `items` of `{ template, seed }`. The seeded
+  check also covers the seeds used by fixed mocks and lesson worked examples. Golden fixtures
+  are arrays of at least three `{ params, expected }` records. The golden-fixture runner
+  lands in P1-09.
+- A table parameter binds its row key to the parameter name and unit-bearing numeric columns
+  to `<parameter>_<column>`. Derived quantities are evaluated in dependency order. Mark a
+  numeric or notation answer `nonZero: true` when its model rules out zero. The checker
+  compares unrounded coherent values and uses the authored numeric tolerance in display units
+  for misconception distinctness.
+- The independence guard follows derived and earlier-step dependencies and rejects identical
+  syntax trees after alias expansion and simple normalisation. Review A2 checks independence
+  of the engineering method.
 
 ## 5. Units library (`src/units`)
 

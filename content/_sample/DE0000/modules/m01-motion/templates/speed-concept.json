@@ -1,0 +1,43 @@
+{
+  "id": "DE0000.m01.t.speed-concept",
+  "title": "Interpret a speed–time graph",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "intro",
+  "steps": [
+    {
+      "id": "quantity",
+      "prompt": "Which quantity does the area under the graph represent?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "distance",
+            "text": "Distance travelled"
+          },
+          {
+            "id": "acceleration",
+            "text": "Acceleration"
+          }
+        ],
+        "correct": ["distance"]
+      },
+      "workedSolution": "The area multiplies speed by time, so its unit is a metre. It sums the distances covered over the plotted interval."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/speed-concept.golden.json",
+  "params": {
+    "vehicle": {
+      "kind": "choice",
+      "values": ["inspection trolley", "instrument trolley", "unladen trolley"]
+    }
+  },
+  "stem": "The {{vehicle}} travels in one direction. A plot has speed on the vertical axis and time on the horizontal axis."
+}

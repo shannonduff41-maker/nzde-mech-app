@@ -63,7 +63,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: content-coverage
-          path: reports/coverage.md
+          path: |
+            reports/coverage.md
+            reports/coverage.json
           if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
       - name: Upload Lighthouse reports
         if: ${{ !cancelled() }}

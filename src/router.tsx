@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 
 import { App } from './app';
+import { contentIndex, loadPaper } from './content/load';
 import { RouteError } from './routes/route-error';
 import { ShellError } from './routes/shell-error';
 
@@ -174,6 +175,7 @@ const routes: RouteObject[] = [
 export const appRoutes: RouteObject[] = [
   {
     path: '/',
+    loader: () => ({ contentIndex, loadPaper }),
     ErrorBoundary: ShellError,
     HydrateFallback: () => (
       <main>

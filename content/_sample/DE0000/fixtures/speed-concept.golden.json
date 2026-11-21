@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "vehicle": "inspection trolley"
+    },
+    "expected": {
+      "quantity": ["distance"]
+    }
+  },
+  {
+    "params": {
+      "vehicle": "instrument trolley"
+    },
+    "expected": {
+      "quantity": ["distance"]
+    }
+  },
+  {
+    "params": {
+      "vehicle": "unladen trolley"
+    },
+    "expected": {
+      "quantity": ["distance"]
+    }
+  }
+]

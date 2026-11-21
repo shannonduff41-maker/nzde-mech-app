@@ -1,0 +1,26 @@
+{
+  "paper": "DE0000",
+  "durationMinutes": 8,
+  "readingMinutes": 1,
+  "totalMarks": 1,
+  "rules": {
+    "answerAll": true,
+    "closedBook": true,
+    "calculator": "approved-scientific"
+  },
+  "sections": [
+    {
+      "id": "motion",
+      "title": "Motion",
+      "marks": 1,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": ["DE0000.m01.t.missing", "DE0000.m01.t.speed-concept"],
+          "marks": 1
+        }
+      ]
+    }
+  ],
+  "formulaSheet": "formula-sheet.mdx"
+}

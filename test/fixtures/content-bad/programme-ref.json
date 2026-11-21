@@ -1,0 +1,14 @@
+{
+  "code": "NZ000000",
+  "title": "Fictional pipeline sample",
+  "provider": "Diploma Mech",
+  "credits": 15,
+  "papers": [
+    {
+      "code": "DE0001",
+      "order": 1,
+      "credits": 15,
+      "prerequisites": []
+    }
+  ]
+}
