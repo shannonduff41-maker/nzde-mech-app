@@ -467,14 +467,32 @@ locked:
 
 - `parseQuantity("12.5 kN/m")`, `parseQuantity("200000 Pa")`, `"8 N/mm^2"`, `"8 N·mm⁻²"`,
   `"8 N mm-2"`, `"20 °C"`, `"293 K"`, `"1.2e3 W"`, `"0.72 nW"`. Accept `·`, `*`, space, `^`,
-  Unicode superscripts, `µ` and `u`, and `deg`/`°`.
-- Custom units: `tonne (t) = 1000 kg`, `mmHg = 133.322 Pa`, `mH2O`/`m head` (with a
-  ρg-dependent conversion handled explicitly in content, not silently), `kWh = 3.6 MJ`,
-  `unit` (electricity unit = kWh).
-- Temperatures: absolute (°C/K offset) versus difference (`delta_degC`), with explicit APIs.
+  Unicode superscripts, `µ` and `u`, `deg`/`°`, and both Unicode ohm characters
+  (`Ω` and `Ω`), including SI prefixes. It returns a mathjs `Unit` for a
+  unit-bearing value or a number for a bare value or explicit unit `1`.
+- Custom units: `tonne (t) = 1000 kg` (with `kt`, `Mt` and `Gt` as the supported
+  prefixed forms), `mmHg = 133.322 Pa`, `kWh = 3.6 MJ`, `unit` (electricity unit = kWh),
+  `rev = 2π rad` and `rpm = 1 rev/min` (also `r/min`). See ADR-0010 for conversion factors. For
+  `mH2O` or `m head`, represent head in metres and calculate pressure using the
+  fluid density and gravity specified in the content.
+- `convertQuantity(q, unit)` checks dimensions and returns an unrounded
+  quantity in the target unit. Unit `1` yields the scalar value of a dimensionless quantity.
+- Absolute temperatures use °C or K with an affine conversion. Differences use
+  `temperatureDelta(value, scale)` or input such as `delta 5 K`, `5 delta_degC` and `5 ΔK`.
+  Use `addTemperatureDelta(absolute, difference)` to add them in the original absolute scale.
+  Direct conversion between absolute temperatures and differences, and addition of two
+  absolutes through that API, are errors.
+- Parse, convert and format reject non-finite values, including conversion overflow.
 - `formatQuantity(q, { unit, sigFigs, notation: 'engineering'|'scientific'|'fixed' })` uses
-  NZ formatting (thin-space groups, × 10ⁿ, `°C` with a space).
-- `isEngineeringNotation(str)`, `isScientificNotation(str)` for notation items.
+  NZ formatting (thin-space groups, × 10ⁿ, the minus sign `−` and `Ω` for ohms).
+  Display temperature differences as `K` or `°C`. To enter a difference, use an explicit
+  delta form. The default is fixed notation with up to three significant figures and
+  no redundant fractional zeros. With engineering or scientific notation and no target
+  unit, display in coherent SI units (including `kg` for mass). For example,
+  `0.72 nW` displays as `720 × 10⁻¹² W` and `12.5 kN/m` as `12.5 × 10³ N/m` in
+  engineering notation. An explicit target unit takes precedence.
+- `isEngineeringNotation(str)`, `isScientificNotation(str)` require a valid quantity with
+  an explicit exponent and a normalised mantissa. Zero uses exponent zero.
 - 100% of the public API is covered by tests, including property tests that
   convert-there-and-back is the identity within 1e-12.
 
@@ -500,10 +518,11 @@ independent of how many values the parent has drawn. Item instances are reproduc
 once per process. Content validation calls it at build time, and runtime consumers can reuse
 the compiled expression's `evaluate(scope?)` method with new bindings. The scope accepts
 numeric, boolean, string and mathjs `Unit` values, including `$stepId` bindings. Use
-`quantity(value, unit)` to attach a built-in unit to a numeric parameter.
+`quantity(value, unit)` to attach a shared unit to a numeric parameter.
 
-The dedicated `mathjs.create(all)` instance disables `import`, `createUnit`, nested
-`evaluate`, `parse` and `simplify` for content. Only scalar literals, symbols, parentheses,
+The shared mathjs instance in `src/engine/math.ts` uses a reduced factory set and disables
+`import`, `createUnit`, nested `evaluate`, `parse` and `simplify` for content.
+Only scalar literals, symbols, parentheses,
 arithmetic, comparisons, logical operators and named calls to `sqrt`, `pow`, `sin`, `cos`,
 `tan`, `asin`, `acos`, `atan2`, `log`, `log10`, `exp`, `abs`, `min`, `max`, `round`,
 `unit` and `to` are accepted. Built-in symbols are `pi`, `e`, booleans and unit names.
@@ -711,7 +730,9 @@ superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, d
 `MasteryRing`, `CreditTracker`, `Heatmap`. Each has unit tests and an axe test.
 
 Performance: route-level code splitting, KaTeX CSS loaded once, and fonts subset with
-`font-display: swap`. Avoid layout shift (diagrams have a fixed aspect ratio).
+`font-display: swap`. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks
+that each entry and its static imports total at most 200 000 bytes of gzip JavaScript and
+that none of those chunks contain mathjs (ADR-0010).
 
 ## 13. Testing strategy
 

@@ -1,6 +1,8 @@
-import { all, create } from 'mathjs';
+import { disabled, math, parse } from './math';
 
 import type { EvalFunction, MathNode, Unit } from 'mathjs';
+
+export { quantity } from './math';
 
 /** A scalar or engineering quantity accepted by the expression engine. */
 export type ExpressionValue = number | boolean | string | Unit;
@@ -27,18 +29,6 @@ export class ExpressionError extends Error {
     this.name = 'ExpressionError';
   }
 }
-
-const math = create({ ...all });
-const parse = math.parse;
-
-const disabled = {
-  import: false,
-  createUnit: false,
-  evaluate: false,
-  parse: false,
-  simplify: false,
-};
-math.import(disabled, { override: true });
 
 const functions = new Set([
   'sqrt',
@@ -157,11 +147,6 @@ function isValue(value: unknown): value is ExpressionValue {
     typeof value === 'string' ||
     math.isUnit(value)
   );
-}
-
-/** Attach a built-in mathjs unit to a numeric template parameter. */
-export function quantity(value: number, unit: string): Unit {
-  return math.unit(value, unit);
 }
 
 /** Parse, validate and compile source once, then bind diagnostics to the caller’s file. */
