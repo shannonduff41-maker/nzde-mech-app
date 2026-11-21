@@ -57,9 +57,21 @@ operators for template constraints.
 **Consequences** Empty sampling grids for preferred numbers fail explicitly. Constraint
 expressions can compare quantities while the engine keeps its mathjs instance private.
 
+<<<<<<< HEAD
 ## ADR-0007 — Units conventions and first-load JavaScript budget — 22 November 2026 — Accepted
 
 **Context** Practice and content validation share an expression engine, and the app shell needs a small initial download.
 **Decision** Share one restricted mathjs instance built from the expression whitelist's factories. Load browser consumers of maths through lazy routes or dynamic imports. The Vite build walks each entry's static imports and fails on any mathjs module or more than 200 000 bytes of gzip JavaScript.
 **Decision** Define 1 t as exactly 1000 kg and 1 kWh (one electricity unit) as exactly 3 600 000 J, using 1000 W × 3600 s. Use 133.322 Pa per mmHg, the rounded factor in NIST SP 811 §5 and REVIEW A4. The conventional product 13 595.1 kg/m³ × 9.80665 m/s² × 0.001 m gives 133.322387415 Pa. See [BIPM SI Brochure](https://www.bipm.org/en/si-brochure-9), [NIST SP 811 Ch 5](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si) and [NBSIR 81-2401](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir81-2401.pdf).
 **Consequences** The same factors apply in expressions and student input. Hydrostatic head requires the fluid density and gravity in the content calculation. Standalone Kelvin and Celsius values are absolute and temperature differences use explicit symbols or constructors.
+=======
+## ADR-0007 — Shell navigation and theme preference — 21 November 2026 — Accepted
+
+**Context** P1-10 precedes the programme catalogue and storage layer. Study, Formulas and
+More need stable top-level destinations.
+**Decision** Use `/study`, `/formulas` and `/more` as section indexes. Link to a clearly
+labelled example study path with placeholder data. Keep the theme in a single local browser
+preference so it can apply as the shell mounts.
+**Consequences** The catalogue can replace the example links as it becomes available. The
+selected theme persists on the device when browser storage is available.
+>>>>>>> origin/main

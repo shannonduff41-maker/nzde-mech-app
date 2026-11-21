@@ -1,0 +1,45 @@
+.intro {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(var(--space-5), 5vw, 4rem);
+  border: 1px solid var(--border);
+  border-block-start: 4px solid var(--force);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.intro p {
+  font-size: var(--text-lead);
+}
+
+.sections {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sections ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style-type: '';
+}
+
+.sections ul > li > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  block-size: 100%;
+}
+
+.sections li h3 {
+  font-size: var(--text-lead);
+}
+
+.sections li a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--target-size);
+}
