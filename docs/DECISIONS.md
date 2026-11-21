@@ -57,15 +57,15 @@ operators for template constraints.
 **Consequences** Empty sampling grids for preferred numbers fail explicitly. Constraint
 expressions can compare quantities while the engine keeps its mathjs instance private.
 
-## ADR-0007 — Content authoring schemas — 21 November 2026 — Accepted
+## ADR-0007 — Shell navigation and theme preference — 21 November 2026 — Accepted
 
-**Context** ARCHITECTURE §3 gives core shapes. The shared catalogues and studio data are
-described in prose. Hosted CI and the content pipeline have separate roadmap tasks.
-**Decision** Use strict Zod authoring objects and the shared catalogue and studio shapes in
-ARCHITECTURE §§3.6–3.7. Export JSON Schema with Zod's built-in converter. Compare mark and
-weight totals using the decimal representation of each parsed number.
-**Consequences** Editors accept omitted defaults. Zod checks cross-field rules such as sums
-and band ordering. P1-06 connects the schemas to repository-wide validation.
+**Context** P1-10 precedes the programme catalogue and storage layer. Study, Formulas and
+More need stable top-level destinations.
+**Decision** Use `/study`, `/formulas` and `/more` as section indexes. Link to a clearly
+labelled example study path with placeholder data. Keep the theme in a single local browser
+preference so it can apply as the shell mounts.
+**Consequences** The catalogue can replace the example links as it becomes available. The
+selected theme persists on the device when browser storage is available.
 
 ## ADR-0008 — Document-level content validation — 22 November 2026 — Accepted
 
@@ -76,3 +76,13 @@ selects a proper subset of equal-mark optional sections. Exact decimal totals co
 self-marked key points and the sections a learner must answer.
 **Consequences** Editors retain structural constraints and descriptions. P1-06 resolves
 references across files and connects the schemas to the build pipeline.
+
+## ADR-0009 — Content authoring schemas — 21 November 2026 — Accepted
+
+**Context** ARCHITECTURE §3 gives core shapes. The shared catalogues and studio data are
+described in prose. Hosted CI and the content pipeline have separate roadmap tasks.
+**Decision** Use strict Zod authoring objects and the shared catalogue and studio shapes in
+ARCHITECTURE §§3.6–3.7. Export JSON Schema with Zod's built-in converter. Compare mark and
+weight totals using the decimal representation of each parsed number.
+**Consequences** Editors accept omitted defaults. Zod checks cross-field rules such as sums
+and band ordering. P1-06 connects the schemas to repository-wide validation.
