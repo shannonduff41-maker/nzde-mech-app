@@ -1,0 +1,13 @@
+{
+  "sections": [
+    {
+      "id": "missing",
+      "items": [
+        {
+          "template": "DE0000.m01.t.acceleration-notation",
+          "seed": 900
+        }
+      ]
+    }
+  ]
+}

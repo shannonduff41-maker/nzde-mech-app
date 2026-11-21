@@ -1,3 +1,5 @@
 # Reports
 
-Generated reports, including the local Lighthouse results, belong here.
+Run `pnpm content:report` to generate the Markdown and JSON learning-outcome coverage
+matrices. CI publishes them with the verification artefacts. Local Lighthouse results
+are generated here too.

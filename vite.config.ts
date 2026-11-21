@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 import { initialJsBudget } from './scripts/initial-js-budget';
+import { contentPlugin } from './src/content/vite-plugin-content';
 import vercel from './vercel.json';
 
 const cspHeader = vercel.headers
@@ -20,6 +21,7 @@ const cspMeta = cspHeader.value
 export default defineConfig({
   plugins: [
     react(),
+    contentPlugin(),
     initialJsBudget(),
     {
       name: 'production-content-security-policy',

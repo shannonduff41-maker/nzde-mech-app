@@ -1,0 +1,20 @@
+{
+  "masteredPercent": 80,
+  "workingPercent": 70,
+  "checkpointPassPercent": 80,
+  "mockPassPercent": 65,
+  "mockSectionMinPercent": 40,
+  "requiredMocks": 2,
+  "examEvidenceMaxAgeDays": 30,
+  "evidenceLimit": 12,
+  "halfLifeDays": 21,
+  "difficultyWeights": {
+    "intro": 0.6,
+    "core": 0.85,
+    "exam": 1,
+    "stretch": 1.1
+  },
+  "lowestSkillMultiplier": 1.15,
+  "hintCreditMultiplier": 0.8,
+  "selfMarkedCreditCap": 0.6
+}
