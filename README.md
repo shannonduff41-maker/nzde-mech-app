@@ -43,16 +43,36 @@ Phases 2–4.
 | [`docs/DIAGRAM-STYLE.md`](docs/DIAGRAM-STYLE.md) | Textbook diagram style (Meriam / Schaum / Çengel / AS 1100) and design tokens |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Architecture decision records |
 
-## Development (once P1-01 is merged)
+## Development
+
+Use the current Node 22 LTS release (`nvm use` reads `.nvmrc`). The first setup installs
+the versions from the lockfile and the two browser engines used by the smoke tests.
 
 ```bash
-corepack enable
-pnpm install
+corepack enable && pnpm install --frozen-lockfile
+pnpm exec playwright install --with-deps chromium webkit
 pnpm dev        # http://localhost:5173
-pnpm verify     # everything CI runs
+pnpm verify     # install, static checks, tests, build, browser smoke and Lighthouse
 ```
 
-Requires Node 22 LTS.
+Open `/` to see the Diploma Mech hello route. Run `pnpm build` before running `pnpm lhci`
+on its own. Lighthouse reports land in `reports/lighthouse/`. The Playwright HTML report
+in `playwright-report/` includes the 1440 × 900 desktop and 390 × 844 phone captures.
+
+Check the two lint restrictions with a temporary diagram file. ESLint should emit two
+`no-restricted-syntax` errors and exit with status 1.
+
+```bash
+(
+  lint_check=$(mktemp -d src/diagrams/lint-check.XXXXXXXX)
+  trap 'rm -r "$lint_check"' EXIT
+  cat > "$lint_check/violations.ts" <<'LINT_FIXTURE'
+export const sample = Math.random();
+export const colour = '#c41212';
+LINT_FIXTURE
+  pnpm exec eslint "$lint_check/violations.ts"
+)
+```
 
 ## How work flows
 
