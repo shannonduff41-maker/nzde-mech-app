@@ -102,9 +102,11 @@ Zod schemas in `src/content/schema/` are the single source of truth. TS types ar
 `pnpm content:validate` exports JSON Schema Draft 2020-12 to `reports/schema/*.json`. The
 workspace VS Code settings associate those generated files with the content JSON paths.
 The export describes author inputs, including optional fields that Zod fills with defaults.
-Zod checks cross-field rules such as totals and band order. The JSON Schemas describe these
-rules for authors, and `content:validate` uses Zod for their enforcement when the §4 pipeline
-loads content. Lesson frontmatter has an export for use after extracting it from MDX.
+Zod checks relationships within one document and reports issues on the offending fields.
+These include ID ownership and uniqueness, choice options, step dependencies, dates, rubric
+coverage and exact decimal mark totals. The JSON Schemas describe these rules for authors.
+P1-06 adds the §4 pipeline for references across files. Lesson frontmatter has an export for
+use after extracting it from MDX.
 
 ### 3.1 Identifiers
 
@@ -376,6 +378,11 @@ export const ExamBlueprint = z.object({
 }).refine(b => sum(b.sections.map(s => s.marks)) === b.totalMarks);
 ```
 
+Section IDs are unique. Each section has one or more parts whose marks sum exactly to its
+marks. `totalMarks` is the sum of all listed sections. `chooseN` is required when `answerAll`
+is false and ranges from 1 to the number of sections. When `answerAll` is true, omit
+`chooseN`. `readingMinutes` cannot exceed `durationMinutes`.
+
 ### 3.6 Shared catalogues and cards
 
 - `programme.json` holds `code`, `title`, `provider`, total `credits`, and a `papers` list.
@@ -402,7 +409,8 @@ export const ExamBlueprint = z.object({
 skill IDs, `autoChecks`, a self-assessment `rubric` and an `exemplar`. Auto-checks can specify
 word-count bounds, a required section heading, subject line, greeting, request sentence,
 sign-off, citations or figure captions. Each rubric has exactly five `bands`, each with a
-`label`, `minPercent` and `descriptor`, ordered from the highest minimum to the lowest.
+unique `label`, `minPercent` and `descriptor`. Minimum percentages decrease from the top
+band (at most 100%) to the bottom band (0%).
 
 ## 4. Content build pipeline
 

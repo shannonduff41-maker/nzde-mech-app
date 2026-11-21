@@ -3,6 +3,20 @@ import { z } from 'zod';
 export const Text = z.string().min(1, 'Enter a non-empty value.');
 export const Percent = z.number().min(0).max(100);
 
+/** Report every occurrence of a key after its first appearance. */
+export function reportDuplicates<T>(
+  items: readonly T[],
+  key: (item: T) => string | number,
+  report: (item: T, index: number) => void,
+) {
+  const seen = new Set<string | number>();
+  items.forEach((item, index) => {
+    const value = key(item);
+    if (seen.has(value)) report(item, index);
+    seen.add(value);
+  });
+}
+
 function decimalParts(value: number) {
   const [coefficient = '', power = '0'] = value.toExponential().split('e');
   const [whole = '', fraction = ''] = coefficient.split('.');

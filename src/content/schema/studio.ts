@@ -1,29 +1,65 @@
 import { z } from 'zod';
 
-import { Percent, Text } from './fields.ts';
+import { reportDuplicates, Text } from './fields.ts';
 import { OutcomeId, SkillId, Slug } from './identifiers.ts';
 
-export const SelfAssessmentRubric = z.strictObject({
-  bands: z
-    .array(
-      z.strictObject({
-        label: Text,
-        minPercent: Percent,
-        descriptor: Text,
-      }),
-    )
-    .length(5, 'A self-assessment rubric must contain exactly five bands.')
-    .refine(
-      (bands) =>
-        bands.every(
-          (band, index) =>
-            index === 0 ||
-            band.minPercent < (bands[index - 1]?.minPercent ?? 0),
-        ),
-      'Band minimum percentages must decrease from highest to lowest.',
-    )
-    .describe('Five bands ordered from highest to lowest minimum percentage.'),
-});
+const maxBandPercent = 100;
+const band = z
+  .strictObject({
+    label: Text,
+    minPercent: z.number().min(0).meta({ maximum: maxBandPercent }),
+    descriptor: Text,
+  })
+  .superRefine(({ label, minPercent }, ctx) => {
+    if (minPercent > maxBandPercent) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['minPercent'],
+        message: `Rubric band "${label}" needs a minimum of at most ${String(maxBandPercent)}%.`,
+      });
+    }
+  });
+
+export const SelfAssessmentRubric = z
+  .strictObject({
+    bands: z
+      .array(band)
+      .length(5, 'A self-assessment rubric must contain exactly five bands.')
+      .describe(
+        'Five uniquely labelled bands in decreasing order of minimum percentage, ending at 0%.',
+      ),
+  })
+  .superRefine(({ bands }, ctx) => {
+    reportDuplicates(
+      bands,
+      ({ label }) => label,
+      ({ label }, index) => {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['bands', index, 'label'],
+          message: `Rubric band label "${label}" is already used.`,
+        });
+      },
+    );
+    bands.forEach(({ label, minPercent }, index) => {
+      const higherBand = bands[index - 1];
+      if (higherBand && minPercent >= higherBand.minPercent) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['bands', index, 'minPercent'],
+          message: `Band "${label}" needs a lower minimum than "${higherBand.label}".`,
+        });
+      }
+    });
+    const lowestBand = bands.at(-1);
+    if (lowestBand && lowestBand.minPercent !== 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['bands', bands.length - 1, 'minPercent'],
+        message: `Lowest rubric band "${lowestBand.label}" must start at 0%.`,
+      });
+    }
+  });
 
 const autoCheck = z.discriminatedUnion('kind', [
   z
@@ -60,8 +96,12 @@ export const CaseFile = z.strictObject({
         id: Slug,
         title: Text,
         prompt: Text,
-        outcomes: z.array(OutcomeId).min(1),
-        skills: z.array(SkillId).min(1),
+        outcomes: z
+          .array(OutcomeId)
+          .min(1, 'List at least one learning outcome for the artefact.'),
+        skills: z
+          .array(SkillId)
+          .min(1, 'List at least one skill for the artefact.'),
         autoChecks: z.array(autoCheck),
         rubric: SelfAssessmentRubric,
         exemplar: Text,

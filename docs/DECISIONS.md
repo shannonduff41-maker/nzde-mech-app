@@ -66,3 +66,12 @@ ARCHITECTURE §§3.6–3.7. Export JSON Schema with Zod's built-in converter. Co
 weight totals using the decimal representation of each parsed number.
 **Consequences** Editors accept omitted defaults. Zod checks cross-field rules such as sums
 and band ordering. P1-06 connects the schemas to repository-wide validation.
+
+## ADR-0008 — Document-level content validation — 22 November 2026 — Accepted
+
+**Context** Valid field shapes can still produce ambiguous marking or inconsistent content.
+**Decision** Use Zod refinements for relationships within one document, with diagnostics on
+the offending fields. Reuse exact decimal totals for blueprint part marks. For a choice
+exam, the blueprint total still sums all offered sections.
+**Consequences** Editors retain structural constraints and descriptions. P1-06 resolves
+references across files and connects the schemas to the build pipeline.

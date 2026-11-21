@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { Cite } from './cite.ts';
-import { Percent, Text } from './fields.ts';
+import { Percent, reportDuplicates, Text } from './fields.ts';
 import {
   CardId,
   LessonId,
@@ -11,23 +11,50 @@ import {
 } from './identifiers.ts';
 import { Difficulty } from './question.ts';
 
-export const Card = z.discriminatedUnion('kind', [
-  z.strictObject({
-    id: CardId,
-    lesson: LessonId,
-    kind: z.literal('concept'),
-    front: Text,
-    back: Text,
-    accept: z.array(Text).min(1).optional(),
-  }),
-  z.strictObject({
-    id: CardId,
-    lesson: LessonId,
-    kind: z.literal('template'),
-    template: TemplateId,
-  }),
-]);
-export const Cards = z.array(Card);
+export const Card = z
+  .discriminatedUnion('kind', [
+    z.strictObject({
+      id: CardId,
+      lesson: LessonId,
+      kind: z.literal('concept'),
+      front: Text,
+      back: Text,
+      accept: z.array(Text).min(1).optional(),
+    }),
+    z.strictObject({
+      id: CardId,
+      lesson: LessonId,
+      kind: z.literal('template'),
+      template: TemplateId,
+    }),
+  ])
+  .superRefine(({ id, lesson }, ctx) => {
+    const module = lesson.slice(0, lesson.lastIndexOf('.'));
+    if (!id.startsWith(`${module}.c.`)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['lesson'],
+        message: `Lesson "${lesson}" must belong to the same module as card "${id}".`,
+      });
+    }
+  })
+  .describe('The card and its lesson must belong to the same module.');
+export const Cards = z
+  .array(Card)
+  .superRefine((cards, ctx) => {
+    reportDuplicates(
+      cards,
+      ({ id }) => id,
+      ({ id }, index) => {
+        ctx.addIssue({
+          code: 'custom',
+          path: [index, 'id'],
+          message: `Card ID "${id}" is already used in this card list.`,
+        });
+      },
+    );
+  })
+  .describe('Card IDs must be unique within this list.');
 
 export const Book = z.strictObject({
   title: Text,
@@ -39,30 +66,66 @@ export const Book = z.strictObject({
 });
 export const Books = z.record(Slug, Book);
 
-export const Programme = z.strictObject({
-  code: z
-    .string()
-    .regex(/^NZ[0-9]{6}$/, 'Expected a programme code like NZ261204.'),
-  title: Text,
-  provider: Text,
-  credits: z.int().positive(),
-  papers: z
-    .array(
-      z.strictObject({
-        code: PaperCode,
-        order: z.int().positive(),
-        credits: z.literal(15),
-        prerequisites: z.array(PaperCode),
-        creditPrerequisite: z
-          .strictObject({
-            minimumCredits: z.int().positive(),
-            minimumLevel: z.int().min(3).max(7),
-          })
-          .optional(),
-      }),
-    )
-    .min(1),
-});
+export const Programme = z
+  .strictObject({
+    code: z
+      .string()
+      .regex(/^NZ[0-9]{6}$/, 'Expected a programme code like NZ261204.'),
+    title: Text,
+    provider: Text,
+    credits: z.int().positive(),
+    papers: z
+      .array(
+        z.strictObject({
+          code: PaperCode,
+          order: z.int().positive(),
+          credits: z.literal(15),
+          prerequisites: z.array(PaperCode),
+          creditPrerequisite: z
+            .strictObject({
+              minimumCredits: z.int().positive(),
+              minimumLevel: z.int().min(3).max(7),
+            })
+            .optional(),
+        }),
+      )
+      .min(1),
+  })
+  .superRefine(({ code, credits, papers }, ctx) => {
+    reportDuplicates(
+      papers,
+      (paper) => paper.code,
+      (paper, index) => {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['papers', index, 'code'],
+          message: `Paper code "${paper.code}" is already used in programme "${code}".`,
+        });
+      },
+    );
+    reportDuplicates(
+      papers,
+      ({ order }) => order,
+      (paper, index) => {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['papers', index, 'order'],
+          message: `Paper "${paper.code}" repeats order ${String(paper.order)} in programme "${code}".`,
+        });
+      },
+    );
+    const total = papers.reduce((sum, paper) => sum + paper.credits, 0);
+    if (credits !== total) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['credits'],
+        message: `Programme "${code}" credits must equal the sum of its paper credits (${String(total)}).`,
+      });
+    }
+  })
+  .describe(
+    'Paper codes and study orders must be unique. Programme credits must equal the sum of its paper credits.',
+  );
 
 export const MasteryConfig = z.strictObject({
   masteredPercent: Percent,
@@ -91,7 +154,13 @@ export const Glossary = z.record(
   z.strictObject({
     term: Text,
     definition: Text,
-    cite: z.array(Cite).min(1).optional(),
+    cite: z
+      .array(Cite)
+      .min(
+        1,
+        'List at least one source when adding citations to a glossary entry.',
+      )
+      .optional(),
   }),
 );
 

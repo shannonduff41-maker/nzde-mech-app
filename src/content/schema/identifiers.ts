@@ -32,4 +32,23 @@ export const CardId = identifier(
 );
 export const Slug = identifier(slug, 'bird-sme');
 
+/** Check the outcome segment of each skill ID against the document's outcome list. */
+export function checkSkillOutcomes(
+  document: { skills: string[]; outcomes: string[] },
+  owner: string,
+  ctx: z.RefinementCtx,
+) {
+  const outcomes = new Set(document.outcomes);
+  document.skills.forEach((skill, index) => {
+    const outcome = skill.slice(0, skill.lastIndexOf('.'));
+    if (!outcomes.has(outcome)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['skills', index],
+        message: `Skill "${skill}" belongs to "${outcome}", which ${owner} must list in outcomes to use this skill.`,
+      });
+    }
+  });
+}
+
 export type PaperCode = z.infer<typeof PaperCode>;

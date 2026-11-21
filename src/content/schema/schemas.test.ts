@@ -3,6 +3,7 @@ import { describe, expect, expectTypeOf, it } from 'vitest';
 import {
   AnswerSpec,
   Books,
+  Card,
   Cards,
   CaseFile,
   Cite,
@@ -23,6 +24,7 @@ import {
 } from './index.ts';
 import { contentJsonSchemas } from './json-schema.ts';
 import settings from '../../../.vscode/settings.json';
+import architecture from '../../../docs/ARCHITECTURE.md?raw';
 
 const code = 'DE6101d';
 const outcome = `${code}.LO1`;
@@ -82,7 +84,10 @@ const range = { kind: 'range', min: 1, max: 4, step: 1, unit: 'm' };
 const numeric = { type: 'numeric', expr: 'a + a', check: '2 * a', unit: 'm' };
 const choice = {
   type: 'choice',
-  options: [{ id: 'a', text: 'First' }],
+  options: [
+    { id: 'a', text: 'First' },
+    { id: 'b', text: 'Second' },
+  ],
   correct: ['a'],
 };
 const blank = { type: 'blank', accept: ['sample'] };
@@ -117,6 +122,12 @@ const step = {
   marks: 1,
   answer: numeric,
   workedSolution: 'Add the two lengths.',
+};
+const nextStep = { ...step, id: 'second', followThrough: ['first'] };
+const misconception = {
+  id: 'mixed-units',
+  expr: 'a',
+  feedback: 'Check units.',
 };
 const question = {
   id: template,
@@ -282,6 +293,8 @@ describe('valid content fixture', () => {
 
   it('parses every answer variant with its own defaults and output type', () => {
     expect(AnswerSpec.parse(choice)).toEqual({ ...choice, multiple: false });
+    const multipleChoice = { ...choice, multiple: true, correct: ['a', 'b'] };
+    expect(AnswerSpec.parse(multipleChoice)).toEqual(multipleChoice);
     expect(AnswerSpec.parse(blank)).toEqual({
       ...blank,
       normalise: ['case', 'whitespace'],
@@ -304,11 +317,60 @@ describe('valid content fixture', () => {
       weightPercent,
     }));
     expect(Paper.safeParse({ ...paper, assessment }).success).toBe(true);
-    const sections = [0.1, 0.2].map((marks) => ({ ...section, marks }));
+    const part = section.parts[0];
+    const sections = [
+      {
+        ...section,
+        marks: 0.3,
+        parts: [0.1, 0.2].map((marks) => ({ ...part, marks })),
+      },
+      { ...section, id: 'Q2', marks: 0.6, parts: [{ ...part, marks: 0.6 }] },
+    ];
     expect(
-      ExamBlueprint.safeParse({ ...blueprint, sections, totalMarks: 0.3 })
-        .success,
-    ).toBe(true);
+      ExamBlueprint.parse({ ...blueprint, sections, totalMarks: 0.9 }).sections,
+    ).toEqual(sections);
+  });
+
+  it('accepts boundary values for reading time, choice count, study dates and rubric bands', () => {
+    expect(
+      ExamBlueprint.parse({
+        ...blueprint,
+        readingMinutes: blueprint.durationMinutes,
+        rules: { ...blueprint.rules, answerAll: false, chooseN: 1 },
+      }).rules.chooseN,
+    ).toBe(1);
+    expect(
+      Paper.parse({ ...paper, plannedEnd: paper.plannedStart }).plannedEnd,
+    ).toBe(paper.plannedStart);
+    expect(
+      Paper.parse({ ...paper, plannedStart: undefined, plannedEnd: '2026-12' })
+        .plannedEnd,
+    ).toBe('2026-12');
+    const boundedBands = bands.map((band, index) =>
+      index === 0 ? { ...band, minPercent: 100 } : band,
+    );
+    expect(SelfAssessmentRubric.parse({ bands: boundedBands }).bands).toEqual(
+      boundedBands,
+    );
+  });
+
+  it('parses the ARCHITECTURE §3.3 template as written', () => {
+    const json =
+      /### 3\.3 Example template[^\n]*\n[\s\S]*?```json\r?\n([\s\S]*?)\r?\n```/.exec(
+        architecture,
+      )?.[1];
+    if (json === undefined)
+      throw new Error('ARCHITECTURE §3.3 must contain its JSON example.');
+    const documentedTemplate: unknown = JSON.parse(json);
+    const parsed = QuestionTemplate.parse(documentedTemplate);
+    expect(
+      parsed.steps.map(({ id, followThrough }) => [id, followThrough]),
+    ).toEqual([
+      ['area', []],
+      ['stress', ['area']],
+      ['strain', ['stress']],
+      ['ext', ['strain']],
+    ]);
   });
 });
 
@@ -406,7 +468,7 @@ describe('invalid content fixtures', () => {
       Module,
       { ...moduleData, checkpoint: { minutes: 10, items: [checkpointItem] } },
       ['checkpoint', 'items'],
-      />=3/,
+      /A checkpoint needs at least three items/,
     ],
     [
       'lesson ID',
@@ -485,7 +547,7 @@ describe('invalid content fixtures', () => {
       AnswerSpec,
       { ...choice, correct: [] },
       ['correct'],
-      />=1/,
+      /List at least one correct option ID/,
     ],
     [
       'blank normaliser',
@@ -661,8 +723,8 @@ describe('invalid content fixtures', () => {
       'rubric band order',
       SelfAssessmentRubric,
       { bands: [...bands].reverse() },
-      ['bands'],
-      /must decrease/,
+      ['bands', 1, 'minPercent'],
+      /Band "Band 40" needs a lower minimum than "Band 0"/,
     ],
   ])(
     'rejects %s with the precise field path and diagnostic',
@@ -672,6 +734,472 @@ describe('invalid content fixtures', () => {
         message.test(issue.message),
       );
       expect(issue?.path).toEqual(path);
+    },
+  );
+});
+
+describe('document-level authoring rules', () => {
+  const otherOutcome = `${code}.LO10`;
+  const otherSkill = `${otherOutcome}.s01`;
+  const otherModule = `${code}.m02`;
+  const moduleLesson = moduleData.lessons[0];
+  const firstPaper = programme.papers[0];
+
+  it.each([
+    [
+      'one choice option',
+      AnswerSpec,
+      { ...choice, options: choice.options.slice(0, 1) },
+      ['options'],
+      'A choice answer needs at least two options.',
+    ],
+    [
+      'duplicate option ID',
+      QuestionTemplate,
+      {
+        ...question,
+        steps: [
+          {
+            ...step,
+            answer: {
+              ...choice,
+              options: [
+                { id: 'a', text: 'First' },
+                { id: 'a', text: 'Second' },
+              ],
+            },
+          },
+        ],
+      },
+      ['steps', 0, 'answer', 'options', 1, 'id'],
+      'Choice option ID "a" is already used.',
+    ],
+    [
+      'unknown correct option',
+      AnswerSpec,
+      { ...choice, correct: ['c'] },
+      ['correct', 0],
+      'Correct option ID "c" is missing from the choice options.',
+    ],
+    [
+      'two correct IDs in default single choice',
+      AnswerSpec,
+      { ...choice, correct: ['a', 'b'] },
+      ['correct'],
+      'Single-choice answers need exactly one correct option ID. Found "a", "b".',
+    ],
+    [
+      'duplicate step',
+      QuestionTemplate,
+      { ...question, steps: [step, step] },
+      ['steps', 1, 'id'],
+      `Step ID "first" is already used in template "${template}".`,
+    ],
+    [
+      'unknown follow-through step',
+      QuestionTemplate,
+      {
+        ...question,
+        steps: [step, { ...nextStep, followThrough: ['missing'] }],
+      },
+      ['steps', 1, 'followThrough', 0],
+      'Step "second" follows through to "missing", which is not an earlier step.',
+    ],
+    [
+      'forward follow-through step',
+      QuestionTemplate,
+      {
+        ...question,
+        steps: [{ ...step, followThrough: ['second'] }, nextStep],
+      },
+      ['steps', 0, 'followThrough', 0],
+      'Step "first" follows through to "second", which is not an earlier step.',
+    ],
+    [
+      'self follow-through step',
+      QuestionTemplate,
+      { ...question, steps: [{ ...step, followThrough: ['first'] }] },
+      ['steps', 0, 'followThrough', 0],
+      'Step "first" follows through to "first", which is not an earlier step.',
+    ],
+    [
+      'template skill from an unlisted outcome',
+      QuestionTemplate,
+      { ...question, skills: [skill, otherSkill] },
+      ['skills', 1],
+      `Skill "${otherSkill}" belongs to "${otherOutcome}", which template "${template}" must list in outcomes to use this skill.`,
+    ],
+    [
+      'duplicate misconception ID',
+      Step,
+      { ...step, misconceptions: [misconception, misconception] },
+      ['misconceptions', 1, 'id'],
+      'Misconception ID "mixed-units" is already used in step "first".',
+    ],
+    [
+      'section part marks mismatch',
+      ExamBlueprint,
+      {
+        ...blueprint,
+        sections: [{ ...section, parts: [{ ...section.parts[0], marks: 3 }] }],
+      },
+      ['sections', 0, 'marks'],
+      'Part marks for section "Q1" must sum to its 5 marks.',
+    ],
+    [
+      'section part marks decimal near miss',
+      ExamBlueprint,
+      {
+        ...blueprint,
+        totalMarks: 0.30000000000000004,
+        sections: [
+          {
+            ...section,
+            marks: 0.30000000000000004,
+            parts: [0.1, 0.2].map((marks) => ({ ...section.parts[0], marks })),
+          },
+        ],
+      },
+      ['sections', 0, 'marks'],
+      'Part marks for section "Q1" must sum to its 0.30000000000000004 marks.',
+    ],
+    [
+      'section with zero parts',
+      ExamBlueprint,
+      { ...blueprint, sections: [{ ...section, parts: [] }] },
+      ['sections', 0, 'parts'],
+      'Section "Q1" needs at least one part.',
+    ],
+    [
+      'duplicate section ID',
+      ExamBlueprint,
+      { ...blueprint, totalMarks: 10, sections: [section, section] },
+      ['sections', 1, 'id'],
+      `Section ID "Q1" is already used in the "${code}" blueprint.`,
+    ],
+    [
+      'chooseN with answerAll',
+      ExamBlueprint,
+      { ...blueprint, rules: { ...blueprint.rules, chooseN: 1 } },
+      ['rules', 'chooseN'],
+      `Remove chooseN from the "${code}" blueprint when answerAll is true.`,
+    ],
+    [
+      'missing chooseN',
+      ExamBlueprint,
+      { ...blueprint, rules: { ...blueprint.rules, answerAll: false } },
+      ['rules', 'chooseN'],
+      `Set chooseN in the "${code}" blueprint when answerAll is false.`,
+    ],
+    [
+      'chooseN above section count',
+      ExamBlueprint,
+      {
+        ...blueprint,
+        rules: { ...blueprint.rules, answerAll: false, chooseN: 2 },
+      },
+      ['rules', 'chooseN'],
+      `ChooseN (2) exceeds the number of sections (1) in the "${code}" blueprint.`,
+    ],
+    [
+      'reading time above duration',
+      ExamBlueprint,
+      { ...blueprint, readingMinutes: 181 },
+      ['readingMinutes'],
+      `Reading time for the "${code}" blueprint must be at most 180 minutes.`,
+    ],
+    [
+      'paper outcome from another paper',
+      Paper,
+      {
+        ...paper,
+        outcomes: [
+          learningOutcome,
+          {
+            ...learningOutcome,
+            id: 'DE4101.LO1',
+            skills: [{ ...learningOutcome.skills[0], id: 'DE4101.LO1.s01' }],
+          },
+        ],
+      },
+      ['outcomes', 1, 'id'],
+      `Outcome "DE4101.LO1" must belong to paper "${code}".`,
+    ],
+    [
+      'paper skill from another outcome',
+      Paper,
+      {
+        ...paper,
+        outcomes: [
+          {
+            ...learningOutcome,
+            skills: [{ ...learningOutcome.skills[0], id: otherSkill }],
+          },
+        ],
+      },
+      ['outcomes', 0, 'skills', 0, 'id'],
+      `Skill "${otherSkill}" must belong to outcome "${outcome}".`,
+    ],
+    [
+      'duplicate paper outcome ID',
+      Paper,
+      { ...paper, outcomes: [learningOutcome, learningOutcome] },
+      ['outcomes', 1, 'id'],
+      `Outcome ID "${outcome}" is already used in paper "${code}".`,
+    ],
+    [
+      'duplicate outcome skill ID',
+      Paper,
+      {
+        ...paper,
+        outcomes: [
+          {
+            ...learningOutcome,
+            skills: [...learningOutcome.skills, ...learningOutcome.skills],
+          },
+        ],
+      },
+      ['outcomes', 0, 'skills', 1, 'id'],
+      `Skill ID "${skill}" is already used in outcome "${outcome}".`,
+    ],
+    [
+      'assessment references an undeclared paper outcome',
+      Paper,
+      {
+        ...paper,
+        assessment: [{ ...assess, outcomes: [outcome, otherOutcome] }],
+      },
+      ['assessment', 0, 'outcomes', 1],
+      `Assessment "Mock exam" references outcome "${otherOutcome}", which paper "${code}" does not list.`,
+    ],
+    [
+      'module from another paper',
+      Paper,
+      { ...paper, modules: [module, 'DE4101.m01'] },
+      ['modules', 1],
+      `Module "DE4101.m01" must belong to paper "${code}".`,
+    ],
+    [
+      'duplicate paper module ID',
+      Paper,
+      { ...paper, modules: [module, module] },
+      ['modules', 1],
+      `Module ID "${module}" is already listed in paper "${code}".`,
+    ],
+    [
+      'paper ends before it starts',
+      Paper,
+      { ...paper, plannedEnd: '2026-10' },
+      ['plannedEnd'],
+      `Planned end for paper "${code}" must be in or after 2026-11.`,
+    ],
+    [
+      'lesson from another module',
+      Module,
+      {
+        ...moduleData,
+        lessons: [{ ...moduleLesson, id: `${otherModule}.l01` }],
+      },
+      ['lessons', 0, 'id'],
+      `Lesson "${otherModule}.l01" must belong to module "${module}".`,
+    ],
+    [
+      'duplicate module lesson ID',
+      Module,
+      { ...moduleData, lessons: [moduleLesson, moduleLesson] },
+      ['lessons', 1, 'id'],
+      `Lesson ID "${lesson}" is already used in module "${module}".`,
+    ],
+    [
+      'lesson skill missing from its module',
+      Module,
+      {
+        ...moduleData,
+        lessons: [{ ...moduleLesson, skills: [`${outcome}.s02`] }],
+      },
+      ['lessons', 0, 'skills', 0],
+      `Lesson "${lesson}" lists skill "${outcome}.s02", which module "${module}" does not list.`,
+    ],
+    [
+      'module skill from an unlisted outcome',
+      Module,
+      { ...moduleData, skills: [skill, otherSkill] },
+      ['skills', 1],
+      `Skill "${otherSkill}" belongs to "${otherOutcome}", which module "${module}" must list in outcomes to use this skill.`,
+    ],
+    [
+      'duplicate card ID',
+      Cards,
+      [card, { ...templateCard, id: card.id }],
+      [1, 'id'],
+      `Card ID "${card.id}" is already used in this card list.`,
+    ],
+    [
+      'card lesson from another module',
+      Card,
+      { ...card, lesson: `${otherModule}.l01` },
+      ['lesson'],
+      `Lesson "${otherModule}.l01" must belong to the same module as card "${card.id}".`,
+    ],
+    [
+      'duplicate programme paper code',
+      Programme,
+      {
+        ...programme,
+        credits: 30,
+        papers: [firstPaper, { ...firstPaper, order: 2 }],
+      },
+      ['papers', 1, 'code'],
+      `Paper code "${code}" is already used in programme "${programme.code}".`,
+    ],
+    [
+      'duplicate programme order',
+      Programme,
+      {
+        ...programme,
+        credits: 30,
+        papers: [firstPaper, { ...firstPaper, code: 'DE4101' }],
+      },
+      ['papers', 1, 'order'],
+      `Paper "DE4101" repeats order 1 in programme "${programme.code}".`,
+    ],
+    [
+      'programme credits mismatch',
+      Programme,
+      { ...programme, credits: 240 },
+      ['credits'],
+      `Programme "${programme.code}" credits must equal the sum of its paper credits (15).`,
+    ],
+    [
+      'duplicate rubric band label',
+      SelfAssessmentRubric,
+      {
+        bands: bands.map((band, index) =>
+          index === 1 ? { ...band, label: 'Band 80' } : band,
+        ),
+      },
+      ['bands', 1, 'label'],
+      'Rubric band label "Band 80" is already used.',
+    ],
+    [
+      'top rubric band above 100',
+      SelfAssessmentRubric,
+      {
+        bands: bands.map((band, index) =>
+          index === 0 ? { ...band, minPercent: 101 } : band,
+        ),
+      },
+      ['bands', 0, 'minPercent'],
+      'Rubric band "Band 80" needs a minimum of at most 100%.',
+    ],
+    [
+      'bottom rubric band above zero',
+      SelfAssessmentRubric,
+      {
+        bands: bands.map((band, index) =>
+          index === 4 ? { ...band, minPercent: 1 } : band,
+        ),
+      },
+      ['bands', 4, 'minPercent'],
+      'Lowest rubric band "Band 0" must start at 0%.',
+    ],
+    [
+      'empty template outcomes',
+      QuestionTemplate,
+      { ...question, outcomes: [] },
+      ['outcomes'],
+      'List at least one learning outcome for the question template.',
+    ],
+    [
+      'empty template skills',
+      QuestionTemplate,
+      { ...question, skills: [] },
+      ['skills'],
+      'List at least one skill for the question template.',
+    ],
+    [
+      'empty template steps',
+      QuestionTemplate,
+      { ...question, steps: [] },
+      ['steps'],
+      'Add at least one step to the question template.',
+    ],
+    [
+      'empty template citations',
+      QuestionTemplate,
+      { ...question, cite: [] },
+      ['cite'],
+      'Cite at least one source for the question template.',
+    ],
+    [
+      'empty module outcomes',
+      Module,
+      { ...moduleData, outcomes: [] },
+      ['outcomes'],
+      'List at least one learning outcome for the module.',
+    ],
+    [
+      'empty module skills',
+      Module,
+      { ...moduleData, skills: [] },
+      ['skills'],
+      'List at least one skill for the module.',
+    ],
+    [
+      'empty module lessons',
+      Module,
+      { ...moduleData, lessons: [] },
+      ['lessons'],
+      'Add at least one lesson to the module.',
+    ],
+    [
+      'empty lesson skills',
+      LessonFrontmatter,
+      { ...frontmatter, skills: [] },
+      ['skills'],
+      'List at least one skill for the lesson.',
+    ],
+    [
+      'empty paper outcomes',
+      Paper,
+      { ...paper, outcomes: [] },
+      ['outcomes'],
+      'Add at least one learning outcome to the paper.',
+    ],
+    [
+      'empty outcome skills',
+      LearningOutcome,
+      { ...learningOutcome, skills: [] },
+      ['skills'],
+      'Add at least one skill to the learning outcome.',
+    ],
+    [
+      'empty glossary citations',
+      Glossary,
+      { sample: { term: 'Sample', definition: 'A fixture.', cite: [] } },
+      ['sample', 'cite'],
+      'List at least one source when adding citations to a glossary entry.',
+    ],
+    [
+      'empty artefact outcomes',
+      CaseFile,
+      { ...caseFile, artefacts: [{ ...artefact, outcomes: [] }] },
+      ['artefacts', 0, 'outcomes'],
+      'List at least one learning outcome for the artefact.',
+    ],
+    [
+      'empty artefact skills',
+      CaseFile,
+      { ...caseFile, artefacts: [{ ...artefact, skills: [] }] },
+      ['artefacts', 0, 'skills'],
+      'List at least one skill for the artefact.',
+    ],
+  ])(
+    'rejects %s at the authoring field',
+    (_name, schema, input, path, message) => {
+      expect(schema.safeParse(input).error?.issues).toContainEqual(
+        expect.objectContaining({ path, message }),
+      );
     },
   );
 });
@@ -705,10 +1233,17 @@ describe('JSON Schema export', () => {
         totalMarks: {
           description: 'The sum of all section marks must equal totalMarks.',
         },
+        sections: { items: { properties: { parts: { minItems: 1 } } } },
       },
     });
     expect(schemas.get('self-assessment-rubric.json')).toMatchObject({
-      properties: { bands: { minItems: 5, maxItems: 5 } },
+      properties: {
+        bands: {
+          minItems: 5,
+          maxItems: 5,
+          items: { properties: { minPercent: { minimum: 0, maximum: 100 } } },
+        },
+      },
     });
   });
 });
