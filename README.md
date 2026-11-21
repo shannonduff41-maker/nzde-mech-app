@@ -87,7 +87,7 @@ in this repository.
 Link the repository to a Vercel project configured for Node 22. In GitHub, add
 `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` under **Settings → Secrets and
 variables → Actions**. Use the account or team ID and project ID for the linked project.
-The workflow builds and deploys to production after pushes to `main`. If any secret is
+The workflow builds and deploys to production after CI passes on a push to `main`. If any secret is
 missing, the workflow logs a notice and skips deployment. If using this workflow to
 deploy, disable Vercel's Git-triggered production builds to avoid duplicate deployments.
 Vercel serves the security headers configured in `vercel.json`.

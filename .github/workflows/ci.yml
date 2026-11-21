@@ -32,6 +32,11 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ runner.arch }}-ubuntu-24.04-${{ hashFiles('pnpm-lock.yaml') }}
+      # Ubuntu 24.04 blocks unprivileged user namespaces via AppArmor, which stops the
+      # Playwright-provided Chromium used by Lighthouse from starting its sandbox.
+      # Re-enable them instead of running Chromium with --no-sandbox.
+      - name: Allow the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run pnpm verify
         id: verify
         run: pnpm verify

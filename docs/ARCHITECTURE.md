@@ -640,7 +640,7 @@ Playwright's HTML report and screenshots, unit and content coverage, and Lightho
 are uploaded as artefacts. See [branch protection settings](BRANCH-PROTECTION.md) for the
 required `main` check.
 
-The deploy workflow builds and publishes to Vercel on pushes to `main` when all three
+The deploy workflow builds and publishes to Vercel after CI passes on a push to `main`, when all three
 Vercel secrets are configured. `vercel.json` defines the production HTTP security headers,
 including CSP's `frame-ancestors`. Vite also emits the directives supported by a CSP
 meta element in the static build.
