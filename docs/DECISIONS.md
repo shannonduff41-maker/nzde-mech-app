@@ -39,3 +39,11 @@ format. Prettier checks all new source and documentation.
 **Consequences** Content commands report an empty catalogue. Browser checks need the
 Playwright browsers on the machine. Hosted CI and installability can be checked when
 their roadmap tasks land.
+
+## ADR-0005 — Shared local and hosted verification — 21 November 2026 — Accepted
+
+**Context** The CI runner needs browser dependencies and the scaffold has an empty content catalogue.
+**Decision** Run the same `pnpm verify` command locally and in CI. CI opts in to Playwright
+browser and system dependency setup before e2e, and the scaffold emits an empty coverage report.
+**Consequences** CI runs one frozen-lockfile install and can upload the content coverage
+artefact from the first run. Full content validation and reporting land in P1-06.

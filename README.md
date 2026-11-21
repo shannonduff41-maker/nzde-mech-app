@@ -42,6 +42,7 @@ Phases 2–4.
 | [`docs/REVIEW.md`](docs/REVIEW.md) | The three reviewer rubrics used on every PR |
 | [`docs/DIAGRAM-STYLE.md`](docs/DIAGRAM-STYLE.md) | Textbook diagram style (Meriam / Schaum / Çengel / AS 1100) and design tokens |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Architecture decision records |
+| [`docs/BRANCH-PROTECTION.md`](docs/BRANCH-PROTECTION.md) | GitHub settings for protecting `main` |
 
 ## Development
 
@@ -59,20 +60,8 @@ Open `/` to see the Diploma Mech hello route. Run `pnpm build` before running `p
 on its own. Lighthouse reports land in `reports/lighthouse/`. The Playwright HTML report
 in `playwright-report/` includes the 1440 × 900 desktop and 390 × 844 phone captures.
 
-Check the two lint restrictions with a temporary diagram file. ESLint should emit two
-`no-restricted-syntax` errors and exit with status 1.
-
-```bash
-(
-  lint_check=$(mktemp -d src/diagrams/lint-check.XXXXXXXX)
-  trap 'rm -r "$lint_check"' EXIT
-  cat > "$lint_check/violations.ts" <<'LINT_FIXTURE'
-export const sample = Math.random();
-export const colour = '#c41212';
-LINT_FIXTURE
-  pnpm exec eslint "$lint_check/violations.ts"
-)
-```
+Run `pnpm test scripts/eslint-rules.test.mjs` to check both lint restrictions with in-memory
+fixtures. The tests run the repository's ESLint configuration and assert the reported errors.
 
 ## How work flows
 
@@ -93,8 +82,27 @@ in this repository.
 
 ## Hosting
 
-Static build. The default is Vercel (Hobby) from this private repository. GitHub Pages works
-only if the repository is public on a free plan.
+### Vercel
+
+Link the repository to a Vercel project configured for Node 22. In GitHub, add
+`VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` under **Settings → Secrets and
+variables → Actions**. Use the account or team ID and project ID for the linked project.
+The workflow builds and deploys to production after pushes to `main`. If any secret is
+missing, the workflow logs a notice and skips deployment. If using this workflow to
+deploy, disable Vercel's Git-triggered production builds to avoid duplicate deployments.
+Vercel serves the security headers configured in `vercel.json`.
+
+### GitHub Pages alternative
+
+On a free GitHub plan, use Pages only if the repository is made public. In **Settings →
+Pages**, choose **GitHub Actions** as the source. Use a deployment workflow that sets up
+Node 22 and pnpm, runs `pnpm install --frozen-lockfile` and `pnpm build`, uploads `dist/` with
+`actions/upload-pages-artifact`, then publishes it with `actions/deploy-pages`. Give the
+deployment job `pages: write` and `id-token: write` permissions and the `github-pages`
+environment. For a project URL under `/<repository>/`, configure Vite's base and the
+router basename to match. Configure a fallback for deep links as the app adds routes.
+Pages serves the build's CSP meta policy. The Vercel HTTP headers, including
+`frame-ancestors`, apply only on Vercel.
 
 ## Licence
 
