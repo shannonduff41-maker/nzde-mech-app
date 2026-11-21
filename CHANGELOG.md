@@ -8,3 +8,4 @@
 - Added reproducible seeded parameter sampling and a unit-aware expression engine with cached compilation and source diagnostics.
 - Added the responsive study shell with breadcrumbs, keyboard navigation, route placeholders and error recovery.
 - Added light, high-contrast and e-ink themes and reusable accessible UI components.
+- Kept phone navigation below the scrollable content so it cannot cover links or keyboard focus.

@@ -48,6 +48,15 @@ for (const theme of themes) {
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(320);
+      const content = await page.getByRole('main').evaluate((element) => {
+        const container = element.parentElement;
+        if (!container) throw new Error('Main content must have a container.');
+        return {
+          width: container.clientWidth,
+          scrollWidth: container.scrollWidth,
+        };
+      });
+      expect(content.scrollWidth).toBeLessThanOrEqual(content.width);
       await expect(
         page.getByRole('navigation', { name: 'Primary' }),
       ).toBeInViewport();

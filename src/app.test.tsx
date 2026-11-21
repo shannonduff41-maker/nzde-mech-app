@@ -72,6 +72,7 @@ test('shows a recovery link inside the shell after a route fails', async () => {
             children: [
               {
                 path: 'failed',
+                element: <h1>Failed page</h1>,
                 handle: { title: 'Failed page' },
                 loader: () => {
                   throw new Error('Internal diagnostic');

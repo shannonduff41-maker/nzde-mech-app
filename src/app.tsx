@@ -17,6 +17,7 @@ export function App() {
   const { pathname } = useLocation();
   const navigation = useNavigation();
   const theme = useTheme();
+  const content = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);
   const pages = matches.flatMap((match) =>
@@ -39,8 +40,9 @@ export function App() {
       pathname === '/' || !title ? 'Diploma Mech' : `${title} | Diploma Mech`;
     if (previousPath.current !== pathname) {
       previousPath.current = pathname;
-      main.current?.focus();
+      if (content.current) content.current.scrollTop = 0;
       document.documentElement.scrollTop = 0;
+      main.current?.focus({ preventScroll: true });
     }
   }, [pathname, title]);
 
@@ -76,7 +78,7 @@ export function App() {
           ))}
         </ul>
       </nav>
-      <div className={styles.content}>
+      <div className={styles.content} ref={content}>
         {pathname !== '/' && (
           <nav aria-label="Breadcrumbs" className={styles.breadcrumbs}>
             <ol>

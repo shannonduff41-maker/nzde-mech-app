@@ -628,9 +628,11 @@ production nav, still built for tests).
 
 The shell also provides `/study`, `/formulas` and `/more` as primary navigation
 destinations. Nested route matches build the breadcrumbs. The navigation sits at the bottom
-on phones and alongside the content from 48 rem. A skip link and focus transfer on route
-changes target the main landmark. A route error keeps the navigation available, and unknown
-paths offer a link home.
+on phones in its own row of a viewport-height grid. The breadcrumbs and main landmark share
+a scroll area above it. From 48 rem, navigation sits alongside the content and the document
+scrolls. The skip link targets the main landmark. Route changes reset scroll to the top and
+focus the main landmark. A route error keeps the navigation available, and unknown paths
+offer a link home.
 
 Theme tokens live in `src/ui/tokens.css`. Settings applies `light`, `high-contrast` or `e-ink`
 to the document and remembers the preference locally. The base components live in

@@ -2,10 +2,10 @@
   display: grid;
   grid-template:
     'brand' auto
-    'content' 1fr
+    'content' minmax(0, 1fr)
     'primary' auto / minmax(0, 1fr);
-  min-block-size: 100vh;
-  min-block-size: 100dvh;
+  block-size: 100vh;
+  block-size: 100dvh;
 }
 
 .skip {
@@ -59,9 +59,6 @@
 }
 
 .primary {
-  position: sticky;
-  z-index: 1;
-  inset-block-end: 0;
   grid-area: primary;
   background: var(--surface);
   border-block-start: 1px solid var(--border);
@@ -128,6 +125,9 @@
   inline-size: min(100%, 78rem);
   justify-self: center;
   padding: var(--space-4) clamp(var(--space-4), 4vw, 4rem) var(--space-7);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-4);
 }
 
 .breadcrumbs ol {
@@ -195,6 +195,9 @@
     grid-template:
       'brand content' auto
       'primary content' 1fr / minmax(11.5rem, min(20vw, 17rem)) minmax(0, 1fr);
+    block-size: auto;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
   }
 
   .header {
@@ -204,7 +207,6 @@
   }
 
   .primary {
-    position: static;
     padding: 0 var(--space-3);
     border-block-start: 0;
     border-inline-end: 1px solid var(--border);
@@ -232,5 +234,6 @@
 
   .content {
     padding-block-start: var(--space-6);
+    overflow: visible;
   }
 }
