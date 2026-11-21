@@ -25,10 +25,10 @@ src/pwa     (service worker registration, update UX)
 ```
 .
 ├─ AGENTS.md  README.md  CHANGELOG.md
-├─ docs/  PRODUCT.md ARCHITECTURE.md CURRICULUM.md ROADMAP.md REVIEW.md DIAGRAM-STYLE.md DECISIONS.md
+├─ docs/  PRODUCT.md ARCHITECTURE.md CURRICULUM.md ROADMAP.md REVIEW.md DIAGRAM-STYLE.md DECISIONS.md BRANCH-PROTECTION.md
 ├─ .github/
-│  ├─ workflows/ci.yml            # verify pipeline (see §11)
-│  ├─ workflows/deploy.yml        # deploy on main (Vercel or Pages)
+│  ├─ workflows/ci.yml            # verify pipeline (see §13)
+│  ├─ workflows/deploy.yml        # Vercel deployment on main
 │  └─ pull_request_template.md    # task ID, AC checklist, 3-rubric self-review, sources
 ├─ content/
 │  ├─ _shared/
@@ -663,10 +663,20 @@ Performance: route-level code splitting, KaTeX CSS loaded once, and fonts subset
 | A11y | axe + manual checklist in REVIEW | Every route, both themes |
 | Perf | Lighthouse CI | Budgets per AGENTS §6 |
 
-CI (`.github/workflows/ci.yml`): checkout → setup pnpm and Node 22 with cache → install →
-typecheck → lint → format:check → test:coverage → content:validate → build → e2e
-(Chromium + WebKit) → lhci. Upload the Playwright report, the coverage report and
-`reports/coverage.md` as artefacts. Required checks are on `main`.
+CI (`.github/workflows/ci.yml`) runs on PRs into `main` and pushes to `main`. Superseded
+runs in the same PR or branch are cancelled. The `Verify` job configures pnpm and Node 22,
+restores the pnpm and Playwright caches, then runs `pnpm verify`. That command installs
+packages once and runs typecheck, lint, formatting, unit tests and coverage, content
+validation and reporting, build, Playwright (Chromium and WebKit) and Lighthouse CI in order.
+CI provisions the cached browsers and their system dependencies just before Playwright.
+Playwright's HTML report and screenshots, unit and content coverage, and Lighthouse reports
+are uploaded as artefacts. See [branch protection settings](BRANCH-PROTECTION.md) for the
+required `main` check.
+
+The deploy workflow builds and publishes to Vercel after CI passes on a push to `main`, when all three
+Vercel secrets are configured. `vercel.json` defines the production HTTP security headers,
+including CSP's `frame-ancestors`. Vite also emits the directives supported by a CSP
+meta element in the static build.
 
 ## 14. Versioning and data safety
 

@@ -40,7 +40,15 @@ format. Prettier checks all new source and documentation.
 Playwright browsers on the machine. Hosted CI and installability can be checked when
 their roadmap tasks land.
 
-## ADR-0005 — Content authoring schemas — 21 November 2026 — Accepted
+## ADR-0005 — Shared local and hosted verification — 21 November 2026 — Accepted
+
+**Context** The CI runner needs browser dependencies and the scaffold has an empty content catalogue.
+**Decision** Run the same `pnpm verify` command locally and in CI. CI opts in to Playwright
+browser and system dependency setup before e2e, and the scaffold emits an empty coverage report.
+**Consequences** CI runs one frozen-lockfile install and can upload the content coverage
+artefact from the first run. Full content validation and reporting land in P1-06.
+
+## ADR-0006 — Content authoring schemas — 21 November 2026 — Accepted
 
 **Context** ARCHITECTURE §3 gives core shapes. The shared catalogues and studio data are
 described in prose. Hosted CI and the content pipeline have separate roadmap tasks.
