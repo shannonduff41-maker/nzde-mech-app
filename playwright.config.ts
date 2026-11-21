@@ -5,12 +5,13 @@ const baseURL = 'http://127.0.0.1:4173';
 export default defineConfig({
   testDir: './e2e',
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: { baseURL, screenshot: 'only-on-failure', trace: 'retain-on-failure' },
   projects: [
     {
       name: 'chromium-desktop',
+      testIgnore: '**/mobile-focus.spec.ts',
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1440, height: 900 },

@@ -56,3 +56,13 @@ ranges. Limit expressions to scalar and unit operations, including comparisons a
 operators for template constraints.
 **Consequences** Empty sampling grids for preferred numbers fail explicitly. Constraint
 expressions can compare quantities while the engine keeps its mathjs instance private.
+
+## ADR-0007 — Shell navigation and theme preference — 21 November 2026 — Accepted
+
+**Context** P1-10 precedes the programme catalogue and storage layer. Study, Formulas and
+More need stable top-level destinations.
+**Decision** Use `/study`, `/formulas` and `/more` as section indexes. Link to a clearly
+labelled example study path with placeholder data. Keep the theme in a single local browser
+preference so it can apply as the shell mounts.
+**Consequences** The catalogue can replace the example links as it becomes available. The
+selected theme persists on the device when browser storage is available.

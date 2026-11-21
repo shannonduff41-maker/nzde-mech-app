@@ -626,6 +626,19 @@ Routes: `/` dashboard · `/p/:paper` · `/p/:paper/m/:module` · `/p/:paper/m/:m
 `/exam/:paper/:mock` · `/formulas/:paper` · `/search` · `/settings` · `/dev/*` (excluded from
 production nav, still built for tests).
 
+The shell also provides `/study`, `/formulas` and `/more` as primary navigation
+destinations. Nested route matches build the breadcrumbs. The navigation sits at the bottom
+on phones in its own row of a viewport-height grid. The breadcrumbs and main landmark share
+a scroll area above it. From 48 rem, navigation sits alongside the content and the document
+scrolls. The skip link targets the main landmark. Route changes reset scroll to the top and
+focus the main landmark. A route error keeps the navigation available, and unknown paths
+offer a link home.
+
+Theme tokens live in `src/ui/tokens.css`. Settings applies `light`, `high-contrast` or `e-ink`
+to the document and remembers the preference locally. The base components live in
+`src/ui/components/`. `/dev/components` exercises their interactive states for axe and keyboard
+checks. Lighthouse CI audits the dashboard and the example lesson, practice and mock exam routes.
+
 Core UI components: `UnitInput` (a numeric field + unit field with a unit picker and a
 superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, deg/rad),
 `StepCard`, `HintLadder`, `WorkedSolution`, `Timer` (exam phases), `FormulaSheetPanel`,
@@ -644,7 +657,7 @@ Performance: route-level code splitting, KaTeX CSS loaded once, and fonts subset
 | Components | Testing Library | Behaviour, keyboard, ARIA |
 | Diagrams | Playwright screenshots | `/dev/diagrams` visual regression |
 | Flows | Playwright | Onboarding → lesson → practice → checkpoint → unlock; review queue; full mock exam (with a fake clock); export/import round trip; offline |
-| A11y | axe + manual checklist in REVIEW | Every route, both themes |
+| A11y | axe + manual checklist in REVIEW | Every route in all three themes, plus 320 px reflow |
 | Perf | Lighthouse CI | Budgets per AGENTS §6 |
 
 CI (`.github/workflows/ci.yml`) runs on PRs into `main` and pushes to `main`. Superseded

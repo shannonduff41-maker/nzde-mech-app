@@ -1,9 +1,112 @@
-import { Outlet } from 'react-router';
+import { useEffect, useRef } from 'react';
+import {
+  Link,
+  Outlet,
+  useLocation,
+  useMatches,
+  useNavigation,
+} from 'react-router';
 
+import { isPageHandle, primaryNavigation } from './ui/shell-navigation';
+import styles from './ui/shell.module.css';
+import { useTheme } from './ui/theme';
+
+/** Render the shared navigation and main landmark for study routes. */
 export function App() {
+  const matches = useMatches();
+  const { pathname } = useLocation();
+  const navigation = useNavigation();
+  const theme = useTheme();
+  const content = useRef<HTMLDivElement>(null);
+  const main = useRef<HTMLElement>(null);
+  const previousPath = useRef(pathname);
+  const pages = matches.flatMap((match) =>
+    isPageHandle(match.handle) ? [{ ...match.handle, to: match.pathname }] : [],
+  );
+  const current = pages.at(-1);
+  const section = pages.find((page) => page.section)?.section;
+  const sectionLink = section && primaryNavigation[section];
+  const crumbs = [
+    { title: 'Home', to: '/' },
+    ...(sectionLink && !pages.some((page) => page.to === sectionLink.to)
+      ? [{ title: sectionLink.label, to: sectionLink.to }]
+      : []),
+    ...pages,
+  ];
+
+  const title = current?.title;
+  useEffect(() => {
+    document.title =
+      pathname === '/' || !title ? 'Diploma Mech' : `${title} | Diploma Mech`;
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname;
+      if (content.current) content.current.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+      main.current?.focus({ preventScroll: true });
+    }
+  }, [pathname, title]);
+
+  function currentSection(to: string) {
+    if (to !== sectionLink?.to) return undefined;
+    return to === current?.to ? 'page' : 'location';
+  }
+
   return (
-    <main>
-      <Outlet />
-    </main>
+    <div className={styles.shell}>
+      <a className={styles.skip} href="#main-content">
+        Skip to main content
+      </a>
+      <header className={styles.header}>
+        <Link className={styles.brand} to="/">
+          <span className={styles.mark} aria-hidden="true">
+            DM
+          </span>
+          Diploma Mech
+        </Link>
+      </header>
+      <nav className={styles.primary} aria-label="Primary">
+        <ul>
+          {Object.values(primaryNavigation).map(({ label, to, icon }) => (
+            <li key={to}>
+              <Link to={to} aria-current={currentSection(to)}>
+                <span className={styles.navIcon} aria-hidden="true">
+                  {icon}
+                </span>
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className={styles.content} ref={content}>
+        {pathname !== '/' && (
+          <nav aria-label="Breadcrumbs" className={styles.breadcrumbs}>
+            <ol>
+              {crumbs.map((page, index) => (
+                <li key={page.to}>
+                  {index > 0 && <span aria-hidden="true">/</span>}
+                  {page === current ? (
+                    <span aria-current="page">{page.title}</span>
+                  ) : (
+                    <Link to={page.to}>{page.title}</Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div className={styles.loading} role="status">
+          {navigation.state === 'loading' ? 'Loading page…' : ''}
+        </div>
+        <main
+          className={styles.main}
+          id="main-content"
+          ref={main}
+          tabIndex={-1}
+        >
+          <Outlet context={theme} />
+        </main>
+      </div>
+    </div>
   );
 }
