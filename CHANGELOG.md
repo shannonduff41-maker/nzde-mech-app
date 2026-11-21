@@ -5,6 +5,9 @@
 - Added GitHub Actions verification, review and branch protection guidance, and optional Vercel production deployment with security headers.
 - Added the Diploma Mech scaffold, including a hello route and local development and verification commands.
 - Added an SVG favicon so the app no longer requests a missing icon, and made the smoke test and Lighthouse fail on 4xx/5xx responses and console errors.
+- Added Zod schemas for curriculum content and the assessment studio. `pnpm content:validate` generates JSON Schemas for VS Code autocomplete.
+- Added field-specific diagnostics for inconsistent content within a document, including choice answers, step dependencies, blueprint marks and study metadata.
+- Exam blueprints now count compulsory sections and the required number of optional sections towards the exam total. Answer schemas check duplicate entries and verify self-marked key-point totals.
 - Added reproducible seeded parameter sampling and a unit-aware expression engine with cached compilation and source diagnostics.
 - Added the responsive study shell with breadcrumbs, keyboard navigation, route placeholders and error recovery.
 - Added light, high-contrast and e-ink themes and reusable accessible UI components.
