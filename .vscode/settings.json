@@ -1,0 +1,52 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["/content/DE*/paper.json"],
+      "url": "./reports/schema/paper.json"
+    },
+    {
+      "fileMatch": ["/content/DE*/modules/*/module.json"],
+      "url": "./reports/schema/module.json"
+    },
+    {
+      "fileMatch": ["/content/DE*/modules/*/cards.json"],
+      "url": "./reports/schema/cards.json"
+    },
+    {
+      "fileMatch": ["/content/DE*/modules/*/templates/*.json"],
+      "url": "./reports/schema/question-template.json"
+    },
+    {
+      "fileMatch": ["/content/DE*/exams/blueprint.json"],
+      "url": "./reports/schema/exam-blueprint.json"
+    },
+    {
+      "fileMatch": ["/content/DE*/studio/cases/*.json"],
+      "url": "./reports/schema/case-file.json"
+    },
+    {
+      "fileMatch": ["/content/_shared/books.json"],
+      "url": "./reports/schema/books.json"
+    },
+    {
+      "fileMatch": ["/content/_shared/constants.json"],
+      "url": "./reports/schema/constants.json"
+    },
+    {
+      "fileMatch": ["/content/_shared/glossary.json"],
+      "url": "./reports/schema/glossary.json"
+    },
+    {
+      "fileMatch": ["/content/_shared/mastery.json"],
+      "url": "./reports/schema/mastery-config.json"
+    },
+    {
+      "fileMatch": ["/content/_shared/misconceptions.json"],
+      "url": "./reports/schema/misconceptions.json"
+    },
+    {
+      "fileMatch": ["/content/_shared/programme.json"],
+      "url": "./reports/schema/programme.json"
+    }
+  ]
+}

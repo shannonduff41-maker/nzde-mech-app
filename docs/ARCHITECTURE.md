@@ -98,8 +98,13 @@ src/pwa     (service worker registration, update UX)
 ## 3. Content schema
 
 Zod schemas in `src/content/schema/` are the single source of truth. TS types are
-`z.infer<>`. `pnpm content:validate` also exports JSON Schema to `reports/schema/*.json`, so
-editors get autocomplete.
+`z.infer<>`. Import the schema and its inferred type by name from `src/content/schema/index.ts`.
+`pnpm content:validate` exports JSON Schema Draft 2020-12 to `reports/schema/*.json`. The
+workspace VS Code settings associate those generated files with the content JSON paths.
+The export describes author inputs, including optional fields that Zod fills with defaults.
+Zod checks cross-field rules such as totals and band order. The JSON Schemas describe these
+rules for authors, and `content:validate` uses Zod for their enforcement when the §4 pipeline
+loads content. Lesson frontmatter has an export for use after extracting it from MDX.
 
 ### 3.1 Identifiers
 
@@ -370,6 +375,34 @@ export const ExamBlueprint = z.object({
   formulaSheet: z.string(),
 }).refine(b => sum(b.sections.map(s => s.marks)) === b.totalMarks);
 ```
+
+### 3.6 Shared catalogues and cards
+
+- `programme.json` holds `code`, `title`, `provider`, total `credits`, and a `papers` list.
+  Each paper entry has `code`, `order`, `credits` and `prerequisites`. The optional
+  `creditPrerequisite` gives `minimumCredits` and `minimumLevel` for a credit-count gate.
+- `books.json` maps book IDs to records with `title`, `authors` and optional `year`, `edition`,
+  `publisher` and `pageOffsetNote`.
+- `cards.json` is a list of cards with `id`, `lesson` and `kind`. A `concept` card has `front`,
+  `back` and an optional `accept` list for typed recall. A `template` card has a `template` ID.
+- `mastery.json` holds percentage thresholds for mastered, working, checkpoint, mock and mock
+  section scores. It also holds the required mock count, recent exam-evidence age, evidence
+  limit and half-life, all four difficulty weights, the lowest-skill multiplier, the hint credit
+  multiplier and the self-marked credit cap.
+- `misconceptions.json` maps misconception IDs to a `description` and a `fixLesson` ID.
+  `glossary.json` maps entry IDs to `term`, `definition` and optional `cite` references.
+- `constants.json` maps names under `values` to `value`, `unit` and `source`. Its `tables` map
+  names to a `source`, column `units` and `rows` keyed by column name. Table cells can be text
+  or numbers. This allows label columns and numeric lookup columns in the same row.
+
+### 3.7 Assessment studio
+
+`content/<PAPER_CODE>/studio/cases/*.json` holds case files with `id`, `title`, `brief`,
+`fictional: true` and an `artefacts` list. Each artefact has `id`, `title`, `prompt`, outcome and
+skill IDs, `autoChecks`, a self-assessment `rubric` and an `exemplar`. Auto-checks can specify
+word-count bounds, a required section heading, subject line, greeting, request sentence,
+sign-off, citations or figure captions. Each rubric has exactly five `bands`, each with a
+`label`, `minPercent` and `descriptor`, ordered from the highest minimum to the lowest.
 
 ## 4. Content build pipeline
 

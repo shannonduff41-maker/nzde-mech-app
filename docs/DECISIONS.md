@@ -39,3 +39,13 @@ format. Prettier checks all new source and documentation.
 **Consequences** Content commands report an empty catalogue. Browser checks need the
 Playwright browsers on the machine. Hosted CI and installability can be checked when
 their roadmap tasks land.
+
+## ADR-0005 — Content authoring schemas — 21 November 2026 — Accepted
+
+**Context** ARCHITECTURE §3 gives core shapes. The shared catalogues and studio data are
+described in prose. Hosted CI and the content pipeline have separate roadmap tasks.
+**Decision** Use strict Zod authoring objects and the shared catalogue and studio shapes in
+ARCHITECTURE §§3.6–3.7. Export JSON Schema with Zod's built-in converter. Compare mark and
+weight totals using the decimal representation of each parsed number.
+**Consequences** Editors accept omitted defaults. Zod checks cross-field rules such as sums
+and band ordering. P1-06 connects the schemas to repository-wide validation.
