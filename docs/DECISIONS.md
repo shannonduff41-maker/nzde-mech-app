@@ -28,3 +28,14 @@ structure in CURRICULUM.md only. Mocks are original. Diagram style is described 
 tokens, without sample page images.
 **Consequences:** Authors work from the CURRICULUM analysis and their own engineering
 knowledge, and reviewers check originality (REVIEW B2, A11).
+
+## ADR-0004 — Scaffold verification scope — 21 November 2026 — Accepted
+
+**Context** P1-01 provides a single hello route. The roadmap schedules hosted CI, content
+validation and the service worker in P1-02, P1-06 and P1-19 respectively.
+**Decision** Verify the available route on both browser profiles and apply the Lighthouse
+budgets to the static preview. Keep the original specification files in their existing
+format. Prettier checks all new source and documentation.
+**Consequences** Content commands report an empty catalogue. Browser checks need the
+Playwright browsers on the machine. Hosted CI and installability can be checked when
+their roadmap tasks land.

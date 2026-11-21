@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.lighthouseci/
+playwright-report/
+test-results/
+*.tsbuildinfo
+/reports/*
+!/reports/README.md
+!/reports/coverage.md

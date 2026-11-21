@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+.lighthouseci/
+playwright-report/
+test-results/
+*.tsbuildinfo
+/reports/*
+!/reports/README.md
+pnpm-lock.yaml
+
+# Existing specification files retain their source formatting.
+/AGENTS.md
+/README.md
+/docs/ARCHITECTURE.md
+/docs/CURRICULUM.md
+/docs/DECISIONS.md
+/docs/DIAGRAM-STYLE.md
+/docs/PRODUCT.md
+/docs/REVIEW.md
+/docs/ROADMAP.md
