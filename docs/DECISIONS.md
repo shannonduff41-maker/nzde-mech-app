@@ -67,17 +67,7 @@ preference so it can apply as the shell mounts.
 **Consequences** The catalogue can replace the example links as it becomes available. The
 selected theme persists on the device when browser storage is available.
 
-## ADR-0008 — Document-level content validation — 22 November 2026 — Accepted
-
-**Context** Valid field shapes can still produce ambiguous marking or inconsistent content.
-**Decision** Use Zod refinements for relationships within one document, with diagnostics on
-the offending fields. Exam sections default to compulsory. For choice exams, `chooseN`
-selects a proper subset of equal-mark optional sections. Exact decimal totals cover parts,
-self-marked key points and the sections a learner must answer.
-**Consequences** Editors retain structural constraints and descriptions. P1-06 resolves
-references across files and connects the schemas to the build pipeline.
-
-## ADR-0009 — Content authoring schemas — 21 November 2026 — Accepted
+## ADR-0008 — Content authoring schemas — 21 November 2026 — Accepted
 
 **Context** ARCHITECTURE §3 gives core shapes. The shared catalogues and studio data are
 described in prose. Hosted CI and the content pipeline have separate roadmap tasks.
@@ -86,3 +76,13 @@ ARCHITECTURE §§3.6–3.7. Export JSON Schema with Zod's built-in converter. Co
 weight totals using the decimal representation of each parsed number.
 **Consequences** Editors accept omitted defaults. Zod checks cross-field rules such as sums
 and band ordering. P1-06 connects the schemas to repository-wide validation.
+
+## ADR-0009 — Document-level content validation — 22 November 2026 — Accepted
+
+**Context** Valid field shapes can still produce ambiguous marking or inconsistent content.
+**Decision** Use Zod refinements for relationships within one document, with diagnostics on
+the offending fields. Exam sections default to compulsory. For choice exams, `chooseN`
+selects a proper subset of equal-mark optional sections. Exact decimal totals cover parts,
+self-marked key points and the sections a learner must answer.
+**Consequences** Editors retain structural constraints and descriptions. P1-06 resolves
+references across files and connects the schemas to the build pipeline.
