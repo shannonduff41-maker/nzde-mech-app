@@ -12,6 +12,7 @@ import { studyRepositories } from '../../storage/repositories';
 import { Button } from '../../ui/components/button';
 import { Card } from '../../ui/components/card';
 import { Dialog } from '../../ui/components/dialog';
+import { Disclosure } from '../../ui/components/disclosure';
 
 import type { ImportMode, ImportPreview } from '../../storage/import';
 
@@ -204,14 +205,6 @@ export function StorageSettings() {
                 {preview.upgraded &&
                   ' This older backup will be upgraded during import.'}
               </p>
-              <dl className={styles.counts}>
-                {preview.counts.map(({ label, count }) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{count.toLocaleString('en-NZ')}</dd>
-                  </div>
-                ))}
-              </dl>
               <fieldset className={styles.themes} disabled={busy}>
                 <legend>Import mode</legend>
                 <label className={styles.choice}>
@@ -274,6 +267,16 @@ export function StorageSettings() {
                   </dl>
                 </section>
               )}
+              <Disclosure label="Records in this backup">
+                <dl className={styles.counts}>
+                  {preview.counts.map(({ label, count }) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{count.toLocaleString('en-NZ')}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Disclosure>
               <div className={styles.storageActions}>
                 <Button
                   disabled={busy}

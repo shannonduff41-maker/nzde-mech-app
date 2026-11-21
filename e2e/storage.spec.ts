@@ -105,6 +105,8 @@ test('download a backup, wipe browser data and restore a saved note through Sett
   await picker.setInputFiles(saved);
   const dialog = page.getByRole('dialog', { name: 'Preview backup' });
   await expect(dialog).toBeVisible();
+  const contents = dialog.getByText('Records in this backup', { exact: true });
+  await contents.click();
   const noteCount = dialog
     .locator('dl > div')
     .filter({ has: page.getByText('Notes and bookmarks', { exact: true }) });
@@ -130,6 +132,7 @@ test('download a backup, wipe browser data and restore a saved note through Sett
   await page.locator('html').evaluate((element) => {
     element.dataset.theme = 'light';
   });
+  await contents.click();
   await attachScreenshot(page, testInfo, 'backup-preview');
 
   await page.keyboard.press('Escape');
@@ -205,6 +208,10 @@ test('previews added, updated and kept records before merging a backup', async (
   await expectCount('Records to add', '1');
   await expectCount('Records to update', '1');
   await expectCount('Records to keep', '5');
+  await expect(summary).toBeInViewport({ ratio: 1 });
+  await expect(
+    dialog.getByRole('button', { name: 'Merge backup' }),
+  ).toBeInViewport({ ratio: 1 });
   await attachScreenshot(page, testInfo, 'merge-preview');
 
   await dialog.getByRole('radio', { name: /^Replace/ }).check();
