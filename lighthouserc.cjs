@@ -16,6 +16,7 @@ module.exports = {
         'categories:performance': ['error', { minScore: 0.9 }],
         'categories:accessibility': ['error', { minScore: 1 }],
         'categories:best-practices': ['error', { minScore: 0.95 }],
+        'errors-in-console': ['error', { minScore: 1 }],
         'resource-summary:script:size': ['error', { maxNumericValue: 200_000 }],
       },
     },

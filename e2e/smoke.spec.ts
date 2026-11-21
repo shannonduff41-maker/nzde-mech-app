@@ -8,8 +8,12 @@ for (const route of routes) {
     page,
   }, testInfo) => {
     const requestUrls: string[] = [];
+    const failedUrls: string[] = [];
     page.on('request', (request) => {
       requestUrls.push(request.url());
+    });
+    page.on('response', (pageResponse) => {
+      if (pageResponse.status() >= 400) failedUrls.push(pageResponse.url());
     });
 
     const response = await page.goto(route);
@@ -29,6 +33,7 @@ for (const route of routes) {
     expect(requestUrls.filter((url) => new URL(url).origin !== origin)).toEqual(
       [],
     );
+    expect(failedUrls).toEqual([]);
     await testInfo.attach('Hello route', {
       body: await page.screenshot({ scale: 'css' }),
       contentType: 'image/png',
