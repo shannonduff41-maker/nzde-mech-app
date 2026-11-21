@@ -1,0 +1,15 @@
+[
+  {
+    "id": "DE0000.m01.c.displacement",
+    "lesson": "DE0000.m01.l01",
+    "kind": "concept",
+    "front": "What does the area under a velocity–time graph give?",
+    "back": "Signed displacement."
+  },
+  {
+    "id": "DE0000.m01.c.speed-and-distance",
+    "lesson": "DE0000.m01.l01",
+    "kind": "template",
+    "template": "DE0000.m01.t.missing"
+  }
+]

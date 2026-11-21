@@ -1,0 +1,10 @@
+declare module 'virtual:content/index' {
+  export const contentIndex: import('./load.ts').ContentIndex;
+  export function loadPaper(
+    code: string,
+  ): Promise<import('./load.ts').PaperContent | undefined>;
+}
+
+declare module 'virtual:content/DE*' {
+  export const paperContent: import('./load.ts').PaperContent;
+}

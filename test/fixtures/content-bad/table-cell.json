@@ -1,0 +1,27 @@
+{
+  "values": {
+    "g": {
+      "value": 9.81,
+      "unit": "m/s²",
+      "source": "CURRICULUM D.1, DE4101 data sheet"
+    }
+  },
+  "tables": {
+    "startingSpeeds": {
+      "source": "Fictional sample speeds selected for this exercise",
+      "units": {
+        "speed": "m/s"
+      },
+      "rows": [
+        {
+          "label": "leading trolley",
+          "speed": "fast"
+        },
+        {
+          "label": "trailing trolley",
+          "speed": 3
+        }
+      ]
+    }
+  }
+}

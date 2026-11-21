@@ -1,0 +1,43 @@
+{
+  "id": "DE0000.m01",
+  "title": "Straight-line motion",
+  "summary": "Connect the gradient and area of a speed–time graph to motion.",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "prerequisites": [],
+  "estimatedHours": 1,
+  "lessons": [
+    {
+      "id": "DE0000.m01.l01",
+      "file": "l01-motion.mdx",
+      "title": "Speed and distance along a straight track",
+      "minutes": 10,
+      "skills": ["DE0000.LO1.s01"],
+      "templates": [
+        "DE0000.m01.t.speed-and-distance",
+        "DE0000.m01.t.acceleration-notation",
+        "DE0000.m01.t.speed-concept"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 8,
+    "items": [
+      {
+        "template": "DE0000.m01.t.missing",
+        "difficulty": "exam",
+        "marks": 3
+      },
+      {
+        "template": "DE0000.m01.t.acceleration-notation",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE0000.m01.t.speed-concept",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  }
+}

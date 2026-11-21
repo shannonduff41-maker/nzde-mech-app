@@ -1,24 +1,32 @@
-import { disabled, math, parse } from './math';
+import { disabled, math, parse } from './math.ts';
 
 import type { EvalFunction, MathNode, Unit } from 'mathjs';
 
-export { quantity } from './math';
+export { quantity } from './math.ts';
 
 /** A scalar or engineering quantity accepted by the expression engine. */
 export type ExpressionValue = number | boolean | string | Unit;
 
 /** A validated expression ready to use with template parameter and step bindings. */
 export interface CompiledExpression {
+  /** Referenced symbols, excluding built-in scalar constants and function names. */
+  readonly symbols: readonly string[];
+  /** Render the validated syntax tree, optionally substituting dependency signatures. */
+  signature(dependencies?: ReadonlyMap<string, string>): string;
   /** Evaluate with the supplied own-property bindings. */
   evaluate(scope?: Readonly<Record<string, ExpressionValue>>): ExpressionValue;
 }
 
 /** A failure with its file, full expression and one-based character position. */
 export class ExpressionError extends Error {
+  readonly file: string;
+  readonly expression: string;
+  readonly position: number;
+
   constructor(
-    readonly file: string,
-    readonly expression: string,
-    readonly position: number,
+    file: string,
+    expression: string,
+    position: number,
     detail: string,
     options?: ErrorOptions,
   ) {
@@ -27,6 +35,9 @@ export class ExpressionError extends Error {
       options,
     );
     this.name = 'ExpressionError';
+    this.file = file;
+    this.expression = expression;
+    this.position = position;
   }
 }
 
@@ -84,7 +95,8 @@ const syntaxTokens = new Map([
 
 interface CachedExpression {
   code: EvalFunction;
-  symbols: ReadonlySet<string>;
+  symbols: readonly string[];
+  ast: MathNode;
 }
 
 const cache = new Map<string, CachedExpression>();
@@ -176,7 +188,7 @@ export function compileExpression(
       const ast = parse(expression);
       const symbols = new Set<string>();
       validate(ast, symbols, report);
-      const compiled = { code: ast.compile(), symbols };
+      const compiled = { code: ast.compile(), symbols: [...symbols], ast };
       cache.set(expression, compiled);
       return compiled;
     } catch (cause) {
@@ -184,8 +196,27 @@ export function compileExpression(
     }
   }
 
-  const { code, symbols } = cache.get(expression) ?? compile();
+  const { code, symbols, ast } = cache.get(expression) ?? compile();
   return {
+    symbols,
+    signature(dependencies) {
+      function render(node: MathNode): string {
+        if (math.isParenthesisNode(node)) return render(node.content);
+        if (math.isSymbolNode(node))
+          return dependencies?.get(node.name) ?? node.name;
+        const children: string[] = [];
+        node.forEach((child) => children.push(render(child)));
+        if (math.isOperatorNode(node)) {
+          if (node.fn === 'add' || node.fn === 'multiply') children.sort();
+          return JSON.stringify([node.fn, ...children]);
+        }
+        if (math.isFunctionNode(node)) return JSON.stringify(children);
+        if (math.isRelationalNode(node))
+          return JSON.stringify([node.conditionals, ...children]);
+        return node.toString();
+      }
+      return render(ast);
+    },
     evaluate(scope = {}) {
       const bindings = new Map<string, ExpressionValue>();
       for (const name of symbols) {

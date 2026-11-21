@@ -1,0 +1,34 @@
+{
+  "code": "DE0000",
+  "code": "DE0000",
+  "title": "Sample mechanics",
+  "level": 4,
+  "credits": 15,
+  "status": "complete",
+  "order": 1,
+  "prerequisites": [],
+  "hasLab": false,
+  "assessment": [
+    {
+      "kind": "exam",
+      "weightPercent": 100,
+      "label": "Sample exam",
+      "outcomes": ["DE0000.LO1"]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE0000.LO1",
+      "text": "Analyse straight-line motion at constant acceleration.",
+      "skills": [
+        {
+          "id": "DE0000.LO1.s01",
+          "text": "Relate speed, time and distance for constant acceleration.",
+          "bloom": "apply"
+        }
+      ]
+    }
+  ],
+  "modules": ["DE0000.m01"],
+  "books": ["bird-sme"]
+}
