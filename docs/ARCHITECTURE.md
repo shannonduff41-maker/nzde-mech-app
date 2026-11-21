@@ -98,8 +98,15 @@ src/pwa     (service worker registration, update UX)
 ## 3. Content schema
 
 Zod schemas in `src/content/schema/` are the single source of truth. TS types are
-`z.infer<>`. `pnpm content:validate` also exports JSON Schema to `reports/schema/*.json`, so
-editors get autocomplete.
+`z.infer<>`. Import the schema and its inferred type by name from `src/content/schema/index.ts`.
+`pnpm content:validate` exports JSON Schema Draft 2020-12 to `reports/schema/*.json`. The
+workspace VS Code settings associate those generated files with the content JSON paths.
+The export describes author inputs, including optional fields that Zod fills with defaults.
+Zod checks relationships within one document and reports issues on the offending fields.
+These include ID ownership and uniqueness, choice options, step dependencies, dates, rubric
+coverage and exact decimal mark totals. The JSON Schemas describe these rules for authors.
+P1-06 adds the §4 pipeline for references across files. Lesson frontmatter has an export for
+use after extracting it from MDX.
 
 ### 3.1 Identifiers
 
@@ -204,7 +211,7 @@ export const AnswerSpec = z.discriminatedUnion('type', [
   z.object({ type: z.literal('order'), items: z.array(z.string()).min(2), scoring: z.enum(['exact','lcs']).default('lcs') }),
   z.object({ type: z.literal('match'), pairs: z.array(z.tuple([z.string(), z.string()])).min(2) }),
   z.object({ type: z.literal('notation'), expr: z.string(), check: z.string(), form: z.enum(['scientific','engineering','prefix']), unit: z.string(), sigFigs: z.number().int() }),
-  z.object({ type: z.literal('hotspot'), diagram: z.string(), targets: z.array(z.object({ id: z.string(), label: z.string() })) }),
+  z.object({ type: z.literal('hotspot'), diagram: z.string(), targets: z.array(z.object({ id: z.string(), label: z.string() })).min(1) }),
   z.object({ type: z.literal('grid-sketch'), generator: z.string() }),   // TS generator supplies expected geometry
   z.object({ type: z.literal('self-marked'), modelAnswer: z.string(), keyPoints: z.array(z.object({ text: z.string(), marks: z.number() })).min(1) }),
 ]);
@@ -243,6 +250,10 @@ export const QuestionTemplate = z.object({
   calculator: z.boolean().default(true),
 });
 ```
+
+Ordering items, match keys on the left, match values on the right and hotspot target IDs
+must each be unique within their own list. Blank answers reject exact duplicate accepted
+strings. The step checks that self-marked key-point marks sum exactly to its marks.
 
 ### 3.3 Example template (DE4101, stress and strain)
 
@@ -360,16 +371,71 @@ from `constants.json`, which the validator checks.
 ```ts
 export const ExamBlueprint = z.object({
   paper: PaperCode,
-  durationMinutes: z.number(), readingMinutes: z.number(),
-  totalMarks: z.number(),
-  rules: z.object({ answerAll: z.boolean(), chooseN: z.number().optional(), closedBook: z.boolean(), calculator: z.literal('approved-scientific') }),
+  durationMinutes: z.number().positive(), readingMinutes: z.number().nonnegative(),
+  totalMarks: z.number().positive(),
+  rules: z.object({
+    answerAll: z.boolean(), chooseN: z.number().optional(), // checked as a positive integer
+    closedBook: z.boolean(), calculator: z.literal('approved-scientific'),
+  }),
   sections: z.array(z.object({
-    id: z.string(), title: z.string(), marks: z.number(), outcomes: z.array(z.string()),
-    parts: z.array(z.object({ pool: z.array(z.string()).min(2), marks: z.number() })), // template pools
+    id: z.string(), title: z.string(), marks: z.number().positive(),
+    compulsory: z.boolean().default(true), outcomes: z.array(OutcomeId),
+    parts: z.array(z.object({ pool: z.array(TemplateId).min(2), marks: z.number().nonnegative() })).min(1),
   })),
   formulaSheet: z.string(),
-}).refine(b => sum(b.sections.map(s => s.marks)) === b.totalMarks);
+}).superRefine((blueprint, ctx) => {
+  // After checking the section and selection rules below:
+  const compulsory = blueprint.sections.filter(section => section.compulsory);
+  const optional = blueprint.sections.filter(section => !section.compulsory);
+  const attempted = [...compulsory, ...optional.slice(0, blueprint.rules.chooseN ?? 0)];
+  if (!hasTotal(attempted.map(section => section.marks), blueprint.totalMarks)) {
+    ctx.addIssue({ code: 'custom', path: ['totalMarks'], message: 'Attempted marks must sum to totalMarks.' });
+  }
+});
 ```
+
+Section IDs are unique. Each section has one or more parts whose marks sum exactly to its
+marks. With `answerAll: true`, every section is compulsory and `chooseN` is omitted. With
+`answerAll: false`, the learner answers every compulsory section and exactly `chooseN`
+optional sections. Include at least one optional section and set `chooseN` to a whole number
+from 1 up to but excluding the optional section count. All optional sections carry the same
+marks.
+
+`totalMarks` is the sum of compulsory section marks plus `chooseN` times the common optional
+section mark. Validation gives `hasTotal` one mark value per attempted section to keep the
+decimal arithmetic exact. For example, CURRICULUM Part E gives DE5302 as 7 of 8 at 10 marks
+each (70 total), DE5301 in 2024 as 70 compulsory plus 2 of 3 at 15 marks each (100 total) and
+DE6302 as 20 compulsory plus 5 of 6 at 10 marks each (70 total).
+`readingMinutes` cannot exceed `durationMinutes`.
+
+### 3.6 Shared catalogues and cards
+
+- `programme.json` holds `code`, `title`, `provider`, total `credits`, and a `papers` list.
+  Each paper entry has `code`, `order`, `credits` and `prerequisites`. The optional
+  `creditPrerequisite` gives `minimumCredits` and `minimumLevel` for a credit-count gate.
+- `books.json` maps book IDs to records with `title`, `authors` and optional `year`, `edition`,
+  `publisher` and `pageOffsetNote`.
+- `cards.json` is a list of cards with `id`, `lesson` and `kind`. A `concept` card has `front`,
+  `back` and an optional `accept` list for typed recall. A `template` card has a `template` ID.
+- `mastery.json` holds percentage thresholds for mastered, working, checkpoint, mock and mock
+  section scores. It also holds the required mock count, recent exam-evidence age, evidence
+  limit and half-life, all four difficulty weights, the lowest-skill multiplier, the hint credit
+  multiplier and the self-marked credit cap.
+- `misconceptions.json` maps misconception IDs to a `description` and a `fixLesson` ID.
+  `glossary.json` maps entry IDs to `term`, `definition` and optional `cite` references.
+- `constants.json` maps names under `values` to `value`, `unit` and `source`. Its `tables` map
+  names to a `source`, column `units` and `rows` keyed by column name. Table cells can be text
+  or numbers. This allows label columns and numeric lookup columns in the same row.
+
+### 3.7 Assessment studio
+
+`content/<PAPER_CODE>/studio/cases/*.json` holds case files with `id`, `title`, `brief`,
+`fictional: true` and an `artefacts` list. Each artefact has `id`, `title`, `prompt`, outcome and
+skill IDs, `autoChecks`, a self-assessment `rubric` and an `exemplar`. Auto-checks can specify
+word-count bounds, a required section heading, subject line, greeting, request sentence,
+sign-off, citations or figure captions. Each rubric has exactly five `bands`, each with a
+unique `label`, `minPercent` and `descriptor`. Minimum percentages decrease from the top
+band (at most 100%) to the bottom band (0%).
 
 ## 4. Content build pipeline
 
