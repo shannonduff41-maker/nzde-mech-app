@@ -28,7 +28,7 @@ test.each([
   },
   {
     name: 'a hex colour in the diagram gallery',
-    filePath: 'src/routes/dev/diagram-fixtures.tsx',
+    filePath: 'src/routes/dev/diagram-fixture.jsx',
     text: 'export const fixture = <path stroke="#C41212" />;',
     messages: [colourMessage],
   },

@@ -72,7 +72,7 @@ export default defineConfig(
     extends: [jsxA11y.flatConfigs.recommended],
   },
   {
-    files: [`src/diagrams/${scriptFiles}`, 'src/routes/dev/diagram*.tsx'],
+    files: [`src/diagrams/${scriptFiles}`, 'src/routes/dev/diagram*.{jsx,tsx}'],
     ignores: ['src/diagrams/theme.ts'],
     rules: {
       'no-restricted-syntax': [
