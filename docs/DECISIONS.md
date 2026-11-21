@@ -39,3 +39,12 @@ format. Prettier checks all new source and documentation.
 **Consequences** Content commands report an empty catalogue. Browser checks need the
 Playwright browsers on the machine. Hosted CI and installability can be checked when
 their roadmap tasks land.
+
+## ADR-0005 — Random sampling and expression inputs — 21 November 2026 — Accepted
+
+**Context** P1-03 leaves the preferred-number series and supported expression shapes open.
+**Decision** Use uniform 1–2–5 sampling within positive bounds and decimal grids for stepped
+ranges. Limit expressions to scalar and unit operations, including comparisons and logical
+operators for template constraints.
+**Consequences** Empty sampling grids for preferred numbers fail explicitly. Constraint
+expressions can compare quantities while the engine keeps its mathjs instance private.

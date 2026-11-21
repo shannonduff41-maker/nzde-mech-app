@@ -23,6 +23,7 @@
     "verify": "corepack enable && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm test:coverage && pnpm content:validate && pnpm content:report && pnpm build && pnpm e2e && pnpm lhci"
   },
   "dependencies": {
+    "mathjs": "^15.2.0",
     "react": "^19.1.10",
     "react-dom": "^19.1.10",
     "react-router": "^7.18.6"
