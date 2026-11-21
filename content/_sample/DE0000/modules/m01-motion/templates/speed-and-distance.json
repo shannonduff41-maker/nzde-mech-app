@@ -1,0 +1,85 @@
+{
+  "id": "DE0000.m01.t.speed-and-distance",
+  "title": "Speed and distance of a test trolley",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "exam",
+  "steps": [
+    {
+      "id": "speed",
+      "prompt": "Determine the final speed in metres per second.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "v",
+        "check": "sqrt(start_speed^2 + 2*a*s)",
+        "unit": "m/s",
+        "acceptUnits": ["km/h"],
+        "nonZero": true
+      },
+      "misconceptions": [
+        {
+          "id": "omit-start-speed",
+          "expr": "a*t",
+          "feedback": "Include the trolley’s starting speed before adding the change in speed."
+        }
+      ],
+      "hint": [
+        "How much speed is gained in each second?",
+        "Find the speed gained over the whole interval.",
+        "Add the gain to the starting speed.",
+        "Use the starting speed plus acceleration times elapsed time."
+      ],
+      "workedSolution": "Uniform acceleration gives the same speed increase each second. Add that increase over the interval to the starting speed to obtain {{v|m/s|3sf}}."
+    },
+    {
+      "id": "distance",
+      "prompt": "Determine the distance travelled.",
+      "marks": 2,
+      "followThrough": ["speed"],
+      "answer": {
+        "type": "numeric",
+        "expr": "(start_speed + $speed) * t / 2",
+        "check": "s",
+        "unit": "m"
+      },
+      "workedSolution": "With a steady change in speed, the average speed is halfway between the start and finish speeds. Multiply by elapsed time to obtain {{s|m|3sf}}."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/speed-and-distance.golden.json",
+  "params": {
+    "start": {
+      "kind": "table",
+      "table": "startingSpeeds",
+      "keyColumn": "label"
+    },
+    "a": {
+      "kind": "choice",
+      "values": [1, 2],
+      "unit": "m/s²"
+    },
+    "t": {
+      "kind": "range",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "unit": "s"
+    }
+  },
+  "derived": {
+    "v": "start_speed+a*t",
+    "s": "start_speed*t+a*t^2/2"
+  },
+  "constraints": ["v <= unit(12, \"m/s\")"],
+  "stem": "On a straight, level test track, the {{start}} is already travelling forwards at {{start_speed|m/s}}. It accelerates uniformly at {{a|m/s^2}} for {{t|s}}. Take forwards as positive.",
+  "examStyle": {
+    "section": "motion",
+    "typicalMarks": 3
+  }
+}

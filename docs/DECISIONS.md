@@ -94,3 +94,9 @@ references across files and connects the schemas to the build pipeline.
 **Decision** Define 1 t as exactly 1000 kg and 1 kWh (one electricity unit) as exactly 3 600 000 J, using 1000 W × 3600 s. Use 133.322 Pa per mmHg, the rounded factor in NIST SP 811 §5 and REVIEW A4. The conventional product 13 595.1 kg/m³ × 9.80665 m/s² × 0.001 m gives 133.322387415 Pa. See [BIPM SI Brochure](https://www.bipm.org/en/si-brochure-9), [NIST SP 811 Ch 5](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-5-units-outside-si) and [NBSIR 81-2401](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir81-2401.pdf).
 **Decision** Register `kt`, `Mt` and `Gt` explicitly for prefixed tonnes. One revolution is a full turn, `2π rad`, and one minute is exactly `60 s`, so `1 rpm = 2π/60 rad/s`.
 **Consequences** The same factors apply in expressions and student input. Hydrostatic head requires the fluid density and gravity in the content calculation. Standalone Kelvin and Celsius values are absolute and temperature differences use explicit symbols or constructors.
+
+## ADR-0011 — Generated content reports and isolated sample catalogue — 22 November 2026 — Accepted
+
+**Context** Coverage can be reproduced from the content tree, and the pipeline needs a complete fictional sample.
+**Decision** Git-ignore both coverage formats. Publish them as CI artefacts for review and release. Validate `content/_sample/` as a separate catalogue and label it in coverage reports.
+**Consequences** Paper metadata and runtime chunks contain programme content only. CI exercises the sample without adding a fictional paper or shared sample data to the app.

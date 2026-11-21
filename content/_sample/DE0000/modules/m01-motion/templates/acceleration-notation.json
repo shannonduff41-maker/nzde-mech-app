@@ -1,0 +1,55 @@
+{
+  "id": "DE0000.m01.t.acceleration-notation",
+  "title": "Read acceleration in engineering notation",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "core",
+  "steps": [
+    {
+      "id": "acceleration",
+      "prompt": "Determine the acceleration in engineering notation using metres per second squared.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "expr": "(endSpeed-start_speed)/t",
+        "check": "2*(distance-start_speed*t)/t^2",
+        "form": "engineering",
+        "unit": "m/s²",
+        "sigFigs": 3,
+        "nonZero": true
+      },
+      "workedSolution": "Subtract the starting speed from the final speed, then divide by the elapsed time. The speed gain per second is {{a|m/s^2|3sf}}."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/acceleration-notation.golden.json",
+  "params": {
+    "start": {
+      "kind": "table",
+      "table": "startingSpeeds",
+      "keyColumn": "label"
+    },
+    "a": {
+      "kind": "choice",
+      "values": [1, 2],
+      "unit": "m/s²"
+    },
+    "t": {
+      "kind": "range",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "unit": "s"
+    }
+  },
+  "derived": {
+    "endSpeed": "start_speed+a*t",
+    "distance": "start_speed*t+a*t^2/2"
+  },
+  "stem": "A trolley travels forwards along a straight test track. It speeds up uniformly from {{start_speed|m/s}} to {{endSpeed|m/s}} in {{t|s}}, covering {{distance|m}}. Take forwards as positive."
+}

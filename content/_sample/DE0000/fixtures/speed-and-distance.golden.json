@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "start": "leading trolley",
+      "a": 1,
+      "t": 2
+    },
+    "expected": {
+      "speed": 4,
+      "distance": 6
+    }
+  },
+  {
+    "params": {
+      "start": "trailing trolley",
+      "a": 2,
+      "t": 3
+    },
+    "expected": {
+      "speed": 9,
+      "distance": 18
+    }
+  },
+  {
+    "params": {
+      "start": "leading trolley",
+      "a": 2,
+      "t": 5
+    },
+    "expected": {
+      "speed": 12,
+      "distance": 35
+    }
+  }
+]

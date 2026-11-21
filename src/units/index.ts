@@ -7,10 +7,10 @@ import {
   rejectUnderflow,
   requireFinite,
   toSuperscript,
-} from './notation';
-import { math, quantity } from '../engine/math';
+} from './notation.ts';
+import { math, quantity } from '../engine/math.ts';
 
-import type { Notation } from './notation';
+import type { Notation } from './notation.ts';
 import type { Unit } from 'mathjs';
 
 /** A mathjs quantity shared with the expression engine, or a bare scalar. */

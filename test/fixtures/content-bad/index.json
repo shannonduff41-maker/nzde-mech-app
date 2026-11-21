@@ -1,0 +1,343 @@
+[
+  {
+    "file": "json-syntax.txt",
+    "target": "DE0000/paper.json",
+    "message": "Invalid JSON"
+  },
+  {
+    "file": "json-duplicate.json",
+    "target": "DE0000/paper.json",
+    "message": "Duplicate JSON key \"code\""
+  },
+  {
+    "file": "schema.json",
+    "target": "DE0000/paper.json",
+    "message": "Assessment weights must sum to 100."
+  },
+  {
+    "file": "mdx-syntax.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Invalid MDX"
+  },
+  {
+    "file": "yaml-syntax.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "[frontmatter]"
+  },
+  {
+    "file": "mdx-frontmatter.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Lesson requires YAML frontmatter"
+  },
+  {
+    "file": "yaml-alias.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Alias resolution is disabled"
+  },
+  {
+    "file": "mdx-schema.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "[frontmatter.minutes]"
+  },
+  {
+    "file": "mdx-alignment.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Title, minutes and skills must match"
+  },
+  {
+    "file": "mdx-cite-unknown.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Unknown book \"missing-book\""
+  },
+  {
+    "file": "mdx-cite-field.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Give a chapter or section"
+  },
+  {
+    "file": "further-reading.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "End the lesson with a FurtherReading block"
+  },
+  {
+    "file": "broken-link.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Broken link"
+  },
+  {
+    "file": "prose-number.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Hard-coded number \"107\""
+  },
+  {
+    "file": "worked-example-seed.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Expected an unsigned 32-bit integer seed"
+  },
+  {
+    "file": "worked-example-id.mdx",
+    "target": "DE0000/modules/m01-motion/l01-motion.mdx",
+    "message": "Unknown template \"DE0000.m01.t.missing\""
+  },
+  {
+    "file": "paper-module.json",
+    "target": "DE0000/paper.json",
+    "message": "Unknown module \"DE0000.m02\""
+  },
+  {
+    "file": "paper-books.json",
+    "target": "DE0000/paper.json",
+    "message": "Unknown book \"missing-book\""
+  },
+  {
+    "file": "lesson-file.json",
+    "target": "DE0000/modules/m01-motion/module.json",
+    "message": "Expected the MDX file for \"DE0000.m01.l01\""
+  },
+  {
+    "file": "lesson-practice.json",
+    "target": "DE0000/modules/m01-motion/module.json",
+    "message": "Unknown practice template \"DE0000.m01.t.missing\""
+  },
+  {
+    "file": "prerequisite-cycle.json",
+    "target": "DE0000/modules/m01-motion/module.json",
+    "message": "Prerequisite cycle: DE0000.m01 → DE0000.m01"
+  },
+  {
+    "file": "module-skill.json",
+    "target": "DE0000/modules/m01-motion/module.json",
+    "message": "is not taught by any lesson"
+  },
+  {
+    "file": "checkpoint-template.json",
+    "target": "DE0000/modules/m01-motion/module.json",
+    "message": "Unknown checkpoint template"
+  },
+  {
+    "file": "template-skill.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "must list in outcomes to use this skill"
+  },
+  {
+    "file": "template-outcome.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Unknown outcome \"DE0000.LO2\""
+  },
+  {
+    "file": "template-cite.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Unknown book \"missing-book\""
+  },
+  {
+    "file": "golden-ref.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Unknown golden fixture"
+  },
+  {
+    "file": "golden-count.json",
+    "target": "DE0000/fixtures/speed-and-distance.golden.json",
+    "message": "at least three hand-verified golden cases"
+  },
+  {
+    "file": "exam-section.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Unknown exam section \"missing-section\""
+  },
+  {
+    "file": "exam-template.json",
+    "target": "DE0000/exams/blueprint.json",
+    "message": "Unknown exam template \"DE0000.m01.t.missing\""
+  },
+  {
+    "file": "exam-pool.json",
+    "target": "DE0000/exams/blueprint.json",
+    "message": "The exam pool must contain distinct templates"
+  },
+  {
+    "file": "exam-formula-sheet.json",
+    "target": "DE0000/exams/blueprint.json",
+    "message": "Unknown formula sheet"
+  },
+  {
+    "file": "complete-exam-gap.json",
+    "target": "DE0000/exams/blueprint.json",
+    "message": "needs at least 1 exam section",
+    "reported": "DE0000/paper.json"
+  },
+  {
+    "file": "complete-lo-gap.json",
+    "target": "DE0000/paper.json",
+    "message": "Complete paper outcome \"DE0000.LO2\" has coverage gaps"
+  },
+  {
+    "file": "misconception-id.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Unknown misconception"
+  },
+  {
+    "file": "misconception-distinctness.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "is within the correct answer tolerance"
+  },
+  {
+    "file": "constraint-satisfiability.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Constraints did not accept any sample in 200 attempts"
+  },
+  {
+    "file": "constraint-type.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Constraint must evaluate to a boolean"
+  },
+  {
+    "file": "independence.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Independent check must use a different route without shared derived values or step answers (shared \"v\")"
+  },
+  {
+    "file": "independence-retyped.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Independent check must use a different route"
+  },
+  {
+    "file": "independence-step.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Independent check must use a different route"
+  },
+  {
+    "file": "seeded-agreement.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "expr and check disagree"
+  },
+  {
+    "file": "relative-precision.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "relative limit 1e-9"
+  },
+  {
+    "file": "finite-answer.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Expected a finite numeric quantity"
+  },
+  {
+    "file": "non-zero-answer.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Expected a non-zero answer"
+  },
+  {
+    "file": "answer-dimension.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Dimension mismatch. Expected \"m/s\", got \"s\""
+  },
+  {
+    "file": "check-dimension.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Dimension mismatch. Expected \"m/s\", got \"s\""
+  },
+  {
+    "file": "accepted-unit-dimension.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Dimension mismatch for accepted unit \"kg\""
+  },
+  {
+    "file": "misconception-dimension.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Dimension mismatch. Expected \"m/s\""
+  },
+  {
+    "file": "answer-unit.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Invalid unit \"furling\""
+  },
+  {
+    "file": "sandbox-expression.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Function \"import\" is not allowed"
+  },
+  {
+    "file": "unbound-expression.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Undefined symbol \"missingSpeed\""
+  },
+  {
+    "file": "derived-cycle.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Cyclic derived expressions"
+  },
+  {
+    "file": "param-collision.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Invalid or already bound expression name \"t\""
+  },
+  {
+    "file": "table-ref.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "Unknown constant table \"missingTable\""
+  },
+  {
+    "file": "table-key.json",
+    "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
+    "message": "must have a unique \"missing\" key"
+  },
+  {
+    "file": "constant-unit.json",
+    "target": "_shared/constants.json",
+    "message": "Invalid unit \"bogus\""
+  },
+  {
+    "file": "table-cell.json",
+    "target": "_shared/constants.json",
+    "message": "Table column \"speed\" needs a numeric cell"
+  },
+  {
+    "file": "card-ref.json",
+    "target": "DE0000/modules/m01-motion/cards.json",
+    "message": "Unknown template"
+  },
+  {
+    "file": "glossary-cite.json",
+    "target": "_shared/glossary.json",
+    "message": "Unknown book"
+  },
+  {
+    "file": "fix-lesson.json",
+    "target": "_shared/misconceptions.json",
+    "message": "Unknown lesson"
+  },
+  {
+    "file": "programme-ref.json",
+    "target": "_shared/programme.json",
+    "message": "Unknown paper \"DE0001\""
+  },
+  {
+    "file": "programme-alignment.json",
+    "target": "_shared/programme.json",
+    "message": "Order and prerequisites must match"
+  },
+  {
+    "file": "migration-target.json",
+    "target": "_shared/id-migrations.json",
+    "message": "Unknown ID migration target"
+  },
+  {
+    "file": "migration-cycle.json",
+    "target": "_shared/id-migrations.json",
+    "message": "ID migration cycle"
+  },
+  {
+    "file": "mock-section.json",
+    "target": "DE0000/exams/mock-a.json",
+    "message": "Unknown mock exam section"
+  },
+  {
+    "file": "mock-pool.json",
+    "target": "DE0000/exams/mock-a.json",
+    "message": "is not in section"
+  },
+  {
+    "file": "studio-skill.json",
+    "target": "DE0000/studio/cases/test-track.json",
+    "message": "Skill \"DE0000.LO2.s01\" must belong to a listed outcome."
+  }
+]

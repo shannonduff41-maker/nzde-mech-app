@@ -45,6 +45,7 @@ export const AnswerSpec = z.discriminatedUnion(
       type: z.literal('numeric'),
       expr: Text,
       check: Text,
+      nonZero: z.boolean().optional(),
       unit: Text,
       acceptUnits: z.array(Text).optional(),
       tolerance: z
@@ -188,6 +189,7 @@ export const AnswerSpec = z.discriminatedUnion(
       type: z.literal('notation'),
       expr: Text,
       check: Text,
+      nonZero: z.boolean().optional(),
       form: z.enum(['scientific', 'engineering', 'prefix']),
       unit: Text,
       sigFigs: z.int().positive(),

@@ -1,0 +1,6 @@
+{
+  "omit-start-speed": {
+    "description": "Treats a moving trolley as if it started from rest.",
+    "fixLesson": "DE0000.m01.l99"
+  }
+}
