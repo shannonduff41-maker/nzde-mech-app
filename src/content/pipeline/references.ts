@@ -590,13 +590,14 @@ function checkLink(
     let path = decodeURIComponent(url.pathname.slice(1));
     if (path.startsWith('content/')) path = path.slice('content/'.length);
     if (href.startsWith('/p/')) {
-      const [, code, , module, , lesson] = path.split('/');
+      const [, code, module, lesson] =
+        /^p\/([^/]+)(?:\/m\/([^/]+)(?:\/l\/([^/]+))?)?\/?$/u.exec(path) ?? [];
       if (code && c.papers.has(code)) {
-        if (!module && path === `p/${code}`) return;
+        if (!module) return;
         const entry = [...c.modules.values()].find(
           ({ data, source }) =>
             data.id.startsWith(`${code}.`) &&
-            (data.id.endsWith(`.${module ?? ''}`) ||
+            (data.id.endsWith(`.${module}`) ||
               posix.basename(posix.dirname(source.path)) === module),
         );
         if (entry && !lesson) return;
