@@ -47,3 +47,12 @@ their roadmap tasks land.
 browser and system dependency setup before e2e, and the scaffold emits an empty coverage report.
 **Consequences** CI runs one frozen-lockfile install and can upload the content coverage
 artefact from the first run. Full content validation and reporting land in P1-06.
+
+## ADR-0006 — Random sampling and expression inputs — 21 November 2026 — Accepted
+
+**Context** P1-03 leaves the preferred-number series and supported expression shapes open.
+**Decision** Use uniform 1–2–5 sampling within positive bounds and decimal grids for stepped
+ranges. Limit expressions to scalar and unit operations, including comparisons and logical
+operators for template constraints.
+**Consequences** Empty sampling grids for preferred numbers fail explicitly. Constraint
+expressions can compare quantities while the engine keeps its mathjs instance private.
