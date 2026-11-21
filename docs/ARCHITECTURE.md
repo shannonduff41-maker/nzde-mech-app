@@ -1,0 +1,644 @@
+# ARCHITECTURE.md — Diploma Mech
+
+## 1. Overview
+
+A static, local-first React PWA. All content (curriculum, lessons, question templates, exam
+blueprints) is versioned in `/content`, validated at build time, and bundled into per-paper
+lazy chunks. A generic engine renders lessons, generates parameterised questions from seeds,
+marks answers step by step, schedules reviews (FSRS) and computes mastery. Progress lives in
+IndexedDB. There is no server.
+
+```
+/content (MDX + JSON + small TS generators)
+   │  build: content plugin → Zod validate → dimension check → template self-check → emit chunks
+   ▼
+src/engine  (pure TS: random, templates, marking, mastery, scheduling, exams)
+src/units   (pure TS: quantities, dimensions, parsing, formatting)
+src/diagrams(React SVG components, theme tokens)
+src/storage (Dexie, migrations, export/import)
+src/ui + src/routes (React app)
+src/pwa     (service worker registration, update UX)
+```
+
+## 2. Folder layout
+
+```
+.
+├─ AGENTS.md  README.md  CHANGELOG.md
+├─ docs/  PRODUCT.md ARCHITECTURE.md CURRICULUM.md ROADMAP.md REVIEW.md DIAGRAM-STYLE.md DECISIONS.md
+├─ .github/
+│  ├─ workflows/ci.yml            # verify pipeline (see §11)
+│  ├─ workflows/deploy.yml        # deploy on main (Vercel or Pages)
+│  └─ pull_request_template.md    # task ID, AC checklist, 3-rubric self-review, sources
+├─ content/
+│  ├─ _shared/
+│  │  ├─ books.json               # bibliography: id → full reference (+ page-offset notes)
+│  │  ├─ mastery.json             # thresholds & weights (PRODUCT §3.3)
+│  │  ├─ programme.json           # NZ261204: papers, order, credits, prerequisites
+│  │  ├─ glossary.json
+│  │  ├─ misconceptions.json      # global misconception catalogue (id, description, fix lesson)
+│  │  └─ constants.json           # g, p_atm, ρ_water … with sources
+│  ├─ DE4101/
+│  │  ├─ paper.json               # paper meta + LOs + assessment + skills
+│  │  ├─ modules/
+│  │  │  └─ m05-stress-strain/
+│  │  │     ├─ module.json        # module meta, LO mapping, lesson order, checkpoint spec
+│  │  │     ├─ l01-direct-stress.mdx
+│  │  │     ├─ l02-strain-and-youngs-modulus.mdx
+│  │  │     ├─ cards.json         # concept/formula SR cards
+│  │  │     └─ templates/
+│  │  │        ├─ tie-bar-extension.json      # declarative template (preferred)
+│  │  │        └─ tensile-curve-label.json
+│  │  ├─ generators/              # TS generators for things JSON can't express (rare)
+│  │  ├─ exams/
+│  │  │  ├─ blueprint.json        # structure, marks, timing, LO weights
+│  │  │  ├─ formula-sheet.mdx     # the app's own data sheet mirroring the official one
+│  │  │  └─ mock-a.json …         # fixed original mock papers (template refs + seeds)
+│  │  └─ fixtures/                # golden cases for tests (hand-verified)
+│  ├─ DE4103/ …
+│  └─ DE3301/ … (Phase 1: paper.json only, with status "planned")
+├─ scripts/
+│  ├─ content-validate.ts         # CLI used by CI & build
+│  ├─ content-report.ts           # coverage matrix → reports/coverage.md + .json
+│  └─ new-template.ts             # scaffolder
+├─ src/
+│  ├─ main.tsx  app.tsx  router.tsx
+│  ├─ content/                    # schema (Zod), loader, vite plugin, types
+│  │  ├─ schema/*.ts
+│  │  ├─ vite-plugin-content.ts
+│  │  └─ load.ts
+│  ├─ engine/
+│  │  ├─ random.ts                # seeded PRNG (sfc32) + sampling helpers
+│  │  ├─ expr.ts                  # sandboxed mathjs instance
+│  │  ├─ templates/               # instantiate(template, seed) → ItemInstance
+│  │  ├─ marking/                 # markers per answer type, follow-through, misconceptions
+│  │  ├─ mastery/                 # evidence → LO scores, gating graph
+│  │  ├─ srs/                     # ts-fsrs wrapper, queue building
+│  │  └─ exams/                   # blueprint → paper assembly, timing, scoring
+│  ├─ units/                      # Quantity, Dimension, parse, convert, format, sigfig
+│  ├─ diagrams/
+│  │  ├─ theme.ts                 # tokens from DIAGRAM-STYLE §15
+│  │  ├─ primitives/              # ForceArrow, MomentArrow, Body, Support, Hatch, Dimension …
+│  │  ├─ mechanics/               # Beam, ParticleFBD, PulleySystem, CompositeArea, VTGraph …
+│  │  ├─ materials/               # StressStrainCurve, TensileSpecimen
+│  │  ├─ fluids/                  # Manometer, Barometer, Tank, DamWall (Schaum style)
+│  │  ├─ electrical/              # Circuit (IEC symbols), Waveform
+│  │  ├─ thermal/                 # Wall/Window conduction, ControlVolume (Çengel), HeatingCurve
+│  │  ├─ drawing/                 # IsoView, OrthoViews, IsoGrid, OrthoGrid (AS 1100)
+│  │  └─ registry.ts              # name → component, used by MDX & templates
+│  ├─ storage/  db.ts  migrations.ts  export.ts  import.ts
+│  ├─ pwa/  sw.ts  register.ts
+│  ├─ ui/   tokens.css  components/ (Button, Card, Tabs, Dialog, Calculator, UnitInput, Timer…)
+│  └─ routes/ dashboard/ paper/ module/ lesson/ practice/ review/ exam/ formula-book/ search/ settings/ dev/
+├─ e2e/   *.spec.ts  routes.ts
+├─ reports/ (generated, git-ignored except coverage.md committed per release)
+└─ public/ icons, manifest assets, self-hosted fonts (STIX Two, Source Sans 3)
+```
+
+## 3. Content schema
+
+Zod schemas in `src/content/schema/` are the single source of truth. TS types are
+`z.infer<>`. `pnpm content:validate` also exports JSON Schema to `reports/schema/*.json`, so
+editors get autocomplete.
+
+### 3.1 Identifiers
+
+- Paper: `DE4101`. Module: `DE4101.m05`. Lesson: `DE4101.m05.l02`. LO: `DE4101.LO2`.
+- Skill: `DE4101.LO2.s03` (a finer-grained, assessable skill under an LO; see CURRICULUM).
+- Template: `DE4101.m05.t.tie-bar-extension`. Card: `DE4101.m05.c.youngs-modulus-def`.
+- IDs are stable forever, because progress refers to them. Renames need a migration entry in
+  `content/_shared/id-migrations.json`.
+
+### 3.2 Types (abridged; implement in full)
+
+```ts
+// ---------- programme / paper ----------
+export const PaperCode = z.string().regex(/^DE\d{4}d?$/);
+
+export const LearningOutcome = z.object({
+  id: z.string(),                         // "DE4101.LO2"
+  text: z.string(),                       // official wording (short; outcome statements only)
+  skills: z.array(z.object({
+    id: z.string(),                       // "DE4101.LO2.s03"
+    text: z.string(),                     // our own wording
+    bloom: z.enum(['remember','understand','apply','analyse','evaluate','create']),
+  })).min(1),
+});
+
+export const Assessment = z.object({
+  kind: z.enum(['exam','internal','lab','assignment','practical','project']),
+  weightPercent: z.number().min(0).max(100),
+  label: z.string(),
+  outcomes: z.array(z.string()),
+});
+
+export const Paper = z.object({
+  code: PaperCode,
+  title: z.string(),
+  level: z.number().int().min(3).max(7),
+  credits: z.literal(15),
+  status: z.enum(['planned','in-development','complete']),
+  order: z.number().int(),                // Shannon's study order 1..16
+  prerequisites: z.array(PaperCode),
+  prerequisiteNote: z.string().optional(),// e.g. "105 credits at L4+"
+  hasLab: z.boolean(),
+  assessment: z.array(Assessment).refine(a => sum(a.map(x=>x.weightPercent)) === 100),
+  outcomes: z.array(LearningOutcome).min(1),
+  plannedStart: z.string().optional(),    // ISO yyyy-mm
+  plannedEnd: z.string().optional(),
+  modules: z.array(z.string()),           // ordered module ids
+  books: z.array(z.string()),             // ids from books.json
+});
+
+// ---------- module / lesson ----------
+export const Module = z.object({
+  id: z.string(), title: z.string(), summary: z.string(),
+  outcomes: z.array(z.string()).min(1),   // LO ids
+  skills: z.array(z.string()).min(1),     // skill ids taught here
+  prerequisites: z.array(z.string()),     // module ids (any paper)
+  estimatedHours: z.number().positive(),
+  lessons: z.array(z.object({
+    id: z.string(), file: z.string(),     // MDX file
+    title: z.string(), minutes: z.number().int().min(5).max(40),
+    skills: z.array(z.string()).min(1),
+    templates: z.array(z.string()),       // practice templates for this lesson
+  })).min(1),
+  checkpoint: z.object({
+    minutes: z.number().int(), passPercent: z.number().default(80),
+    items: z.array(z.object({ template: z.string(), difficulty: Difficulty, marks: z.number() })).min(3),
+  }),
+  labCompanion: z.string().optional(),
+});
+
+// ---------- citation ----------
+export const Cite = z.object({
+  book: z.string(),                       // books.json id e.g. "bird-sme"
+  chapter: z.string().optional(),         // "26"
+  section: z.string().optional(),         // "26.4"
+  pages: z.string().optional(),           // printed pages "285–296"; NEVER invented
+  note: z.string().optional(),
+});
+
+// ---------- question template (declarative) ----------
+export const Difficulty = z.enum(['intro','core','exam','stretch']);
+
+export const ParamSpec = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('range'), min: z.number(), max: z.number(), step: z.number().positive(), unit: z.string().optional() }),
+  z.object({ kind: z.literal('choice'), values: z.array(z.union([z.number(), z.string()])).min(1), unit: z.string().optional() }),
+  z.object({ kind: z.literal('table'), table: z.string(), keyColumn: z.string() }), // e.g. material from shared tables
+]);
+
+export const AnswerSpec = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('numeric'),
+    expr: z.string(),                     // primary solution, mathjs, SI base units
+    check: z.string(),                    // INDEPENDENT solution (different method/form)
+    unit: z.string(),                     // expected dimension via unit, e.g. "MPa"
+    acceptUnits: z.array(z.string()).optional(), // displayed suggestions; any dimensionally equal unit is accepted
+    tolerance: z.object({ rel: z.number().default(0.01), abs: z.number().optional() }).default({ rel: 0.01 }),
+    sigFigs: z.number().int().optional(), // required s.f. if the question demands it
+    unitPenalty: z.number().default(0.5), // marks lost once per question for missing/wrong unit
+  }),
+  z.object({ type: z.literal('choice'), options: z.array(z.object({ id: z.string(), text: z.string(), misconception: z.string().optional() })), correct: z.array(z.string()).min(1), multiple: z.boolean().default(false) }),
+  z.object({ type: z.literal('blank'), accept: z.array(z.string()).min(1), normalise: z.array(z.enum(['case','whitespace','plural','hyphen'])).default(['case','whitespace']) }),
+  z.object({ type: z.literal('order'), items: z.array(z.string()).min(2), scoring: z.enum(['exact','lcs']).default('lcs') }),
+  z.object({ type: z.literal('match'), pairs: z.array(z.tuple([z.string(), z.string()])).min(2) }),
+  z.object({ type: z.literal('notation'), expr: z.string(), check: z.string(), form: z.enum(['scientific','engineering','prefix']), unit: z.string(), sigFigs: z.number().int() }),
+  z.object({ type: z.literal('hotspot'), diagram: z.string(), targets: z.array(z.object({ id: z.string(), label: z.string() })) }),
+  z.object({ type: z.literal('grid-sketch'), generator: z.string() }),   // TS generator supplies expected geometry
+  z.object({ type: z.literal('self-marked'), modelAnswer: z.string(), keyPoints: z.array(z.object({ text: z.string(), marks: z.number() })).min(1) }),
+]);
+
+export const Step = z.object({
+  id: z.string(),
+  prompt: z.string(),                     // MDX-lite with {{param}} interpolation and $KaTeX$
+  marks: z.number().positive(),
+  answer: AnswerSpec,
+  hint: z.array(z.string()).max(4).default([]),  // graduated hints
+  followThrough: z.array(z.string()).default([]),// ids of earlier steps whose student values feed this step
+  misconceptions: z.array(z.object({     // detectable wrong answers
+    id: z.string(),                       // misconceptions.json id
+    expr: z.string(),                     // the wrong computation, e.g. using d instead of r
+    feedback: z.string(),
+  })).default([]),
+  workedSolution: z.string(),             // MDX-lite; reasoning first, then numbers
+});
+
+export const QuestionTemplate = z.object({
+  id: z.string(),
+  revision: z.number().int().positive().default(1), // bump when answers change
+  title: z.string(),
+  outcomes: z.array(z.string()).min(1),
+  skills: z.array(z.string()).min(1),
+  difficulty: Difficulty,
+  examStyle: z.object({ section: z.string(), typicalMarks: z.number() }).optional(), // ties to blueprint
+  params: z.record(ParamSpec),
+  derived: z.record(z.string()).default({}),      // name → mathjs expr (intermediate values)
+  constraints: z.array(z.string()).default([]),   // boolean exprs; resample until true (max 200 tries)
+  stem: z.string(),                               // MDX-lite scenario text
+  diagram: z.object({ component: z.string(), props: z.record(z.string()) }).optional(), // props are exprs
+  steps: z.array(Step).min(1),
+  cite: z.array(Cite).min(1),
+  goldenCases: z.string(),                        // path to fixture
+  calculator: z.boolean().default(true),
+});
+```
+
+### 3.3 Example template (DE4101, stress and strain)
+
+`content/DE4101/modules/m05-stress-strain/templates/tie-bar-extension.json`
+
+```json
+{
+  "id": "DE4101.m05.t.tie-bar-extension",
+  "title": "Extension of a round steel tie bar",
+  "outcomes": ["DE4101.LO2"],
+  "skills": ["DE4101.LO2.s01", "DE4101.LO2.s02", "DE4101.LO2.s04"],
+  "difficulty": "exam",
+  "examStyle": { "section": "Q6 Stress and strain", "typicalMarks": 6 },
+  "params": {
+    "d":  { "kind": "range", "min": 8,  "max": 30, "step": 1,   "unit": "mm" },
+    "F":  { "kind": "range", "min": 5,  "max": 60, "step": 0.5, "unit": "kN" },
+    "L":  { "kind": "range", "min": 0.5,"max": 4,  "step": 0.1, "unit": "m"  },
+    "E":  { "kind": "choice", "values": [200, 205, 210], "unit": "GPa" }
+  },
+  "derived": {
+    "A": "pi * (d/2)^2",
+    "sigma": "F / A",
+    "eps": "sigma / E",
+    "dL": "eps * L"
+  },
+  "constraints": ["sigma < 250 MPa"],
+  "stem": "A {{L}} m long steel tie bar of diameter {{d}} mm carries an axial tensile load of {{F}} kN. Take E = {{E}} GPa.",
+  "diagram": { "component": "mechanics/TieBar", "props": { "length": "L", "diameter": "d", "load": "F" } },
+  "steps": [
+    {
+      "id": "area", "prompt": "Find the cross-sectional area $A$.", "marks": 1,
+      "answer": { "type": "numeric", "expr": "A", "check": "pi * d^2 / 4", "unit": "mm^2" },
+      "misconceptions": [
+        { "id": "diameter-as-radius", "expr": "pi * d^2", "feedback": "You used the diameter as the radius. A = πr² with r = d/2." }
+      ],
+      "workedSolution": "The load acts over the circular cross-section, so $A = \\pi d^2/4 = \\pi({{d}})^2/4 = {{A|mm^2|4sf}}$."
+    },
+    {
+      "id": "stress", "prompt": "Find the direct (tensile) stress $\\sigma$ in MPa.", "marks": 2,
+      "followThrough": ["area"],
+      "answer": { "type": "numeric", "expr": "F / $area", "check": "4 * F / (pi * d^2)", "unit": "MPa" },
+      "workedSolution": "$\\sigma = F/A = {{F|N}}/{{A|mm^2}} = {{sigma|MPa|3sf}}$ (1 N/mm² = 1 MPa)."
+    },
+    {
+      "id": "strain", "prompt": "Find the strain $\\varepsilon$.", "marks": 1,
+      "followThrough": ["stress"],
+      "answer": { "type": "numeric", "expr": "$stress / E", "check": "4 * F / (pi * d^2 * E)", "unit": "1" },
+      "workedSolution": "$\\varepsilon = \\sigma/E$ (dimensionless)."
+    },
+    {
+      "id": "ext", "prompt": "Find the extension $\\Delta L$ in mm.", "marks": 2,
+      "followThrough": ["strain"],
+      "answer": { "type": "numeric", "expr": "$strain * L", "check": "F * L / (A * E)", "unit": "mm" },
+      "misconceptions": [
+        { "id": "length-units-mixed", "expr": "$strain * L / 1000", "feedback": "Check your length units: L is in metres here." }
+      ],
+      "workedSolution": "$\\Delta L = \\varepsilon L = FL/(AE) = {{dL|mm|3sf}}$."
+    }
+  ],
+  "cite": [
+    { "book": "bird-sme", "chapter": "26", "note": "The effects of forces on materials" },
+    { "book": "bolton-es6", "chapter": "3", "note": "Stress and strain" }
+  ],
+  "goldenCases": "content/DE4101/fixtures/tie-bar-extension.golden.json"
+}
+```
+
+Golden case (hand-verified): d = 12 mm, F = 18 kN, L = 1.5 m, E = 200 GPa →
+A = 113.1 mm², σ = 159.2 MPa, ε = 7.958 × 10⁻⁴, ΔL = 1.194 mm.
+
+Notes on the template language:
+
+- All params and derived values are **mathjs `Unit` quantities** (the `unit` field attaches
+  units), so `F / A` automatically yields N/mm² and converts to MPa. Expressions that combine
+  incompatible dimensions throw an error, and that error fails validation (dimension check).
+- `$stepId` in an expression refers to the **student's** value for that step when
+  follow-through applies, and to the correct value otherwise. The marker evaluates both: full
+  marks if the answer matches the correct chain; follow-through marks if it matches the chain
+  recomputed from the student's earlier values.
+- `{{name|unit|Nsf}}` in text formats a value in a unit to N significant figures, using NZ
+  formatting (thin-space groups).
+- `check` must be written **independently** of `expr`. It must not reference `derived` names
+  used by `expr`, and it must use a different algebraic route where one exists. The validator
+  enforces that `check` does not reference the same derived symbols as `expr` (except raw
+  params).
+
+### 3.4 Lessons (MDX)
+
+Frontmatter is validated:
+
+```mdx
+---
+id: DE4101.m05.l02
+title: Strain and Young's modulus
+skills: [DE4101.LO2.s02, DE4101.LO2.s03]
+minutes: 20
+---
+import { Figure, Formula, WorkedExample, Check, Mistake, FurtherReading, Cite } from '@lesson';
+
+<Why>…</Why>
+<Formula id="youngs-modulus" tex="E = \frac{\sigma}{\varepsilon}" symbols={{E:'GPa', sigma:'MPa', varepsilon:'1'}} />
+<Figure component="materials/StressStrainCurve" props={{ material: 'mild-steel', interactive: true }} caption="…" alt="…" />
+<WorkedExample template="DE4101.m05.t.tie-bar-extension" seed={4101} />   {/* rendered from the generator: numbers are verified */}
+<Check template="DE4101.m05.t.strain-quick" count={3} />
+<Mistake id="strain-units">…</Mistake>
+<FurtherReading><Cite book="bird-sme" chapter="26" /><Cite book="moaveni-6e" chapter="10" section="10.5" /></FurtherReading>
+```
+
+Rules: numbers in worked examples come from `<WorkedExample template seed>`, so they are
+generated and verified. Hard-coded numbers in prose are allowed only for physical constants
+from `constants.json`, which the validator checks.
+
+### 3.5 Exam blueprint
+
+```ts
+export const ExamBlueprint = z.object({
+  paper: PaperCode,
+  durationMinutes: z.number(), readingMinutes: z.number(),
+  totalMarks: z.number(),
+  rules: z.object({ answerAll: z.boolean(), chooseN: z.number().optional(), closedBook: z.boolean(), calculator: z.literal('approved-scientific') }),
+  sections: z.array(z.object({
+    id: z.string(), title: z.string(), marks: z.number(), outcomes: z.array(z.string()),
+    parts: z.array(z.object({ pool: z.array(z.string()).min(2), marks: z.number() })), // template pools
+  })),
+  formulaSheet: z.string(),
+}).refine(b => sum(b.sections.map(s => s.marks)) === b.totalMarks);
+```
+
+## 4. Content build pipeline
+
+`vite-plugin-content.ts`:
+
+1. Glob `/content/**`. Parse JSON and MDX frontmatter. Validate with Zod (errors point to the
+   file, path and line).
+2. Cross-reference checks: every ID referenced exists; every LO has lessons, templates and a
+   checkpoint (for `complete` papers); every module's skills are taught by some lesson; every
+   template's skills belong to its outcomes; citation book IDs exist.
+3. **Template self-check:** for seeds 1…500, instantiate each template, evaluate every step's
+   `expr` and `check`, and assert relative agreement ≤ 1e-9. Also assert that constraints
+   are satisfiable within 200 tries, that every misconception expression differs from the
+   correct answer by more than the tolerance (otherwise it's undetectable), and that every
+   expected answer is finite and non-zero where meaningful.
+4. Dimension check: every numeric answer's computed dimension equals its `unit`'s dimension.
+5. Emit one lazy chunk per paper (`virtual:content/DE4101`) plus a small always-loaded index
+   (programme, paper metadata, LO list) for the dashboard.
+6. Generate `reports/coverage.json` (outcome → skills → lessons → templates → checkpoint →
+   exam sections).
+
+The same functions power `scripts/content-validate.ts`, so CI and build share one
+implementation.
+
+## 5. Units library (`src/units`)
+
+Use mathjs units internally, wrapped in our own small API, so behaviour is testable and
+locked:
+
+- `parseQuantity("12.5 kN/m")`, `parseQuantity("200000 Pa")`, `"8 N/mm^2"`, `"8 N·mm⁻²"`,
+  `"8 N mm-2"`, `"20 °C"`, `"293 K"`, `"1.2e3 W"`, `"0.72 nW"`. Accept `·`, `*`, space, `^`,
+  Unicode superscripts, `µ` and `u`, and `deg`/`°`.
+- Custom units: `tonne (t) = 1000 kg`, `mmHg = 133.322 Pa`, `mH2O`/`m head` (with a
+  ρg-dependent conversion handled explicitly in content, not silently), `kWh = 3.6 MJ`,
+  `unit` (electricity unit = kWh).
+- Temperatures: absolute (°C/K offset) versus difference (`delta_degC`), with explicit APIs.
+- `formatQuantity(q, { unit, sigFigs, notation: 'engineering'|'scientific'|'fixed' })` uses
+  NZ formatting (thin-space groups, × 10ⁿ, `°C` with a space).
+- `isEngineeringNotation(str)`, `isScientificNotation(str)` for notation items.
+- 100% of the public API is covered by tests, including property tests that
+  convert-there-and-back is the identity within 1e-12.
+
+## 6. Engine
+
+### 6.1 Random
+
+`sfc32` seeded from a 32-bit seed and a stream key (`hash(templateId + seed)`). Helpers:
+`range(min,max,step)`, `choice`, `shuffle` (Fisher–Yates), `niceNumber`. **No `Math.random`.**
+Item instances are reproducible from `(templateId, seed, contentVersion)`.
+
+### 6.2 Expression sandbox
+
+A dedicated `mathjs.create(all)` instance with `import`, `createUnit` (except at boot),
+`evaluate` (nested), `parse` and `simplify` disabled for content use. A whitelist of
+functions: arithmetic, `sqrt`, `pow`, trig (degrees via `deg` unit), `asin`/`acos`/`atan2`,
+`log`, `log10`, `exp`, `abs`, `min`, `max`, `round`, `pi`, `e`, unit ops and `to`.
+Expressions are parsed once at build and compiled.
+
+### 6.3 Template instantiation
+
+```ts
+interface ItemInstance {
+  templateId: string; seed: number; contentVersion: string;
+  params: Record<string, Quantity | string>;
+  derived: Record<string, Quantity>;
+  stemHtml: string; diagramProps?: Record<string, unknown>;
+  steps: Array<{ id: string; promptHtml: string; marks: number; answerSpec: AnswerSpec; expected: Expected }>;
+}
+function instantiate(t: QuestionTemplate, seed: number): ItemInstance;
+```
+
+TS generators (for example the orthographic-projection trainer) implement:
+
+```ts
+export interface Generator<P, A> {
+  id: string;
+  generate(rng: Rng, difficulty: Difficulty): P;          // parameters
+  solve(p: P): A;                                          // primary solution
+  independentCheck(p: P): A;                               // different algorithm (must not call solve)
+  equal(a: A, b: A): boolean;
+  render(p: P): { stem: string; diagram?: DiagramSpec };
+  mark(p: P, response: unknown): MarkResult;
+}
+```
+
+Every generator is property-tested with `fast-check`: for 1 000 random seeds,
+`equal(solve(p), independentCheck(p))`, and `mark(p, solve(p)).score === max`.
+
+### 6.4 Independent verification policy
+
+For each numeric step, the `check` expression (or the `independentCheck` function) must
+compute the answer by a different route, such as:
+
+- taking moments about the other support instead of ΣF;
+- using a closed form instead of a step chain (`FL/(AE)` versus `ε·L`);
+- composite centroid by area-weighted sum versus integration over a polygon (shoelace);
+- energy method versus kinematics (`v² = u² + 2as` versus `mgh = ½mv²`);
+- series/parallel reduction versus nodal analysis (solve the linear system) for circuits;
+- direct `Q = mcΔT` sums versus an enthalpy-table lookup.
+
+Golden fixtures provide hand-verified values (computed outside the code, ideally against a
+textbook worked answer using our own parameters). For sign, direction and angle answers,
+tests check quadrant and sense explicitly.
+
+### 6.5 Marking (`src/engine/marking`)
+
+```ts
+interface Response { stepId: string; raw: string | string[] | GridSketch | null; usedHints: number; revealed: boolean; ms: number }
+interface StepMark { stepId: string; awarded: number; max: number; outcome: 'correct'|'follow-through'|'partial'|'unit-error'|'sigfig-error'|'misconception'|'wrong'|'blank'|'self-marked'; misconceptionId?: string; feedback: string[] }
+interface MarkResult { awarded: number; max: number; steps: StepMark[]; durationMs: number }
+function markItem(item: ItemInstance, responses: Response[]): MarkResult;
+```
+
+Rules:
+
+- Numeric: parse the quantity. If no unit is given and a unit is expected, compare the value
+  in the *displayed* unit, then apply the unit penalty (once per question). If the unit's
+  dimension is wrong, award 0 for the step unless the number matches after a plausible
+  conversion (then apply the unit penalty and give feedback).
+- Tolerance defaults to a relative 1%, and to a relative 0.5% for exam-difficulty steps when
+  the question asks for 3 s.f. or more. `sigFigs`, if required, is penalised by 0.5 marks
+  once per question, NZDE-style.
+- Follow-through: if the step's correct answer doesn't match, recompute the expected value
+  using the student's earlier step values (`$stepId`). If it matches, award full step marks
+  with outcome `follow-through`.
+- Misconception detection runs before declaring an answer wrong: if the value matches a
+  misconception expression, return its feedback and tag it for analytics.
+- Hints: each hint used multiplies that step's *mastery credit* (not displayed marks) by 0.8.
+  A revealed solution gives 0 mastery credit.
+- Self-marked items: the user ticks key points. Marks = sum of ticked points. The mastery
+  credit is capped at 0.6 until an objective item on the same skill is passed.
+
+## 7. Spaced repetition (`src/engine/srs`)
+
+`ts-fsrs` with `request_retention = 0.9` and `maximum_interval = 365` days. Cards come in two
+kinds: `concept` (flashcards with typed recall or self-grade) and `template` (a fresh seed per
+review). The queue builder takes due cards, caps them by the daily limit, interleaves
+papers/modules, puts lapsed cards first, and adds new cards up to the new-card limit (default
+10/day) only from unlocked lessons that have been studied.
+
+## 8. Mastery (`src/engine/mastery`)
+
+Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, masteryCredit, timed, at }`.
+
+- Skill score = an exponentially time-weighted mean of `masteryCredit × difficultyWeight`
+  over the last 12 attempts. Half-life 21 days. Difficulty weights: intro 0.6, core 0.85,
+  exam 1.0, stretch 1.1 (capped at 1).
+- LO score = min(mean of its skill scores, 1.15 × the lowest skill score) × 100. One weak
+  skill holds the LO back.
+- LO mastered: see PRODUCT §3.3. Implement as a pure function
+  `isMastered(lo, evidence, checkpoints, now, cfg)` with exhaustive unit tests (boundary
+  values at 79/80, stale evidence, hint-heavy evidence).
+- Gating graph: modules and papers form a DAG (validated to be acyclic). `unlockState(node)`
+  returns `locked | available | in-progress | mastered | needs-refresh`, plus the reasons it
+  is locked (shown in the UI: "Unlocks when *Forces* LO1 ≥ 70 and Checkpoint 3 is passed").
+
+## 9. Diagrams (`src/diagrams`)
+
+- Pure React SVG components. Props are plain data in engineering units. A component maps
+  world coordinates to the viewBox itself, using auto-scaling with a padding and a
+  minimum-label-size policy.
+- Styling comes **only** from `theme.ts` tokens (DIAGRAM-STYLE §15). There are no hard-coded
+  colours in components (enforced by a lint rule that forbids hex literals outside
+  `theme.ts`).
+- Primitives: `ForceArrow` (filled isosceles head, heavy stroke, label placement that avoids
+  overlap), `MomentArrow`, `Body`, `Beam`, `Support` (`pin`, `roller`, `fixed`, `smooth`),
+  `Hatch`, `Dimension` (arrowheads + witness lines + label), `Axes` (dashed), `AngleArc`,
+  `Label` (KaTeX via `foreignObject` fallback-safe text: use SVG `<text>` with italic serif
+  for simple symbols, KaTeX only for complex expressions), `FigureTag`.
+- Domain components (Phase 1 set): `TieBar`, `TensileSpecimen`, `StressStrainCurve`
+  (parametric: mild steel with upper/lower yield, aluminium with 0.2% proof, brittle cast
+  iron), `ParticleFBD`, `ForcePolygon` (triangle of forces, drawn to scale with a scale bar,
+  Bird-style), `PulleySystem`, `BeamLoads` (point loads, UDLs, self-weight, reactions;
+  optional SFD/BMD), `CompositeArea` (rectangles, circles, triangles, holes, centroid marker),
+  `VTGraph` (editable), `Projectile`, `Collision`, `Manometer` (U-tube, inclined, bulb),
+  `Barometer`, `TankLayers`, `DamWall` (pressure triangle), `Circuit` (series/parallel
+  networks from a netlist; battery, cell, resistor, lamp, switch, ammeter, voltmeter, AC
+  source, fuse, RCD; IEC symbols), `Waveform` (sine with peak, RMS, period annotations),
+  `MENDiagram` (simplified NZ MEN installation), `GridTransmission` (generation → step-up →
+  transmission → step-down → distribution), `HeatingCurve` (ice → steam), `WallConduction`,
+  `IsoView`, `OrthoViews`, `IsoGrid`, `OrthoGrid`.
+- Interactivity: optional `interactive` prop with sliders and draggable handles (keyboard
+  operable: arrow keys move handles; each has an `aria-valuetext`), and live recomputation
+  through the *same engine functions* used for marking.
+- Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
+  generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
+  load 2 m from A…"). Interactive diagrams expose a data table toggle.
+- Visual regression: route `/dev/diagrams` renders every component with fixture props.
+  Playwright screenshots are compared with a 0.1% pixel tolerance. Baseline updates need
+  reviewer sign-off.
+
+## 10. Storage (`src/storage`)
+
+Dexie database `diploma-mech`, versioned:
+
+| Table | Key | Contents |
+|---|---|---|
+| `profile` | `id='me'` | name, plan dates, official results, settings |
+| `attempts` | `++id`, idx `[templateId+at]`, `loId`, `skillId` | item instance ref (templateId, seed, contentVersion), responses, MarkResult, context (practice/review/checkpoint/exam), timestamps |
+| `evidence` | `++id`, idx `skillId`, `loId`, `at` | mastery evidence events (derived from attempts; rebuildable) |
+| `cards` | `cardId` | FSRS card state |
+| `reviewLog` | `++id`, idx `cardId` | FSRS logs |
+| `lessonProgress` | `lessonId` | opened, completed, scroll position, check results |
+| `checkpoints` | `++id`, idx `moduleId` | results |
+| `exams` | `++id`, idx `paper` | session state (in-progress resumable: phase, timer remaining, responses), results |
+| `notes` | `++id`, idx `lessonId` | notes, bookmarks |
+| `drafts` | `++id` | writing-practice drafts (DE4103 studio) |
+| `meta` | key | schema version, last backup date, content version seen |
+
+- Every write goes through a small repository layer with typed functions, and nothing in UI
+  code touches Dexie directly.
+- **Export**: `diploma-mech-backup-YYYY-MM-DD.json` = `{ format: 'diploma-mech-backup', version, exportedAt, contentVersion, tables: {...}, sha256 }`.
+  **Import** validates with Zod, verifies the checksum, previews counts, and offers
+  merge (by IDs and timestamps) or replace. Migrations are run on old versions.
+- `navigator.storage.persist()` is requested on first meaningful use. Storage usage is shown
+  in settings.
+- Derived data (evidence, mastery cache) can be rebuilt from attempts, using a "rebuild"
+  button in settings and a test.
+
+## 11. PWA
+
+- `vite-plugin-pwa` with `injectManifest` and a custom `sw.ts`: precache the app shell, the
+  content index, fonts and **all complete-paper content chunks** (they are small). Runtime
+  cache: none needed (no network data).
+- Manifest: name "Diploma Mech", short name "DipMech", theme colour from tokens, maskable
+  icons 192/512, `display: standalone`, `start_url: /`, `scope: /`.
+- Update flow: when a new SW is waiting, show a non-blocking "Update ready — reload" toast.
+  **Never** auto-reload during an exam or an unsaved input. Exams persist state before
+  activation.
+- Offline test in e2e: `context.setOffline(true)`, then reload and navigate the lesson,
+  practice and exam routes.
+
+## 12. Routing and UI
+
+Routes: `/` dashboard · `/p/:paper` · `/p/:paper/m/:module` · `/p/:paper/m/:module/l/:lesson` ·
+`/practice/:scope` (lesson/module/paper/weak-spots) · `/review` · `/checkpoint/:module` ·
+`/exam/:paper/:mock` · `/formulas/:paper` · `/search` · `/settings` · `/dev/*` (excluded from
+production nav, still built for tests).
+
+Core UI components: `UnitInput` (a numeric field + unit field with a unit picker and a
+superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, deg/rad),
+`StepCard`, `HintLadder`, `WorkedSolution`, `Timer` (exam phases), `FormulaSheetPanel`,
+`MasteryRing`, `CreditTracker`, `Heatmap`. Each has unit tests and an axe test.
+
+Performance: route-level code splitting, KaTeX CSS loaded once, and fonts subset with
+`font-display: swap`. Avoid layout shift (diagrams have a fixed aspect ratio).
+
+## 13. Testing strategy
+
+| Layer | Tool | What |
+|---|---|---|
+| Units, random, expr, marking, mastery, SRS, exam assembly | Vitest + fast-check | Exhaustive and property tests; thresholds per AGENTS §6 |
+| Content | `content:validate` | Schema, refs, coverage, dimension check, template self-check (500 seeds), misconception distinctness |
+| Generators | Vitest | 1 000-seed property test; golden fixtures; marker tests (full / follow-through / misconception / blank) |
+| Components | Testing Library | Behaviour, keyboard, ARIA |
+| Diagrams | Playwright screenshots | `/dev/diagrams` visual regression |
+| Flows | Playwright | Onboarding → lesson → practice → checkpoint → unlock; review queue; full mock exam (with a fake clock); export/import round trip; offline |
+| A11y | axe + manual checklist in REVIEW | Every route, both themes |
+| Perf | Lighthouse CI | Budgets per AGENTS §6 |
+
+CI (`.github/workflows/ci.yml`): checkout → setup pnpm and Node 22 with cache → install →
+typecheck → lint → format:check → test:coverage → content:validate → build → e2e
+(Chromium + WebKit) → lhci. Upload the Playwright report, the coverage report and
+`reports/coverage.md` as artefacts. Required checks are on `main`.
+
+## 14. Versioning and data safety
+
+- `contentVersion` = a hash of `/content`, embedded at build. Attempts store it, so old
+  attempts stay interpretable.
+- If a template changes in a way that alters answers, bump its `revision`. Old attempts keep
+  counting as evidence but are labelled.
+- Semantic versioning for app releases, with `CHANGELOG.md`.
