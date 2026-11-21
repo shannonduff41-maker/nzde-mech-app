@@ -1,6 +1,21 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+import vercel from './vercel.json';
+
+const cspHeader = vercel.headers
+  .flatMap(({ headers }) => headers)
+  .find(({ key }) => key === 'Content-Security-Policy');
+
+if (!cspHeader)
+  throw new Error('vercel.json must define a Content-Security-Policy header.');
+
+// Browsers only enforce frame-ancestors when it is delivered as an HTTP header.
+const cspMeta = cspHeader.value
+  .split('; ')
+  .filter((directive) => !directive.startsWith('frame-ancestors '))
+  .join('; ');
+
 export default defineConfig({
   plugins: [
     react(),
@@ -15,8 +30,7 @@ export default defineConfig({
               tag: 'meta',
               attrs: {
                 'http-equiv': 'Content-Security-Policy',
-                content:
-                  "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'",
+                content: cspMeta,
               },
               injectTo: 'head-prepend',
             },
