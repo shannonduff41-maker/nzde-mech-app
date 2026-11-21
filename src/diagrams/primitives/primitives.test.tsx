@@ -2,7 +2,7 @@ import { cleanup, render, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { Diagram } from '../diagram';
-import { direction, labelBounds } from '../geometry';
+import { labelBounds } from '../geometry';
 import { diagramTheme, highContrastDiagramTheme } from '../theme';
 import { AngleArc } from './angle-arc';
 import { Axes } from './axes';
@@ -61,11 +61,13 @@ function readTriangle(polygon: Element) {
   const [tip, a, b] = points ?? [];
   if (!tip || !a || !b || points?.length !== 3)
     throw new Error('Expected three points');
-  const firstSide = direction(tip, a)?.length;
-  const secondSide = direction(tip, b)?.length;
+  const firstSide = Math.hypot(tip.x - a.x, tip.y - a.y);
+  const secondSide = Math.hypot(tip.x - b.x, tip.y - b.y);
   expect(firstSide).toBeGreaterThan(0);
-  expect(firstSide).toBeCloseTo(secondSide ?? 0, 10);
-  expect(direction(a, b)?.length).toBeGreaterThan(0);
+  expect(firstSide).toBeCloseTo(secondSide, 10);
+  expect(
+    Math.abs((a.x - tip.x) * (b.y - tip.y) - (a.y - tip.y) * (b.x - tip.x)),
+  ).toBeGreaterThan(0);
   return { tip, a, b };
 }
 
@@ -240,6 +242,14 @@ describe('SVG diagrams', () => {
       diagramTheme.dash.axis,
       diagramTheme.dash.axis,
     ]);
+    const heads = [...svg.querySelectorAll('polygon')];
+    expect(heads.map((head) => readTriangle(head).tip)).toEqual([
+      { x: 198, y: 100 },
+      { x: 150, y: 68 },
+    ]);
+    for (const head of heads) {
+      expect(head.getAttribute('fill')).toBe(diagramTheme.axis);
+    }
     expect(required(svg, 'path').getAttribute('stroke-width')).toBe(
       String(diagramTheme.stroke.thin),
     );
