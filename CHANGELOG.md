@@ -13,4 +13,4 @@
 - Added light, high-contrast and e-ink themes and reusable accessible UI components.
 - Kept phone navigation below the scrollable content so it cannot cover links or keyboard focus.
 - Added SI quantity parsing, conversion and NZ formatting, including rotational speed, ohms, explicit temperature differences and coherent SI display in engineering and scientific notation. Enforced a first-load JavaScript budget.
-- Added accessible SVG diagram primitives, a light and high-contrast gallery, and visual regression checks in Chromium and WebKit.
+- Added accessible SVG diagram primitives and a gallery that follows the selected theme, with light and high-contrast visual baselines and e-ink paint checks in Chromium and WebKit.

@@ -2,6 +2,9 @@ import { expect, test } from '@playwright/test';
 
 import { diagramThemes } from '../src/diagrams/theme';
 
+import type { DiagramMode } from '../src/diagrams/theme';
+import type { Page } from '@playwright/test';
+
 const primitives = [
   'ForceArrow',
   'MomentArrow',
@@ -16,26 +19,86 @@ const primitives = [
   'FigureTag',
 ];
 
-for (const primitive of primitives) {
-  test(`${primitive} visual fixtures`, async ({ page }) => {
-    await page.goto('/dev/diagrams');
-    const section = page.getByRole('region', { name: primitive, exact: true });
-    const images = section.getByRole('img');
-    await expect(images).toHaveCount(2);
-    await page.evaluate(() => document.fonts.ready);
+async function openGallery(page: Page, mode: DiagramMode) {
+  await page.addInitScript((theme) => {
+    localStorage.setItem('diploma-mech.theme', theme);
+  }, mode);
+  await page.goto('/dev/diagrams');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', mode);
+}
 
-    for (const mode of ['light', 'high-contrast']) {
-      const image = section
-        .locator(`[data-diagram-mode="${mode}"]`)
-        .getByRole('img');
-      await expect(image).toHaveAccessibleName(/\S/);
-      await expect(image).toHaveAccessibleDescription(/\S/);
-      await expect(image.locator(':scope > title')).toHaveText(/\S/);
-      await expect(image.locator(':scope > desc')).toHaveText(/\S/);
-      await expect(image).toHaveScreenshot(`${primitive}-${mode}.png`, {
-        maxDiffPixelRatio: 0.001,
-        scale: 'css',
+function fixtureImages(page: Page, primitive: string) {
+  return page
+    .getByRole('region', { name: primitive, exact: true })
+    .getByRole('img');
+}
+
+for (const primitive of primitives) {
+  for (const mode of ['light', 'high-contrast'] as const) {
+    test(`${primitive} visual fixtures in ${mode}`, async ({ page }) => {
+      await openGallery(page, mode);
+      const images = fixtureImages(page, primitive);
+      await expect(images).toHaveCount(2);
+      await page.evaluate(() => document.fonts.ready);
+
+      for (const [index, image] of (await images.all()).entries()) {
+        await expect(image).toHaveAccessibleName(/\S/);
+        await expect(image).toHaveAccessibleDescription(/\S/);
+        await expect(image.locator(':scope > title')).toHaveText(/\S/);
+        await expect(image.locator(':scope > desc')).toHaveText(/\S/);
+        await expect(image).toHaveScreenshot(
+          `${primitive}-${String(index + 1)}-${mode}.png`,
+          {
+            maxDiffPixelRatio: 0.001,
+            scale: 'css',
+          },
+        );
+      }
+    });
+  }
+
+  test(`${primitive} fixtures use only black and white paint in e-ink`, async ({
+    page,
+  }) => {
+    await openGallery(page, 'e-ink');
+    const images = fixtureImages(page, primitive);
+    await expect(images).toHaveCount(2);
+
+    for (const image of await images.all()) {
+      const invalidPaint = await image.evaluate((svg) => {
+        const solidColours = ['rgb(0, 0, 0)', 'rgb(255, 255, 255)'];
+        const allowedPaint = {
+          fill: ['none', ...solidColours],
+          stroke: ['none', ...solidColours],
+          color: solidColours,
+          'background-color': ['rgba(0, 0, 0, 0)', ...solidColours],
+          'background-image': ['none'],
+          'stop-color': solidColours,
+          opacity: ['1'],
+          'fill-opacity': ['1'],
+          'stroke-opacity': ['1'],
+          'stop-opacity': ['1'],
+        };
+        // Check the SVG and its descendants, including hatch definitions and MathML labels.
+        return [svg, ...svg.querySelectorAll('*')].flatMap((element) => {
+          const style = getComputedStyle(element);
+          return Object.entries(allowedPaint).flatMap(([property, allowed]) => {
+            const value = style.getPropertyValue(property);
+            if (allowed.includes(value)) return [];
+            if (property === 'fill' || property === 'stroke') {
+              const id = /^url\("#([^"]+)"\)$/.exec(value)?.[1];
+              if (id && svg.querySelector(`pattern#${CSS.escape(id)}`))
+                return [];
+            }
+            return [`${element.localName} ${property}: ${value}`];
+          });
+        });
       });
+      const title = await image.locator(':scope > title').textContent();
+      expect(
+        invalidPaint,
+        `${primitive} fixture: ${title ?? 'untitled'}`,
+      ).toEqual([]);
     }
   });
 }
@@ -77,10 +140,7 @@ test('the gallery reflows and loads its assets locally', async ({
 
 for (const mode of ['high-contrast', 'e-ink'] as const) {
   test(`the gallery honours the ${mode} setting`, async ({ page }) => {
-    await page.addInitScript((theme) => {
-      localStorage.setItem('diploma-mech.theme', theme);
-    }, mode);
-    await page.goto('/dev/diagrams');
+    await openGallery(page, mode);
     const theme = diagramThemes[mode];
     const force = page.getByRole('img', { name: 'Vertical load' });
     await expect(force.locator('line')).toHaveAttribute('stroke', theme.force);

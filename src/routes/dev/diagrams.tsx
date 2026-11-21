@@ -21,29 +21,21 @@ export default function Diagrams() {
         >
           <h2>{primitive}</h2>
           <div className={styles.fixtures}>
-            {fixtures.map(({ title, description, drawing }, index) => {
-              const mode =
-                theme === 'light' && index === 1 ? 'high-contrast' : theme;
-              return (
-                <figure
-                  key={title}
-                  className={styles.fixture}
-                  data-diagram-mode={mode}
+            {fixtures.map(({ title, description, drawing }) => (
+              <figure key={title} className={styles.fixture}>
+                <Diagram
+                  title={title}
+                  description={description}
+                  world={world}
+                  width={280}
+                  height={148}
+                  mode={theme}
                 >
-                  <Diagram
-                    title={title}
-                    description={description}
-                    world={world}
-                    width={280}
-                    height={148}
-                    mode={mode}
-                  >
-                    {drawing}
-                  </Diagram>
-                  <figcaption>{title}</figcaption>
-                </figure>
-              );
-            })}
+                  {drawing}
+                </Diagram>
+                <figcaption>{title}</figcaption>
+              </figure>
+            ))}
           </div>
         </section>
       ))}
