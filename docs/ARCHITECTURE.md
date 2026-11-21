@@ -691,6 +691,25 @@ Dexie database `diploma-mech`, versioned:
 - Derived data (evidence, mastery cache) can be rebuilt from attempts, using a "rebuild"
   button in settings and a test.
 
+Application code uses `studyRepositories` in `src/storage/repositories.ts`. Writes validate
+records with Zod and store JSON-compatible data. Use UTC timestamps with milliseconds:
+`at` for immutable events and `updatedAt` for editable records. An attempt stores the
+primary outcome and skill, optional additional skills and the mastery credit awarded at
+marking time. Saving it writes one evidence event per distinct skill in the same
+transaction. Rebuilding regenerates the evidence table from the saved marks and credits.
+P1-16 computes mastery from these records.
+
+The IndexedDB version and backup format version are tracked independently. Register new
+database versions and their upgrade callbacks in `migrations.ts`. Settings downloads
+v1 backups and previews counts before writing. The file name uses the Pacific/Auckland
+date. Validation checks the original format and SHA-256 before migration (ADR-0011).
+A restore is atomic. Replace preserves every backed-up row and key. Merge adds missing keys
+and imports strictly newer records for matching keys. It keeps local ties and rebuilds
+evidence from the merged attempts. Device appearance stays in the existing local preference
+(ADR-0007). The browser reports an origin-wide usage estimate. A successful study write
+or import requests persistence once on that browser, independently of the backup.
+
+
 ## 11. PWA
 
 - `vite-plugin-pwa` with `injectManifest` and a custom `sw.ts`: precache the app shell, the
