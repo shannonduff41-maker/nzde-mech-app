@@ -556,6 +556,13 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   `Hatch`, `Dimension` (arrowheads + witness lines + label), `Axes` (dashed), `AngleArc`,
   `Label` (KaTeX via `foreignObject` fallback-safe text: use SVG `<text>` with italic serif
   for simple symbols, KaTeX only for complex expressions), `FigureTag`.
+- Compose primitives inside `Diagram`. Give it a meaningful title, description and the
+  lower-left world bounds. Its responsive viewBox uses one scale for both axes, with positive
+  world y up. The viewport adapts at narrow widths to preserve the 15 px minimum label size.
+  Geometry props use world units. Typography anchors and collision boxes use viewBox units.
+  `placeLabels` tries a fixed sequence of offsets in priority order and uses the clamped
+  anchor when none is clear. Use `forceLabel` and `placeLabels` for a group of arrows, then
+  pass each resulting anchor as `labelAt`. Supply the app's selected theme as `mode`.
 - Domain components (Phase 1 set): `TieBar`, `TensileSpecimen`, `StressStrainCurve`
   (parametric: mild steel with upper/lower yield, aluminium with 0.2% proof, brittle cast
   iron), `ParticleFBD`, `ForcePolygon` (triangle of forces, drawn to scale with a scale bar,
@@ -577,6 +584,13 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
 - Visual regression: route `/dev/diagrams` renders every component with fixture props.
   Playwright screenshots are compared with a 0.1% pixel tolerance. Baseline updates need
   reviewer sign-off.
+
+Run `pnpm e2e:update-snapshots` on Ubuntu 24.04 x64 with Node 22, the frozen lockfile, and
+browsers installed using `pnpm exec playwright install --with-deps chromium webkit`. This is
+the CI browser and system environment. The gallery waits for the app's self-hosted fonts
+and captures each SVG at CSS-pixel resolution on both projects. Commit only the reviewed
+Linux baselines under `e2e/diagrams.spec.ts-snapshots/`. Run `pnpm e2e diagrams.spec.ts` in
+the same environment to verify the comparison.
 
 ## 10. Storage (`src/storage`)
 
