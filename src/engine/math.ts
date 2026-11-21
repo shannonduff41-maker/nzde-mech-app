@@ -92,10 +92,15 @@ export const math = create({
 });
 
 // Initialise the shared registry before disabling configuration for expressions.
-// Keep short SI prefixes on t, which mathjs also supplies as a built-in.
 math.createUnit(
   {
-    t: { definition: '1000 kg', prefixes: 'short' },
+    t: '1000 kg',
+    tonne: '1 t',
+    kt: '1000 t',
+    Mt: '1e6 t',
+    Gt: '1e9 t',
+    rev: `${String(2 * Math.PI)} rad`,
+    rpm: '1 rev/min',
     mmHg: { definition: '133.322 Pa', aliases: ['mmhg'] },
     kWh: '3600000 J',
     unit: '1 kWh',

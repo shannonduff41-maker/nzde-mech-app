@@ -8,7 +8,7 @@ import {
   requireFinite,
   toSuperscript,
 } from './notation';
-import { quantity } from '../engine/math';
+import { math, quantity } from '../engine/math';
 
 import type { Notation } from './notation';
 import type { Unit } from 'mathjs';
@@ -33,6 +33,8 @@ function normaliseUnit(text: string): string {
   return (
     symbol
       .replace(/[µμ]/gu, 'u')
+      .replace(/[ΩΩ]/gu, 'ohm')
+      .replace(/\br(?=\s*\/\s*min\b)/gu, 'rev')
       .replace(/\bdelta_degC\b|Δ\s*(?:°C|degC)\b/gu, 'deltaDegC')
       .replace(/\bdelta_K\b|Δ\s*K\b/gu, 'deltaK')
       .replaceAll('°C', 'degC')
@@ -62,6 +64,15 @@ function unitQuantity(value: number, symbol: string): Unit {
   try {
     q = quantity(value, symbol);
   } catch (cause) {
+    const tonneSymbols = symbol.match(
+      /\b(?:[A-Za-z]{1,2}t|[A-Za-z]+tonne)\b/gu,
+    );
+    if (tonneSymbols?.some((token) => !math.Unit.isValuelessUnit(token))) {
+      throw new Error(
+        `Invalid unit "${symbol}". Use t, kt, Mt or Gt for tonnes.`,
+        { cause },
+      );
+    }
     const detail = cause instanceof Error ? cause.message : String(cause);
     throw new Error(`Invalid unit "${symbol}". ${detail}`, { cause });
   }
@@ -173,33 +184,72 @@ export function addTemperatureDelta(
   return unitQuantity(value, symbol);
 }
 
-function displayUnit(symbol: string): string {
-  return symbol
-    .replace(/\s*\/\s*/gu, '/')
-    .replace(/\bdeltaDegC\b/gu, 'Δ°C')
-    .replace(/\bdeltaK\b/gu, 'ΔK')
-    .replace(/\bdegC\b/gu, '°C')
-    .replace(/\bdeg\b/gu, '°')
-    .replace(/\bu(?!nit\b)(?=[A-Za-z])/gu, 'µ')
-    .replace(/\^([+-]?\d+)(?![\d.eE])/gu, (_, power: string) =>
-      toSuperscript(power),
-    );
+function coherentQuantity(q: Unit): Unit {
+  // The stored value is already in SI. Change only the display components,
+  // keeping named derived units within compound expressions.
+  const coherent = q.clone();
+  coherent.units = q.units.flatMap((component) => {
+    const { unit, power } = component;
+    if (
+      (unit.name === 'degC' && q.units.length === 1 && power === 1) ||
+      unit.name === 'deltaK' ||
+      unit.name === 'deltaDegC'
+    ) {
+      return [component];
+    }
+    const si = math.Unit.UNIT_SYSTEMS.si[unit.base.key];
+    const parts =
+      si && 'name' in si.unit && typeof si.unit.name === 'string'
+        ? quantity(1, si.prefix.name + si.unit.name).units
+        : quantity(1, unit.name).toSI().units;
+    return parts.map((part) => ({ ...part, power: part.power * power }));
+  });
+  return coherent;
 }
 
-/** Format in NZ SI style, preserving the quantity's units unless a target is supplied. */
+const ohmPrefixes = quantity(1, 'ohm').units.flatMap(({ unit }) =>
+  Object.values(unit.prefixes),
+);
+
+function displayOhm(symbol: string, prefixName: string): string {
+  const prefix = ohmPrefixes.find(({ name }) => name === prefixName);
+  if (prefix === undefined) return symbol;
+  const short = ohmPrefixes.find(
+    ({ name, value }) => name.length <= 2 && value === prefix.value,
+  );
+  return `${short?.name ?? prefixName}Ω`;
+}
+
+function displayUnit(q: Unit): string {
+  return q
+    .formatUnits()
+    .replace(/\s*\/\s*/gu, '/')
+    .replace(/\b([A-Za-z]*)ohm\b/gu, displayOhm)
+    .replace(/\bdeltaDegC\b/gu, '°C')
+    .replace(/\bdeltaK\b/gu, 'K')
+    .replace(/\bdegC\b/gu, '°C')
+    .replace(/\bdeg\b/gu, '°')
+    .replace(/\bu(?!nit\b)(?=[A-Za-zΩ])/gu, 'µ')
+    .replace(/\^([+-]?\d+)(?![\d.eE])/gu, (_, power: string) =>
+      toSuperscript(power),
+    )
+    .replaceAll('-', '−');
+}
+
+/** Format in NZ SI style. Exponential forms default to coherent SI units. */
 export function formatQuantity(
   q: Quantity,
   options: FormatQuantityOptions = {},
 ): string {
-  const display =
-    options.unit === undefined ? q : convertQuantity(q, options.unit);
-  const number = formatNumber(
-    amount(display),
-    options.sigFigs,
-    options.notation ?? 'fixed',
-  );
-  const unit =
-    typeof display === 'number' ? '' : displayUnit(display.formatUnits());
+  const notation = options.notation ?? 'fixed';
+  let display = q;
+  if (options.unit !== undefined) {
+    display = convertQuantity(q, options.unit);
+  } else if (typeof q !== 'number' && notation !== 'fixed') {
+    display = coherentQuantity(q);
+  }
+  const number = formatNumber(amount(display), options.sigFigs, notation);
+  const unit = typeof display === 'number' ? '' : displayUnit(display);
   if (unit === '' || unit === '°') return number + unit;
   return `${number} ${unit}`;
 }

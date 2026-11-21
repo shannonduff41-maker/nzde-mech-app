@@ -110,7 +110,7 @@ export function formatNumber(
     position <= 0 ? '0'.repeat(-position) + digits : digits.slice(position);
   if (sigFigs === undefined) fraction = fraction.replace(/0+$/u, '');
 
-  const sign = value < 0 ? '-' : '';
+  const sign = value < 0 ? '−' : '';
   const suffix =
     notation === 'fixed'
       ? ''

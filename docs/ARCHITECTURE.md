@@ -401,10 +401,12 @@ locked:
 
 - `parseQuantity("12.5 kN/m")`, `parseQuantity("200000 Pa")`, `"8 N/mm^2"`, `"8 N·mm⁻²"`,
   `"8 N mm-2"`, `"20 °C"`, `"293 K"`, `"1.2e3 W"`, `"0.72 nW"`. Accept `·`, `*`, space, `^`,
-  Unicode superscripts, `µ` and `u`, and `deg`/`°`. It returns a mathjs `Unit` for a
+  Unicode superscripts, `µ` and `u`, `deg`/`°`, and both Unicode ohm characters
+  (`Ω` and `Ω`), including SI prefixes. It returns a mathjs `Unit` for a
   unit-bearing value or a number for a bare value or explicit unit `1`.
-- Custom units: `tonne (t) = 1000 kg`, `mmHg = 133.322 Pa`, `kWh = 3.6 MJ` and
-  `unit` (electricity unit = kWh). See ADR-0007 for the conversion factors. For
+- Custom units: `tonne (t) = 1000 kg` (with `kt`, `Mt` and `Gt` as the supported
+  prefixed forms), `mmHg = 133.322 Pa`, `kWh = 3.6 MJ`, `unit` (electricity unit = kWh),
+  `rev = 2π rad` and `rpm = 1 rev/min` (also `r/min`). See ADR-0008 for conversion factors. For
   `mH2O` or `m head`, represent head in metres and calculate pressure using the
   fluid density and gravity specified in the content.
 - `convertQuantity(q, unit)` checks dimensions and returns an unrounded
@@ -416,8 +418,13 @@ locked:
   absolutes through that API, are errors.
 - Parse, convert and format reject non-finite values, including conversion overflow.
 - `formatQuantity(q, { unit, sigFigs, notation: 'engineering'|'scientific'|'fixed' })` uses
-  NZ formatting (thin-space groups, × 10ⁿ, `°C` with a space). The default is fixed
-  notation with up to three significant figures and no redundant fractional zeros.
+  NZ formatting (thin-space groups, × 10ⁿ, the minus sign `−` and `Ω` for ohms).
+  Display temperature differences as `K` or `°C`. To enter a difference, use an explicit
+  delta form. The default is fixed notation with up to three significant figures and
+  no redundant fractional zeros. With engineering or scientific notation and no target
+  unit, display in coherent SI units (including `kg` for mass). For example,
+  `0.72 nW` displays as `720 × 10⁻¹² W` and `12.5 kN/m` as `12.5 × 10³ N/m` in
+  engineering notation. An explicit target unit takes precedence.
 - `isEngineeringNotation(str)`, `isScientificNotation(str)` require a valid quantity with
   an explicit exponent and a normalised mantissa. Zero uses exponent zero.
 - 100% of the public API is covered by tests, including property tests that
@@ -659,7 +666,7 @@ superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, d
 Performance: route-level code splitting, KaTeX CSS loaded once, and fonts subset with
 `font-display: swap`. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks
 that each entry and its static imports total at most 200 000 bytes of gzip JavaScript and
-that none of those chunks contain mathjs (ADR-0007).
+that none of those chunks contain mathjs (ADR-0008).
 
 ## 13. Testing strategy
 

@@ -10,9 +10,11 @@ import {
   parseQuantity,
   temperatureDelta,
 } from './index';
+import { formatNumber } from './notation';
 import { compileExpression, quantity } from '../engine/expr';
 
 import type { Quantity } from './index';
+import type { Notation } from './notation';
 
 function amount(q: Quantity): number {
   return typeof q === 'number' ? q : q.toNumber();
@@ -75,6 +77,10 @@ describe('parseQuantity and convertQuantity', () => {
     ['2 tonne', 'g', 2_000_000],
     ['1250 kg', 't', 1.25],
     ['1 kt', 't', 1000],
+    ['2 Mt', 'kg', 2e9],
+    ['3 Gt', 'kg', 3e12],
+    ['2 kg', 'kt', 2e-6],
+    ['2 Mt/km²', 'kg/m²', 2000],
     ['1 mmHg', 'Pa', 133.322],
     ['760 mmHg', 'kPa', 101.32472],
     ['266.644 Pa', 'mmHg', 2],
@@ -105,6 +111,25 @@ describe('parseQuantity and convertQuantity', () => {
     ['3 A·s', 'C', 3],
     ['1 µA', 'A', 1e-6],
     ['4 V/A', 'ohm', 4],
+    ['10 Ω', 'ohm', 10],
+    ['10 Ω', 'ohm', 10],
+    ['10 mΩ', 'Ω', 0.01],
+    ['2 kΩ', 'Ω', 2000],
+    ['2 MΩ', 'kΩ', 2000],
+    ['1 µΩ', 'mΩ', 0.001],
+    ['4700 Ω', 'kΩ', 4.7],
+    ['5 Ω·m', 'mΩ m', 5000],
+    ['8 Ω⁻¹', 'S', 8],
+    ['8 Ω−1', 'S', 8],
+    ['1500 rpm', 'rad/s', 50 * Math.PI],
+    ['1500 r/min', 'rad/s', 50 * Math.PI],
+    ['1500 rev/min', 'rad/s', 50 * Math.PI],
+    ['1500 rev / min', 'rad/s', 50 * Math.PI],
+    ['10 rev/s', 'rpm', 600],
+    ['10 rev/s', 'r/min', 600],
+    ['10 rev/s', 'rev/min', 600],
+    ['1 rev', 'rad', 2 * Math.PI],
+    ['1 rev', 'deg', 360],
     ['5 W/A', 'V', 5],
     ['50 s⁻¹', 'Hz', 50],
     ['50 /s', 'Hz', 50],
@@ -136,6 +161,14 @@ describe('parseQuantity and convertQuantity', () => {
     ['1e-400 m', /too small/u],
     ['0 m^1e309', /finite/u],
     ['1,000 Pa', /unit/u],
+    ['1 mt', /use t, kt, Mt or Gt/iu],
+    ['1 ut', /use t, kt, Mt or Gt/iu],
+    ['1 µt', /use t, kt, Mt or Gt/iu],
+    ['1 nt', /use t, kt, Mt or Gt/iu],
+    ['1 Pt', /use t, kt, Mt or Gt/iu],
+    ['1 Tt', /use t, kt, Mt or Gt/iu],
+    ['1 ct/m²', /use t, kt, Mt or Gt/iu],
+    ['1 millitonne', /use t, kt, Mt or Gt/iu],
     ['3.5.6 Pa', /unit/u],
     ['1 00 Pa', /unit/u],
     ['1 0000 Pa', /unit/u],
@@ -158,6 +191,10 @@ describe('parseQuantity and convertQuantity', () => {
 
   it.each([
     ['1 m', 's', /dimension/u],
+    ['1 t', 'mt', /use t, kt, Mt or Gt/iu],
+    ['1 kg', 'ut', /use t, kt, Mt or Gt/iu],
+    ['1 rpm', 'Hz', /dimension/u],
+    ['1 Ω', 'V', /dimension/u],
     ['1 m', '1', /dimension/u],
     ['1', 'm', /dimension/u],
     ['1 Pa', 'm head', /density and gravity/u],
@@ -187,6 +224,30 @@ describe('parseQuantity and convertQuantity', () => {
         expect(() => convertQuantity(q, 'm')).toThrow(/finite/u);
         expect(() => formatQuantity(q)).toThrow(/finite/u);
       }
+    },
+  );
+
+  it.each([
+    ['1500 rpm', 'rad/s', 50 * Math.PI],
+    ['10 rev/s', 'rpm', 600],
+    ['1 kt', 'kg', 1e6],
+    ['2 Mt', 'kg', 2e9],
+    ['3 Gt', 'kg', 3e12],
+  ])('shares %s with the expression engine', (source, unit, expected) => {
+    const result = compileExpression(source).evaluate();
+    if (typeof result !== 'object') throw new Error('Expected a quantity');
+    expect(
+      Math.abs(amount(convertQuantity(result, unit)) / expected - 1),
+    ).toBeLessThan(1e-12);
+  });
+
+  it.each(['mt', 'ut', 'Tt', 'millitonne'])(
+    'rejects unsupported tonne spelling %s in the shared registry',
+    (symbol) => {
+      expect(() => quantity(1, symbol)).toThrow(/not found/u);
+      expect(() => compileExpression(`1 ${symbol}`).evaluate()).toThrow(
+        /Undefined symbol/u,
+      );
     },
   );
 
@@ -248,9 +309,9 @@ describe('absolute temperatures and differences', () => {
   });
 
   it.each([
-    [5, 'K', '5 ΔK'],
-    [5, '°C', '5 Δ°C'],
-    [-5, 'degC', '-5 Δ°C'],
+    [5, 'K', '5 K'],
+    [5, '°C', '5 °C'],
+    [-5, 'degC', '−5 °C'],
   ] as const)(
     'constructs a temperature difference of %s %s',
     (value, scale, expected) => {
@@ -258,13 +319,16 @@ describe('absolute temperatures and differences', () => {
     },
   );
 
-  it('converts temperature differences without a Celsius offset', () => {
-    expect(formatQuantity(parseQuantity('5 delta_degC'), { unit: 'ΔK' })).toBe(
-      '5 ΔK',
-    );
-    expect(formatQuantity(parseQuantity('-5 ΔK'), { unit: 'delta_degC' })).toBe(
-      '-5 Δ°C',
-    );
+  it.each([
+    ['5 delta_degC', 'ΔK', '5 K'],
+    ['delta 5 K', 'delta_degC', '5 °C'],
+    ['50 Δ°C', 'delta_degC', '50 °C'],
+    ['-5 ΔK', 'delta_degC', '−5 °C'],
+  ])('converts %s to %s without a Celsius offset', (input, unit, expected) => {
+    expect(formatQuantity(parseQuantity(input), { unit })).toBe(expected);
+  });
+
+  it('rejects non-finite temperature inputs and sums', () => {
     expect(() => temperatureDelta(Infinity, 'K')).toThrow(/finite/u);
     expect(() =>
       addTemperatureDelta(quantity(Infinity, 'K'), temperatureDelta(5, 'K')),
@@ -275,32 +339,78 @@ describe('absolute temperatures and differences', () => {
   });
 });
 
+describe('formatNumber', () => {
+  it.each([
+    [-45.6, 'fixed', '−45.6'],
+    [-0.12, 'engineering', '−120 × 10⁻³'],
+    [-0.12, 'scientific', '−1.2 × 10⁻¹'],
+    [-0, 'fixed', '0'],
+  ] satisfies [number, Notation, string][])(
+    'formats %s in %s notation as %s',
+    (value, notation, expected) => {
+      expect(formatNumber(value, undefined, notation)).toBe(expected);
+    },
+  );
+});
+
 describe('formatQuantity', () => {
   it.each([
     ['101300 Pa', { unit: 'kPa', sigFigs: 4 }, '101.3 kPa'],
     ['0.72e-9 W', { notation: 'engineering' }, '720 × 10⁻¹² W'],
+    ['0.72 nW', { notation: 'engineering' }, '720 × 10⁻¹² W'],
+    ['0.72 nW', { notation: 'scientific' }, '7.2 × 10⁻¹⁰ W'],
+    ['12.5 kN/m', { notation: 'engineering' }, '12.5 × 10³ N/m'],
+    ['12.5 kN/m', { notation: 'scientific' }, '1.25 × 10⁴ N/m'],
+    ['8 N/mm²', { notation: 'engineering' }, '8 × 10⁶ N/m²'],
+    ['5 g/cm³', { notation: 'scientific' }, '5 × 10³ kg/m³'],
+    ['12 kg', { notation: 'engineering' }, '12 × 10⁰ kg'],
+    ['1 Mt', { notation: 'engineering' }, '1 × 10⁹ kg'],
+    ['101.3 kPa', { notation: 'scientific' }, '1.01 × 10⁵ Pa'],
+    ['2 mL', { notation: 'scientific' }, '2 × 10⁻⁶ m³'],
+    ['36 km/h', { notation: 'engineering' }, '10 × 10⁰ m/s'],
+    ['1 kWh', { notation: 'scientific' }, '3.6 × 10⁶ J'],
+    ['3 W/(m °C)', { notation: 'engineering' }, '3 × 10⁰ W/(m K)'],
+    ['0.72 nW', { notation: 'engineering', unit: 'nW' }, '720 × 10⁻³ nW'],
+    ['12.5 kN/m', {}, '12.5 kN/m'],
+    ['−20 °C', { notation: 'engineering' }, '−20 × 10⁰ °C'],
+    ['5 Δ°C', { notation: 'scientific' }, '5 × 10⁰ °C'],
+    ['5 ΔK', { notation: 'engineering' }, '5 × 10⁰ K'],
+    ['4.7 kohm', {}, '4.7 kΩ'],
+    ['4700 Ω', { unit: 'kΩ' }, '4.7 kΩ'],
+    ['10 ohm', {}, '10 Ω'],
+    ['2 mohm', {}, '2 mΩ'],
+    ['2 megaohm', {}, '2 MΩ'],
+    ['8 µΩ', {}, '8 µΩ'],
+    ['5 Ω m', {}, '5 Ω m'],
+    ['2 kΩ', { notation: 'engineering' }, '2 × 10³ Ω'],
+    ['1500 rpm', { unit: 'rad/s' }, '157 rad/s'],
+    ['10 rev/s', { unit: 'rpm' }, '600 rpm'],
+    ['1500 rpm', { notation: 'engineering' }, '157 × 10⁰ rad/s'],
+    ['-45.6 kN', {}, '−45.6 kN'],
+    ['-5 °C', {}, '−5 °C'],
+    ['-2', {}, '−2'],
     ['1 kWh', { unit: 'MJ' }, '3.6 MJ'],
     ['1 kWh', { unit: 'MJ', sigFigs: 3 }, '3.60 MJ'],
     ['1.24 m', { sigFigs: 2 }, '1.2 m'],
-    ['-1.26 m', { sigFigs: 2 }, '-1.3 m'],
-    ['-1234.567 m', { sigFigs: 6 }, '-1234.57 m'],
+    ['-1.26 m', { sigFigs: 2 }, '−1.3 m'],
+    ['-1234.567 m', { sigFigs: 6 }, '−1234.57 m'],
     ['101300 Pa', { sigFigs: 4 }, '101\u2009300 Pa'],
-    ['-101300 Pa', {}, '-101\u2009000 Pa'],
+    ['-101300 Pa', {}, '−101\u2009000 Pa'],
     ['1234567.123456 m', { sigFigs: 13 }, '1\u2009234\u2009567.123\u2009456 m'],
     ['0.12345 m', { sigFigs: 5 }, '0.123\u200945 m'],
     ['9999 m', { sigFigs: 4 }, '9999 m'],
     ['0.1234 m', { sigFigs: 4 }, '0.1234 m'],
     ['12000', { notation: 'scientific', sigFigs: 3 }, '1.20 × 10⁴'],
     ['12000', { notation: 'engineering', sigFigs: 3 }, '12.0 × 10³'],
-    ['-0.12 m', { notation: 'engineering', sigFigs: 3 }, '-120 × 10⁻³ m'],
-    ['-0.12 m', { notation: 'scientific' }, '-1.2 × 10⁻¹ m'],
+    ['-0.12 m', { notation: 'engineering', sigFigs: 3 }, '−120 × 10⁻³ m'],
+    ['-0.12 m', { notation: 'scientific' }, '−1.2 × 10⁻¹ m'],
     ['999.9 N', { notation: 'engineering', sigFigs: 3 }, '1.00 × 10³ N'],
     ['9.999 N', { notation: 'scientific', sigFigs: 3 }, '1.00 × 10¹ N'],
     ['12 N', { notation: 'engineering' }, '12 × 10⁰ N'],
     ['0 m', { notation: 'scientific', sigFigs: 3 }, '0.00 × 10⁰ m'],
     ['-0', { notation: 'engineering' }, '0 × 10⁰'],
     ['-0', { notation: 'fixed', sigFigs: 3 }, '0.00'],
-    ['-0.00012 m', { notation: 'fixed', sigFigs: 3 }, '-0.000\u2009120 m'],
+    ['-0.00012 m', { notation: 'fixed', sigFigs: 3 }, '−0.000\u2009120 m'],
     ['7.1e100 m', { notation: 'scientific' }, '7.1 × 10¹⁰⁰ m'],
     ['5e-324', { notation: 'engineering' }, '4.94 × 10⁻³²⁴'],
     ['1 µm', {}, '1 µm'],
@@ -312,7 +422,7 @@ describe('formatQuantity', () => {
     ['2 kg m/s^2', {}, '2 (kg m)/s²'],
     ['2 s^-1', {}, '2 s⁻¹'],
     ['2 m^0.5', {}, '2 m^0.5'],
-    ['2 m^1e-7', {}, '2 m^1e-7'],
+    ['2 m^1e-7', {}, '2 m^1e−7'],
     ['1 m^0', {}, '1'],
     ['3', { unit: '1' }, '3'],
   ] satisfies [string, Parameters<typeof formatQuantity>[1], string][])(
@@ -395,6 +505,9 @@ describe('round-trip properties', () => {
     ['km/h', 'm/s'],
     ['unit', 'MJ'],
     ['t', 'kg'],
+    ['Mt', 'kg'],
+    ['kΩ', 'mΩ'],
+    ['rpm', 'rad/s'],
     ['µm', 'nm'],
     ['deg', 'rad'],
     ['kg/(m·s²)', 'kPa'],
@@ -456,7 +569,10 @@ describe('round-trip properties', () => {
             notation,
           });
           expect(
-            Math.abs(amount(parseQuantity(formatted)) / value - 1),
+            Math.abs(
+              amount(convertQuantity(parseQuantity(formatted), 'um')) / value -
+                1,
+            ),
           ).toBeLessThanOrEqual(1e-12);
         },
       ),
