@@ -259,7 +259,10 @@ export function formatQuantityParts(
   }
   const number = formatNumber(amount(display), options.sigFigs, notation);
   const unit = typeof display === 'number' ? '' : displayUnit(display);
-  return { magnitude: number, unit: unit === '' || unit === '°' ? unit : ` ${unit}` };
+  return {
+    magnitude: number,
+    unit: unit === '' || unit === '°' ? unit : ` ${unit}`,
+  };
 }
 
 function hasNotation(

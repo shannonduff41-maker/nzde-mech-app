@@ -90,20 +90,21 @@ export function formatNumber(
     );
   }
 
-  // Round the shortest round-tripping decimal so decimal ties round away
-  // from zero even when the binary representation lies just below the tie.
-  const [coefficient = '', exponent = '0'] = Math.abs(value).toExponential().split('e');
-  const exactDigits = coefficient.replace('.', '');
-  let digits = exactDigits.slice(0, precision).padEnd(precision, '0');
-  let scientificExponent = Number(exponent);
-  if (exactDigits.charAt(precision) >= '5') {
-    digits = String(BigInt(digits) + 1n);
-    if (digits.length > precision) {
-      scientificExponent++;
-      digits = digits.slice(0, precision);
-    }
+  // Use the shortest round-trip decimal to recognise ties such as 9.995,
+  // whose binary value is slightly below the decimal halfway point.
+  const absolute = Math.abs(value);
+  const [short = '', shortExponent = '0'] = absolute.toExponential().split('e');
+  const shortDigits = short.replace('.', '');
+  let exponential = absolute.toExponential(precision - 1);
+  if (shortDigits.length === precision + 1 && shortDigits.endsWith('5')) {
+    const rounded = String(BigInt(shortDigits.slice(0, precision)) + 1n);
+    const carry = rounded.length - precision;
+    exponential = `${rounded.charAt(0)}.${rounded.slice(1, precision)}e${String(Number(shortExponent) + carry)}`;
   }
-  requireFinite(Number(`${digits.charAt(0)}.${digits.slice(1)}e${String(scientificExponent)}`));
+  requireFinite(Number(exponential));
+  const [coefficient = '', exponent = '0'] = exponential.split('e');
+  const scientificExponent = Number(exponent);
+  const digits = coefficient.replace('.', '');
   const displayExponent =
     notation === 'fixed'
       ? 0

@@ -467,7 +467,8 @@ with its own `_shared/` directory and no references to or from the programme cat
 The index carries the programme, paper metadata and content version. Each dynamic paper
 module exports `paperContent` with ordered modules, lesson frontmatter and MDX source,
 templates, cards, exam data, studio cases and generator modules. Reference catalogues load
-with the papers that use them. MDX rendering lands in P1-13
+with the papers that use them. Loaded templates carry their shared constants and the
+catalogue content version, ready for `instantiate(template, seed)`. MDX rendering lands in P1-13
 and the generator contract and harness land in P1-09.
 
 Authoring notes:
@@ -571,6 +572,29 @@ interface ItemInstance {
 }
 function instantiate(t: QuestionTemplate, seed: number): ItemInstance;
 ```
+
+The runtime and content validator use the same instantiation function. Parameters consume
+the seeded stream in authored order. Each constraint is evaluated in order after its
+derived dependencies. A false constraint rejects the draw. After 200 rejected draws the
+diagnostic includes the template ID, seed and expressions responsible for rejection.
+After acceptance, remaining derived values are evaluated in dependency order. Correct
+numeric and notation answers bind `$stepId` for subsequent answers. The validator compares
+this chain against the independent checks using the same unrounded bindings.
+
+Loaded templates carry their catalogue context. A standalone template uses its revision as
+`revision:<n>` and has an empty shared catalogue unless the caller supplies a context.
+`{{name}}` inserts a text value or the numeric magnitude in its current unit. Use
+`{{name|unit}}` to convert and include the unit symbol, `{{name|unit|Nsf}}` to retain the
+stated precision, or `{{name||Nsf}}` for a magnitude with explicit precision. Formatting
+rounds to three significant figures when precision is omitted and omits trailing fractional
+zeros. An explicit precision retains those zeros. Rounding affects display only.
+
+Stem and prompt prose are HTML-escaped and `$…$` segments render to local KaTeX HTML and
+MathML with trust disabled. Escape a literal dollar as `\$`. Browser consumers load
+`katex/dist/katex.min.css` from the installed package in the lazy route that displays the
+markup. Diagram expressions produce plain strings, booleans or unrounded numbers. A quantity
+contributes its magnitude in its current unit. Use an explicit `to` conversion if the
+diagram component expects a different engineering unit.
 
 TS generators (for example the orthographic-projection trainer) implement:
 

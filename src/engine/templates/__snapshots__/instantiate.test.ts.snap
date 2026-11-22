@@ -1,0 +1,841 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`instantiate > snapshots twenty instances from all three sample templates 1`] = `
+[
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "s": "8.000 000 0 (m s)/s",
+      "v": "5.000 000 0 m/s",
+    },
+    "params": {
+      "a": "1.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "2.000 000 0 s",
+    },
+    "seed": 1,
+    "stemHtml": "On a straight, level test track, the trailing trolley is already travelling forwards at 3 m/s. It accelerates uniformly at 1 m/s² for 2 s. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "acceptUnits": [
+            "km/h",
+          ],
+          "check": "sqrt(start_speed^2 + 2*a*s)",
+          "expr": "v",
+          "nonZero": true,
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m/s",
+          "unitPenalty": 0.5,
+        },
+        "expected": "5.000 000 0 m/s",
+        "id": "speed",
+        "marks": 1,
+        "promptHtml": "Determine the final speed in metres per second.",
+      },
+      {
+        "answerSpec": {
+          "check": "s",
+          "expr": "(start_speed + $speed) * t / 2",
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m",
+          "unitPenalty": 0.5,
+        },
+        "expected": "8.000 000 0 (m s)/s",
+        "id": "distance",
+        "marks": 2,
+        "promptHtml": "Determine the distance travelled.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-and-distance",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {},
+    "params": {
+      "vehicle": "instrument trolley",
+    },
+    "seed": 2,
+    "stemHtml": "The instrument trolley travels in one direction. A plot has speed on the vertical axis and time on the horizontal axis.",
+    "steps": [
+      {
+        "answerSpec": {
+          "correct": [
+            "distance",
+          ],
+          "multiple": false,
+          "options": [
+            {
+              "id": "distance",
+              "text": "Distance travelled",
+            },
+            {
+              "id": "acceleration",
+              "text": "Acceleration",
+            },
+          ],
+          "type": "choice",
+        },
+        "expected": [
+          "distance",
+        ],
+        "id": "quantity",
+        "marks": 1,
+        "promptHtml": "Which quantity does the area under the graph represent?",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-concept",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "distance": "22.500 000 (m s)/s",
+      "endSpeed": "7.000 000 0 m/s",
+    },
+    "params": {
+      "a": "1.000 000 0 m/s²",
+      "start": "leading trolley",
+      "start_speed": "2.000 000 0 m/s",
+      "t": "5.000 000 0 s",
+    },
+    "seed": 3,
+    "stemHtml": "A trolley travels forwards along a straight test track. It speeds up uniformly from 2 m/s to 7 m/s in 5 s, covering 22.5 m. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "check": "2*(distance-start_speed*t)/t^2",
+          "expr": "(endSpeed-start_speed)/t",
+          "form": "engineering",
+          "nonZero": true,
+          "sigFigs": 3,
+          "type": "notation",
+          "unit": "m/s²",
+        },
+        "expected": "1.000 000 0 m/(s s)",
+        "id": "acceleration",
+        "marks": 1,
+        "promptHtml": "Determine the acceleration in engineering notation using metres per second squared.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.acceleration-notation",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "s": "18.000 000 (m s)/s",
+      "v": "9.000 000 0 m/s",
+    },
+    "params": {
+      "a": "2.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "3.000 000 0 s",
+    },
+    "seed": 4,
+    "stemHtml": "On a straight, level test track, the trailing trolley is already travelling forwards at 3 m/s. It accelerates uniformly at 2 m/s² for 3 s. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "acceptUnits": [
+            "km/h",
+          ],
+          "check": "sqrt(start_speed^2 + 2*a*s)",
+          "expr": "v",
+          "nonZero": true,
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m/s",
+          "unitPenalty": 0.5,
+        },
+        "expected": "9.000 000 0 m/s",
+        "id": "speed",
+        "marks": 1,
+        "promptHtml": "Determine the final speed in metres per second.",
+      },
+      {
+        "answerSpec": {
+          "check": "s",
+          "expr": "(start_speed + $speed) * t / 2",
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m",
+          "unitPenalty": 0.5,
+        },
+        "expected": "18.000 000 (m s)/s",
+        "id": "distance",
+        "marks": 2,
+        "promptHtml": "Determine the distance travelled.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-and-distance",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {},
+    "params": {
+      "vehicle": "instrument trolley",
+    },
+    "seed": 5,
+    "stemHtml": "The instrument trolley travels in one direction. A plot has speed on the vertical axis and time on the horizontal axis.",
+    "steps": [
+      {
+        "answerSpec": {
+          "correct": [
+            "distance",
+          ],
+          "multiple": false,
+          "options": [
+            {
+              "id": "distance",
+              "text": "Distance travelled",
+            },
+            {
+              "id": "acceleration",
+              "text": "Acceleration",
+            },
+          ],
+          "type": "choice",
+        },
+        "expected": [
+          "distance",
+        ],
+        "id": "quantity",
+        "marks": 1,
+        "promptHtml": "Which quantity does the area under the graph represent?",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-concept",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "distance": "54.000 000 (m s)/s",
+      "endSpeed": "15.000 000 m/s",
+    },
+    "params": {
+      "a": "2.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "6.000 000 0 s",
+    },
+    "seed": 6,
+    "stemHtml": "A trolley travels forwards along a straight test track. It speeds up uniformly from 3 m/s to 15 m/s in 6 s, covering 54 m. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "check": "2*(distance-start_speed*t)/t^2",
+          "expr": "(endSpeed-start_speed)/t",
+          "form": "engineering",
+          "nonZero": true,
+          "sigFigs": 3,
+          "type": "notation",
+          "unit": "m/s²",
+        },
+        "expected": "2.000 000 0 m/(s s)",
+        "id": "acceleration",
+        "marks": 1,
+        "promptHtml": "Determine the acceleration in engineering notation using metres per second squared.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.acceleration-notation",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "s": "13.500 000 (m s)/s",
+      "v": "6.000 000 0 m/s",
+    },
+    "params": {
+      "a": "1.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "3.000 000 0 s",
+    },
+    "seed": 7,
+    "stemHtml": "On a straight, level test track, the trailing trolley is already travelling forwards at 3 m/s. It accelerates uniformly at 1 m/s² for 3 s. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "acceptUnits": [
+            "km/h",
+          ],
+          "check": "sqrt(start_speed^2 + 2*a*s)",
+          "expr": "v",
+          "nonZero": true,
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m/s",
+          "unitPenalty": 0.5,
+        },
+        "expected": "6.000 000 0 m/s",
+        "id": "speed",
+        "marks": 1,
+        "promptHtml": "Determine the final speed in metres per second.",
+      },
+      {
+        "answerSpec": {
+          "check": "s",
+          "expr": "(start_speed + $speed) * t / 2",
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m",
+          "unitPenalty": 0.5,
+        },
+        "expected": "13.500 000 (m s)/s",
+        "id": "distance",
+        "marks": 2,
+        "promptHtml": "Determine the distance travelled.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-and-distance",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {},
+    "params": {
+      "vehicle": "inspection trolley",
+    },
+    "seed": 8,
+    "stemHtml": "The inspection trolley travels in one direction. A plot has speed on the vertical axis and time on the horizontal axis.",
+    "steps": [
+      {
+        "answerSpec": {
+          "correct": [
+            "distance",
+          ],
+          "multiple": false,
+          "options": [
+            {
+              "id": "distance",
+              "text": "Distance travelled",
+            },
+            {
+              "id": "acceleration",
+              "text": "Acceleration",
+            },
+          ],
+          "type": "choice",
+        },
+        "expected": [
+          "distance",
+        ],
+        "id": "quantity",
+        "marks": 1,
+        "promptHtml": "Which quantity does the area under the graph represent?",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-concept",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "distance": "18.000 000 (m s)/s",
+      "endSpeed": "9.000 000 0 m/s",
+    },
+    "params": {
+      "a": "2.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "3.000 000 0 s",
+    },
+    "seed": 9,
+    "stemHtml": "A trolley travels forwards along a straight test track. It speeds up uniformly from 3 m/s to 9 m/s in 3 s, covering 18 m. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "check": "2*(distance-start_speed*t)/t^2",
+          "expr": "(endSpeed-start_speed)/t",
+          "form": "engineering",
+          "nonZero": true,
+          "sigFigs": 3,
+          "type": "notation",
+          "unit": "m/s²",
+        },
+        "expected": "2.000 000 0 m/(s s)",
+        "id": "acceleration",
+        "marks": 1,
+        "promptHtml": "Determine the acceleration in engineering notation using metres per second squared.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.acceleration-notation",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "s": "10.500 000 (m s)/s",
+      "v": "5.000 000 0 m/s",
+    },
+    "params": {
+      "a": "1.000 000 0 m/s²",
+      "start": "leading trolley",
+      "start_speed": "2.000 000 0 m/s",
+      "t": "3.000 000 0 s",
+    },
+    "seed": 10,
+    "stemHtml": "On a straight, level test track, the leading trolley is already travelling forwards at 2 m/s. It accelerates uniformly at 1 m/s² for 3 s. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "acceptUnits": [
+            "km/h",
+          ],
+          "check": "sqrt(start_speed^2 + 2*a*s)",
+          "expr": "v",
+          "nonZero": true,
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m/s",
+          "unitPenalty": 0.5,
+        },
+        "expected": "5.000 000 0 m/s",
+        "id": "speed",
+        "marks": 1,
+        "promptHtml": "Determine the final speed in metres per second.",
+      },
+      {
+        "answerSpec": {
+          "check": "s",
+          "expr": "(start_speed + $speed) * t / 2",
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m",
+          "unitPenalty": 0.5,
+        },
+        "expected": "10.500 000 (m s)/s",
+        "id": "distance",
+        "marks": 2,
+        "promptHtml": "Determine the distance travelled.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-and-distance",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {},
+    "params": {
+      "vehicle": "instrument trolley",
+    },
+    "seed": 11,
+    "stemHtml": "The instrument trolley travels in one direction. A plot has speed on the vertical axis and time on the horizontal axis.",
+    "steps": [
+      {
+        "answerSpec": {
+          "correct": [
+            "distance",
+          ],
+          "multiple": false,
+          "options": [
+            {
+              "id": "distance",
+              "text": "Distance travelled",
+            },
+            {
+              "id": "acceleration",
+              "text": "Acceleration",
+            },
+          ],
+          "type": "choice",
+        },
+        "expected": [
+          "distance",
+        ],
+        "id": "quantity",
+        "marks": 1,
+        "promptHtml": "Which quantity does the area under the graph represent?",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-concept",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "distance": "24.000 000 (m s)/s",
+      "endSpeed": "10.000 000 m/s",
+    },
+    "params": {
+      "a": "2.000 000 0 m/s²",
+      "start": "leading trolley",
+      "start_speed": "2.000 000 0 m/s",
+      "t": "4.000 000 0 s",
+    },
+    "seed": 12,
+    "stemHtml": "A trolley travels forwards along a straight test track. It speeds up uniformly from 2 m/s to 10 m/s in 4 s, covering 24 m. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "check": "2*(distance-start_speed*t)/t^2",
+          "expr": "(endSpeed-start_speed)/t",
+          "form": "engineering",
+          "nonZero": true,
+          "sigFigs": 3,
+          "type": "notation",
+          "unit": "m/s²",
+        },
+        "expected": "2.000 000 0 m/(s s)",
+        "id": "acceleration",
+        "marks": 1,
+        "promptHtml": "Determine the acceleration in engineering notation using metres per second squared.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.acceleration-notation",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "s": "20.000 000 (m s)/s",
+      "v": "7.000 000 0 m/s",
+    },
+    "params": {
+      "a": "1.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "4.000 000 0 s",
+    },
+    "seed": 13,
+    "stemHtml": "On a straight, level test track, the trailing trolley is already travelling forwards at 3 m/s. It accelerates uniformly at 1 m/s² for 4 s. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "acceptUnits": [
+            "km/h",
+          ],
+          "check": "sqrt(start_speed^2 + 2*a*s)",
+          "expr": "v",
+          "nonZero": true,
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m/s",
+          "unitPenalty": 0.5,
+        },
+        "expected": "7.000 000 0 m/s",
+        "id": "speed",
+        "marks": 1,
+        "promptHtml": "Determine the final speed in metres per second.",
+      },
+      {
+        "answerSpec": {
+          "check": "s",
+          "expr": "(start_speed + $speed) * t / 2",
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m",
+          "unitPenalty": 0.5,
+        },
+        "expected": "20.000 000 (m s)/s",
+        "id": "distance",
+        "marks": 2,
+        "promptHtml": "Determine the distance travelled.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-and-distance",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {},
+    "params": {
+      "vehicle": "instrument trolley",
+    },
+    "seed": 14,
+    "stemHtml": "The instrument trolley travels in one direction. A plot has speed on the vertical axis and time on the horizontal axis.",
+    "steps": [
+      {
+        "answerSpec": {
+          "correct": [
+            "distance",
+          ],
+          "multiple": false,
+          "options": [
+            {
+              "id": "distance",
+              "text": "Distance travelled",
+            },
+            {
+              "id": "acceleration",
+              "text": "Acceleration",
+            },
+          ],
+          "type": "choice",
+        },
+        "expected": [
+          "distance",
+        ],
+        "id": "quantity",
+        "marks": 1,
+        "promptHtml": "Which quantity does the area under the graph represent?",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-concept",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "distance": "18.000 000 (m s)/s",
+      "endSpeed": "9.000 000 0 m/s",
+    },
+    "params": {
+      "a": "2.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "3.000 000 0 s",
+    },
+    "seed": 15,
+    "stemHtml": "A trolley travels forwards along a straight test track. It speeds up uniformly from 3 m/s to 9 m/s in 3 s, covering 18 m. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "check": "2*(distance-start_speed*t)/t^2",
+          "expr": "(endSpeed-start_speed)/t",
+          "form": "engineering",
+          "nonZero": true,
+          "sigFigs": 3,
+          "type": "notation",
+          "unit": "m/s²",
+        },
+        "expected": "2.000 000 0 m/(s s)",
+        "id": "acceleration",
+        "marks": 1,
+        "promptHtml": "Determine the acceleration in engineering notation using metres per second squared.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.acceleration-notation",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "s": "10.000 000 (m s)/s",
+      "v": "7.000 000 0 m/s",
+    },
+    "params": {
+      "a": "2.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "2.000 000 0 s",
+    },
+    "seed": 16,
+    "stemHtml": "On a straight, level test track, the trailing trolley is already travelling forwards at 3 m/s. It accelerates uniformly at 2 m/s² for 2 s. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "acceptUnits": [
+            "km/h",
+          ],
+          "check": "sqrt(start_speed^2 + 2*a*s)",
+          "expr": "v",
+          "nonZero": true,
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m/s",
+          "unitPenalty": 0.5,
+        },
+        "expected": "7.000 000 0 m/s",
+        "id": "speed",
+        "marks": 1,
+        "promptHtml": "Determine the final speed in metres per second.",
+      },
+      {
+        "answerSpec": {
+          "check": "s",
+          "expr": "(start_speed + $speed) * t / 2",
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m",
+          "unitPenalty": 0.5,
+        },
+        "expected": "10.000 000 (m s)/s",
+        "id": "distance",
+        "marks": 2,
+        "promptHtml": "Determine the distance travelled.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-and-distance",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {},
+    "params": {
+      "vehicle": "inspection trolley",
+    },
+    "seed": 17,
+    "stemHtml": "The inspection trolley travels in one direction. A plot has speed on the vertical axis and time on the horizontal axis.",
+    "steps": [
+      {
+        "answerSpec": {
+          "correct": [
+            "distance",
+          ],
+          "multiple": false,
+          "options": [
+            {
+              "id": "distance",
+              "text": "Distance travelled",
+            },
+            {
+              "id": "acceleration",
+              "text": "Acceleration",
+            },
+          ],
+          "type": "choice",
+        },
+        "expected": [
+          "distance",
+        ],
+        "id": "quantity",
+        "marks": 1,
+        "promptHtml": "Which quantity does the area under the graph represent?",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-concept",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "distance": "22.500 000 (m s)/s",
+      "endSpeed": "7.000 000 0 m/s",
+    },
+    "params": {
+      "a": "1.000 000 0 m/s²",
+      "start": "leading trolley",
+      "start_speed": "2.000 000 0 m/s",
+      "t": "5.000 000 0 s",
+    },
+    "seed": 18,
+    "stemHtml": "A trolley travels forwards along a straight test track. It speeds up uniformly from 2 m/s to 7 m/s in 5 s, covering 22.5 m. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "check": "2*(distance-start_speed*t)/t^2",
+          "expr": "(endSpeed-start_speed)/t",
+          "form": "engineering",
+          "nonZero": true,
+          "sigFigs": 3,
+          "type": "notation",
+          "unit": "m/s²",
+        },
+        "expected": "1.000 000 0 m/(s s)",
+        "id": "acceleration",
+        "marks": 1,
+        "promptHtml": "Determine the acceleration in engineering notation using metres per second squared.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.acceleration-notation",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {
+      "s": "13.500 000 (m s)/s",
+      "v": "6.000 000 0 m/s",
+    },
+    "params": {
+      "a": "1.000 000 0 m/s²",
+      "start": "trailing trolley",
+      "start_speed": "3.000 000 0 m/s",
+      "t": "3.000 000 0 s",
+    },
+    "seed": 19,
+    "stemHtml": "On a straight, level test track, the trailing trolley is already travelling forwards at 3 m/s. It accelerates uniformly at 1 m/s² for 3 s. Take forwards as positive.",
+    "steps": [
+      {
+        "answerSpec": {
+          "acceptUnits": [
+            "km/h",
+          ],
+          "check": "sqrt(start_speed^2 + 2*a*s)",
+          "expr": "v",
+          "nonZero": true,
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m/s",
+          "unitPenalty": 0.5,
+        },
+        "expected": "6.000 000 0 m/s",
+        "id": "speed",
+        "marks": 1,
+        "promptHtml": "Determine the final speed in metres per second.",
+      },
+      {
+        "answerSpec": {
+          "check": "s",
+          "expr": "(start_speed + $speed) * t / 2",
+          "tolerance": {
+            "rel": 0.01,
+          },
+          "type": "numeric",
+          "unit": "m",
+          "unitPenalty": 0.5,
+        },
+        "expected": "13.500 000 (m s)/s",
+        "id": "distance",
+        "marks": 2,
+        "promptHtml": "Determine the distance travelled.",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-and-distance",
+  },
+  {
+    "contentVersion": "sample-fixture",
+    "derived": {},
+    "params": {
+      "vehicle": "inspection trolley",
+    },
+    "seed": 20,
+    "stemHtml": "The inspection trolley travels in one direction. A plot has speed on the vertical axis and time on the horizontal axis.",
+    "steps": [
+      {
+        "answerSpec": {
+          "correct": [
+            "distance",
+          ],
+          "multiple": false,
+          "options": [
+            {
+              "id": "distance",
+              "text": "Distance travelled",
+            },
+            {
+              "id": "acceleration",
+              "text": "Acceleration",
+            },
+          ],
+          "type": "choice",
+        },
+        "expected": [
+          "distance",
+        ],
+        "id": "quantity",
+        "marks": 1,
+        "promptHtml": "Which quantity does the area under the graph represent?",
+      },
+    ],
+    "templateId": "DE0000.m01.t.speed-concept",
+  },
+]
+`;

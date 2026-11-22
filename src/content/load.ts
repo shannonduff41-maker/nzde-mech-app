@@ -10,9 +10,9 @@ import type {
   Module,
   Paper,
   Programme,
-  QuestionTemplate,
   LessonFrontmatter,
 } from './schema/index.ts';
+import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
 
 /** Programme and paper metadata available from the shell without fetching a paper. */
 export interface ContentIndex {
@@ -36,7 +36,7 @@ export interface PaperContent {
   paper: Paper;
   modules: Module[];
   lessons: Record<string, { frontmatter: LessonFrontmatter; mdx: string }>;
-  templates: QuestionTemplate[];
+  templates: RuntimeQuestionTemplate[];
   cards: Cards;
   blueprint: ExamBlueprint | null;
   formulaSheet: string | null;
