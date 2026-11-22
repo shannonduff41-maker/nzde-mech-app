@@ -167,10 +167,10 @@ export const Glossary = z.record(
 const quantity = z.strictObject({
   value: z.number(),
   unit: Text,
-  source: Text,
+  source: Text.trim().min(1, 'Cite a source for the constant.'),
 });
 const table = z.strictObject({
-  source: Text,
+  source: Text.trim().min(1, 'Cite a source for the table.'),
   units: z.record(z.string(), Text),
   rows: z.array(z.record(z.string(), z.union([z.number(), Text]))).min(1),
 });

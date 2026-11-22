@@ -1,0 +1,56 @@
+{
+  "code": "DE5305",
+  "title": "Mechanics",
+  "level": 5,
+  "credits": 15,
+  "status": "planned",
+  "order": 6,
+  "prerequisites": ["DE4101", "DE4102", "DE4103"],
+  "hasLab": true,
+  "assessment": [
+    {
+      "kind": "assignment",
+      "weightPercent": 20,
+      "label": "Assignment",
+      "outcomes": []
+    },
+    {
+      "kind": "lab",
+      "weightPercent": 30,
+      "label": "Laboratory assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE5305.LO1",
+      "text": "Analyse basic theory, principles and applications of forces and moments in mechanics and engineering.",
+      "skills": []
+    },
+    {
+      "id": "DE5305.LO2",
+      "text": "Calculate indirect stresses (bending and torsion) in mechanical components and select appropriate sections from standard tables.",
+      "skills": []
+    },
+    {
+      "id": "DE5305.LO3",
+      "text": "Analyse the forces, moments, torques, work and energy, including conservation of energy, resulting from linear acceleration, rotational acceleration and centripetal acceleration.",
+      "skills": []
+    },
+    {
+      "id": "DE5305.LO4",
+      "text": "Apply the basic principles of fluid analysis.",
+      "skills": []
+    }
+  ],
+  "plannedStart": "2028-03",
+  "plannedEnd": "2028-06",
+  "modules": [],
+  "books": ["meriam-statics-9e", "meriam-dynamics-9e", "hibbeler-statics-12e"]
+}

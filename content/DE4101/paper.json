@@ -1,0 +1,344 @@
+{
+  "code": "DE4101",
+  "title": "Engineering Fundamentals",
+  "level": 4,
+  "credits": 15,
+  "status": "in-development",
+  "order": 4,
+  "prerequisites": [],
+  "hasLab": true,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 50,
+      "label": "Internal assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": [
+        "DE4101.LO1",
+        "DE4101.LO2",
+        "DE4101.LO3",
+        "DE4101.LO4",
+        "DE4101.LO5",
+        "DE4101.LO6"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE4101.LO1",
+      "text": "Demonstrate an understanding of, and apply, the fundamentals of statics, dynamics and mechanic energy concepts.",
+      "skills": [
+        {
+          "id": "DE4101.LO1.s01",
+          "text": "SI base/derived units, prefixes, scientific and engineering notation, conversions",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s02",
+          "text": "State Newton's laws and key definitions",
+          "bloom": "remember"
+        },
+        {
+          "id": "DE4101.LO1.s03",
+          "text": "Resolve forces into components; resultant and equilibrant of concurrent forces",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s04",
+          "text": "Triangle/polygon of forces; Lami/sine/cosine rule; FBDs of particles; pulleys and ropes",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s05",
+          "text": "Moments and the principle of moments; couples",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s06",
+          "text": "Simply supported beams: point loads, UDLs, self-weight, reactions",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s07",
+          "text": "Centroids of composite areas (incl. holes and triangles) and centres of gravity",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s08",
+          "text": "Linear motion with constant acceleration (suvat) and v–t graphs (gradient, area)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s09",
+          "text": "Projectiles (vertical; horizontal launch)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s10",
+          "text": "Newton's 2nd law F = ma, weight, friction μ = F_f/N",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s11",
+          "text": "Momentum and impulse; conservation in collisions (elastic/inelastic, recoil)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO1.s12",
+          "text": "Work, energy (PE, KE), conservation and losses; power P = W/t = Fv; efficiency",
+          "bloom": "apply"
+        }
+      ]
+    },
+    {
+      "id": "DE4101.LO2",
+      "text": "Evaluate direct stress and strain, and derive elastic properties from tensile test results.",
+      "skills": [
+        {
+          "id": "DE4101.LO2.s01",
+          "text": "Direct stress (tensile/compressive), units",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO2.s02",
+          "text": "Direct strain",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO2.s03",
+          "text": "Hooke's law, Young's modulus, ΔL = FL/(AE)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO2.s04",
+          "text": "Design: minimum area from allowable stress; factor of safety and working stress",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO2.s05",
+          "text": "Tensile test procedure and specimen; load–extension → stress–strain conversion",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO2.s06",
+          "text": "Interpret curves: limit of proportionality, elastic limit, (upper/lower) yield, 0.2% proof stress, UTS, fracture, necking; ductile vs brittle",
+          "bloom": "analyse"
+        },
+        {
+          "id": "DE4101.LO2.s07",
+          "text": "Derive E, yield, UTS, % elongation, % reduction of area from test data",
+          "bloom": "analyse"
+        },
+        {
+          "id": "DE4101.LO2.s08",
+          "text": "Compression test and behaviour of brittle materials",
+          "bloom": "understand"
+        }
+      ]
+    },
+    {
+      "id": "DE4101.LO3",
+      "text": "Demonstrate an understanding of the engineering properties of fluids and apply the fundamentals of hydrostatics.",
+      "skills": [
+        {
+          "id": "DE4101.LO3.s01",
+          "text": "Density, relative density, specific weight, specific volume",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO3.s02",
+          "text": "Viscosity and other fluid properties (qualitative), compressibility",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO3.s03",
+          "text": "Pressure p = F/A; hydrostatic p = ρgh; gauge vs absolute",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO3.s04",
+          "text": "Barometers (mercury and water), mmHg ↔ kPa, weather interpretation, suction-lift limit",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO3.s05",
+          "text": "Manometers (U-tube, with gas bulbs, differential)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO3.s06",
+          "text": "Pressure on walls and dams (distribution; maximum at base; resultant force on a vertical rectangular wall and its line of action as stretch)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO3.s07",
+          "text": "Pascal's principle and the hydraulic press",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO3.s08",
+          "text": "Buoyancy and Archimedes' principle (intro)",
+          "bloom": "apply"
+        }
+      ]
+    },
+    {
+      "id": "DE4101.LO4",
+      "text": "Demonstrate an understanding of electrical voltage, current and resistance and explain the difference between AC and DC.",
+      "skills": [
+        {
+          "id": "DE4101.LO4.s01",
+          "text": "Charge, current, voltage (p.d.), resistance, units",
+          "bloom": "remember"
+        },
+        {
+          "id": "DE4101.LO4.s02",
+          "text": "Ohm's law and its conditions",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO4.s03",
+          "text": "Series, parallel and series–parallel networks; current and voltage division",
+          "bloom": "analyse"
+        },
+        {
+          "id": "DE4101.LO4.s04",
+          "text": "Meter placement and readings (ammeter series, voltmeter parallel, ideal meters)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO4.s05",
+          "text": "Power and energy P = IV = I²R = V²/R; kWh and cost",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO4.s06",
+          "text": "Resistivity ρ = RA/l; temperature effects",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO4.s07",
+          "text": "AC vs DC: waveform, frequency, period, peak, peak-to-peak, RMS (V_rms = V_peak/√2 for sine); AC/DC meters; resistive loads behave the same with RMS values",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO4.s08",
+          "text": "Batteries/internal resistance (intro)",
+          "bloom": "understand"
+        }
+      ]
+    },
+    {
+      "id": "DE4101.LO5",
+      "text": "Demonstrate awareness of the New Zealand Electricity system and describe some of its safety features.",
+      "skills": [
+        {
+          "id": "DE4101.LO5.s01",
+          "text": "Generation mix and the grid structure (generation → step-up → HV transmission → substations → distribution → consumer), operators at awareness level (Transpower, distribution companies)",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO5.s02",
+          "text": "Why high voltage for transmission (P = VI, losses I²R) and transformers ⇒ AC",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO5.s03",
+          "text": "HVDC Inter-Island link (why DC there)",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO5.s04",
+          "text": "230 V 50 Hz single-phase / 400 V three-phase supply",
+          "bloom": "remember"
+        },
+        {
+          "id": "DE4101.LO5.s05",
+          "text": "Earthing and the MEN system: purpose and how it works",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO5.s06",
+          "text": "Protective devices: fuses, MCBs, RCDs (how each works, what each protects against)",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO5.s07",
+          "text": "Electric shock physiology basics; safe isolation (isolate, lock out, tag, test before touch); wiring faults (e.g. switch in the neutral)",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO5.s08",
+          "text": "Legal framework awareness (Electricity (Safety) Regulations, AS/NZS 3000, registered electrical workers)",
+          "bloom": "understand"
+        }
+      ]
+    },
+    {
+      "id": "DE4101.LO6",
+      "text": "Demonstrate an understanding of heat energy and transfer, temperature and humidity of air.",
+      "skills": [
+        {
+          "id": "DE4101.LO6.s01",
+          "text": "Temperature scales, K ↔ °C",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO6.s02",
+          "text": "Heat as energy; specific heat capacity Q = mcΔT",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO6.s03",
+          "text": "Latent heat Q = mL; heating/cooling curves; multi-stage chains",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO6.s04",
+          "text": "Method of mixtures and thermal equilibrium (incl. melting ice)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO6.s05",
+          "text": "Modes of heat transfer: conduction, convection, radiation (descriptions, examples)",
+          "bloom": "understand"
+        },
+        {
+          "id": "DE4101.LO6.s06",
+          "text": "Conduction Q̇ = kAΔT/x; insulation and glazing; heater sizing",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO6.s07",
+          "text": "Thermal expansion (linear) (intro, from Bird Ch 31)",
+          "bloom": "apply"
+        },
+        {
+          "id": "DE4101.LO6.s08",
+          "text": "Humidity of air: absolute and relative humidity, saturation, dew point, wet- and dry-bulb (psychrometer) reading at an introductory level, comfort and condensation",
+          "bloom": "apply"
+        }
+      ]
+    }
+  ],
+  "plannedStart": "2027-07",
+  "plannedEnd": "2027-10",
+  "modules": [],
+  "books": [
+    "bird-sme",
+    "bolton-es6",
+    "bird-may-es2",
+    "moaveni-6e",
+    "gu-units",
+    "ivanoff-em",
+    "cengel-thermo-9e",
+    "mott-asm",
+    "schaum-fluids-wp",
+    "nz-esr"
+  ]
+}

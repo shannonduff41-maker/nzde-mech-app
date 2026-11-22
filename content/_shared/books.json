@@ -1,0 +1,169 @@
+{
+  "silyn-roberts": {
+    "title": "Writing for Science and Engineering: Papers, Presentations and Reports",
+    "authors": ["H. Silyn-Roberts"],
+    "year": 2000,
+    "publisher": "Butterworth-Heinemann",
+    "pageOffsetNote": "Printed page = PDF page − 13. The recommendation report chapter (Chapter 8) starts at printed page 113 in this edition. The 2026 DE4103 brief cites pages 116–117 of the 2020 edition for report structure."
+  },
+  "boundy-ed": {
+    "title": "Engineering Drawing",
+    "authors": ["A. W. Boundy"],
+    "publisher": "McGraw-Hill",
+    "pageOffsetNote": "Cite by chapter or topic."
+  },
+  "moaveni-6e": {
+    "title": "Engineering Fundamentals: An Introduction to Engineering",
+    "authors": ["S. Moaveni"],
+    "year": 2020,
+    "edition": "6th edition (SI)",
+    "publisher": "Cengage",
+    "pageOffsetNote": "Printed page = PDF page − 29."
+  },
+  "bird-sme": {
+    "title": "Science and Mathematics for Engineering",
+    "authors": ["J. Bird"],
+    "publisher": "Routledge",
+    "pageOffsetNote": "Printed page = PDF page − 15."
+  },
+  "bolton-es6": {
+    "title": "Engineering Science",
+    "authors": ["W. Bolton"],
+    "edition": "6th edition",
+    "publisher": "Routledge",
+    "pageOffsetNote": "The table of contents gives printed pages."
+  },
+  "bird-may-es2": {
+    "title": "Engineering Science 2 Checkbook",
+    "authors": ["J. O. Bird", "A. J. C. May"],
+    "publisher": "Butterworths",
+    "pageOffsetNote": "Printed page = PDF page − 5."
+  },
+  "gu-units": {
+    "title": "Engineering Dimensions, Units, and Conversions",
+    "authors": ["Y. Gu"],
+    "year": 2025,
+    "publisher": "CRC Press",
+    "pageOffsetNote": "Printed page 1 is near PDF page 20. Check the printed page before citing."
+  },
+  "ivanoff-em": {
+    "title": "Engineering Mechanics",
+    "authors": ["V. Ivanoff"],
+    "publisher": "McGraw-Hill",
+    "pageOffsetNote": "Cite by chapter when known."
+  },
+  "cengel-thermo-9e": {
+    "title": "Thermodynamics: An Engineering Approach",
+    "authors": ["Y. A. Çengel", "M. A. Boles"],
+    "year": 2018,
+    "edition": "9th edition",
+    "publisher": "McGraw-Hill"
+  },
+  "meriam-statics-9e": {
+    "title": "Engineering Mechanics: Statics",
+    "authors": ["J. L. Meriam", "L. G. Kraige", "J. N. Bolton"],
+    "year": 2018,
+    "edition": "9th edition",
+    "publisher": "Wiley"
+  },
+  "meriam-dynamics-9e": {
+    "title": "Engineering Mechanics: Dynamics",
+    "authors": ["J. L. Meriam", "L. G. Kraige", "J. N. Bolton"],
+    "year": 2018,
+    "edition": "9th edition",
+    "publisher": "Wiley"
+  },
+  "hibbeler-statics-12e": {
+    "title": "Engineering Mechanics: Statics",
+    "authors": ["R. C. Hibbeler"],
+    "edition": "12th edition",
+    "publisher": "Pearson"
+  },
+  "mott-asm": {
+    "title": "Applied Strength of Materials",
+    "authors": ["R. L. Mott"]
+  },
+  "hearn-mom1": {
+    "title": "Mechanics of Materials 1",
+    "authors": ["E. J. Hearn"],
+    "edition": "3rd edition",
+    "publisher": "Butterworth-Heinemann"
+  },
+  "schaum-fluids-wp": {
+    "title": "Schaum’s Outline of Fluid Mechanics",
+    "authors": ["M. C. Potter", "D. C. Wiggert"],
+    "edition": "2nd edition",
+    "publisher": "McGraw-Hill"
+  },
+  "schaum-fluids-giles": {
+    "title": "Schaum’s Outline of Fluid Mechanics and Hydraulics",
+    "authors": ["R. V. Giles", "J. B. Evett", "C. Liu"],
+    "edition": "4th edition",
+    "publisher": "McGraw-Hill"
+  },
+  "cengel-fluids-4e": {
+    "title": "Fluid Mechanics: Fundamentals and Applications",
+    "authors": ["Y. A. Çengel", "J. M. Cimbala"],
+    "edition": "4th edition (SI)",
+    "publisher": "McGraw-Hill"
+  },
+  "bishop-electronics": {
+    "title": "Electronics: A First Course",
+    "authors": ["O. Bishop"],
+    "edition": "3rd edition"
+  },
+  "darbyshire": {
+    "title": "Mechanical Engineering",
+    "authors": ["A. Darbyshire", "C. Gibson"],
+    "pageOffsetNote": "Printed page = PDF page − 19."
+  },
+  "hannah-hillier": {
+    "title": "Applied Mechanics",
+    "authors": ["J. Hannah", "M. J. Hillier"]
+  },
+  "hannah-stephens": {
+    "title": "Mechanics of Machines",
+    "authors": ["J. Hannah", "R. C. Stephens"]
+  },
+  "rajput-adv-thermo": {
+    "title": "Advanced Thermodynamics: Fundamentals, Mathematics, Applications",
+    "authors": ["M. Tabatabaian", "R. K. Rajput"],
+    "year": 2018,
+    "publisher": "Mercury Learning and Information"
+  },
+  "singh-applied-thermo": {
+    "title": "Applied Thermodynamics",
+    "authors": ["O. Singh"],
+    "publisher": "New Age International"
+  },
+  "schaum-thermo": {
+    "title": "Schaum’s Outline of Thermodynamics for Engineers",
+    "authors": ["M. C. Potter", "C. W. Somerton"],
+    "publisher": "McGraw-Hill"
+  },
+  "pmbok-7": {
+    "title": "A Guide to the Project Management Body of Knowledge (PMBOK Guide) and The Standard for Project Management",
+    "authors": ["Project Management Institute"],
+    "year": 2021,
+    "edition": "7th edition",
+    "publisher": "Project Management Institute"
+  },
+  "lombard-solidworks": {
+    "title": "Mastering SolidWorks",
+    "authors": ["M. Lombard"]
+  },
+  "as1100": {
+    "title": "Technical drawing: AS 1100.101 (General principles) and AS 1100.201 (Mechanical engineering drawing)",
+    "authors": ["Standards Australia"],
+    "pageOffsetNote": "Cite by clause topic."
+  },
+  "nz-esr": {
+    "title": "Electricity (Safety) Regulations 2010 (NZ) and AS/NZS 3000 Wiring Rules",
+    "authors": [
+      "New Zealand Government",
+      "Standards Australia",
+      "Standards New Zealand"
+    ],
+    "pageOffsetNote": "Cite by regulation or Wiring Rules topic."
+  }
+}

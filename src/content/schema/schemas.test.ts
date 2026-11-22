@@ -370,6 +370,16 @@ describe('valid content fixture', () => {
     expect(Misconceptions.parse(misconceptions)).toEqual(misconceptions);
   });
 
+  it.each(['planned', 'in-development'])(
+    'accepts outcome metadata before skills are authored for a %s paper',
+    (status) => {
+      const outcomes = [{ ...learningOutcome, skills: [] }];
+      expect(Paper.parse({ ...paper, status, outcomes }).outcomes).toEqual(
+        outcomes,
+      );
+    },
+  );
+
   it('parses every answer variant with its own defaults and output type', () => {
     expect(AnswerSpec.parse(choice)).toEqual({ ...choice, multiple: false });
     const multipleChoice = { ...choice, multiple: true, correct: ['a', 'b'] };
@@ -800,6 +810,26 @@ describe('invalid content fixtures', () => {
       { ...constants, values: { length: { value: 1, unit: 'm' } } },
       ['values', 'length', 'source'],
       /expected string/,
+    ],
+    [
+      'whitespace-only constant source',
+      Constants,
+      {
+        ...constants,
+        values: { length: { ...constants.values.length, source: ' \t' } },
+      },
+      ['values', 'length', 'source'],
+      /Cite a source for the constant/,
+    ],
+    [
+      'whitespace-only table source',
+      Constants,
+      {
+        ...constants,
+        tables: { data: { ...constants.tables.data, source: ' ' } },
+      },
+      ['tables', 'data', 'source'],
+      /Cite a source for the table/,
     ],
     [
       'case fiction flag',
@@ -1427,10 +1457,14 @@ describe('document-level authoring rules', () => {
       'Add at least one learning outcome to the paper.',
     ],
     [
-      'empty outcome skills',
-      LearningOutcome,
-      { ...learningOutcome, skills: [] },
-      ['skills'],
+      'complete paper outcome has no skills',
+      Paper,
+      {
+        ...paper,
+        status: 'complete',
+        outcomes: [{ ...learningOutcome, skills: [] }],
+      },
+      ['outcomes', 0, 'skills'],
       'Add at least one skill to the learning outcome.',
     ],
     [

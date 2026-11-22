@@ -1,0 +1,54 @@
+{
+  "code": "DE6101d",
+  "title": "Engineering Management (Mechanical)",
+  "level": 6,
+  "credits": 15,
+  "status": "planned",
+  "order": 15,
+  "prerequisites": [],
+  "prerequisiteNote": "At least 105 credits at Level 4 or above in the New Zealand Diploma in Engineering.",
+  "hasLab": false,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 50,
+      "label": "Internal assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE6101d.LO1",
+      "text": "Identify the parties involved in an engineering project and evaluate the roles and responsibilities that each has.",
+      "skills": []
+    },
+    {
+      "id": "DE6101d.LO2",
+      "text": "Apply the fundamentals of project management to a well-defined engineering project.",
+      "skills": []
+    },
+    {
+      "id": "DE6101d.LO3",
+      "text": "Appraise the procurement process, evaluate contract documentation and prepare cost estimates for a well-defined engineering project.",
+      "skills": []
+    },
+    {
+      "id": "DE6101d.LO4",
+      "text": "Demonstrate how to administer and supervise projects, contracts and engineering works in accordance with the relevant standards and/or codes of practice.",
+      "skills": []
+    },
+    {
+      "id": "DE6101d.LO5",
+      "text": "Critically evaluate professional practice principles and their application to an engineering environment.",
+      "skills": []
+    }
+  ],
+  "modules": [],
+  "books": ["pmbok-7"]
+}

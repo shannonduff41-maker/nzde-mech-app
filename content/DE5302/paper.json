@@ -1,0 +1,54 @@
+{
+  "code": "DE5302",
+  "title": "Strength of Materials 1",
+  "level": 5,
+  "credits": 15,
+  "status": "planned",
+  "order": 10,
+  "prerequisites": ["DE5305"],
+  "hasLab": true,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 20,
+      "label": "Internal assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "practical",
+      "weightPercent": 30,
+      "label": "Practical assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE5302.LO1",
+      "text": "Demonstrate an understanding of complex states of stress and the effects of dynamic loadings on a mechanical system.",
+      "skills": []
+    },
+    {
+      "id": "DE5302.LO2",
+      "text": "Design jointing systems.",
+      "skills": []
+    },
+    {
+      "id": "DE5302.LO3",
+      "text": "Demonstrate an understanding of beam failure modes and calculate deflections and shear stresses.",
+      "skills": []
+    },
+    {
+      "id": "DE5302.LO4",
+      "text": "Calculate failure loads for concentrically loaded columns.",
+      "skills": []
+    }
+  ],
+  "modules": [],
+  "books": ["mott-asm", "hearn-mom1"]
+}

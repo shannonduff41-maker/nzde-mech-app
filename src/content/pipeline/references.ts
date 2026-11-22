@@ -116,12 +116,17 @@ export function checkReferences(c: Catalogue, issue: Issue) {
     id: string,
     line?: number,
   ) {
+    const entry = c.misconceptions?.data[id];
+    if (!entry || !Object.hasOwn(c.misconceptions?.data ?? {}, id)) {
+      ref(source, field, 'misconception', id, false, line);
+      return;
+    }
     ref(
       source,
       field,
-      'misconception',
-      id,
-      Object.hasOwn(c.misconceptions?.data ?? {}, id),
+      'lesson',
+      entry.fixLesson,
+      lessons.has(entry.fixLesson),
       line,
     );
   }
@@ -493,14 +498,23 @@ export function checkReferences(c: Catalogue, issue: Issue) {
   }
   if (c.misconceptions) {
     const { source, data } = c.misconceptions;
-    for (const [id, { fixLesson }] of Object.entries(data))
-      ref(
-        source,
-        [id, 'fixLesson'],
-        'lesson',
-        fixLesson,
-        lessons.has(fixLesson),
-      );
+    for (const [id, { fixLesson }] of Object.entries(data)) {
+      const moduleId = fixLesson.slice(0, fixLesson.lastIndexOf('.'));
+      const paperCode = moduleId.slice(0, moduleId.indexOf('.'));
+      // An unused seed can reserve a lesson ID until its module is authored.
+      const pendingModule =
+        papers.get(paperCode)?.data.status === 'in-development' &&
+        !modules.has(moduleId);
+      if (!pendingModule) {
+        ref(
+          source,
+          [id, 'fixLesson'],
+          'lesson',
+          fixLesson,
+          lessons.has(fixLesson),
+        );
+      }
+    }
   }
   if (c.glossary) {
     const { source, data } = c.glossary;

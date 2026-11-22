@@ -1,0 +1,53 @@
+{
+  "code": "DE6301",
+  "title": "Fluid Mechanics",
+  "level": 6,
+  "credits": 15,
+  "status": "planned",
+  "order": 9,
+  "prerequisites": ["DE4101", "DE4102", "DE5305"],
+  "hasLab": true,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 50,
+      "label": "Internal assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE6301.LO1",
+      "text": "Demonstrate an understanding of the basic principles of fluid mechanics.",
+      "skills": []
+    },
+    {
+      "id": "DE6301.LO2",
+      "text": "Describe and assess hydrostatic fluid applications.",
+      "skills": []
+    },
+    {
+      "id": "DE6301.LO3",
+      "text": "Describe and assess hydrodynamic fluid applications.",
+      "skills": []
+    },
+    {
+      "id": "DE6301.LO4",
+      "text": "Demonstrate an understanding of the requirements for fluid machinery.",
+      "skills": []
+    },
+    {
+      "id": "DE6301.LO5",
+      "text": "Produce fluid power systems (pneumatic and hydraulic) to meet operational requirements.",
+      "skills": []
+    }
+  ],
+  "modules": [],
+  "books": ["cengel-fluids-4e", "schaum-fluids-wp", "schaum-fluids-giles"]
+}

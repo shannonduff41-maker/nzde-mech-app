@@ -1,0 +1,55 @@
+{
+  "code": "DE4102",
+  "title": "Engineering Mathematics 1",
+  "level": 4,
+  "credits": 15,
+  "status": "planned",
+  "order": 1,
+  "prerequisites": [],
+  "hasLab": false,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 60,
+      "label": "Internal assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 40,
+      "label": "Exam",
+      "outcomes": ["DE4102.LO1", "DE4102.LO2", "DE4102.LO3", "DE4102.LO4"]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE4102.LO1",
+      "text": "Solve, manipulate and apply mathematical functions, including application of graphs where appropriate.",
+      "skills": []
+    },
+    {
+      "id": "DE4102.LO2",
+      "text": "Apply the rules and principles of trigonometry using both degree and radian measure.",
+      "skills": []
+    },
+    {
+      "id": "DE4102.LO3",
+      "text": "Demonstrate knowledge of differentiation and integration techniques and apply them to problems in an engineering context.",
+      "skills": []
+    },
+    {
+      "id": "DE4102.LO4",
+      "text": "Demonstrate a knowledge of complex numbers.",
+      "skills": []
+    },
+    {
+      "id": "DE4102.LO5",
+      "text": "Use spreadsheets to analyse data in an engineering context to perform calculations and present data in an appropriate format.",
+      "skills": []
+    }
+  ],
+  "plannedStart": "2026-07",
+  "plannedEnd": "2026-10",
+  "modules": [],
+  "books": ["bird-sme"]
+}

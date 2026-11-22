@@ -1,0 +1,112 @@
+{
+  "code": "NZ261204",
+  "title": "New Zealand Diploma in Engineering (Level 6) (Mechanical Engineering)",
+  "provider": "Open Polytechnic of New Zealand",
+  "credits": 240,
+  "papers": [
+    {
+      "code": "DE4102",
+      "order": 1,
+      "credits": 15,
+      "prerequisites": []
+    },
+    {
+      "code": "DE4103",
+      "order": 2,
+      "credits": 15,
+      "prerequisites": []
+    },
+    {
+      "code": "DE3301",
+      "order": 3,
+      "credits": 15,
+      "prerequisites": []
+    },
+    {
+      "code": "DE4101",
+      "order": 4,
+      "credits": 15,
+      "prerequisites": []
+    },
+    {
+      "code": "DE4301",
+      "order": 5,
+      "credits": 15,
+      "prerequisites": ["DE4103"]
+    },
+    {
+      "code": "DE5305",
+      "order": 6,
+      "credits": 15,
+      "prerequisites": ["DE4101", "DE4102", "DE4103"]
+    },
+    {
+      "code": "DE5301",
+      "order": 7,
+      "credits": 15,
+      "prerequisites": ["DE4101", "DE4102", "DE4103"]
+    },
+    {
+      "code": "DE5306",
+      "order": 8,
+      "credits": 15,
+      "prerequisites": []
+    },
+    {
+      "code": "DE6301",
+      "order": 9,
+      "credits": 15,
+      "prerequisites": ["DE4101", "DE4102", "DE5305"]
+    },
+    {
+      "code": "DE5302",
+      "order": 10,
+      "credits": 15,
+      "prerequisites": ["DE5305"]
+    },
+    {
+      "code": "DE6310",
+      "order": 11,
+      "credits": 15,
+      "prerequisites": ["DE5306"]
+    },
+    {
+      "code": "DE5304",
+      "order": 12,
+      "credits": 15,
+      "prerequisites": ["DE4101", "DE4102"]
+    },
+    {
+      "code": "DE6302",
+      "order": 13,
+      "credits": 15,
+      "prerequisites": ["DE5302"]
+    },
+    {
+      "code": "DE6309",
+      "order": 14,
+      "credits": 15,
+      "prerequisites": ["DE5301"]
+    },
+    {
+      "code": "DE6101d",
+      "order": 15,
+      "credits": 15,
+      "prerequisites": [],
+      "creditPrerequisite": {
+        "minimumCredits": 105,
+        "minimumLevel": 4
+      }
+    },
+    {
+      "code": "DE6102d",
+      "order": 16,
+      "credits": 15,
+      "prerequisites": ["DE4103", "DE4301"],
+      "creditPrerequisite": {
+        "minimumCredits": 45,
+        "minimumLevel": 5
+      }
+    }
+  ]
+}
