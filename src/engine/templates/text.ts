@@ -1,6 +1,6 @@
 import { renderToString } from 'katex';
 
-import { formatQuantityParts } from '../../units/index.ts';
+import { prepareQuantityFormatter } from '../../units/index.ts';
 import { fromSuperscript } from '../../units/notation.ts';
 
 import type { Quantity } from '../../units/index.ts';
@@ -58,10 +58,10 @@ function compileInterpolation(source: string, math: boolean) {
     if (name === undefined)
       throw new Error(`Invalid interpolation "${token[0]}".`);
     const target = unit?.trim();
-    const options = {
+    const formatValue = prepareQuantityFormatter({
       ...(target ? { unit: target } : {}),
       ...(precision === undefined ? {} : { sigFigs: Number(precision) }),
-    };
+    });
     parts.push((values) => {
       const value = Object.hasOwn(values, name) ? values[name] : undefined;
       if (value === undefined)
@@ -73,7 +73,7 @@ function compileInterpolation(source: string, math: boolean) {
           );
         return math ? `{${texText(value)}}` : escapeHtml(value);
       }
-      const { magnitude, unit } = formatQuantityParts(value, options);
+      const { magnitude, unit } = formatValue(value);
       const suffix = target ? unit : '';
       if (!math) return escapeHtml(magnitude + suffix);
       const number = magnitude.replaceAll(' ', '\\,').replaceAll('−', '-');
