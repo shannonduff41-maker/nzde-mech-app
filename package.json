@@ -23,6 +23,7 @@
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
+    "dexie": "^4.4.7",
     "katex": "^0.19.1",
     "mathjs": "^15.2.0",
     "react": "^19.1.10",
@@ -48,6 +49,7 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.8",
     "fast-check": "^4.10.3",
     "github-slugger": "^2.0.0",
     "globals": "^17.14.0",

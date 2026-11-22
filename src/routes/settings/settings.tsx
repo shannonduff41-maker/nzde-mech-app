@@ -1,6 +1,7 @@
 import { useOutletContext } from 'react-router';
 
 import styles from './settings.module.css';
+import { StorageSettings } from './storage-settings';
 import { themes } from '../../ui/theme';
 
 import type { ThemeContext } from '../../ui/theme';
@@ -33,6 +34,7 @@ export default function Settings() {
           </label>
         ))}
       </fieldset>
+      <StorageSettings />
     </>
   );
 }
