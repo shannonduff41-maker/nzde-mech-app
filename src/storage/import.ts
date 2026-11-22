@@ -9,7 +9,12 @@ import type { BackupTables, Evidence } from './schema';
 
 export type ImportMode = 'merge' | 'replace';
 type Operation = ImportMode | 'preview';
-type MergeCounts = { added: number; updated: number; kept: number };
+type MergeCounts = {
+  added: number;
+  updated: number;
+  kept: number;
+  removedEvidence: number;
+};
 
 function planMerge<Incoming, Local extends Incoming>(
   incoming: readonly Incoming[],
@@ -79,7 +84,12 @@ function processBackup(
   tables: BackupTables,
   operation: Operation,
 ) {
-  const counts: MergeCounts = { added: 0, updated: 0, kept: 0 };
+  const counts: MergeCounts = {
+    added: 0,
+    updated: 0,
+    kept: 0,
+    removedEvidence: 0,
+  };
   return db.transaction(
     operation === 'preview' ? 'r' : 'rw',
     db.tables,
@@ -112,6 +122,7 @@ function processBackup(
         counts.updated += plan.updated.length;
         counts.kept +=
           plan.kept.length + (projection ? 0 : plan.localOnly.length);
+        if (projection) counts.removedEvidence += plan.localOnly.length;
         if (operation === 'merge') {
           if (projection && plan.localOnly.length > 0) {
             await projection.remove(plan.localOnly.map(keyOf));

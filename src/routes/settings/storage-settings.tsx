@@ -264,6 +264,16 @@ export function StorageSettings() {
                         {preview.mergeCounts.kept.toLocaleString('en-NZ')}
                       </dd>
                     </div>
+                    {preview.mergeCounts.removedEvidence > 0 && (
+                      <div>
+                        <dt>Stale evidence events to remove</dt>
+                        <dd>
+                          {preview.mergeCounts.removedEvidence.toLocaleString(
+                            'en-NZ',
+                          )}
+                        </dd>
+                      </div>
+                    )}
                   </dl>
                 </section>
               )}

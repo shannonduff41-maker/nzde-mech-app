@@ -438,7 +438,12 @@ test('merge uses the newest record by timestamp, keeps local ties and adds missi
   await db.attempts.update(attemptId, { at: earlier, masteryCredit: 0.75 });
 
   const merge = await prepareImport(file.json, db);
-  expect(merge.mergeCounts).toEqual({ added: 1, updated: 3, kept: 7 });
+  expect(merge.mergeCounts).toEqual({
+    added: 1,
+    updated: 3,
+    kept: 7,
+    removedEvidence: 0,
+  });
   await merge.apply('merge');
   expect((await repo.notes.list()).map(({ text }) => text)).toEqual([
     'Incoming newer',
@@ -537,6 +542,32 @@ test('merges independent device histories with colliding numeric IDs and is idem
   } finally {
     await phone.delete();
   }
+});
+
+test('previews removal of stale derived evidence and keeps its attempt', async () => {
+  const attemptId = await repo.attempts.add(attempt);
+  const file = await exportBackup('sample-content', db, new Date(at));
+  const evidence = await repo.evidence.list();
+  const stale = evidence.find((event) => event.skillId !== skillId);
+  if (!stale) throw new Error('Expected evidence for the additional skill.');
+  await db.attempts.update(attemptId, { additionalSkills: [skillId] });
+
+  const preview = await prepareImport(file.json, db);
+  expect(preview.mergeCounts).toEqual({
+    added: 0,
+    updated: 0,
+    kept: 5,
+    removedEvidence: 1,
+  });
+  expect(await repo.evidence.list()).toStrictEqual(evidence);
+
+  await preview.apply('merge');
+  expect(await repo.attempts.get(attemptId)).toMatchObject({
+    additionalSkills: [skillId],
+  });
+  expect(await repo.evidence.list()).toStrictEqual(
+    evidence.filter(({ uid }) => uid !== stale.uid),
+  );
 });
 
 test('preserves matching immutable events and a submitted exam when merging', async () => {

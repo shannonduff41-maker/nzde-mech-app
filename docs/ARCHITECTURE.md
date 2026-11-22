@@ -744,8 +744,9 @@ to an in-progress copy of the same exam. Matching editable rows use the latest
 in the same transaction, keeping the numeric keys of evidence events already on this device.
 
 The Settings preview counts added and updated records and all local records that will be
-kept, including local-only rows. The same merge rules apply against the current records
-when the learner confirms. Device appearance stays in the local preference (ADR-0007).
+kept, including local-only rows. It shows any stale evidence events the rebuild will
+remove. The same merge rules apply against the current records when the learner
+confirms. Device appearance stays in the local preference (ADR-0007).
 The browser reports an origin-wide usage estimate. A successful study write or import
 requests persistence once on that browser.
 
