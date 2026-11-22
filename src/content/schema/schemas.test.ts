@@ -346,7 +346,7 @@ describe('valid content fixture', () => {
           hint: [],
           followThrough: [],
           misconceptions: [],
-          answer: { tolerance: { rel: 0.01 }, unitPenalty: 0.5 },
+          answer: { tolerance: {}, unitPenalty: 0.5 },
         },
       ],
     });

@@ -50,11 +50,17 @@ export const AnswerSpec = z.discriminatedUnion(
       acceptUnits: z.array(Text).optional(),
       tolerance: z
         .strictObject({
-          rel: z.number().nonnegative().default(0.01),
+          rel: z
+            .number()
+            .nonnegative()
+            .optional()
+            .describe(
+              'Defaults to 1%, or 0.5% for exam steps requiring at least 3 significant figures.',
+            ),
           abs: z.number().nonnegative().optional(),
         })
-        .default({ rel: 0.01 }),
-      sigFigs: z.int().positive().optional(),
+        .default({}),
+      sigFigs: z.int().min(1).max(100).optional(),
       unitPenalty: z.number().nonnegative().default(0.5),
     }),
     z
@@ -192,7 +198,7 @@ export const AnswerSpec = z.discriminatedUnion(
       nonZero: z.boolean().optional(),
       form: z.enum(['scientific', 'engineering', 'prefix']),
       unit: Text,
-      sigFigs: z.int().positive(),
+      sigFigs: z.int().min(1).max(100),
     }),
     z
       .strictObject({

@@ -19,6 +19,7 @@ import { build, createServer } from 'vite';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
+import { markItem } from '../../engine/marking/index.ts';
 import { seedFrom } from '../../engine/random.ts';
 import { instantiate } from '../../engine/templates/instantiate.ts';
 import {
@@ -443,6 +444,7 @@ describe('command and Vite integration', () => {
         const context = z.strictObject({
           contentVersion: z.string(),
           constants: Constants,
+          misconceptions: Misconceptions,
         });
         const template = QuestionTemplate.safeExtend({ context });
         const { templates } = z
@@ -458,6 +460,26 @@ describe('command and Vite integration', () => {
         expect(item.stemHtml).toContain(
           'leading trolley is already travelling forwards at 2 m/s',
         );
+        const responses = [
+          {
+            stepId: 'speed',
+            raw: '8 m/s',
+            usedHints: 0,
+            revealed: false,
+            ms: 0,
+          },
+          {
+            stepId: 'distance',
+            raw: '20 m',
+            usedHints: 0,
+            revealed: false,
+            ms: 0,
+          },
+        ];
+        expect(markItem(item, responses).steps).toMatchObject([
+          { awarded: 0, misconceptionId: 'omit-start-speed' },
+          { awarded: 2, outcome: 'follow-through' },
+        ]);
         await expect(exposed.loadPaper('absent')).resolves.toBeUndefined();
       } finally {
         await server.close();

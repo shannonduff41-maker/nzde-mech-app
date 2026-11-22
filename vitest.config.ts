@@ -15,6 +15,7 @@ export default mergeConfig(
         thresholds: {
           lines: 85,
           'src/engine/**': { lines: 95, branches: 90 },
+          'src/engine/marking/**': { lines: 95, branches: 90 },
           'src/units/**': { lines: 95, branches: 90 },
         },
       },

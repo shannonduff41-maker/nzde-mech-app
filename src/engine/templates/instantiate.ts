@@ -6,7 +6,10 @@ import { seedFrom } from '../random.ts';
 import type {
   AnswerSpec,
   Constants,
+  Difficulty,
+  Misconceptions,
   QuestionTemplate,
+  Step,
 } from '../../content/schema/index.ts';
 import type { Quantity } from '../../units/index.ts';
 import type { ExpressionValue } from '../expr.ts';
@@ -20,6 +23,7 @@ type Scope = Readonly<Record<string, ExpressionValue>>;
 export interface TemplateContext {
   contentVersion: string;
   constants: Constants;
+  misconceptions?: Misconceptions;
   file?: string;
 }
 
@@ -36,6 +40,9 @@ export interface ItemInstance {
   templateId: string;
   seed: number;
   contentVersion: string;
+  difficulty: Difficulty;
+  constants: Readonly<Record<string, Quantity>>;
+  misconceptionCatalogue: Misconceptions;
   params: Bindings;
   derived: Record<string, Quantity>;
   stemHtml: string;
@@ -46,6 +53,8 @@ export interface ItemInstance {
     marks: number;
     answerSpec: AnswerSpec;
     expected: Expected;
+    followThrough: Step['followThrough'];
+    misconceptions: Step['misconceptions'];
   }[];
 }
 
@@ -165,7 +174,8 @@ export function prepareTemplate(template: RuntimeQuestionTemplate) {
     at(field, () =>
       compileExpression(expression, context?.file ?? template.id),
     );
-  const fixed: Bindings = {};
+  const fixed: Record<string, Quantity> = {};
+  const misconceptionCatalogue = context?.misconceptions ?? {};
   const names = new Set(Object.keys(constants.values));
   function nameAt(name: string, field: Field) {
     if (
@@ -405,6 +415,9 @@ export function prepareTemplate(template: RuntimeQuestionTemplate) {
         templateId: template.id,
         seed,
         contentVersion,
+        difficulty: template.difficulty,
+        constants: fixed,
+        misconceptionCatalogue,
         params,
         derived,
         stemHtml,
@@ -417,6 +430,8 @@ export function prepareTemplate(template: RuntimeQuestionTemplate) {
             promptHtml: at(promptField, () => prompt(textValues)),
             answerSpec: step.answer,
             expected: value,
+            followThrough: step.followThrough,
+            misconceptions: step.misconceptions,
           };
         }),
       };

@@ -1,0 +1,83 @@
+{
+  "id": "DE4101.m06.t.tie-bar-extension",
+  "title": "Extension of a round steel tie bar",
+  "outcomes": ["DE4101.LO2"],
+  "skills": ["DE4101.LO2.s01", "DE4101.LO2.s02", "DE4101.LO2.s04"],
+  "difficulty": "exam",
+  "params": {
+    "d": { "kind": "range", "min": 8, "max": 30, "step": 1, "unit": "mm" },
+    "F": { "kind": "range", "min": 5, "max": 60, "step": 0.5, "unit": "kN" },
+    "L": { "kind": "range", "min": 0.5, "max": 4, "step": 0.1, "unit": "m" },
+    "E": { "kind": "choice", "values": [200, 205, 210], "unit": "GPa" }
+  },
+  "derived": { "area": "pi * (d/2)^2" },
+  "constraints": ["F / area <= 250 MPa"],
+  "stem": "A steel tie bar of diameter {{d|mm}} and length {{L|m}} carries {{F|kN}} in tension. Take tensile stress and extension as positive. Assume a uniform cross-section and linear-elastic behaviour with E = {{E|GPa}}.",
+  "steps": [
+    {
+      "id": "area",
+      "prompt": "Determine the cross-sectional area in square millimetres.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "area",
+        "check": "(pi * d) * (d / 4)",
+        "unit": "mm^2"
+      },
+      "misconceptions": [
+        {
+          "id": "diameter-as-radius",
+          "expr": "pi * d^2",
+          "feedback": "Halve the diameter to get the radius before squaring it."
+        },
+        {
+          "id": "area-prefix-once",
+          "expr": "area / 1000",
+          "feedback": "Square the metre-to-millimetre conversion factor when converting an area."
+        }
+      ],
+      "workedSolution": "Halve the diameter and square the radius before multiplying by π."
+    },
+    {
+      "id": "stress",
+      "prompt": "Determine the tensile stress in megapascals.",
+      "marks": 2,
+      "followThrough": ["area"],
+      "answer": {
+        "type": "numeric",
+        "expr": "F / $area",
+        "check": "4 * F / (pi * d^2)",
+        "unit": "MPa"
+      },
+      "workedSolution": "Divide the tensile load by the cross-sectional area."
+    },
+    {
+      "id": "strain",
+      "prompt": "Determine the tensile strain.",
+      "marks": 1,
+      "followThrough": ["stress"],
+      "answer": {
+        "type": "numeric",
+        "expr": "$stress / E",
+        "check": "4 * F / (pi * d^2 * E)",
+        "unit": "1"
+      },
+      "workedSolution": "Divide the stress by Young’s modulus, using compatible units."
+    },
+    {
+      "id": "extension",
+      "prompt": "Determine the extension in millimetres.",
+      "marks": 2,
+      "followThrough": ["strain"],
+      "answer": {
+        "type": "numeric",
+        "expr": "$strain * L",
+        "check": "4 * F * L / (pi * d^2 * E)",
+        "unit": "mm"
+      },
+      "workedSolution": "Multiply the strain by the original length, then express the extension in millimetres."
+    }
+  ],
+  "cite": [{ "book": "bird-sme", "chapter": "26" }],
+  "goldenCases": "test/fixtures/marking/tie-bar.golden.json"
+}
