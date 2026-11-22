@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Made Diploma Mech installable and available offline after the first visit. Updates wait for you to choose Reload and stay out of the way while you have unsaved work.
+
 - Added GitHub Actions verification, review and branch protection guidance, and optional Vercel production deployment with security headers.
 - Added the Diploma Mech scaffold, including a hello route and local development and verification commands.
 - Added an SVG favicon so the app no longer requests a missing icon, and made the smoke test and Lighthouse fail on 4xx/5xx responses and console errors.

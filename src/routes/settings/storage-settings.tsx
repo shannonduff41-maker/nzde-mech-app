@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import styles from './settings.module.css';
+import { useUpdateGuard } from '../../pwa/update-guard';
 import { BackupFileError } from '../../storage/backup-format';
 import {
   formatStorageBytes,
@@ -47,6 +48,7 @@ export function StorageSettings() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
+  useUpdateGuard(busy || preview !== undefined);
 
   useEffect(() => {
     let active = true;

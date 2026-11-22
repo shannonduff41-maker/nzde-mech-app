@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 import { initialJsBudget } from './scripts/initial-js-budget';
 import { contentPlugin } from './src/content/vite-plugin-content';
@@ -47,6 +48,37 @@ export default defineConfig({
     react(),
     contentPlugin(),
     initialJsBudget(),
+    VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
+      injectRegister: false,
+      manifest: {
+        id: '/',
+        name: 'Diploma Mech',
+        short_name: 'DipMech',
+        theme_color: '#17706f',
+        background_color: '#ffffff',
+        display: 'standalone',
+        start_url: '/',
+        scope: '/',
+        icons: [192, 512].map((size) => ({
+          src: `/pwa-${String(size)}.svg`,
+          sizes: `${String(size)}x${String(size)}`,
+          type: 'image/svg+xml',
+          purpose: 'any maskable',
+        })),
+      },
+      injectManifest: {
+        // Include lazy routes and all emitted paper payloads, plus their dependencies.
+        globPatterns: [
+          'index.html',
+          'assets/**/*',
+          'fonts/**/*.{woff,woff2}',
+          'favicon.svg',
+        ],
+      },
+    }),
     {
       name: 'production-content-security-policy',
       apply: 'build',

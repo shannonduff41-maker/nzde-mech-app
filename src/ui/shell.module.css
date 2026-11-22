@@ -2,7 +2,7 @@
   display: grid;
   grid-template:
     'brand' auto
-    'content' minmax(0, 1fr)
+    'panel' minmax(0, 1fr)
     'primary' auto / minmax(0, 1fr);
   block-size: 100vh;
   block-size: 100dvh;
@@ -119,8 +119,14 @@
     sans-serif;
 }
 
+.panel {
+  grid-area: panel;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
 .content {
-  grid-area: content;
   min-inline-size: 0;
   inline-size: min(100%, 78rem);
   justify-self: center;
@@ -193,8 +199,8 @@
 @media (min-width: 48rem) {
   .shell {
     grid-template:
-      'brand content' auto
-      'primary content' 1fr / minmax(11.5rem, min(20vw, 17rem)) minmax(0, 1fr);
+      'brand panel' auto
+      'primary panel' 1fr / minmax(11.5rem, min(20vw, 17rem)) minmax(0, 1fr);
     block-size: auto;
     min-block-size: 100vh;
     min-block-size: 100dvh;
