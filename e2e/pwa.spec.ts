@@ -169,6 +169,40 @@ test('a second build waits through unsaved input and other tabs, then reloads on
     await expect(reload).toBeVisible();
     await expect(version).toHaveCount(0);
 
+    // A backup read can outlive Settings when the learner navigates away.
+    await page.evaluate(() => {
+      Object.defineProperty(File.prototype, 'text', {
+        async value(this: File) {
+          document.documentElement.dataset.backupRead = 'pending';
+          await new Promise<void>((resolve) => {
+            window.addEventListener(
+              'release-test-backup',
+              () => {
+                resolve();
+              },
+              { once: true },
+            );
+          });
+          return Blob.prototype.text.call(this);
+        },
+      });
+    });
+    await page.getByLabel('Import a backup').setInputFiles(path);
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-backup-read',
+      'pending',
+    );
+    await page
+      .getByRole('navigation', { name: 'Primary' })
+      .getByRole('link', { name: 'More' })
+      .click();
+    await expect(page.getByRole('heading', { name: 'More' })).toBeVisible();
+    await expect(reload).toHaveCount(0);
+    await page.evaluate(() => {
+      window.dispatchEvent(new Event('release-test-backup'));
+    });
+    await expect(reload).toBeVisible();
+
     const other = await context.newPage();
     await other.goto(`${deployment.origin}/`);
     await expect(
