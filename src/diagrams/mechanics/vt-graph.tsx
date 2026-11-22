@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 
 import { DiagramData } from './diagram-data';
-import { Dot, Line, Trace, WorldLabel, valueText } from './drawing';
+import { Dot, Line, Trace, WorldLabel, valueText } from '../drawing';
 import styles from './mechanics.module.css';
 import { RangeHandle } from './range-handle';
 import { velocityGraph } from '../../engine/mechanics';

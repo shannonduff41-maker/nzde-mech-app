@@ -1,7 +1,7 @@
-import { useDiagram } from '../diagram-context';
-import { coordinates } from '../geometry';
-import { Line, WorldLabel, valueText } from './drawing';
 import { beamSectionAt } from '../../engine/beam';
+import { useDiagram } from '../diagram-context';
+import { Line, WorldLabel, valueText } from '../drawing';
+import { coordinates } from '../geometry';
 
 import type { analyseBeam } from '../../engine/beam';
 

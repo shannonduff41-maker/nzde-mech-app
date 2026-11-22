@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
 import { BeamLoads } from './beam-loads';
-import { valueText } from './drawing';
 import constantsFile from '../../../content/_shared/constants.json';
 import goldenFile from '../../../test/fixtures/beam-reactions/beam-reactions.golden.json';
 import templateFile from '../../../test/fixtures/beam-reactions/beam-reactions.json';
@@ -18,6 +17,7 @@ import {
   prepareTemplate,
 } from '../../engine/templates/instantiate';
 import { parseQuantity } from '../../units';
+import { valueText } from '../drawing';
 
 import type { BeamModel } from '../../engine/beam';
 import type {

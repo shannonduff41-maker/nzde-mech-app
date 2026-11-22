@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added fluid, electrical, heat-transfer and technical drawing diagrams, including third-angle views and keyboard-operated sketch grids.
+
 - Added mechanics and materials diagrams to the gallery, including keyboard-editable beams and velocity–time graphs with data tables.
 - Applied the saved theme at startup and added direct links to individual diagram fixture groups.
 

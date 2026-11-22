@@ -1,7 +1,7 @@
 import { Diagram } from '../diagram';
 import { useDiagram } from '../diagram-context';
+import { ForceSet, Line, valueText, WorldLabel } from '../drawing';
 import { coordinates } from '../geometry';
-import { ForceSet, Line, valueText, WorldLabel } from '../mechanics/drawing';
 import { Dimension } from '../primitives/dimension';
 
 import type { DiagramMode } from '../theme';

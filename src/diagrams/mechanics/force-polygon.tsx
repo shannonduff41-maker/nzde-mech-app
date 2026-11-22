@@ -1,5 +1,5 @@
-import { ForceSet, Line, WorldLabel, valueText } from './drawing';
 import { Diagram } from '../diagram';
+import { ForceSet, Line, WorldLabel, valueText } from '../drawing';
 
 import type { DiagramMode } from '../theme';
 

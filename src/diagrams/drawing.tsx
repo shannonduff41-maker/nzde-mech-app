@@ -1,9 +1,9 @@
-import { useDiagram } from '../diagram-context';
-import { coordinates, placeLabels } from '../geometry';
-import { ForceArrow, forceLabel } from '../primitives/force-arrow';
-import { Label } from '../primitives/label';
+import { useDiagram } from './diagram-context';
+import { coordinates, placeLabels } from './geometry';
+import { ForceArrow, forceLabel } from './primitives/force-arrow';
+import { Label } from './primitives/label';
 
-import type { Point } from '../geometry';
+import type { Point } from './geometry';
 
 /** Format a diagram value to three significant figures, using a true minus sign. */
 export function valueText(value: number) {

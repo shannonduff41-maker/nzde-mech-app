@@ -731,6 +731,23 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   load. The integration fixture under `test/fixtures/beam-reactions` exercises
   superposition with stacked distributions and self-weight ahead of the P1-27
   lesson and template rollout.
+- The fluid figures use m, Pa and kg/m³. Manometer taps share a pressure datum,
+  gas head is negligible, and the right-limb angle is measured from horizontal. The
+  bore area ratio is measured normal to the limbs. `HeatingCurve` takes water
+  properties in J/(kg·K) and J/kg and plots cumulative heat input in kJ.
+  `WallConduction` uses surface temperatures in °C and returns the steady profile for
+  layers in perfect thermal contact.
+- `Circuit` takes elements with named nodes and optional ordered terminal nodes.
+  Series and parallel reductions allocate disjoint spaces for symbols and conductors.
+  Cell and battery polarity follows the netlist even when a branch is drawn in reverse.
+  RCDs use the single-pole functional symbol from [IEC 61082-1 §A.4](https://webstore.iec.ch/en/publication/22289).
+  The MEN and transmission examples use the [WorkSafe distribution earthing code](https://www.worksafe.govt.nz/dmsdocument/1475-new-zealand-electrical-code-of-practice-nzecp35-power-systems-earthing)
+  and the [Transpower National Grid overview](https://www.transpower.co.nz/about-us/what-we-do).
+- Voxels are unit cubes indexed at their lower-front-left corners. Positive x points
+  right, positive y points back and positive z points up. `orthographicEdges` returns
+  unit segments in local view coordinates with visibility flags for marking. `IsoGrid`
+  and `OrthoGrid` emit snapped endpoints and line types through `onChange`. Supply
+  `segments` to control the sketch from the calling lesson or practice player.
 - Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
   generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
   load 2 m from A…"). Interactive diagrams expose a data table toggle.

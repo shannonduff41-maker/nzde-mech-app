@@ -1,7 +1,7 @@
-import { Dot, Line, WorldLabel, valueText } from './drawing';
 import { areaCentroid } from '../../engine/mechanics';
 import { Diagram } from '../diagram';
 import { useDiagram } from '../diagram-context';
+import { Dot, Line, WorldLabel, valueText } from '../drawing';
 import { coordinates } from '../geometry';
 import { Axes } from '../primitives/axes';
 

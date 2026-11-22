@@ -1,6 +1,6 @@
 import { materialCurves } from './stress-strain';
 import { Diagram } from '../diagram';
-import { Dot, Line, Trace, WorldLabel, valueText } from '../mechanics/drawing';
+import { Dot, Line, Trace, WorldLabel, valueText } from '../drawing';
 
 import type { MaterialKind } from './stress-strain';
 import type { Point } from '../geometry';
