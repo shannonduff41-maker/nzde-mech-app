@@ -1,0 +1,18 @@
+.primitive {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.fixtures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 17.5rem));
+  gap: var(--space-4);
+}
+
+.fixture {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--space-1);
+  margin: 0;
+  text-align: center;
+}

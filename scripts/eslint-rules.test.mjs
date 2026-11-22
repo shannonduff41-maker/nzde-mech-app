@@ -26,6 +26,12 @@ test.each([
     text: '.diagram { color: #c412; }',
     messages: [colourMessage],
   },
+  {
+    name: 'a hex colour in the diagram gallery',
+    filePath: 'src/routes/dev/diagram-fixture.jsx',
+    text: 'export const fixture = <path stroke="#C41212" />;',
+    messages: [colourMessage],
+  },
 ])('rejects $name', async ({ filePath, text, messages }) => {
   const [result] = await eslint.lintText(text, { filePath });
 
