@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import styles from './settings.module.css';
+import { holdUpdate, useUpdateGuard } from '../../pwa/update-guard';
 import { BackupFileError } from '../../storage/backup-format';
 import {
   formatStorageBytes,
@@ -47,6 +48,7 @@ export function StorageSettings() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
+  useUpdateGuard(preview !== undefined);
 
   useEffect(() => {
     let active = true;
@@ -59,6 +61,7 @@ export function StorageSettings() {
   }, []);
 
   async function run(action: () => Promise<void>, failure: string) {
+    const releaseUpdate = holdUpdate();
     setBusy(true);
     setStatus('');
     setError('');
@@ -68,6 +71,7 @@ export function StorageSettings() {
       setError(failure);
     } finally {
       setBusy(false);
+      releaseUpdate();
     }
   }
 

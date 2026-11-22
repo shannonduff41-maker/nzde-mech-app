@@ -7,6 +7,7 @@ import {
   useNavigation,
 } from 'react-router';
 
+import { UpdateToast } from './pwa/update-toast';
 import { isPageHandle, primaryNavigation } from './ui/shell-navigation';
 import styles from './ui/shell.module.css';
 import { useTheme } from './ui/theme';
@@ -78,34 +79,37 @@ export function App() {
           ))}
         </ul>
       </nav>
-      <div className={styles.content} ref={content}>
-        {pathname !== '/' && (
-          <nav aria-label="Breadcrumbs" className={styles.breadcrumbs}>
-            <ol>
-              {crumbs.map((page, index) => (
-                <li key={page.to}>
-                  {index > 0 && <span aria-hidden="true">/</span>}
-                  {page === current ? (
-                    <span aria-current="page">{page.title}</span>
-                  ) : (
-                    <Link to={page.to}>{page.title}</Link>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
-        <div className={styles.loading} role="status">
-          {navigation.state === 'loading' ? 'Loading page…' : ''}
+      <div className={styles.panel}>
+        <div className={styles.content} ref={content}>
+          {pathname !== '/' && (
+            <nav aria-label="Breadcrumbs" className={styles.breadcrumbs}>
+              <ol>
+                {crumbs.map((page, index) => (
+                  <li key={page.to}>
+                    {index > 0 && <span aria-hidden="true">/</span>}
+                    {page === current ? (
+                      <span aria-current="page">{page.title}</span>
+                    ) : (
+                      <Link to={page.to}>{page.title}</Link>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <div className={styles.loading} role="status">
+            {navigation.state === 'loading' ? 'Loading page…' : ''}
+          </div>
+          <main
+            className={styles.main}
+            id="main-content"
+            ref={main}
+            tabIndex={-1}
+          >
+            <Outlet context={theme} />
+          </main>
         </div>
-        <main
-          className={styles.main}
-          id="main-content"
-          ref={main}
-          tabIndex={-1}
-        >
-          <Outlet context={theme} />
-        </main>
+        <UpdateToast />
       </div>
     </div>
   );

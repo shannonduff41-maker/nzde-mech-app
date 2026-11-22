@@ -800,12 +800,27 @@ requests persistence once on that browser.
   content index, fonts and **all complete-paper content chunks** (they are small). Runtime
   cache: none needed (no network data).
 - Manifest: name "Diploma Mech", short name "DipMech", theme colour from tokens, maskable
-  icons 192/512, `display: standalone`, `start_url: /`, `scope: /`.
-- Update flow: when a new SW is waiting, show a non-blocking "Update ready — reload" toast.
-  **Never** auto-reload during an exam or an unsaved input. Exams persist state before
-  activation.
-- Offline test in e2e: `context.setOffline(true)`, then reload and navigate the lesson,
-  practice and exam routes.
+  PNG at 512 px, separate standard PNGs at 192/512 px and an opaque 180 px Apple
+  touch icon. Vite generates the PNGs from `scripts/pwa-icon.svg` and precaches them.
+  Display is `standalone` with `start_url: /` and `scope: /`.
+- First install claims the page after precaching. Navigation requests use the cached
+  shell, including direct links. The build precaches emitted lazy route and paper
+  bundles, their imports and the self-hosted fonts. Revisit the broad emitted-asset
+  glob if the precache exceeds about 5 MB. Registration is production-only.
+- When a worker is waiting, the shell offers a non-blocking update toast. Activation
+  while a page is open requires choosing Reload in the only open app tab. The toast
+  overlays the page above phone navigation and yields visually to focused controls
+  while its live status and keyboard action remain available. Older tabs keep their
+  assets while the worker waits. A controller change alone never reloads a tab.
+- Exam and practice pages use `useUpdateGuard(running || dirty || saving)` and only
+  clear the guard after finishing or pausing and persisting the session. For work
+  that outlives a component, call `holdUpdate()` before accepting input or starting
+  the write, then release after saving or discarding the work. Multiple holds
+  compose. The reload action and the controller change each check the guard.
+- Offline e2e puts the browser context offline with `context.setOffline(true)` and uses
+  the shared `e2e/routes.ts` list for direct navigation. Add the real lesson,
+  practice and exam paths to that list as they land. A separate test switches
+  between two builds on the same origin to exercise the guarded update.
 
 ## 12. Routing and UI
 

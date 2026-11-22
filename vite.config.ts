@@ -5,8 +5,15 @@ import { fileURLToPath } from 'node:url';
 
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
 
 import { initialJsBudget } from './scripts/initial-js-budget';
+import {
+  iconBackground,
+  manifestIcons,
+  pwaIcons,
+  touchIcon,
+} from './scripts/pwa-icons';
 import { contentPlugin } from './src/content/vite-plugin-content';
 import vercel from './vercel.json';
 
@@ -47,6 +54,41 @@ export default defineConfig({
     react(),
     contentPlugin(),
     initialJsBudget(),
+    pwaIcons(),
+    VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
+      injectRegister: false,
+      includeManifestIcons: false,
+      manifest: {
+        id: '/',
+        name: 'Diploma Mech',
+        short_name: 'DipMech',
+        theme_color: iconBackground,
+        background_color: '#ffffff',
+        display: 'standalone',
+        start_url: '/',
+        scope: '/',
+        icons: manifestIcons.map(({ fileName, size, purpose }) => ({
+          src: `/${fileName}`,
+          sizes: `${String(size)}x${String(size)}`,
+          type: 'image/png',
+          purpose,
+        })),
+      },
+      injectManifest: {
+        // Include lazy routes and all emitted paper payloads, plus their dependencies.
+        globPatterns: [
+          'index.html',
+          'assets/**/*',
+          'fonts/**/*.{woff,woff2}',
+          'favicon.svg',
+          touchIcon,
+          ...manifestIcons.map(({ fileName }) => fileName),
+        ],
+      },
+    }),
     {
       name: 'production-content-security-policy',
       apply: 'build',
