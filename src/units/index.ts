@@ -241,6 +241,15 @@ export function formatQuantity(
   q: Quantity,
   options: FormatQuantityOptions = {},
 ): string {
+  const { magnitude, unit } = formatQuantityParts(q, options);
+  return magnitude + unit;
+}
+
+/** Format the magnitude and its suffix, including the SI space where required. */
+export function formatQuantityParts(
+  q: Quantity,
+  options: FormatQuantityOptions = {},
+): { magnitude: string; unit: string } {
   const notation = options.notation ?? 'fixed';
   let display = q;
   if (options.unit !== undefined) {
@@ -250,8 +259,7 @@ export function formatQuantity(
   }
   const number = formatNumber(amount(display), options.sigFigs, notation);
   const unit = typeof display === 'number' ? '' : displayUnit(display);
-  if (unit === '' || unit === '°') return number + unit;
-  return `${number} ${unit}`;
+  return { magnitude: number, unit: unit === '' || unit === '°' ? unit : ` ${unit}` };
 }
 
 function hasNotation(

@@ -23,6 +23,7 @@
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
+    "katex": "^0.19.1",
     "mathjs": "^15.2.0",
     "react": "^19.1.10",
     "react-dom": "^19.1.10",
