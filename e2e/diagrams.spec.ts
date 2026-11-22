@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 import { diagramThemes } from '../src/diagrams/theme';
@@ -5,19 +6,30 @@ import { diagramThemes } from '../src/diagrams/theme';
 import type { DiagramMode } from '../src/diagrams/theme';
 import type { Page } from '@playwright/test';
 
-const primitives = [
-  'ForceArrow',
-  'MomentArrow',
-  'Body',
-  'Beam',
-  'Support',
-  'Hatch',
-  'Dimension',
-  'Axes',
-  'AngleArc',
-  'Label',
-  'FigureTag',
-];
+const fixtures = {
+  ForceArrow: 2,
+  MomentArrow: 2,
+  Body: 2,
+  Beam: 2,
+  Support: 2,
+  Hatch: 2,
+  Dimension: 2,
+  Axes: 2,
+  AngleArc: 2,
+  Label: 2,
+  FigureTag: 2,
+  TieBar: 1,
+  TensileSpecimen: 1,
+  StressStrainCurve: 3,
+  ParticleFBD: 1,
+  ForcePolygon: 2,
+  PulleySystem: 2,
+  BeamLoads: 2,
+  CompositeArea: 1,
+  VTGraph: 2,
+  Projectile: 2,
+  Collision: 2,
+};
 
 async function openGallery(page: Page, mode: DiagramMode) {
   await page.addInitScript((theme) => {
@@ -33,12 +45,12 @@ function fixtureImages(page: Page, primitive: string) {
     .getByRole('img');
 }
 
-for (const primitive of primitives) {
+for (const [primitive, count] of Object.entries(fixtures)) {
   for (const mode of ['light', 'high-contrast'] as const) {
     test(`${primitive} visual fixtures in ${mode}`, async ({ page }) => {
       await openGallery(page, mode);
       const images = fixtureImages(page, primitive);
-      await expect(images).toHaveCount(2);
+      await expect(images).toHaveCount(count);
       await page.evaluate(() => document.fonts.ready);
 
       for (const [index, image] of (await images.all()).entries()) {
@@ -46,7 +58,11 @@ for (const primitive of primitives) {
         await expect(image).toHaveAccessibleDescription(/\S/);
         await expect(image.locator(':scope > title')).toHaveText(/\S/);
         await expect(image.locator(':scope > desc')).toHaveText(/\S/);
-        await expect(image).toHaveScreenshot(
+        const picture =
+          index === 1 && (primitive === 'BeamLoads' || primitive === 'VTGraph')
+            ? image.locator('..')
+            : image;
+        await expect(picture).toHaveScreenshot(
           `${primitive}-${String(index + 1)}-${mode}.png`,
           {
             maxDiffPixelRatio: 0.001,
@@ -62,7 +78,7 @@ for (const primitive of primitives) {
   }) => {
     await openGallery(page, 'e-ink');
     const images = fixtureImages(page, primitive);
-    await expect(images).toHaveCount(2);
+    await expect(images).toHaveCount(count);
 
     for (const image of await images.all()) {
       const invalidPaint = await image.evaluate((svg) => {
@@ -181,4 +197,79 @@ test('the SVG adapts its viewBox to keep labels readable at narrow widths', asyn
 
   const formula = page.getByRole('img', { name: 'Typeset fraction' });
   await expect(formula.locator('foreignObject math mfrac')).toBeVisible();
+});
+
+test('beam and velocity handles work with the keyboard and update their data tables', async ({
+  page,
+}, testInfo) => {
+  await openGallery(page, 'high-contrast');
+  const beam = page.getByRole('region', { name: 'BeamLoads', exact: true });
+  const position = beam.getByRole('slider', { name: 'Point load position' });
+  const figure = beam.getByRole('img').nth(1);
+  await expect(figure).toHaveAccessibleDescription(
+    /A 23.3 kN upwards, B 18.8 kN upwards/,
+  );
+  await position.focus();
+  await expect(position).toBeFocused();
+  await expect(position).toHaveCSS('outline-style', 'solid');
+  await position.press('ArrowRight');
+  await expect(position).toHaveAttribute(
+    'aria-valuetext',
+    '2.5 m from the left end',
+  );
+  await expect(figure).toHaveAccessibleDescription(
+    /A 22.5 kN upwards, B 19.5 kN upwards/,
+  );
+  await beam.getByText('Show data table').click();
+  await expect(beam.getByRole('row', { name: /Reaction A/ })).toContainText(
+    '22.5 kN up',
+  );
+  await testInfo.attach('Beam editor and data table', {
+    body: await page.screenshot({ scale: 'css' }),
+    contentType: 'image/png',
+  });
+
+  const graph = page.getByRole('region', { name: 'VTGraph', exact: true });
+  const velocity = graph.getByRole('slider', { name: 'Point 2 velocity' });
+  await graph.getByLabel('Point to edit').press('Tab');
+  await expect(velocity).toBeFocused();
+  await expect(velocity).toHaveCSS('outline-style', 'solid');
+  await velocity.press('ArrowUp');
+  await expect(velocity).toHaveAttribute('aria-valuetext', '9 m/s');
+  await expect(graph.getByRole('img').nth(1)).toHaveAccessibleDescription(
+    /At 4 s the velocity is 9 m\/s/,
+  );
+  const time = graph.getByRole('slider', { name: 'Time at point 2' });
+  await time.press('ArrowRight');
+  await expect(time).toHaveAttribute('aria-valuetext', '4.5 s');
+  await graph.getByText('Show data table').click();
+  await expect(graph.getByRole('row', { name: /^4.5 / })).toContainText('9');
+  await graph.getByLabel('Point to edit').selectOption('2');
+  await expect(
+    graph.getByRole('slider', { name: 'Point 3 velocity' }),
+  ).toHaveAttribute('aria-valuetext', '8 m/s');
+  const accessibility = await new AxeBuilder({ page })
+    .include('main')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(accessibility.violations).toEqual([]);
+});
+
+test('the beam handle follows pointer movement along the span', async ({
+  page,
+}) => {
+  await openGallery(page, 'light');
+  const position = page.getByRole('slider', { name: 'Point load position' });
+  await position.scrollIntoViewIfNeeded();
+  const box = await position.boundingBox();
+  if (!box) throw new Error('Expected a visible beam editor');
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + 22 + (box.width - 44) * 0.25, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 22 + (box.width - 44) * 0.75, y, { steps: 6 });
+  await page.mouse.up();
+  await expect(position).toHaveAttribute(
+    'aria-valuetext',
+    '6 m from the left end',
+  );
 });

@@ -720,6 +720,17 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
 - Interactivity: optional `interactive` prop with sliders and draggable handles (keyboard
   operable: arrow keys move handles; each has an `aria-valuetext`), and live recomputation
   through the *same engine functions* used for marking.
+- `BeamLoads` and `VTGraph` use native HTML sliders whose thumbs are positioned on
+  the SVG viewport. Keeping the controls outside `role="img"` lets assistive
+  technology reach each handle independently. Edits return the same engineering
+  data supplied as props through an optional callback.
+- `beamReactions` in `src/engine/beam.ts` solves vertical equilibrium in kN and m.
+  `analyseBeam` adds exact one-sided shear and quadratic moment sections on the
+  same coordinate system. The unit-aware template expression
+  `beamReactionA(span, location, force)` calls that solver for one equivalent point
+  load. The integration fixture under `test/fixtures/beam-reactions` exercises
+  superposition with stacked distributions and self-weight ahead of the P1-27
+  lesson and template rollout.
 - Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
   generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
   load 2 m from A…"). Interactive diagrams expose a data table toggle.

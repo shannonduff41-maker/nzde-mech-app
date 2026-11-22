@@ -1,5 +1,6 @@
 import { useOutletContext } from 'react-router';
 
+import { domainDiagramFixtures } from './diagram-domain-fixtures';
 import { diagramFixtures } from './diagram-fixtures';
 import styles from './diagrams.module.css';
 import { Diagram } from '../../diagrams/diagram';
@@ -33,6 +34,23 @@ export default function Diagrams() {
                 >
                   {drawing}
                 </Diagram>
+                <figcaption>{title}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+      {Object.entries(domainDiagramFixtures).map(([component, fixtures]) => (
+        <section
+          key={component}
+          className={styles.primitive}
+          aria-label={component}
+        >
+          <h2>{component}</h2>
+          <div className={styles.domainFixtures}>
+            {fixtures.map(({ title, draw }) => (
+              <figure key={title} className={styles.fixture}>
+                {draw(theme)}
                 <figcaption>{title}</figcaption>
               </figure>
             ))}

@@ -18,6 +18,7 @@ interface DiagramProps {
   padding?: number;
   mode?: DiagramMode;
   children: ReactNode;
+  overlay?: ReactNode;
 }
 
 /** Render an accessible SVG canvas with a shared mapping and readable labels at narrow widths. */
@@ -30,6 +31,7 @@ export function Diagram({
   padding,
   mode = 'light',
   children,
+  overlay,
 }: DiagramProps) {
   const id = useId();
   const svg = useRef<SVGSVGElement>(null);
@@ -59,7 +61,7 @@ export function Diagram({
     (renderedWidth * height) / width,
     padding,
   );
-  return (
+  const canvas = (
     <svg
       ref={svg}
       className={styles.svg}
@@ -83,5 +85,14 @@ export function Diagram({
         {children}
       </DiagramContext.Provider>
     </svg>
+  );
+  if (!overlay) return canvas;
+  return (
+    <div className={styles.overlayCanvas}>
+      {canvas}
+      <DiagramContext.Provider value={{ ...projection, theme }}>
+        {overlay}
+      </DiagramContext.Provider>
+    </div>
   );
 }

@@ -1,0 +1,109 @@
+.handle,
+.verticalHandle {
+  position: absolute;
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.verticalHandle {
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+
+.handle::-webkit-slider-thumb,
+.verticalHandle::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--handle-ink) 0 4px,
+    var(--handle-paper) 4px 7px,
+    var(--handle-ink) 7px 9px,
+    transparent 9px
+  );
+}
+
+.handle::-moz-range-thumb,
+.verticalHandle::-moz-range-thumb {
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--handle-ink) 0 4px,
+    var(--handle-paper) 4px 7px,
+    var(--handle-ink) 7px 9px,
+    transparent 9px
+  );
+}
+
+.handle:focus-visible,
+.verticalHandle:focus-visible,
+.data summary:focus-visible,
+.controls :is(select, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+  text-align: start;
+}
+
+.controls :is(select, button) {
+  min-block-size: 44px;
+}
+
+.data {
+  margin-block: 0.5rem;
+  text-align: start;
+}
+
+.data summary {
+  display: list-item;
+  min-block-size: 44px;
+  padding-block: 0.55rem;
+  cursor: pointer;
+}
+
+.data table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data :is(th, td, caption) {
+  padding: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.data :is(th, td) {
+  border-block-end: 1px solid currentColor;
+}
+
+.time {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+}
+
+.time:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.readout {
+  margin-block: 0.35rem;
+  text-align: start;
+}

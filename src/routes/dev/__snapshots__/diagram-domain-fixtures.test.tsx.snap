@@ -1,0 +1,75 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`mechanics and materials gallery descriptions > BeamLoads 1`] = `
+[
+  "Simply supported beam, 6 m long. The pin at A is 0 m and the roller at B is 4 m from the left end. 8 kN point load downwards at 6 m.",
+  "Simply supported beam, 8 m long. The pin at A is 0 m and the roller at B is 8 m from the left end. 12 kN point load downwards at 2 m. 2 kN/m uniformly distributed downwards from 0 m to 8 m. 1.5 kN/m uniformly distributed downwards from 3 m to 7 m. Uniform self-weight of 1 kN/m over the entire beam. Vertical reactions: A 23.3 kN upwards, B 18.8 kN upwards. No horizontal load. Shear is plotted positive up and sagging moment positive down. The bending moment ranges from 0 kN·m at 0 m to 44.8 kN·m at 3.5 m.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > Collision 1`] = `
+[
+  "A has mass 2 kg and B has mass 1 kg. Positive velocity is rightwards and the external impulse is negligible. Before impact A moves at 4 m/s and B at −2 m/s. They stick and move together at 2 m/s.",
+  "A has mass 1 kg and B has mass 2 kg. Positive velocity is rightwards and the external impulse is negligible. Before impact A moves at 4 m/s and B at −2 m/s. With coefficient of restitution 1, A leaves at −4 m/s and B at 2 m/s.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > CompositeArea 1`] = `
+[
+  "Positive x points right and positive y up from O. Rectangular solid 120 mm wide, 80 mm high, lower left at (0, 0) mm. Triangular solid with vertices at (120, 0) mm, (180, 0) mm, (120, 80) mm. Circular cut-out of radius 18 mm centred at (42, 38) mm. The net area is 11 000 mm² and centroid C is at x = 79.2 mm, y = 37.3 mm.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > ForcePolygon 1`] = `
+[
+  "Head-to-tail forces drawn to scale. Positive x points right, positive y points up. F₁ has components (120, 0) N. F₂ has components (−40, 100) N. The dashed resultant is 128 N at 51.3° anticlockwise from positive x. Each scale-bar interval is 40 N.",
+  "Head-to-tail forces drawn to scale. Positive x points right, positive y points up. F₁ has components (120, 0) N. F₂ has components (−40, 100) N. F₃ has components (−80, −100) N. The polygon closes and the resultant is zero. Each scale-bar interval is 20 N.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > ParticleFBD 1`] = `
+[
+  "Isolated particle. Positive x points right, positive y points up. Directions are measured anticlockwise from positive x. T₁ acts at 150°. T₂ acts at 48°. W  180 N acts at 270°.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > Projectile 1`] = `
+[
+  "Motion above level ground with no air resistance. Rightwards and upwards are positive. Launch height 19.6 m, initial horizontal velocity 12 m/s and initial vertical velocity 0 m/s. Gravity is 9.81 m/s² downwards. The highest point is 19.6 m above ground. After 2 s the projectile lands at a signed horizontal displacement of 24 m.",
+  "Motion above level ground with no air resistance. Rightwards and upwards are positive. Launch height 0 m, initial horizontal velocity 0 m/s and initial vertical velocity 12 m/s. Gravity is 9.81 m/s² downwards. The highest point is 7.34 m above ground. After 2.45 s the projectile lands at a signed horizontal displacement of 0 m.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > PulleySystem 1`] = `
+[
+  "Static equilibrium with a light rope and ideal frictionless, massless pulleys. One vertical rope leg supports the suspended load. The load is 200 N. Every leg of the same rope has tension 200 N. The free end is pulled vertically downwards with that force.",
+  "Static equilibrium with a light rope and ideal frictionless, massless pulleys. Two vertical rope legs support the movable pulley. The load is 400 N. Every leg of the same rope has tension 200 N. The free end is pulled vertically downwards with that force.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > StressStrainCurve 1`] = `
+[
+  "Illustrative engineering tensile curve for mild steel, with stress in MPa and strain in percent. The initially linear elastic region ends at the upper yield point. Stress drops to the lower yield point and remains nearly constant while yielding spreads. Strain hardening raises the engineering stress to the ultimate tensile strength. Necking then reduces the engineering stress until fracture. Ultimate tensile strength 430 MPa. Fracture at 23.5% strain. The second plot magnifies yielding. Upper yield at 290 MPa. Lower yield at 254 MPa.",
+  "Illustrative engineering tensile curve for aluminium, with stress in MPa and strain in percent. The initial linear elastic slope is followed by gradual yielding. A dashed line parallel to the elastic slope starts at strain 0.2% and intersects the material curve at the 0.2% proof stress. The curve reaches its ultimate tensile strength, then necking reduces the engineering stress until fracture. Ultimate tensile strength 345 MPa. Fracture at 17% strain. The second plot magnifies yielding. 0.2% proof at 245 MPa.",
+  "Illustrative engineering tensile curve for brittle cast iron, with stress in MPa and strain in percent. Engineering stress rises to the ultimate tensile strength, where the specimen fractures at low strain. There is little plastic deformation and no appreciable necking. Ultimate tensile strength 190 MPa. Fracture at 0.31% strain.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > TensileSpecimen 1`] = `
+[
+  "Schematic side view of a round tensile specimen. Wide grip ends taper to a parallel gauge section. Gauge marks enclose the original 50 mm gauge length and the original diameter is 10 mm. Axial tensile forces pull outwards at the grips.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > TieBar 1`] = `
+[
+  "Round tie bar, 320 mm long and 24 mm in diameter. Equal 18 kN axial forces pull outwards at both ends.",
+]
+`;
+
+exports[`mechanics and materials gallery descriptions > VTGraph 1`] = `
+[
+  "Straight lines join the time and velocity pairs. At 0 s the velocity is 0 m/s. At 4 s the velocity is 8 m/s. At 8 s the velocity is 8 m/s. At 12 s the velocity is −4 m/s. Positive velocity is forwards. The signed area gives displacement 56 m. The total distance is 61.3 m.",
+  "Straight lines join the time and velocity pairs. At 0 s the velocity is 0 m/s. At 4 s the velocity is 8 m/s. At 8 s the velocity is 8 m/s. At 12 s the velocity is −4 m/s. Positive velocity is forwards. The signed area gives displacement 56 m. The total distance is 61.3 m.",
+]
+`;
