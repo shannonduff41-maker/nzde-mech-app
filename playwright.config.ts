@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+
 import { defineConfig, devices } from '@playwright/test';
 
 const baseURL = 'http://127.0.0.1:4173';
@@ -15,6 +17,16 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1440, height: 900 },
+        ...(process.platform === 'linux' && {
+          launchOptions: {
+            env: {
+              ...process.env,
+              FONTCONFIG_FILE: fileURLToPath(
+                new URL('./e2e/chromium-fonts.conf', import.meta.url),
+              ),
+            },
+          },
+        }),
       },
     },
     {

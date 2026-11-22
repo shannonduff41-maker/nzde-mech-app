@@ -44,6 +44,8 @@ import {
   xorDependencies,
 } from 'mathjs';
 
+import { beamReactions } from './beam.ts';
+
 import type { Unit } from 'mathjs';
 
 export const math = create({
@@ -125,7 +127,23 @@ export const disabled = {
   parse: false,
   simplify: false,
 };
-math.import({ true: true, false: false, ...disabled }, { override: true });
+// Scalar expression adapter. Superposition lets declarative templates sum the
+// reaction from any number of equivalent point loads without accepting arrays.
+function beamReactionA(length: Unit, at: Unit, force: Unit): Unit {
+  return quantity(
+    beamReactions({
+      length: length.toNumber('m'),
+      points: [{ at: at.toNumber('m'), force: force.toNumber('kN') }],
+      distributed: [],
+    }).a,
+    'kN',
+  );
+}
+
+math.import(
+  { true: true, false: false, beamReactionA, ...disabled },
+  { override: true },
+);
 
 /** Attach a shared mathjs unit to a numeric template parameter. */
 export function quantity(value: number, unit: string): Unit {

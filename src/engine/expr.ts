@@ -43,6 +43,7 @@ export class ExpressionError extends Error {
 
 const functions = new Set([
   'sqrt',
+  'beamReactionA',
   'pow',
   'sin',
   'cos',

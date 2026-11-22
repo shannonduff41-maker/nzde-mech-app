@@ -9,8 +9,9 @@ import type { LabelContent } from './label';
 interface ForceArrowProps {
   from: Point;
   to: Point;
-  label: LabelContent;
+  label?: LabelContent;
   dashed?: boolean;
+  monochrome?: boolean;
   avoid?: readonly Bounds[];
   labelAt?: Point;
 }
@@ -49,23 +50,26 @@ export function ForceArrow({
   to,
   label,
   dashed = false,
+  monochrome = false,
   avoid,
   labelAt,
 }: ForceArrowProps) {
   const { map, frame, theme } = useDiagram();
+  const paint = monochrome ? theme.ink : theme.force;
   const start = map(from);
   const tip = map(to);
   const vector = direction(start, tip);
   if (!vector) return null;
   const length = arrowheadLength(theme.stroke.heavy, vector.length * 0.7);
   const base = advance(tip, vector, -length);
-  const [at] = labelAt
-    ? [labelAt]
-    : placeLabels(
-        [forceLabel(start, tip, label, theme.font.size)],
-        frame,
-        avoid,
-      );
+  const [at] =
+    label && !labelAt
+      ? placeLabels(
+          [forceLabel(start, tip, label, theme.font.size)],
+          frame,
+          avoid,
+        )
+      : [labelAt];
 
   return (
     <g>
@@ -74,17 +78,12 @@ export function ForceArrow({
         y1={start.y}
         x2={base.x}
         y2={base.y}
-        stroke={theme.force}
+        stroke={paint}
         strokeWidth={theme.stroke.heavy}
         strokeDasharray={dashed ? theme.dash.axis : undefined}
       />
-      <Arrowhead
-        tip={tip}
-        direction={vector}
-        length={length}
-        fill={theme.force}
-      />
-      <Label at={at ?? start} label={label} />
+      <Arrowhead tip={tip} direction={vector} length={length} fill={paint} />
+      {label && <Label at={at ?? start} label={label} />}
     </g>
   );
 }

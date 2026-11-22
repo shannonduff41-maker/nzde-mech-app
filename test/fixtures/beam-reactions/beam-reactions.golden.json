@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "span": 6,
+      "point_x": 1,
+      "force": 4,
+      "wide": 2,
+      "right": 2,
+      "weight": 1
+    },
+    "expected": {
+      "reaction_a": 11.833333333333334,
+      "reaction_b": 12.166666666666666
+    }
+  },
+  {
+    "params": {
+      "span": 8,
+      "point_x": 3,
+      "force": 8,
+      "wide": 3,
+      "right": 2,
+      "weight": 1.5
+    },
+    "expected": { "reaction_a": 22, "reaction_b": 24 }
+  },
+  {
+    "params": {
+      "span": 10,
+      "point_x": 5,
+      "force": 12,
+      "wide": 2,
+      "right": 4,
+      "weight": 1
+    },
+    "expected": { "reaction_a": 24, "reaction_b": 34 }
+  }
+]

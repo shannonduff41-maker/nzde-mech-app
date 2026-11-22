@@ -15,3 +15,7 @@
 .formula math {
   font-family: inherit;
 }
+
+.overlayCanvas {
+  position: relative;
+}

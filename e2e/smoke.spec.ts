@@ -3,6 +3,9 @@ import { expect, test } from '@playwright/test';
 
 import { routes } from './routes';
 
+// These fresh contexts exercise the route and its assets directly from the preview.
+test.use({ serviceWorkers: 'block' });
+
 const themes = ['light', 'high-contrast', 'e-ink'];
 const wcagTags = [
   'wcag2a',

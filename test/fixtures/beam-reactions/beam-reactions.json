@@ -1,0 +1,69 @@
+{
+  "id": "DE4101.m04.t.beam-reactions",
+  "title": "Reactions under a loaded maintenance beam",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s06"],
+  "difficulty": "core",
+  "params": {
+    "span": { "kind": "choice", "values": [6, 8, 10], "unit": "m" },
+    "point_x": {
+      "kind": "range",
+      "min": 1,
+      "max": 5,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "force": { "kind": "choice", "values": [4, 8, 12], "unit": "kN" },
+    "wide": { "kind": "choice", "values": [2, 3], "unit": "kN/m" },
+    "right": { "kind": "choice", "values": [2, 4], "unit": "kN/m" },
+    "weight": { "kind": "choice", "values": [1, 1.5], "unit": "kN/m" }
+  },
+  "derived": {
+    "half": "span / 2",
+    "edge": "span - unit(1, \"m\")",
+    "first": "wide * (span - 2 * unit(1, \"m\"))",
+    "second": "right * half",
+    "self_weight": "weight * span",
+    "total": "force + first + second + self_weight"
+  },
+  "stem": "A horizontal maintenance beam spans {{span|m}} from pin A to roller B. An equipment load of {{force|kN}} acts {{point_x|m}} from A. The beam carries uniform downward loads of {{wide|kN/m}} from 1 m to {{edge|m}} from A and {{right|kN/m}} over its right half. The beam's own weight is {{weight|kN/m}} along the full span. Take upwards and anticlockwise moments as positive.",
+  "steps": [
+    {
+      "id": "reaction_a",
+      "marks": 3,
+      "prompt": "Find the vertical reaction at A.",
+      "answer": {
+        "type": "numeric",
+        "unit": "kN",
+        "expr": "beamReactionA(span, point_x, force) + beamReactionA(span, half, first) + beamReactionA(span, 3 * span / 4, second) + beamReactionA(span, half, self_weight)",
+        "check": "(force * (span - point_x) + wide * (span - 2 * unit(1, \"m\")) * span / 2 + right * span^2 / 8 + weight * span^2 / 2) / span"
+      },
+      "misconceptions": [
+        {
+          "id": "udl-as-point-at-edge",
+          "expr": "beamReactionA(span, point_x, force) + beamReactionA(span, unit(1, \"m\"), first) + beamReactionA(span, half, second) + beamReactionA(span, unit(0, \"m\"), self_weight)",
+          "feedback": "Place each uniform load's resultant at the midpoint of its own loaded length."
+        }
+      ],
+      "workedSolution": "Draw both reactions upwards. Replace each distributed load by its intensity times the loaded length, acting at that length's midpoint. Taking moments about B eliminates B. Divide the downward loads' combined moment about B by the span to obtain the upward reaction at A."
+    },
+    {
+      "id": "reaction_b",
+      "marks": 2,
+      "prompt": "Find the vertical reaction at B.",
+      "answer": {
+        "type": "numeric",
+        "unit": "kN",
+        "expr": "total - $reaction_a",
+        "check": "(force * point_x + wide * (span - 2 * unit(1, \"m\")) * span / 2 + 3 * right * span^2 / 8 + weight * span^2 / 2) / span"
+      },
+      "followThrough": ["reaction_a"],
+      "workedSolution": "The total downwards force is {{total|kN|3sf}}. In vertical equilibrium the two upward reactions sum to that force. Subtract the reaction at A."
+    }
+  ],
+  "cite": [
+    { "book": "bird-sme", "chapter": "22" },
+    { "book": "bolton-es6", "chapter": "21" }
+  ],
+  "goldenCases": "beam-reactions.golden.json"
+}

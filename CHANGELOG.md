@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added mechanics and materials diagrams to the gallery, including keyboard-editable beams and velocity–time graphs with data tables.
+- Applied the saved theme at startup and added direct links to individual diagram fixture groups.
+
 - Made Diploma Mech installable and available offline after the first visit. Updates wait for you to choose Reload and stay out of the way while you have unsaved work.
 - Added an iPhone home screen icon and kept update notifications above the phone navigation without shifting the page or obscuring focused inputs.
 

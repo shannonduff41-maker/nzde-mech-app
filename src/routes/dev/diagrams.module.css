@@ -16,3 +16,11 @@
   margin: 0;
   text-align: center;
 }
+
+.domainFixtures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+  max-inline-size: 76rem;
+}
