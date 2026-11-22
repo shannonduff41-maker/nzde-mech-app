@@ -15,6 +15,80 @@ async function installed(page: Page) {
     .toBe('activated');
 }
 
+const manifestIcons = [
+  { src: '/pwa-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+  { src: '/pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+  {
+    src: '/pwa-maskable-512.png',
+    sizes: '512x512',
+    type: 'image/png',
+    purpose: 'maskable',
+  },
+];
+
+async function checkIcon(
+  page: Page,
+  src: string,
+  size: number,
+  maskable = false,
+) {
+  const icon = await page.evaluate(
+    async ({ src, maskable }) => {
+      const response = await fetch(src);
+      const blob = await response.blob();
+      const image = await createImageBitmap(blob);
+      const { width, height } = image;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Cannot inspect the PNG pixels.');
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, width, height);
+      let opaque = true;
+      let artwork = 0;
+      let outsideSafeZone = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] !== 255) opaque = false;
+        if (
+          data[i] === data[0] &&
+          data[i + 1] === data[1] &&
+          data[i + 2] === data[2]
+        )
+          continue;
+        artwork++;
+        if (maskable) {
+          const pixel = i / 4;
+          const x = (pixel % width) + 0.5 - width / 2;
+          const y = Math.floor(pixel / width) + 0.5 - height / 2;
+          if (Math.hypot(x, y) > width * 0.4) outsideSafeZone++;
+        }
+      }
+      return {
+        ok: response.ok,
+        type: blob.type,
+        bytes: blob.size,
+        width,
+        height,
+        opaque,
+        artwork,
+        outsideSafeZone,
+      };
+    },
+    { src, maskable },
+  );
+  expect(icon).toMatchObject({
+    ok: true,
+    type: 'image/png',
+    width: size,
+    height: size,
+    opaque: true,
+    outsideSafeZone: 0,
+  });
+  expect(icon.bytes).toBeLessThan(10_000);
+  expect(icon.artwork).toBeGreaterThan(0);
+}
+
 test('first visit installs the app, then every registered route opens offline', async ({
   page,
   context,
@@ -43,11 +117,13 @@ test('first visit installs the app, then every registered route opens offline', 
     start_url: '/',
     scope: '/',
     theme_color: '#17706f',
-    icons: [192, 512].map((size) => ({
-      sizes: `${String(size)}x${String(size)}`,
-      purpose: 'any maskable',
-    })),
+    icons: manifestIcons,
   });
+  const touchIcon = page.locator('link[rel="apple-touch-icon"]');
+  await expect(touchIcon).toHaveAttribute('href', '/apple-touch-icon.png');
+  await expect(
+    page.locator('meta[name="apple-mobile-web-app-title"]'),
+  ).toHaveAttribute('content', 'DipMech');
   if (browserName === 'chromium') {
     const cdp = await context.newCDPSession(page);
     const { installabilityErrors } = await cdp.send(
@@ -76,8 +152,8 @@ test('first visit installs the app, then every registered route opens offline', 
     expect.arrayContaining([
       '/index.html',
       '/manifest.webmanifest',
-      '/pwa-192.svg',
-      '/pwa-512.svg',
+      '/apple-touch-icon.png',
+      ...manifestIcons.map(({ src }) => src),
       ...emittedAssets
         .filter((asset) => asset.isFile())
         .map(
@@ -98,6 +174,16 @@ test('first visit installs the app, then every registered route opens offline', 
     await expect(
       page.getByRole('heading', { name: 'Diploma Mech' }),
     ).toBeVisible();
+
+    await checkIcon(page, '/apple-touch-icon.png', 180);
+    for (const { src, sizes, purpose } of manifestIcons) {
+      await checkIcon(
+        page,
+        src,
+        Number.parseInt(sizes, 10),
+        purpose === 'maskable',
+      );
+    }
 
     // Follow links first so the first run of these lazy routes has no network.
     await navigation.getByRole('link', { name: 'Study' }).click();
@@ -198,10 +284,52 @@ test('a second build waits through unsaved input and other tabs, then reloads on
       .click();
     await expect(page.getByRole('heading', { name: 'More' })).toBeVisible();
     await expect(reload).toHaveCount(0);
-    await page.evaluate(() => {
-      window.dispatchEvent(new Event('release-test-backup'));
+    await test.step('the overlay leaves main in place and yields to a focused input', async () => {
+      const main = page.getByRole('main');
+      const heading = main.getByRole('heading', { name: 'More' });
+      await page.evaluate(() => document.fonts.ready);
+      const mainBefore = await main.boundingBox();
+      const headingBefore = await heading.boundingBox();
+      await page.evaluate(() => {
+        window.dispatchEvent(new Event('release-test-backup'));
+      });
+      const toast = page.locator('[data-update-toast]');
+      await expect(toast.getByRole('status')).toHaveText('Update ready.');
+      await expect(reload).toBeInViewport();
+      await expect(toast).toHaveCSS('opacity', '1');
+      const box = await toast.boundingBox();
+      if (!box) throw new Error('The update toast must have a bounding box.');
+      expect(await main.boundingBox()).toEqual(mainBefore);
+      expect(await heading.boundingBox()).toEqual(headingBefore);
+      if (testInfo.project.use.isMobile) {
+        const nav = await page
+          .getByRole('navigation', { name: 'Primary' })
+          .boundingBox();
+        if (!nav) throw new Error('The phone navigation must be rendered.');
+        expect(box.y + box.height).toBeLessThanOrEqual(nav.y);
+      }
+
+      // Simulate a study input at the toast's position to exercise an actual collision.
+      await main.evaluate((element, { x, y }) => {
+        const input = document.createElement('input');
+        input.setAttribute('aria-label', 'Test answer');
+        input.style.position = 'fixed';
+        input.style.left = `${String(x + 8)}px`;
+        input.style.top = `${String(y + 8)}px`;
+        element.append(input);
+      }, box);
+      const input = main.getByRole('textbox', { name: 'Test answer' });
+      await input.focus();
+      await expect(input).toBeFocused();
+      await expect(toast).toHaveCSS('opacity', '0');
+      await expect(toast.getByRole('status')).toHaveText('Update ready.');
+      await page.keyboard.press('Tab');
+      await expect(reload).toBeFocused();
+      await expect(toast).toHaveCSS('opacity', '1');
+      await input.evaluate((element) => {
+        element.remove();
+      });
     });
-    await expect(reload).toBeVisible();
 
     const other = await context.newPage();
     await other.goto(`${deployment.origin}/`);

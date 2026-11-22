@@ -8,6 +8,12 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 import { initialJsBudget } from './scripts/initial-js-budget';
+import {
+  iconBackground,
+  manifestIcons,
+  pwaIcons,
+  touchIcon,
+} from './scripts/pwa-icons';
 import { contentPlugin } from './src/content/vite-plugin-content';
 import vercel from './vercel.json';
 
@@ -48,25 +54,27 @@ export default defineConfig({
     react(),
     contentPlugin(),
     initialJsBudget(),
+    pwaIcons(),
     VitePWA({
       strategies: 'injectManifest',
       srcDir: 'src',
       filename: 'sw.ts',
       injectRegister: false,
+      includeManifestIcons: false,
       manifest: {
         id: '/',
         name: 'Diploma Mech',
         short_name: 'DipMech',
-        theme_color: '#17706f',
+        theme_color: iconBackground,
         background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',
         scope: '/',
-        icons: [192, 512].map((size) => ({
-          src: `/pwa-${String(size)}.svg`,
+        icons: manifestIcons.map(({ fileName, size, purpose }) => ({
+          src: `/${fileName}`,
           sizes: `${String(size)}x${String(size)}`,
-          type: 'image/svg+xml',
-          purpose: 'any maskable',
+          type: 'image/png',
+          purpose,
         })),
       },
       injectManifest: {
@@ -76,6 +84,8 @@ export default defineConfig({
           'assets/**/*',
           'fonts/**/*.{woff,woff2}',
           'favicon.svg',
+          touchIcon,
+          ...manifestIcons.map(({ fileName }) => fileName),
         ],
       },
     }),

@@ -80,7 +80,6 @@ export function App() {
         </ul>
       </nav>
       <div className={styles.panel}>
-        <UpdateToast />
         <div className={styles.content} ref={content}>
           {pathname !== '/' && (
             <nav aria-label="Breadcrumbs" className={styles.breadcrumbs}>
@@ -110,6 +109,7 @@ export function App() {
             <Outlet context={theme} />
           </main>
         </div>
+        <UpdateToast />
       </div>
     </div>
   );
