@@ -699,26 +699,56 @@ Dexie database `diploma-mech`, versioned:
 | Table | Key | Contents |
 |---|---|---|
 | `profile` | `id='me'` | name, plan dates, official results, settings |
-| `attempts` | `++id`, idx `[templateId+at]`, `loId`, `skillId` | item instance ref (templateId, seed, contentVersion), responses, MarkResult, context (practice/review/checkpoint/exam), timestamps |
-| `evidence` | `++id`, idx `skillId`, `loId`, `at` | mastery evidence events (derived from attempts; rebuildable) |
+| `attempts` | `++id`, unique `uid`, idx `[templateId+at]`, `loId`, `skillId` | item instance ref (templateId, seed, contentVersion), responses, MarkResult, context (practice/review/checkpoint/exam), timestamps |
+| `evidence` | `++id`, unique `uid`, idx `skillId`, `loId`, `at` | mastery evidence events (derived from attempts; rebuildable) |
 | `cards` | `cardId` | FSRS card state |
-| `reviewLog` | `++id`, idx `cardId` | FSRS logs |
+| `reviewLog` | `++id`, unique `uid`, idx `cardId` | FSRS logs |
 | `lessonProgress` | `lessonId` | opened, completed, scroll position, check results |
-| `checkpoints` | `++id`, idx `moduleId` | results |
-| `exams` | `++id`, idx `paper` | session state (in-progress resumable: phase, timer remaining, responses), results |
-| `notes` | `++id`, idx `lessonId` | notes, bookmarks |
-| `drafts` | `++id` | writing-practice drafts (DE4103 studio) |
+| `checkpoints` | `++id`, unique `uid`, idx `moduleId` | results |
+| `exams` | `++id`, unique `uid`, idx `paper` | session state (in-progress resumable: phase, timer remaining, responses), results |
+| `notes` | `++id`, unique `uid`, idx `lessonId` | notes, bookmarks |
+| `drafts` | `++id`, unique `uid` | writing-practice drafts (DE4103 studio) |
 | `meta` | key | schema version, last backup date, content version seen |
 
 - Every write goes through a small repository layer with typed functions, and nothing in UI
   code touches Dexie directly.
 - **Export**: `diploma-mech-backup-YYYY-MM-DD.json` = `{ format: 'diploma-mech-backup', version, exportedAt, contentVersion, tables: {...}, sha256 }`.
-  **Import** validates with Zod, verifies the checksum, previews counts, and offers
-  merge (by IDs and timestamps) or replace. Migrations are run on old versions.
+  **Import** validates with Zod, verifies the checksum and previews the file and the counts
+  of records to add, update and keep. Settings offers merge and replace.
 - `navigator.storage.persist()` is requested on first meaningful use. Storage usage is shown
   in settings.
 - Derived data (evidence, mastery cache) can be rebuilt from attempts, using a "rebuild"
   button in settings and a test.
+
+Application code uses `studyRepositories` in `src/storage/repositories.ts`. Writes validate
+records with Zod and store JSON-compatible data. Use UTC timestamps with milliseconds:
+`at` for immutable events and `updatedAt` for editable records. An attempt stores the
+primary outcome and skill, optional additional skills and the mastery credit awarded at
+marking time. Saving it writes one evidence event per distinct skill in the same
+transaction. Rebuilding regenerates the evidence table from the saved marks and credits.
+P1-16 computes mastery from these records.
+
+The IndexedDB and backup format versions are tracked independently. Settings writes v2
+backups with the Pacific/Auckland date in the filename. It checks the original file with
+Zod and SHA-256 before upgrading older backups (ADR-0012). Database upgrades run in
+`migrations.ts`.
+
+New records in the numbered tables get UUIDs when created. Evidence uses a stable identity
+made from its attempt UUID and skill ID and refers to the attempt by that stable identity.
+Replace atomically restores all backed-up rows and keys. Merge uses stable identities for
+numbered tables and the content or singleton keys for the other tables. New rows receive
+local numeric keys. Merge unions attempts, review logs and completed checkpoints, keeping
+existing copies of matching events. It keeps submitted exams and prefers a submitted copy
+to an in-progress copy of the same exam. Matching editable rows use the latest
+`updatedAt`, with ties kept locally. Evidence is regenerated from the union of attempts
+in the same transaction, keeping the numeric keys of evidence events already on this device.
+
+The Settings preview counts added and updated records and all local records that will be
+kept, including local-only rows. It shows any stale evidence events the rebuild will
+remove. The same merge rules apply against the current records when the learner
+confirms. Device appearance stays in the local preference (ADR-0007).
+The browser reports an origin-wide usage estimate. A successful study write or import
+requests persistence once on that browser.
 
 ## 11. PWA
 

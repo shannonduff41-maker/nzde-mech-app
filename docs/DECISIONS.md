@@ -100,3 +100,11 @@ references across files and connects the schemas to the build pipeline.
 **Context** Coverage can be reproduced from the content tree, and the pipeline needs a complete fictional sample.
 **Decision** Git-ignore both coverage formats. Publish them as CI artefacts for review and release. Validate `content/_sample/` as a separate catalogue and label it in coverage reports.
 **Consequences** Paper metadata and runtime chunks contain programme content only. CI exercises the sample without adding a fictional paper or shared sample data to the app.
+
+## ADR-0012 — Backup compatibility and conflict resolution — 22 November 2026 — Accepted
+
+**Context** Local numeric keys can coincide across devices. Older pre-release databases and backups carry only those keys.
+**Decision** Keep local numeric keys and add unique-indexed UUIDs for new rows. Identify evidence by attempt identity and skill. Merge unions immutable events and uses `updatedAt` for matching editable rows, with local ties. A submitted exam takes precedence over an in-progress copy.
+**Decision** Check SHA-256 over UTF-8 JSON with sorted object keys and original array order, covering all envelope fields except the checksum. Validate the original v0 and v1 envelopes before deriving repeatable identities from their records. Rebuild omitted v0 evidence.
+**Consequences** Existing copies of an identical numeric-only legacy record receive the same identity. The old format cannot distinguish identical rows created independently or link different edits of an old row. V2 records retain identity across edits, export and import.
+**Consequences** Merge rebuilds evidence from all saved attempts. Replace preserves the validated snapshot and keys. Attempts retain the credit awarded at marking time so rebuilding works across content changes.
