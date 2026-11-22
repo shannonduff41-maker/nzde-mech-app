@@ -152,7 +152,10 @@ export async function loadPaper(code) { return loaders.get(code)?.(); }`;
       );
       return `import { shared } from ${JSON.stringify(shared)};
 ${imports.join('\n')}
-export const paperContent = { ...${encode(payload)}, shared, generators: { ${generators.join(', ')} } };`;
+const payload = ${encode(payload)};
+const context = { contentVersion: ${JSON.stringify(contentVersion)}, constants: shared.constants };
+const templates = payload.templates.map(template => ({ ...template, context }));
+export const paperContent = { ...payload, templates, shared, generators: { ${generators.join(', ')} } };`;
     },
     async generateBundle(_, bundle) {
       for (const file of Object.values(bundle)) {

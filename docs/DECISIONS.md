@@ -108,3 +108,9 @@ references across files and connects the schemas to the build pipeline.
 **Decision** Check SHA-256 over UTF-8 JSON with sorted object keys and original array order, covering all envelope fields except the checksum. Validate the original v0 and v1 envelopes before deriving repeatable identities from their records. Rebuild omitted v0 evidence.
 **Consequences** Existing copies of an identical numeric-only legacy record receive the same identity. The old format cannot distinguish identical rows created independently or link different edits of an old row. V2 records retain identity across edits, export and import.
 **Consequences** Merge rebuilds evidence from all saved attempts. Replace preserves the validated snapshot and keys. Attempts retain the credit awarded at marking time so rebuilding works across content changes.
+
+## ADR-0013 — Template catalogue context and diagram units — 22 November 2026 — Accepted
+
+**Context** The two-argument instantiation API needs the catalogue version and shared constants. Diagram components take plain data in their own engineering units.
+**Decision** Attach one shared context to the templates in each lazy paper payload. Use the template revision and an empty catalogue for standalone templates without context. A diagram quantity contributes the magnitude in its current unit. Authors specify an explicit conversion when the component expects another unit.
+**Consequences** The build and runtime use the same constants and seeded calculations. Diagram components receive unrounded properties without depending on mathjs.

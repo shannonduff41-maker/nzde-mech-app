@@ -17,3 +17,4 @@
 - Added local study storage and Settings controls to download a checked backup, preview and restore it by merging or replacing records, and rebuild mastery evidence from saved attempts.
 - Backup merge preserves study history from multiple devices even when their local record numbers coincide. Settings previews how many records a merge will add, update and keep.
 - Added accessible SVG diagram primitives and a gallery that follows the selected theme, with light and high-contrast visual baselines and e-ink paint checks in Chromium and WebKit.
+- Added seeded question instantiation with shared runtime and build-time validation, unit-aware text formatting, accessible inline maths and diagram property evaluation.

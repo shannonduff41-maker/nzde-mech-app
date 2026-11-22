@@ -90,12 +90,21 @@ export function formatNumber(
     );
   }
 
-  // Round once, then move the decimal point in the rounded string. This also
-  // handles an exponent carry and subnormal values without scaling by 10ⁿ.
-  const exponential = Math.abs(value).toExponential(precision - 1);
+  // Use the shortest round-trip decimal to recognise ties such as 9.995,
+  // whose binary value is slightly below the decimal halfway point.
+  const absolute = Math.abs(value);
+  const [short = '', shortExponent = '0'] = absolute.toExponential().split('e');
+  const shortDigits = short.replace('.', '');
+  let exponential = absolute.toExponential(precision - 1);
+  if (shortDigits.length === precision + 1 && shortDigits.endsWith('5')) {
+    const rounded = String(BigInt(shortDigits.slice(0, precision)) + 1n);
+    const carry = rounded.length - precision;
+    exponential = `${rounded.charAt(0)}.${rounded.slice(1, precision)}e${String(Number(shortExponent) + carry)}`;
+  }
   requireFinite(Number(exponential));
   const [coefficient = '', exponent = '0'] = exponential.split('e');
   const scientificExponent = Number(exponent);
+  const digits = coefficient.replace('.', '');
   const displayExponent =
     notation === 'fixed'
       ? 0
@@ -103,7 +112,6 @@ export function formatNumber(
         ? 3 * Math.floor(scientificExponent / 3)
         : scientificExponent;
   const position = scientificExponent - displayExponent + 1;
-  const digits = coefficient.replace('.', '');
   const integer =
     position <= 0 ? '0' : digits.slice(0, position).padEnd(position, '0');
   let fraction =

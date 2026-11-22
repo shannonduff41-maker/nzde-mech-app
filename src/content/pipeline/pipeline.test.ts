@@ -20,7 +20,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
 import { seedFrom } from '../../engine/random.ts';
-import { QuestionTemplate } from '../schema/index.ts';
+import { instantiate } from '../../engine/templates/instantiate.ts';
+import { Constants, QuestionTemplate } from '../schema/index.ts';
 import { contentPlugin } from '../vite-plugin-content.ts';
 import { validateContent, writeCoverage } from './index.ts';
 
@@ -165,6 +166,20 @@ describe('shared validator', () => {
         .replace('start_speed + $speed', 'start_speed + $speed + v'),
     );
     expect((await validateContent(root)).errors).toEqual([]);
+  });
+
+  it('reports a dimensional error in the rendered stem with its field and seed', async () => {
+    const { root, fixture } = await workspace();
+    const file = join(fixture, templatePath);
+    await writeFile(
+      file,
+      (await read(file)).replace('{{start_speed|m/s}}', '{{start_speed|Pa}}'),
+    );
+    expect((await validateContent(root)).errors).toEqual([
+      expect.stringMatching(
+        /\[stem\] DE0000\.m01\.t\.speed-and-distance seed 2026: .*incompatible dimensions for "Pa"/u,
+      ),
+    ]);
   });
 
   it('checks the specific seed selected by WorkedExample', async () => {
@@ -349,6 +364,7 @@ describe('command and Vite integration', () => {
         const exposed = z
           .object({
             contentIndex: z.object({
+              contentVersion: z.string(),
               papers: z.array(z.object({ code: z.string() })),
             }),
             loadPaper: z.custom<(code: string) => Promise<unknown>>(
@@ -360,7 +376,8 @@ describe('command and Vite integration', () => {
           'DE0000',
           'DE0001',
         ]);
-        expect(await exposed.loadPaper('DE0000')).toMatchObject({
+        const paper = await exposed.loadPaper('DE0000');
+        expect(paper).toMatchObject({
           paper: { code: 'DE0000' },
           lessons: {
             'DE0000.m01.l01': {
@@ -371,6 +388,24 @@ describe('command and Vite integration', () => {
           blueprint: { paper: 'DE0000' },
           mocks: { 'mock-a': { sections: [{ id: 'motion' }] } },
         });
+        const context = z.strictObject({
+          contentVersion: z.string(),
+          constants: Constants,
+        });
+        const template = QuestionTemplate.safeExtend({ context });
+        const { templates } = z
+          .object({ templates: z.array(template) })
+          .parse(paper);
+        const motion = templates.find(
+          ({ id }) => id === 'DE0000.m01.t.speed-and-distance',
+        );
+        if (motion === undefined)
+          throw new Error('Expected the motion template.');
+        const item = instantiate(motion, 11);
+        expect(item.contentVersion).toBe(exposed.contentIndex.contentVersion);
+        expect(item.stemHtml).toContain(
+          'leading trolley is already travelling forwards at 2 m/s',
+        );
         await expect(exposed.loadPaper('absent')).resolves.toBeUndefined();
       } finally {
         await server.close();

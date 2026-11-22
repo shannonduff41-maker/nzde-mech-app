@@ -26,7 +26,13 @@ export async function validateContent(root: string) {
         tables: {},
       };
       for (const [id, template] of collection.templates) {
-        checkTemplate(template, constants, issue, seeds.get(id));
+        checkTemplate(
+          template,
+          constants,
+          contentVersion,
+          issue,
+          seeds.get(id),
+        );
       }
     }
     return measureCoverage(collection, issue);

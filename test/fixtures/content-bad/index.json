@@ -183,7 +183,7 @@
   {
     "file": "constraint-satisfiability.json",
     "target": "DE0000/modules/m01-motion/templates/speed-and-distance.json",
-    "message": "Constraints did not accept any sample in 200 attempts"
+    "message": "Constraints did not accept any sample in 200 tries. Rejected by"
   },
   {
     "file": "constraint-type.json",

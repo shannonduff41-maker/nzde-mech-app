@@ -137,7 +137,15 @@ export function convertQuantity(q: Quantity, unit: string): Quantity {
     return q.value;
   }
 
-  const target = unitQuantity(1, symbol);
+  return convertToUnit(q, unitQuantity(1, symbol), symbol, unit);
+}
+
+function convertToUnit(
+  q: Quantity,
+  target: Unit,
+  symbol: string,
+  unit: string,
+): Unit {
   if (typeof q === 'number') {
     if (target.dimensions.some((power) => power !== 0))
       differentDimensions(unit);
@@ -241,6 +249,15 @@ export function formatQuantity(
   q: Quantity,
   options: FormatQuantityOptions = {},
 ): string {
+  const { magnitude, unit } = formatQuantityParts(q, options);
+  return magnitude + unit;
+}
+
+/** Format the magnitude and its suffix, including the SI space where required. */
+export function formatQuantityParts(
+  q: Quantity,
+  options: FormatQuantityOptions = {},
+): { magnitude: string; unit: string } {
   const notation = options.notation ?? 'fixed';
   let display = q;
   if (options.unit !== undefined) {
@@ -248,10 +265,61 @@ export function formatQuantity(
   } else if (typeof q !== 'number' && notation !== 'fixed') {
     display = coherentQuantity(q);
   }
-  const number = formatNumber(amount(display), options.sigFigs, notation);
+  return formatParts(display, options.sigFigs, notation);
+}
+
+function unitSuffix(display: Quantity): string {
   const unit = typeof display === 'number' ? '' : displayUnit(display);
-  if (unit === '' || unit === '°') return number + unit;
-  return `${number} ${unit}`;
+  return unit === '' || unit === '°' ? unit : ` ${unit}`;
+}
+
+function formatParts(
+  display: Quantity,
+  sigFigs: number | undefined,
+  notation: Notation,
+) {
+  return {
+    magnitude: formatNumber(amount(display), sigFigs, notation),
+    unit: unitSuffix(display),
+  };
+}
+
+/** Prepare a formatter that reuses the validated target unit across quantities. */
+export function prepareQuantityFormatter(options: FormatQuantityOptions) {
+  const { unit, sigFigs, notation = 'fixed' } = options;
+  const symbol = unit === undefined ? '' : normaliseUnit(unit);
+  if (unit === undefined || symbol === '' || symbol === '1')
+    return (q: Quantity) => formatQuantityParts(q, options);
+
+  const target = unitQuantity(1, symbol);
+  const suffix = unitSuffix(target);
+  const formatted = new Map<number, string>();
+  return (q: Quantity) => {
+    // Equivalent display components already carry the requested scale. Compare
+    // the full powers and prefixes, since formatted symbols can hide precision.
+    const sameUnit =
+      typeof q !== 'number' &&
+      q.units.length === target.units.length &&
+      q.units.every((component, index) => {
+        const expected = target.units[index];
+        return (
+          expected?.unit === component.unit &&
+          expected.prefix === component.prefix &&
+          expected.power === component.power
+        );
+      });
+    const value = amount(q);
+    const magnitude = sameUnit
+      ? value
+      : amount(convertToUnit(q, target, symbol, unit));
+    let text = formatted.get(magnitude);
+    if (text === undefined) {
+      text = formatNumber(magnitude, sigFigs, notation);
+      // A compiled placeholder often sees the same few values across seeds.
+      if (formatted.size < 128) formatted.set(magnitude, text);
+    }
+    return { magnitude: text, unit: suffix };
+  };
 }
 
 function hasNotation(

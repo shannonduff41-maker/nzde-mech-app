@@ -8,6 +8,7 @@ import {
   isEngineeringNotation,
   isScientificNotation,
   parseQuantity,
+  prepareQuantityFormatter,
   temperatureDelta,
 } from './index';
 import { formatNumber } from './notation';
@@ -400,6 +401,10 @@ describe('formatQuantity', () => {
     ['0.12345 m', { sigFigs: 5 }, '0.123\u200945 m'],
     ['9999 m', { sigFigs: 4 }, '9999 m'],
     ['0.1234 m', { sigFigs: 4 }, '0.1234 m'],
+    ['0.000 499 5', { sigFigs: 3 }, '0.000\u2009500'],
+    ['9.995 Ω', { sigFigs: 3 }, '10.0 Ω'],
+    ['-9.995 Ω', { sigFigs: 3 }, '−10.0 Ω'],
+    ['9.994999999999998 Ω', { sigFigs: 3 }, '9.99 Ω'],
     ['12000', { notation: 'scientific', sigFigs: 3 }, '1.20 × 10⁴'],
     ['12000', { notation: 'engineering', sigFigs: 3 }, '12.0 × 10³'],
     ['-0.12 m', { notation: 'engineering', sigFigs: 3 }, '−120 × 10⁻³ m'],
@@ -451,6 +456,41 @@ describe('formatQuantity', () => {
     const bareUnit = compileExpression('m').evaluate();
     if (typeof bareUnit !== 'object') throw new Error('Expected a unit');
     expect(() => formatQuantity(bareUnit)).toThrow(/finite/u);
+  });
+});
+
+describe('prepareQuantityFormatter', () => {
+  it('formats repeated values and conversions while checking each input dimension', () => {
+    const format = prepareQuantityFormatter({ unit: 'kN', sigFigs: 3 });
+    expect(format(parseQuantity('9.995 kN'))).toEqual({
+      magnitude: '10.0',
+      unit: ' kN',
+    });
+    expect(format(parseQuantity('9995 N'))).toEqual({
+      magnitude: '10.0',
+      unit: ' kN',
+    });
+    expect(() => format(parseQuantity('9995 Pa'))).toThrow(
+      /incompatible dimensions/u,
+    );
+    expect(format(parseQuantity('7 kN'))).toEqual({
+      magnitude: '7.00',
+      unit: ' kN',
+    });
+  });
+
+  it('uses the target scale for temperatures and supports unitless output', () => {
+    const celsius = prepareQuantityFormatter({ unit: '°C' });
+    expect(celsius(parseQuantity('20 °C'))).toEqual({
+      magnitude: '20',
+      unit: ' °C',
+    });
+    expect(celsius(parseQuantity('293.15 K'))).toEqual({
+      magnitude: '20',
+      unit: ' °C',
+    });
+    const unitless = prepareQuantityFormatter({ unit: '1', sigFigs: 3 });
+    expect(unitless(1.5)).toEqual({ magnitude: '1.50', unit: '' });
   });
 });
 
