@@ -151,28 +151,35 @@ test('unknown routes provide a keyboard recovery path', async ({ page }) => {
   await expect(main).toBeFocused();
 });
 
-test('a route load failure keeps navigation and provides recovery', async ({
-  page,
-}) => {
-  await page.goto('/more');
-  await expect(
-    page.getByRole('heading', { name: 'More', level: 1 }),
-  ).toBeVisible();
-  await page.route('**/assets/settings-*.js', async (request) => {
-    await request.abort();
+test.describe('network fault injection', () => {
+  // The worker otherwise satisfies lazy chunk requests from its precache.
+  test.use({ serviceWorkers: 'block' });
+
+  test('a route load failure keeps navigation and provides recovery', async ({
+    page,
+  }) => {
+    await page.goto('/more');
+    await expect(
+      page.getByRole('heading', { name: 'More', level: 1 }),
+    ).toBeVisible();
+    await page.route('**/assets/settings-*.js', async (request) => {
+      await request.abort();
+    });
+    const main = page.getByRole('main');
+    await tabTo(page, main.getByRole('link', { name: 'Settings' }));
+    await page.keyboard.press('Enter');
+    await expect(
+      main.getByRole('heading', { name: 'This page couldn’t load' }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('navigation', { name: 'Primary' }),
+    ).toBeVisible();
+    await tabTo(page, main.getByRole('link', { name: 'Return home' }));
+    await page.keyboard.press('Enter');
+    await expect(
+      main.getByRole('heading', { name: 'Diploma Mech' }),
+    ).toBeVisible();
   });
-  const main = page.getByRole('main');
-  await tabTo(page, main.getByRole('link', { name: 'Settings' }));
-  await page.keyboard.press('Enter');
-  await expect(
-    main.getByRole('heading', { name: 'This page couldn’t load' }),
-  ).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
-  await tabTo(page, main.getByRole('link', { name: 'Return home' }));
-  await page.keyboard.press('Enter');
-  await expect(
-    main.getByRole('heading', { name: 'Diploma Mech' }),
-  ).toBeVisible();
 });
 
 const viewports: [number, number][] = [
