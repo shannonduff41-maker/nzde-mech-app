@@ -202,7 +202,7 @@ export const AnswerSpec = z.discriminatedUnion('type', [
     check: z.string(),                    // INDEPENDENT solution (different method/form)
     unit: z.string(),                     // expected dimension via unit, e.g. "MPa"
     acceptUnits: z.array(z.string()).optional(), // displayed suggestions; any dimensionally equal unit is accepted
-    tolerance: z.object({ rel: z.number().default(0.01), abs: z.number().optional() }).default({ rel: 0.01 }),
+    tolerance: z.object({ rel: z.number().optional(), abs: z.number().optional() }).default({}),
     sigFigs: z.number().int().optional(), // required s.f. if the question demands it
     unitPenalty: z.number().default(0.5), // marks lost once per question for missing/wrong unit
   }),
@@ -568,11 +568,16 @@ without token information use the start of the expression.
 
 ```ts
 interface ItemInstance {
-  templateId: string; seed: number; contentVersion: string;
+  templateId: string; seed: number; contentVersion: string; difficulty: Difficulty;
+  constants: Readonly<Record<string, Quantity>>;
+  misconceptionCatalogue: Misconceptions;
   params: Record<string, Quantity | string>;
   derived: Record<string, Quantity>;
   stemHtml: string; diagramProps?: Record<string, unknown>;
-  steps: Array<{ id: string; promptHtml: string; marks: number; answerSpec: AnswerSpec; expected: Expected }>;
+  steps: Array<{
+    id: string; promptHtml: string; marks: number; answerSpec: AnswerSpec; expected: Expected;
+    followThrough: Step['followThrough']; misconceptions: Step['misconceptions'];
+  }>;
 }
 function instantiate(t: QuestionTemplate, seed: number): ItemInstance;
 ```
@@ -585,8 +590,9 @@ After acceptance, remaining derived values are evaluated in dependency order. Co
 numeric and notation answers bind `$stepId` for subsequent answers. The validator compares
 this chain against the independent checks using the same unrounded bindings.
 
-Loaded templates carry their catalogue context. A standalone template uses its revision as
-`revision:<n>` and has an empty shared catalogue unless the caller supplies a context.
+Loaded templates carry their catalogue context, including shared constants and misconceptions.
+A standalone template uses its revision as `revision:<n>` and has an empty shared catalogue
+unless the caller supplies a context.
 `{{name}}` inserts a text value or the numeric magnitude in its current unit. Use
 `{{name|unit}}` to convert and include the unit symbol, `{{name|unit|Nsf}}` to retain the
 stated precision, or `{{name||Nsf}}` for a magnitude with explicit precision. Formatting
@@ -639,27 +645,52 @@ tests check quadrant and sense explicitly.
 interface Response { stepId: string; raw: string | string[] | GridSketch | null; usedHints: number; revealed: boolean; ms: number }
 interface StepMark { stepId: string; awarded: number; max: number; outcome: 'correct'|'follow-through'|'partial'|'unit-error'|'sigfig-error'|'misconception'|'wrong'|'blank'|'self-marked'; misconceptionId?: string; feedback: string[] }
 interface MarkResult { awarded: number; max: number; steps: StepMark[]; durationMs: number }
-function markItem(item: ItemInstance, responses: Response[]): MarkResult;
+function markItem(item: ItemInstance, responses: readonly Response[], options?: MarkingOptions): MarkResult;
+function calculateMasteryCredit(result: MarkResult, responses: readonly Response[], options?: MasteryCreditOptions): number;
 ```
 
 Rules:
 
-- Numeric: parse the quantity. If no unit is given and a unit is expected, compare the value
-  in the *displayed* unit, then apply the unit penalty (once per question). If the unit's
-  dimension is wrong, award 0 for the step unless the number matches after a plausible
-  conversion (then apply the unit penalty and give feedback).
-- Tolerance defaults to a relative 1%, and to a relative 0.5% for exam-difficulty steps when
-  the question asks for 3 s.f. or more. `sigFigs`, if required, is penalised by 0.5 marks
-  once per question, NZDE-style.
-- Follow-through: if the step's correct answer doesn't match, recompute the expected value
-  using the student's earlier step values (`$stepId`). If it matches, award full step marks
-  with outcome `follow-through`.
-- Misconception detection runs before declaring an answer wrong: if the value matches a
-  misconception expression, return its feedback and tag it for analytics.
-- Hints: each hint used multiplies that step's *mastery credit* (not displayed marks) by 0.8.
-  A revealed solution gives 0 mastery credit.
-- Self-marked items: the user ticks key points. Marks = sum of ticked points. The mastery
-  credit is capped at 0.6 until an objective item on the same skill is passed.
+- Mark steps in authored order using the latest response to each step. Sum marks and recorded
+  time from those steps.
+- Numeric answers accept compatible units. A missing unit uses the displayed scale and incurs
+  its configured deduction once per question when the value earns marks. An incompatible or
+  unrecognised unit earns zero for the step. Unitless answers use `1` and need no suffix.
+- The accepted error is the larger of the relative allowance and the absolute allowance in
+  the displayed unit. The relative allowance is the authored `rel` if supplied, otherwise
+  1%, or 0.5% on an exam step requesting at least 3 s.f. Compare signed, unrounded values.
+  When the task requests significant figures, also accept the correctly rounded value in the
+  submitted unit. A precision error costs 0.5 marks once per question. Both deductions are
+  limited to the awarded marks on the affected step.
+- Count significant figures from the input. Leading zeros are placeholders. A decimal point
+  or explicit exponent makes trailing zeros significant. With a bare whole number such as
+  `1200`, enter `1.200e3` or `1200.` to declare 4 s.f. Write zero as `0.00` for 3 s.f.
+- Notation checks the requested unit scale and scientific, engineering or prefix form. Use an
+  explicit exponent for scientific and engineering notation and a plain decimal for prefix
+  notation. Notation accepts the model value or its correctly rounded value.
+- Follow-through first checks the canonical answer. On a mismatch, re-evaluate the expression
+  using compatible submitted quantities for the earlier `$stepId` references listed in
+  `followThrough`. Other references use canonical values. A missing or incompatible dependency
+  prevents that recalculation. A matching recalculation earns the usual step marks, with
+  follow-through feedback and the same unit and precision rules.
+- Numeric and notation misconceptions compare modelled values against both relevant scopes.
+  Choice distractors use their catalogue descriptions. Only catalogue IDs can be emitted.
+- Choice and hotspot use option or target ID strings, or arrays of those IDs. They require
+  the exact set. Ordering uses an array of distinct item IDs with exact scoring or a fraction
+  based on the longest correct subsequence. Matching takes an object keyed by the left labels
+  with right labels as values and gives equal credit per correct pair. Blank answers use the
+  configured normalisers. List irregular plurals and synonyms as accepted answers.
+- Sketch responses are JSON objects supplied to `options.markGridSketch(generatorId, item,
+  step, raw)`. P1-09 can adapt the registered generator's `mark` to this contract. The delegate
+  validates the geometry, returning awarded marks on the step's scale and feedback, or
+  `undefined` if unavailable. The marker awards zero with feedback if marking is unavailable.
+- Self-marked responses list ticked key points by zero-based index as strings. The marks are the
+  sum of those key points. For evidence on a skill, pass the mark and the same responses to
+  `calculateMasteryCredit`. The self-marked credit is capped at 0.6 of the step's available
+  marks until the caller supplies `objectivePass: true` for that skill. Each hint then
+  multiplies credit for that step by 0.8, and a reveal gives zero credit. Divide the total
+  credited marks by the item's available marks. Both factors come from the mastery catalogue,
+  with an optional policy override for callers using a different catalogue.
 
 ## 7. Spaced repetition (`src/engine/srs`)
 

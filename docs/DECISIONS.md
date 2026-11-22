@@ -114,3 +114,14 @@ references across files and connects the schemas to the build pipeline.
 **Context** The two-argument instantiation API needs the catalogue version and shared constants. Diagram components take plain data in their own engineering units.
 **Decision** Attach one shared context to the templates in each lazy paper payload. Use the template revision and an empty catalogue for standalone templates without context. A diagram quantity contributes the magnitude in its current unit. Authors specify an explicit conversion when the component expects another unit.
 **Consequences** The build and runtime use the same constants and seeded calculations. Diagram components receive unrounded properties without depending on mathjs.
+
+## ADR-0014 — Evidence and response formats for marking — 23 November 2026 — Accepted
+
+**Context** The answer schemas specify model values. The practice player also needs stable
+encodings for selections and a way to supply generator marking and skill history.
+**Decision** Use exact hotspot selections, keyed matches and indexed self-marked ticks.
+Apply the authored scale to notation exercises. Unavailable or incompatible measurements
+cannot supply follow-through. Accept properly rounded answers when precision is explicit.
+**Consequences** Keep persisted marks compatible with existing backups. Calculate mastery
+credit separately per skill from the same responses. P1-09 supplies sketch marking via
+the adapter, and a caller with an objective pass can lift the self-marked evidence cap.

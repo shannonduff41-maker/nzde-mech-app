@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added step-by-step question marking with SI conversions, follow-through credit, misconception feedback and mastery credit that accounts for hints and reveals.
+
 - Added fluid, electrical, heat-transfer and technical drawing diagrams, including third-angle views and keyboard-operated sketch grids.
 
 - Added mechanics and materials diagrams to the gallery, including keyboard-editable beams and velocity–time graphs with data tables.

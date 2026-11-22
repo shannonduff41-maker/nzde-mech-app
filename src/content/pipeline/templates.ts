@@ -1,5 +1,11 @@
 import { compileExpression } from '../../engine/expr.ts';
 import {
+  magnitude,
+  matchesRounded,
+  matchesValue,
+  roundedValue,
+} from '../../engine/marking/numeric-policy.ts';
+import {
   at,
   coherentValue,
   equalDimensions,
@@ -8,7 +14,6 @@ import {
   prepareTemplate,
   TemplateIssue,
 } from '../../engine/templates/instantiate.ts';
-import { parseQuantity } from '../../units/index.ts';
 
 import type { Field, Issue, Located } from './source.ts';
 import type { ExpressionValue } from '../../engine/expr.ts';
@@ -99,10 +104,6 @@ export function checkTemplate(
         }
         const unit = answer.unit;
         const target = at([...field, 'unit'], () => parseUnit(unit));
-        const offset = at([...field, 'unit'], () =>
-          coherentValue(parseQuantity(`0 ${unit}`)),
-        );
-        const scale = coherentValue(target) - offset;
         if (answer.type === 'numeric') {
           answer.acceptUnits?.forEach((accepted, i) => {
             at([...field, 'acceptUnits', i], () => {
@@ -120,14 +121,14 @@ export function checkTemplate(
         });
         graph.set(`$${id}`, expr);
         return (expected: Quantity, scope: Readonly<Scope>) => {
-          const valueAt = (code: Compiled, field: Field) =>
+          const quantityAt = (code: Compiled, field: Field) =>
             at(field, () =>
-              coherentValue(
-                numericQuantity(code.evaluate(scope), target, unit),
-              ),
+              numericQuantity(code.evaluate(scope), target, unit),
             );
           const primary = coherentValue(expected);
-          const independent = valueAt(check, [...field, 'check']);
+          const independent = coherentValue(
+            quantityAt(check, [...field, 'check']),
+          );
           if (
             Math.abs(primary - independent) >
             1e-9 * Math.max(Math.abs(primary), Math.abs(independent))
@@ -137,23 +138,29 @@ export function checkTemplate(
               `expr and check disagree (SI values ${String(primary)} and ${String(independent)}, relative limit 1e-9).`,
             );
           }
-          const displayed = (primary - offset) / scale;
-          const tolerance =
-            answer.type === 'numeric'
-              ? Math.max(
-                  Math.abs(displayed) * answer.tolerance.rel,
-                  answer.tolerance.abs ?? 0,
-                )
-              : displayed === 0
-                ? 0
-                : 0.5 *
-                  10 **
-                    (Math.floor(Math.log10(Math.abs(displayed))) +
-                      1 -
-                      answer.sigFigs);
+          const displayed = at([...field, 'expr'], () =>
+            magnitude(expected, unit),
+          );
           for (const misconception of wrong) {
-            const value = valueAt(misconception.code, misconception.field);
-            if (Math.abs(value - primary) <= tolerance * Math.abs(scale)) {
+            const q = quantityAt(misconception.code, misconception.field);
+            const value = at(misconception.field, () => magnitude(q, unit));
+            const precision = answer.sigFigs;
+            const roundedWrong =
+              precision === undefined
+                ? undefined
+                : roundedValue(value, precision);
+            if (
+              matchesValue(value, displayed, answer, template.difficulty) ||
+              (precision !== undefined &&
+                roundedWrong !== undefined &&
+                (matchesValue(
+                  roundedWrong,
+                  displayed,
+                  answer,
+                  template.difficulty,
+                ) ||
+                  matchesRounded(roundedWrong, displayed, precision)))
+            ) {
               throw new TemplateIssue(
                 misconception.field,
                 `Misconception "${misconception.id}" is within the correct answer tolerance.`,
