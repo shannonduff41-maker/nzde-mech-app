@@ -1,0 +1,53 @@
+{
+  "code": "DE6302",
+  "title": "Mechanics of Machines",
+  "level": 6,
+  "credits": 15,
+  "status": "planned",
+  "order": 13,
+  "prerequisites": ["DE5302"],
+  "hasLab": true,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 50,
+      "label": "Internal assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE6302.LO1",
+      "text": "Identify dynamic loads in rotational equipment and explain the need for balance and how it is achieved.",
+      "skills": []
+    },
+    {
+      "id": "DE6302.LO2",
+      "text": "Analyse mechanical systems to determine natural frequencies and the effects of resonance.",
+      "skills": []
+    },
+    {
+      "id": "DE6302.LO3",
+      "text": "Explain acoustic term and solve for noise level and noise attenuation in an engineering environment.",
+      "skills": []
+    },
+    {
+      "id": "DE6302.LO4",
+      "text": "Explain gear terminology. Solve velocity ratios and forces in gear systems.",
+      "skills": []
+    },
+    {
+      "id": "DE6302.LO5",
+      "text": "Analyse power transmission components for life, force and application.",
+      "skills": []
+    }
+  ],
+  "modules": [],
+  "books": ["hannah-hillier", "hannah-stephens"]
+}

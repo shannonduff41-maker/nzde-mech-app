@@ -477,6 +477,10 @@ Authoring notes:
   file. Prefix fixture and other file paths with `content/` for content-root-relative paths.
   MDX relative links are checked against the current catalogue, including local MDX heading
   anchors. External links are checked without network requests.
+- Incomplete paper records can declare outcomes before their skills are authored. A complete
+  paper requires skills for every outcome. A seed misconception can name a future lesson
+  in an in-development paper before that module is authored. Once the module exists or a
+  template or lesson uses the misconception, the fix lesson must resolve.
 - Fixed mocks list `sections` with an `id` and `items` of `{ template, seed }`. The seeded
   check also covers the seeds used by fixed mocks and lesson worked examples. Golden fixtures
   are arrays of at least three `{ params, expected }` records. The golden-fixture runner

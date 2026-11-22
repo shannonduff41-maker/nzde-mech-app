@@ -21,7 +21,12 @@ import { z } from 'zod';
 
 import { seedFrom } from '../../engine/random.ts';
 import { instantiate } from '../../engine/templates/instantiate.ts';
-import { Constants, QuestionTemplate } from '../schema/index.ts';
+import {
+  Constants,
+  Misconceptions,
+  Paper,
+  QuestionTemplate,
+} from '../schema/index.ts';
 import { contentPlugin } from '../vite-plugin-content.ts';
 import { validateContent, writeCoverage } from './index.ts';
 
@@ -152,6 +157,53 @@ describe('shared validator', () => {
       ),
     ).toBe(true);
   });
+
+  it.each([
+    ['in-development', 'DE0000.m02.l01', 'future-mistake', true],
+    ['in-development', 'DE0000.m01.l99', 'future-mistake', false],
+    ['in-development', 'DE0001.m02.l01', 'future-mistake', false],
+    ['planned', 'DE0000.m02.l01', 'future-mistake', false],
+    ['complete', 'DE0000.m02.l01', 'future-mistake', false],
+    ['in-development', 'DE0000.m02.l01', 'omit-start-speed', false],
+  ] as const)(
+    '%s paper with fix lesson %s for %s: allows reservation = %s',
+    async (status, fixLesson, misconceptionId, allowsReservation) => {
+      const { root, fixture } = await workspace();
+      const paperFile = join(fixture, 'DE0000/paper.json');
+      const catalogueFile = join(fixture, '_shared/misconceptions.json');
+      const paper = Paper.parse(JSON.parse(await read(paperFile)));
+      const misconceptions = Misconceptions.parse(
+        JSON.parse(await read(catalogueFile)),
+      );
+      await Promise.all([
+        writeFile(paperFile, JSON.stringify({ ...paper, status })),
+        writeFile(
+          catalogueFile,
+          JSON.stringify({
+            ...misconceptions,
+            [misconceptionId]: { description: 'A seeded error', fixLesson },
+          }),
+        ),
+      ]);
+      const { errors } = await validateContent(root);
+      if (allowsReservation) {
+        expect(errors).toEqual([]);
+      } else {
+        const source =
+          misconceptionId === 'omit-start-speed'
+            ? templatePath
+            : '_shared/misconceptions.json';
+        expect(
+          errors.some(
+            (error) =>
+              error.startsWith(`content/_sample/${source}:`) &&
+              error.endsWith(`Unknown lesson "${fixLesson}".`),
+          ),
+          errors.join('\n'),
+        ).toBe(true);
+      }
+    },
+  );
 
   it('accepts physically meaningful zero', async () => {
     const { root, fixture } = await workspace();

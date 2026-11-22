@@ -1,0 +1,548 @@
+{
+  "absolute-pressure": {
+    "term": "Absolute pressure",
+    "definition": "Pressure measured from zero pressure in a perfect vacuum."
+  },
+  "absolute-temperature": {
+    "term": "Absolute temperature",
+    "definition": "Temperature measured from absolute zero, expressed in kelvins."
+  },
+  "acceleration": {
+    "term": "Acceleration",
+    "definition": "The rate of change of velocity with time. It has both magnitude and direction."
+  },
+  "active-listening": {
+    "term": "Active listening",
+    "definition": "Listening for the speaker’s meaning and checking it by paraphrasing or asking a focused question."
+  },
+  "allowable-stress": {
+    "term": "Allowable stress",
+    "definition": "The stress limit used in a design check, set by the applicable design rule and material properties."
+  },
+  "alternating-current": {
+    "term": "Alternating current (AC)",
+    "definition": "Electric current that periodically reverses direction."
+  },
+  "aluminium": {
+    "term": "Aluminium",
+    "definition": "A light metal. Engineers choose aluminium alloys when low mass, corrosion resistance or useful strength matters."
+  },
+  "ammeter": {
+    "term": "Ammeter",
+    "definition": "An instrument that measures electric current. In a circuit model, connect it in series with the branch being measured."
+  },
+  "ampere": {
+    "term": "Ampere",
+    "definition": "The SI base unit of electric current, symbol A."
+  },
+  "annotated-sketch": {
+    "term": "Annotated sketch",
+    "definition": "A sketch whose labels and notes explain features, dimensions or the intended operation."
+  },
+  "area-moment": {
+    "term": "First moment of area",
+    "definition": "The area multiplied by the signed distance from its centroid to a reference axis. Add these moments to find a composite centroid."
+  },
+  "atmospheric-pressure": {
+    "term": "Atmospheric pressure",
+    "definition": "The pressure exerted by the surrounding air. It varies with height and weather."
+  },
+  "audience-analysis": {
+    "term": "Audience analysis",
+    "definition": "Identifying what readers or listeners know, need and will do with the information."
+  },
+  "barometer": {
+    "term": "Barometer",
+    "definition": "An instrument that measures atmospheric pressure."
+  },
+  "brittle-fracture": {
+    "term": "Brittle fracture",
+    "definition": "Fracture with little plastic deformation beforehand."
+  },
+  "buoyancy": {
+    "term": "Buoyancy",
+    "definition": "The upward force a fluid exerts on a partly or fully immersed body because pressure increases with depth."
+  },
+  "capacity-rating": {
+    "term": "Rated capacity",
+    "definition": "The capacity specified for equipment under stated conditions, such as its mounting, temperature or duty cycle."
+  },
+  "centre-line": {
+    "term": "Centre line",
+    "definition": "A draughting line that marks an axis of symmetry or the centres of features such as holes.",
+    "cite": [
+      {
+        "book": "as1100",
+        "section": "Line types"
+      }
+    ]
+  },
+  "centre-of-gravity": {
+    "term": "Centre of gravity",
+    "definition": "The point through which the resultant weight of a body acts. In a uniform gravitational field it coincides with the centre of mass."
+  },
+  "centroid": {
+    "term": "Centroid",
+    "definition": "The geometric centre of a line, area or volume, independent of the material from which it is made."
+  },
+  "circuit": {
+    "term": "Electric circuit",
+    "definition": "A network of connected electrical components. A continuous path allows current to flow."
+  },
+  "coefficient-of-friction": {
+    "term": "Coefficient of friction",
+    "definition": "A dimensionless ratio relating friction and normal force. The static coefficient gives the limiting ratio just before sliding."
+  },
+  "collision": {
+    "term": "Collision",
+    "definition": "A brief interaction in which bodies exert forces on one another and exchange momentum."
+  },
+  "conduction": {
+    "term": "Conduction",
+    "definition": "Heat transfer through a material or across contacting materials without bulk motion of the material."
+  },
+  "conservation-of-momentum": {
+    "term": "Conservation of momentum",
+    "definition": "The total vector momentum of a system stays constant when its net external impulse is zero."
+  },
+  "constraint": {
+    "term": "Constraint",
+    "definition": "A limit an acceptable solution must satisfy, such as a maximum installation width."
+  },
+  "convection": {
+    "term": "Convection",
+    "definition": "Heat transfer between a surface and a fluid, involving fluid motion and conduction near the surface."
+  },
+  "couple": {
+    "term": "Couple",
+    "definition": "Two parallel forces of equal magnitude and opposite direction on different lines of action. Together they produce a moment and zero net force."
+  },
+  "criteria-weighting": {
+    "term": "Criteria weighting",
+    "definition": "Assigning numerical weights to show the relative importance of criteria in a comparison."
+  },
+  "data-sheet": {
+    "term": "Data sheet",
+    "definition": "A document that lists a product’s properties, ratings and the conditions those values apply to."
+  },
+  "datum": {
+    "term": "Datum",
+    "definition": "A reference used to locate or measure features, such as a reference plane from which positions are dimensioned."
+  },
+  "density": {
+    "term": "Density",
+    "definition": "Mass per unit volume, commonly expressed in kg/m³."
+  },
+  "dew-point": {
+    "term": "Dew point",
+    "definition": "The temperature at which air becomes saturated with water vapour when cooled at constant pressure without changing its moisture content."
+  },
+  "dimension-line": {
+    "term": "Dimension line",
+    "definition": "A drawing line that shows the extent and direction of a stated dimension.",
+    "cite": [
+      {
+        "book": "as1100",
+        "section": "Dimensioning"
+      }
+    ]
+  },
+  "direct-current": {
+    "term": "Direct current (DC)",
+    "definition": "Electric current that flows in one direction. Its magnitude can vary with time."
+  },
+  "displacement": {
+    "term": "Displacement",
+    "definition": "The vector from an object’s starting position to its final position."
+  },
+  "draughting": {
+    "term": "Draughting",
+    "definition": "Producing technical drawings that communicate the shape, dimensions or construction of an object."
+  },
+  "ductility": {
+    "term": "Ductility",
+    "definition": "A material’s ability to undergo plastic deformation in tension before it fractures."
+  },
+  "elastic-deformation": {
+    "term": "Elastic deformation",
+    "definition": "A change of shape or size that recovers when the load is removed."
+  },
+  "engineering-notation": {
+    "term": "Engineering notation",
+    "definition": "Expressing a number with a power of ten whose exponent is a multiple of three, usually with a coefficient from 1 up to 1000 in magnitude."
+  },
+  "engineering-strain": {
+    "term": "Engineering strain",
+    "definition": "For a tensile or compression test, the change in measured length divided by the original gauge length."
+  },
+  "engineering-stress": {
+    "term": "Engineering stress",
+    "definition": "For an axial tensile or compression test, the load divided by the original cross-sectional area."
+  },
+  "equilibrant": {
+    "term": "Equilibrant",
+    "definition": "For concurrent forces, a force equal in magnitude and opposite in direction to their resultant, on the same line of action."
+  },
+  "equilibrium": {
+    "term": "Mechanical equilibrium",
+    "definition": "A condition in which the net force and net moment on a body are zero, so there is no linear or angular acceleration."
+  },
+  "evaluation-criterion": {
+    "term": "Evaluation criterion",
+    "definition": "An aspect of a solution used to judge how well it meets a need, with a defined basis for scoring."
+  },
+  "factor-of-safety": {
+    "term": "Factor of safety",
+    "definition": "A design margin expressed as a ratio. In a simple stress check it is the chosen limiting strength divided by the allowable stress."
+  },
+  "force": {
+    "term": "Force",
+    "definition": "A push or pull that can accelerate or deform a body. Force has magnitude and direction and is measured in newtons."
+  },
+  "free-body-diagram": {
+    "term": "Free-body diagram (FBD)",
+    "definition": "A sketch of a selected body isolated from its surroundings, showing the external forces and moments acting on it.",
+    "cite": [
+      {
+        "book": "bolton-es6",
+        "chapter": "6"
+      }
+    ]
+  },
+  "frequency": {
+    "term": "Frequency",
+    "definition": "The number of cycles per second of a repeating quantity, expressed in hertz (Hz)."
+  },
+  "gauge-pressure": {
+    "term": "Gauge pressure",
+    "definition": "Pressure relative to the local atmospheric pressure. It can be positive or negative."
+  },
+  "hatching": {
+    "term": "Hatching",
+    "definition": "Lines used in a sectional drawing to identify material that the cutting plane passes through.",
+    "cite": [
+      {
+        "book": "as1100",
+        "section": "Sections"
+      }
+    ]
+  },
+  "head": {
+    "term": "Pressure head",
+    "definition": "A pressure expressed as the height of an equivalent column of a specified fluid."
+  },
+  "heat": {
+    "term": "Heat",
+    "definition": "Energy transferred because of a temperature difference."
+  },
+  "hidden-line": {
+    "term": "Hidden line",
+    "definition": "A broken line in an engineering drawing that represents an edge or outline obscured in that view."
+  },
+  "hookes-law": {
+    "term": "Hooke’s law",
+    "definition": "In the linear elastic range, normal stress is proportional to normal strain in a uniaxial test."
+  },
+  "hydrostatic-pressure": {
+    "term": "Hydrostatic pressure",
+    "definition": "Pressure in a fluid at rest. In a liquid of uniform density it increases with vertical depth below the surface."
+  },
+  "impulse": {
+    "term": "Impulse",
+    "definition": "The integral of force over time. Net impulse on a body equals its change in momentum."
+  },
+  "internal-energy": {
+    "term": "Internal energy",
+    "definition": "The energy stored in the microscopic motion and interactions of a system’s particles."
+  },
+  "isometric-view": {
+    "term": "Isometric view",
+    "definition": "A pictorial view whose three principal axes project at equal angles to one another and have equal foreshortening."
+  },
+  "joule": {
+    "term": "Joule",
+    "definition": "The SI unit of energy, symbol J. A force of one newton acting through one metre in its direction does one joule of work."
+  },
+  "kelvin": {
+    "term": "Kelvin",
+    "definition": "The SI base unit of thermodynamic temperature, symbol K. An interval of one kelvin equals an interval of one degree Celsius."
+  },
+  "kinetic-energy": {
+    "term": "Kinetic energy",
+    "definition": "Energy a body has because it is moving."
+  },
+  "latent-heat": {
+    "term": "Specific latent heat",
+    "definition": "Energy transferred per unit mass during a phase change at the stated conditions, such as melting at a fixed pressure."
+  },
+  "line-of-action": {
+    "term": "Line of action",
+    "definition": "The straight line passing through the point of application of a force in the force’s direction."
+  },
+  "manometer": {
+    "term": "Manometer",
+    "definition": "An instrument for measuring a pressure difference, for example from the difference in liquid levels in a U-tube."
+  },
+  "mass": {
+    "term": "Mass",
+    "definition": "A measure of a body’s inertia, expressed in kilograms."
+  },
+  "meeting-minutes": {
+    "term": "Meeting minutes",
+    "definition": "A record of a meeting’s decisions and actions, including agreed owners and due dates."
+  },
+  "moment": {
+    "term": "Moment of a force",
+    "definition": "The turning effect of a force about a point or axis. Its magnitude about a point is the force times the perpendicular distance to its line of action."
+  },
+  "momentum": {
+    "term": "Linear momentum",
+    "definition": "The product of mass and velocity. It has the direction of the velocity."
+  },
+  "necking": {
+    "term": "Necking",
+    "definition": "Local narrowing of a tensile specimen as plastic deformation concentrates in one part of its gauge length."
+  },
+  "newton": {
+    "term": "Newton",
+    "definition": "The SI unit of force, symbol N. One newton accelerates one kilogram at one metre per second squared."
+  },
+  "normal-reaction": {
+    "term": "Normal reaction",
+    "definition": "The contact force perpendicular to the surface at the point or area of contact."
+  },
+  "oblique-drawing": {
+    "term": "Oblique drawing",
+    "definition": "A pictorial drawing that shows the front face in its true shape and draws depth along angled parallel lines."
+  },
+  "orthographic-projection": {
+    "term": "Orthographic projection",
+    "definition": "Projection using parallel sight lines perpendicular to the view plane, often used to show separate front, top and side views.",
+    "cite": [
+      {
+        "book": "boundy-ed",
+        "section": "Orthographic projection"
+      }
+    ]
+  },
+  "paraphrase": {
+    "term": "Paraphrase",
+    "definition": "A restatement that preserves a source’s meaning in your own wording and structure. Cite the source when borrowing its ideas.",
+    "cite": [
+      {
+        "book": "silyn-roberts",
+        "chapter": "14"
+      }
+    ]
+  },
+  "partial-pressure": {
+    "term": "Partial pressure",
+    "definition": "In an ideal gas mixture, the pressure a component would exert alone in the same volume at the same temperature."
+  },
+  "pascal": {
+    "term": "Pascal",
+    "definition": "The SI unit of pressure and stress, symbol Pa, equal to one newton per square metre."
+  },
+  "pascal-principle": {
+    "term": "Pascal’s principle",
+    "definition": "A pressure change applied to a confined fluid at rest is transmitted throughout the fluid."
+  },
+  "patchwriting": {
+    "term": "Patchwriting",
+    "definition": "Writing that keeps a source’s phrasing or sentence structure with only small substitutions."
+  },
+  "period": {
+    "term": "Period",
+    "definition": "The time taken for one cycle of a repeating motion or waveform."
+  },
+  "plain-language": {
+    "term": "Plain language",
+    "definition": "Wording and organisation that help the intended audience find, understand and use the information."
+  },
+  "plastic-deformation": {
+    "term": "Plastic deformation",
+    "definition": "A permanent change in shape or size that remains after the load is removed."
+  },
+  "potential-energy": {
+    "term": "Gravitational potential energy",
+    "definition": "Energy associated with position in a gravitational field, measured relative to a chosen reference height."
+  },
+  "power": {
+    "term": "Power",
+    "definition": "The rate at which work is done or energy is transferred, measured in watts."
+  },
+  "pressure": {
+    "term": "Pressure",
+    "definition": "Normal force per unit area. In a fluid at rest it acts equally in all directions at a point."
+  },
+  "proof-stress": {
+    "term": "0.2% proof stress",
+    "definition": "The stress at which a tensile stress–strain curve intersects a line parallel to its initial linear slope, shifted to start at 0.2% strain."
+  },
+  "radiation": {
+    "term": "Thermal radiation",
+    "definition": "Energy transferred by electromagnetic waves emitted because of temperature. It can travel through a vacuum."
+  },
+  "recommendation": {
+    "term": "Recommendation",
+    "definition": "The action a report proposes, supported by the findings and the criteria used to evaluate the options.",
+    "cite": [
+      {
+        "book": "silyn-roberts",
+        "chapter": "8"
+      }
+    ]
+  },
+  "relative-density": {
+    "term": "Relative density",
+    "definition": "The ratio of a substance’s density to a specified reference density. For liquids the reference is usually water at a stated temperature."
+  },
+  "relative-humidity": {
+    "term": "Relative humidity",
+    "definition": "The ratio of the actual water vapour pressure to the saturation vapour pressure at the same temperature, usually expressed as a percentage.",
+    "cite": [
+      {
+        "book": "cengel-thermo-9e",
+        "chapter": "14",
+        "section": "14-2"
+      }
+    ]
+  },
+  "resistance": {
+    "term": "Electrical resistance",
+    "definition": "The ratio of voltage across a component to current through it at the stated operating point, measured in ohms."
+  },
+  "resistivity": {
+    "term": "Electrical resistivity",
+    "definition": "A material property relating a uniform conductor’s resistance to its length and cross-sectional area, expressed in Ω·m."
+  },
+  "resultant": {
+    "term": "Resultant force",
+    "definition": "The vector sum of the forces on a body. For non-concurrent forces, a full equivalent system must also account for their moments."
+  },
+  "rms": {
+    "term": "Root mean square (RMS)",
+    "definition": "The square root of the mean of the squared values of a quantity over the chosen interval. For a periodic electrical signal use a whole number of cycles."
+  },
+  "saturation-pressure": {
+    "term": "Saturation vapour pressure",
+    "definition": "The vapour pressure at equilibrium with its condensed phase at a given temperature. In a standard humidity table the condensed phase is liquid water unless specified otherwise.",
+    "cite": [
+      {
+        "book": "cengel-thermo-9e",
+        "chapter": "14",
+        "section": "14-2"
+      }
+    ]
+  },
+  "section-view": {
+    "term": "Section view",
+    "definition": "A drawing view that reveals internal features by imagining a cut through the object and removing the portion in front of the cut."
+  },
+  "sensible-heat": {
+    "term": "Sensible heat",
+    "definition": "Energy transferred as heat that changes temperature while the material stays in the same phase."
+  },
+  "significant-figures": {
+    "term": "Significant figures",
+    "definition": "The digits, starting with the first non-zero digit, used to indicate the precision with which a value is given."
+  },
+  "specific-heat-capacity": {
+    "term": "Specific heat capacity",
+    "definition": "Energy per unit mass needed for a unit rise in temperature without changing phase, under stated conditions such as constant pressure."
+  },
+  "specific-weight": {
+    "term": "Specific weight",
+    "definition": "Weight per unit volume. It equals density multiplied by local gravitational acceleration."
+  },
+  "stakeholder": {
+    "term": "Stakeholder",
+    "definition": "A person or group that can affect a project or be affected by it."
+  },
+  "temperature": {
+    "term": "Temperature",
+    "definition": "A measure of a system’s thermal state that determines which way heat flows when two systems are in thermal contact."
+  },
+  "thermal-conductivity": {
+    "term": "Thermal conductivity",
+    "definition": "A material property that relates heat flux by conduction to the temperature gradient. Its SI unit is W/(m·K)."
+  },
+  "thermal-equilibrium": {
+    "term": "Thermal equilibrium",
+    "definition": "A condition in which systems in thermal contact are at the same temperature and there is no net heat transfer between them."
+  },
+  "third-angle-projection": {
+    "term": "Third-angle projection",
+    "definition": "An orthographic arrangement in which the top view sits above the front view and the right-side view sits to its right.",
+    "cite": [
+      {
+        "book": "as1100",
+        "section": "Projection and view placement"
+      }
+    ]
+  },
+  "title-block": {
+    "term": "Title block",
+    "definition": "The labelled area of a drawing that identifies it and records details such as drawing number, revision and scale."
+  },
+  "torque": {
+    "term": "Torque",
+    "definition": "A turning moment, often one applied to or transmitted by a rotating shaft. Its SI unit is N·m."
+  },
+  "ultimate-tensile-strength": {
+    "term": "Ultimate tensile strength (UTS)",
+    "definition": "The maximum engineering stress reached during a tensile test."
+  },
+  "uniformly-distributed-load": {
+    "term": "Uniformly distributed load (UDL)",
+    "definition": "A load with constant force per unit length over a span. Its total force acts through the midpoint of that loaded span in a statics model."
+  },
+  "vector": {
+    "term": "Vector",
+    "definition": "A quantity represented by a magnitude and a direction, such as displacement or force."
+  },
+  "velocity": {
+    "term": "Velocity",
+    "definition": "The rate of change of position with time, with magnitude and direction."
+  },
+  "voltage": {
+    "term": "Voltage",
+    "definition": "Electric potential difference between two points. One volt corresponds to one joule of energy transferred per coulomb of charge."
+  },
+  "watt": {
+    "term": "Watt",
+    "definition": "The SI unit of power, symbol W, equal to one joule per second."
+  },
+  "weight": {
+    "term": "Weight",
+    "definition": "The gravitational force acting on a body, expressed in newtons."
+  },
+  "weighted-decision-matrix": {
+    "term": "Weighted decision matrix",
+    "definition": "A table for comparing options. Score every option against common criteria, multiply each score by its criterion weight, then sum the weighted scores for each option.",
+    "cite": [
+      {
+        "book": "moaveni-6e",
+        "chapter": "3"
+      }
+    ]
+  },
+  "work": {
+    "term": "Mechanical work",
+    "definition": "Energy transferred when a force acts through a displacement. For a constant force, multiply the displacement by the force component along it."
+  },
+  "yield-point": {
+    "term": "Yield point",
+    "definition": "A point on a stress–strain curve at which a material starts to deform plastically. Some materials show distinct upper and lower yield points."
+  },
+  "youngs-modulus": {
+    "term": "Young’s modulus",
+    "definition": "The ratio of normal stress to normal strain in the linear elastic range of a uniaxial test. It measures stiffness of the material.",
+    "cite": [
+      {
+        "book": "bird-sme",
+        "chapter": "26"
+      }
+    ]
+  }
+}

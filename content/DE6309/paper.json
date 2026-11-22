@@ -1,0 +1,63 @@
+{
+  "code": "DE6309",
+  "title": "Advanced Thermodynamics",
+  "level": 6,
+  "credits": 15,
+  "status": "planned",
+  "order": 14,
+  "prerequisites": ["DE5301"],
+  "hasLab": true,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 50,
+      "label": "Internal assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE6309.LO1",
+      "text": "Demonstrate an understanding of the laws of thermodynamics.",
+      "skills": []
+    },
+    {
+      "id": "DE6309.LO2",
+      "text": "Analyse common Internal combustion engine cycles and explain their operation and their effects on the environment.",
+      "skills": []
+    },
+    {
+      "id": "DE6309.LO3",
+      "text": "Demonstrate an understanding of process heating/cooling systems.",
+      "skills": []
+    },
+    {
+      "id": "DE6309.LO4",
+      "text": "Explain nozzle terminology, calculate velocities and pressures.",
+      "skills": []
+    },
+    {
+      "id": "DE6309.LO5",
+      "text": "Outline HVAC system operation and equipment and determine heating, cooling and dehumidifying loads.",
+      "skills": []
+    },
+    {
+      "id": "DE6309.LO6",
+      "text": "Determine air/fuel ratios and exhaust analysis for common fuels and describe handling requirements.",
+      "skills": []
+    }
+  ],
+  "modules": [],
+  "books": [
+    "cengel-thermo-9e",
+    "rajput-adv-thermo",
+    "singh-applied-thermo",
+    "schaum-thermo"
+  ]
+}
