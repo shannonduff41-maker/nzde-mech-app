@@ -56,9 +56,9 @@ export function TensileSpecimen({
       />
       <WorldLabel
         at={{ x: 1.1, y: 0 }}
-        text={`⌀ ${valueText(diameter)} mm`}
+        text={`Diameter ${valueText(diameter)} mm`}
         dx={31}
-        dy={27}
+        dy={39}
       />
       <ForceSet
         arrows={[

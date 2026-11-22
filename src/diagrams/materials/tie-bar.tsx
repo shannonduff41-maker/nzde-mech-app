@@ -53,7 +53,7 @@ export function TieBar({
         at={{ x: length * 0.58, y: -depth / 2 }}
         dx={25}
         dy={22}
-        text={`⌀ ${valueText(diameter)} mm`}
+        text={`Diameter ${valueText(diameter)} mm`}
       />
       <ForceSet
         arrows={[
