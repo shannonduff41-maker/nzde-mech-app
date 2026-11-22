@@ -1,6 +1,7 @@
 import { useOutletContext, useSearchParams } from 'react-router';
 
 import { domainDiagramFixtures } from './diagram-domain-fixtures';
+import { engineeringDiagramFixtures } from './diagram-engineering-fixtures';
 import { diagramFixtures } from './diagram-fixtures';
 import styles from './diagrams.module.css';
 import { Diagram } from '../../diagrams/diagram';
@@ -16,9 +17,10 @@ export default function Diagrams() {
   const primitives = Object.entries(diagramFixtures).filter(
     ([name]) => component === null || name === component,
   );
-  const domain = Object.entries(domainDiagramFixtures).filter(
-    ([name]) => component === null || name === component,
-  );
+  const domain = Object.entries({
+    ...domainDiagramFixtures,
+    ...engineeringDiagramFixtures,
+  }).filter(([name]) => component === null || name === component);
   return (
     <>
       <h1>Diagrams</h1>

@@ -2,9 +2,13 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { domainDiagramFixtures } from './diagram-domain-fixtures';
+import { engineeringDiagramFixtures } from './diagram-engineering-fixtures';
 
-describe('mechanics and materials gallery descriptions', () => {
-  for (const [component, fixtures] of Object.entries(domainDiagramFixtures)) {
+describe.each([
+  ['mechanics and materials', domainDiagramFixtures],
+  ['fluids, electrical, thermal and drawing', engineeringDiagramFixtures],
+] as const)('%s gallery descriptions', (_, groups) => {
+  for (const [component, fixtures] of Object.entries(groups)) {
     it(component, () => {
       const { container } = render(
         <>

@@ -1,5 +1,92 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`fluids, electrical, thermal and drawing gallery descriptions > Barometer 1`] = `
+[
+  "Atmospheric pressure 101 kPa supports 0.759 m of mercury at 13 600 kg/m³ above the cistern surface. The sealed space contains an ideal vacuum.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > Circuit 1`] = `
+[
+  "12 V, battery, connects a to b (positive terminal first). Ammeter, ammeter, connects a to c. Lamp, lamp, connects c to b. V, voltmeter, connects c to b.",
+  "50 Hz, AC source, connects a to b. Fuse, fuse, connects b to c. RCD, residual current device closed, connects a to d. Switch, switch open, connects d to e. Load, resistor, connects e to c. One RCD switching pole is shown. It trips on a residual current imbalance across the live conductors, including neutral for a single-phase supply.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > DamWall 1`] = `
+[
+  "A vertical wall holds 3.6 m of liquid at 1000 kg/m³. Gauge pressure rises linearly from zero at the surface to 35.3 kPa at the base. The horizontal resultant toward the wall is 63.6 kN per metre of wall width and acts 1.2 m above the base. The reverse side is exposed to atmosphere.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > GridTransmission 1`] = `
+[
+  "A generator feeds a step-up transformer. The National Grid carries power at a high AC voltage, for example 220 kV, which reduces current and resistive losses for the same power and power factor. Step-down transformers bring the voltage down for local distribution. Local transformers can supply 230 V between active and neutral to households.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > HeatingCurve 1`] = `
+[
+  "2 kg of water near standard atmospheric pressure, with constant heat capacities and no heat loss. Begins at −15 °C. Ice ends at 0 °C after 63.3 kJ of cumulative heat input. Melting ends at 0 °C after 731 kJ of cumulative heat input. Liquid water ends at 100 °C after 1570 kJ of cumulative heat input. Boiling ends at 100 °C after 6080 kJ of cumulative heat input. Steam ends at 125 °C after 6180 kJ of cumulative heat input. Temperature stays constant while ice melts and while liquid water boils.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > IsoGrid 1`] = `
+[
+  "Staggered isometric lattice marked with 30-degree axes. 7 columns and 6 rows. 0 drawn segments.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > IsoView 1`] = `
+[
+  "Equal-scale view from front, right and above. Occupied cubes at (right, back, up) coordinates (0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 0, 1), (1, 0, 1), (2, 0, 1), (0, 1, 0), (1, 1, 0), (0, 2, 0).",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > MENDiagram 1`] = `
+[
+  "A single-phase supply transformer feeds active (A) and neutral (N) to the main switchboard. The removable MEN link joins the neutral bar and the earth bar. The protective earthing conductor (PE) connects exposed load metalwork to the earth bar. Separate electrodes connect the supply neutral and the switchboard earth bar to earth. An active-to-case fault is shown. Current returns mainly via the protective conductor, MEN link and supply neutral to the transformer. The low-impedance metallic loop allows the active-side overcurrent protection to operate.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > Manometer 1`] = `
+[
+  "The left tap is at 99.3 kPa and the right limb is at 101 kPa on the same pressure datum. The continuous liquid has density 1000 kg/m³. Its right level is 0.204 m below the left level. Right limb at 90° to horizontal. Gas head is negligible.",
+  "The left gas bulb is at 112 kPa and the right limb is at 101 kPa on the same pressure datum. The continuous liquid has density 13 600 kg/m³. Its right level is 0.0802 m above the left level. Right limb at 90° to horizontal. Gas head is negligible.",
+  "The left tap is at 0.36 kPa and the right limb is at 0 kPa on the same pressure datum. The left tap sits above 0.15 m of liquid at 800 kg/m³. The continuous liquid has density 1000 kg/m³. Its right level is 0.157 m above the left level. Right limb at 35° to horizontal. Gas head is negligible.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > OrthoGrid 1`] = `
+[
+  "Square orthographic lattice. 7 columns and 6 rows. 0 drawn segments.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > OrthoViews 1`] = `
+[
+  "Top above front and right alongside front. 3 units wide, 3 deep and 2 high. Top view has 14 visible unit edges. Front view has 10 visible unit edges and dashed hidden edges from (0, 1) to (1, 1), (1, 1) to (2, 1), (2, 0) to (2, 1), (1, 0) to (1, 1). Right view has 12 visible unit edges.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > TankLayers 1`] = `
+[
+  "Gauge pressure is zero at the free surface. Downwards from the surface: Oil, 0.6 m thick at 840 kg/m³, brings gauge pressure to 4.94 kPa; Water, 1.2 m thick at 1000 kg/m³, brings gauge pressure to 16.7 kPa. The pressure increases linearly within each liquid.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > WallConduction 1`] = `
+[
+  "One-dimensional steady conduction with constant conductivity in each layer, perfect thermal contact and no surface films. Surface temperatures are 24 °C on the left and 4 °C on the right. Common brick is 0.11 m thick with conductivity 0.7 W/(m·K) and ends at 22.4 °C; Corkboard is 0.08 m thick with conductivity 0.045 W/(m·K) and ends at 4 °C. Heat flux is 10.3 W/m² towards the right.",
+]
+`;
+
+exports[`fluids, electrical, thermal and drawing gallery descriptions > Waveform 1`] = `
+[
+  "Two cycles starting at zero and rising positive. Frequency 50 Hz, period 20 ms, peak voltage 325 V, negative peak −325 V and RMS voltage 230 V.",
+]
+`;
+
 exports[`mechanics and materials gallery descriptions > BeamLoads 1`] = `
 [
   "Simply supported beam, 6 m long. The pin at A is 0 m and the roller at B is 4 m from the left end. 8 kN point load downwards at 6 m.",

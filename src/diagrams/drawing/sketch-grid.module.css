@@ -1,0 +1,50 @@
+.editor {
+  display: grid;
+  gap: var(--space-2);
+  text-align: start;
+}
+
+.editor p {
+  margin: 0;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
+}
+
+.canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.controls :is(button, select, label),
+.editor summary {
+  min-block-size: 44px;
+}
+
+.controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.lineTypes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 0;
+  margin: 0;
+}

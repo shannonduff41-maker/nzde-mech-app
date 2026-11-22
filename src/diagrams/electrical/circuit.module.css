@@ -1,0 +1,11 @@
+.scroller {
+  overflow-x: auto;
+}
+
+.scroller:focus-visible {
+  outline-offset: -3px;
+}
+
+.drawing {
+  margin-inline: auto;
+}

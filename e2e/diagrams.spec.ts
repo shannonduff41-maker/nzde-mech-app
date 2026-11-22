@@ -40,6 +40,10 @@ const fixtureGroups = {
     Projectile: 2,
     Collision: 2,
   },
+  fluids: { Manometer: 3, Barometer: 1, TankLayers: 1, DamWall: 1 },
+  electrical: { Circuit: 2, Waveform: 1, MENDiagram: 1, GridTransmission: 1 },
+  thermal: { HeatingCurve: 1, WallConduction: 1 },
+  drawing: { IsoView: 1, OrthoViews: 1, IsoGrid: 1, OrthoGrid: 1 },
 };
 const fixtures = Object.values(fixtureGroups).flatMap((group) =>
   Object.entries(group),
@@ -81,11 +85,44 @@ for (const [group, fixtures] of Object.entries(fixtureGroups)) {
             await expect(image).toHaveAccessibleDescription(/\S/);
             await expect(image.locator(':scope > title')).toHaveText(/\S/);
             await expect(image.locator(':scope > desc')).toHaveText(/\S/);
+            if (
+              ['fluids', 'electrical', 'thermal', 'drawing'].includes(group)
+            ) {
+              const clippedLabels = await image.evaluate((svg) => {
+                if (!(svg instanceof SVGSVGElement))
+                  throw new Error('Expected SVG');
+                const view = svg.viewBox.baseVal;
+                return [...svg.querySelectorAll('text')].flatMap((label) => {
+                  const local = label.getScreenCTM();
+                  const root = svg.getScreenCTM();
+                  if (!local || !root) return [];
+                  const matrix = root.inverse().multiply(local);
+                  const bounds = label.getBBox();
+                  const corner = new DOMPoint(
+                    bounds.x,
+                    bounds.y,
+                  ).matrixTransform(matrix);
+                  const opposite = new DOMPoint(
+                    bounds.x + bounds.width,
+                    bounds.y + bounds.height,
+                  ).matrixTransform(matrix);
+                  return corner.x < -1 ||
+                    corner.y < -1 ||
+                    opposite.x > view.width + 1 ||
+                    opposite.y > view.height + 1
+                    ? [label.textContent]
+                    : [];
+                });
+              });
+              expect(clippedLabels).toEqual([]);
+            }
             const picture =
-              index === 1 &&
-              (component === 'BeamLoads' || component === 'VTGraph')
-                ? image.locator('..')
-                : image;
+              component === 'IsoGrid' || component === 'OrthoGrid'
+                ? image.locator('../..')
+                : index === 1 &&
+                    (component === 'BeamLoads' || component === 'VTGraph')
+                  ? image.locator('..')
+                  : image;
             await picture.scrollIntoViewIfNeeded();
             await expect(picture).toHaveScreenshot(
               `${component}-${String(index + 1)}-${mode}.png`,
@@ -302,4 +339,136 @@ test('the beam handle follows pointer movement along the span', async ({
     'aria-valuetext',
     '6 m from the left end',
   );
+});
+
+for (const { component, label } of [
+  { component: 'IsoGrid', label: 'isometric sketch grid' },
+  { component: 'OrthoGrid', label: 'orthographic sketch grid' },
+]) {
+  test(`${component} supports a full keyboard drawing session`, async ({
+    page,
+  }, testInfo) => {
+    await openGallery(page, 'high-contrast', component);
+    const region = page.getByRole('region', { name: component });
+    const canvas = region.getByRole('button', { name: `Draw on ${label}` });
+    const status = region.getByRole('status');
+    await page.getByRole('heading', { name: component }).click();
+    await page.keyboard.press('Tab');
+    await expect(canvas).toBeFocused();
+    await expect(canvas).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Enter');
+    await expect(status).toContainText('Start at column 1, row 1.');
+    await page.keyboard.press('Escape');
+    await expect(status).toContainText('Choose a start point.');
+    await page.keyboard.press('Tab');
+    const visible = region.getByRole('radio', { name: 'Visible' });
+    await expect(visible).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(region.getByRole('radio', { name: 'Hidden' })).toBeChecked();
+    await page.keyboard.press('Shift+Tab');
+    await expect(canvas).toBeFocused();
+    await page.keyboard.press('Space');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    await expect(status).toContainText('1 segment.');
+    await expect(
+      region.locator('svg polyline[stroke-dasharray="4 3"]'),
+    ).toHaveCount(1);
+    await testInfo.attach(`${component} keyboard controls`, {
+      body: await page.screenshot({ scale: 'css' }),
+      contentType: 'image/png',
+    });
+    await page.keyboard.press('Backspace');
+    await expect(status).toContainText('0 segments.');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Enter');
+    await expect(status).toContainText('1 segment.');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(
+      region.getByRole('button', { name: 'Undo', exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(region.getByRole('button', { name: 'Clear' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(status).toContainText('0 segments.');
+    if (component === 'IsoGrid') {
+      const reference = region.getByLabel('Show reference');
+      await page.keyboard.press('Tab');
+      await expect(reference).toBeFocused();
+      await page.keyboard.press('Space');
+      await expect(reference).toBeChecked();
+      await expect(
+        region.locator('svg polyline[stroke-dasharray="12 3 2 3"]'),
+      ).toHaveCount(1);
+    }
+    await expect(region.getByRole('img')).toHaveAccessibleDescription(
+      /columns and .* rows/,
+    );
+    const accessibility = await new AxeBuilder({ page })
+      .include('main')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(accessibility.violations).toEqual([]);
+  });
+}
+
+test('third-angle views distinguish hidden and visible edges by line type', async ({
+  page,
+}) => {
+  await openGallery(page, 'light', 'OrthoViews');
+  const figure = fixtureImages(page, 'OrthoViews');
+  await expect(figure).toHaveAccessibleDescription(
+    /Top above front and right alongside front/,
+  );
+  await expect(
+    figure.locator('polyline[stroke-dasharray="4 3"]').first(),
+  ).toHaveAttribute('stroke-width', '1');
+  await expect(
+    figure.locator('polyline:not([stroke-dasharray])').first(),
+  ).toHaveAttribute('stroke-width', '1.6');
+});
+
+test('the sketch grid snaps off-intersection pointer and touch presses', async ({
+  page,
+  isMobile,
+}) => {
+  await openGallery(page, 'light', 'OrthoGrid');
+  const grid = page.getByRole('region', { name: 'OrthoGrid' });
+  const canvas = grid.getByRole('button', {
+    name: 'Draw on orthographic sketch grid',
+  });
+  const origin = await grid
+    .getByRole('img')
+    .locator('circle')
+    .last()
+    .evaluate((cursor) => {
+      const svg = cursor.closest('svg');
+      if (!svg) throw new Error('Expected an SVG sketch canvas.');
+      return {
+        x: Number(cursor.getAttribute('cx')),
+        y: Number(cursor.getAttribute('cy')),
+        width: svg.viewBox.baseVal.width,
+      };
+    });
+  const size = await canvas.boundingBox();
+  if (!size) throw new Error('Expected a visible sketch canvas.');
+  const ratio = size.width / origin.width;
+  const start = { x: origin.x * ratio + 3, y: origin.y * ratio - 3 };
+  if (isMobile) await canvas.tap({ position: start });
+  else await canvas.click({ position: start });
+  await expect(grid.getByRole('status')).toContainText(
+    'Start at column 0, row 0.',
+  );
+  const finish = { x: size.width - start.x - 2, y: size.height - start.y + 2 };
+  if (isMobile) await canvas.tap({ position: finish });
+  else await canvas.click({ position: finish });
+  await expect(grid.getByRole('status')).toContainText('column 6, row 5.');
+  await grid.getByText('Drawn segments', { exact: true }).click();
+  await expect(
+    grid.getByText('Visible from column 0, row 0 to column 6, row 5.'),
+  ).toBeVisible();
 });

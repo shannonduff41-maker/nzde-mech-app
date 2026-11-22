@@ -17,7 +17,7 @@ export const diagramTheme = {
   heatArrow: '#C41212',
   workArrow: '#2F6FBF',
   stroke: { thin: 1, medium: 1.6, heavy: 2.6 },
-  dash: { axis: '6 4', hidden: '4 3', centre: '12 3 2 3' },
+  dash: { axis: '6 4', hidden: '4 3', centre: '12 3 2 3', grid: '1 5' },
   font: {
     family: '"STIX Two Text", "Times New Roman", Times, serif',
     size: 15,

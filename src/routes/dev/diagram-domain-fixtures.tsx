@@ -15,7 +15,7 @@ import type { BeamModel } from '../../engine/beam';
 import type { VelocityKnot } from '../../engine/mechanics';
 import type { ReactNode } from 'react';
 
-interface Fixture {
+export interface Fixture {
   title: string;
   draw: (mode: DiagramMode) => ReactNode;
 }
