@@ -142,10 +142,13 @@ const routes: RouteObject[] = [
       Component: (await import('./routes/settings/settings')).default,
     }),
   },
-  page('dev/diagrams', {
-    title: 'Diagrams',
-    description: 'Diagram examples will appear here when they’re available.',
-  }),
+  {
+    path: 'dev/diagrams',
+    handle: { title: 'Diagrams' },
+    lazy: async () => ({
+      Component: (await import('./routes/dev/diagrams')).default,
+    }),
+  },
   {
     path: 'dev/components',
     handle: { title: 'Components' },

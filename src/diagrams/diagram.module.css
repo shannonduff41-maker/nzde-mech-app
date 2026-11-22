@@ -1,0 +1,17 @@
+.svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.formula {
+  display: grid;
+  block-size: 100%;
+  place-items: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.formula math {
+  font-family: inherit;
+}
