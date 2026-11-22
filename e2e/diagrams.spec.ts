@@ -6,36 +6,57 @@ import { diagramThemes } from '../src/diagrams/theme';
 import type { DiagramMode } from '../src/diagrams/theme';
 import type { Page } from '@playwright/test';
 
-const fixtures = {
-  ForceArrow: 2,
-  MomentArrow: 2,
-  Body: 2,
-  Beam: 2,
-  Support: 2,
-  Hatch: 2,
-  Dimension: 2,
-  Axes: 2,
-  AngleArc: 2,
-  Label: 2,
-  FigureTag: 2,
-  TieBar: 1,
-  TensileSpecimen: 1,
-  StressStrainCurve: 3,
-  ParticleFBD: 1,
-  ForcePolygon: 2,
-  PulleySystem: 2,
-  BeamLoads: 2,
-  CompositeArea: 1,
-  VTGraph: 2,
-  Projectile: 2,
-  Collision: 2,
-};
+// Offline navigation and precache coverage live in pwa.spec.ts.
+test.use({ serviceWorkers: 'block' });
 
-async function openGallery(page: Page, mode: DiagramMode) {
+const fixtureGroups = {
+  primitives: {
+    ForceArrow: 2,
+    MomentArrow: 2,
+    Body: 2,
+    Beam: 2,
+    Support: 2,
+    Hatch: 2,
+    Dimension: 2,
+    Axes: 2,
+    AngleArc: 2,
+    Label: 2,
+    FigureTag: 2,
+  },
+  materials: {
+    TieBar: 1,
+    TensileSpecimen: 1,
+    StressStrainCurve: 3,
+  },
+  statics: {
+    ParticleFBD: 1,
+    ForcePolygon: 2,
+    PulleySystem: 2,
+    BeamLoads: 2,
+    CompositeArea: 1,
+  },
+  dynamics: {
+    VTGraph: 2,
+    Projectile: 2,
+    Collision: 2,
+  },
+};
+const fixtures = Object.values(fixtureGroups).flatMap((group) =>
+  Object.entries(group),
+);
+
+async function openGallery(page: Page, mode: DiagramMode, component?: string) {
   await page.addInitScript((theme) => {
     localStorage.setItem('diploma-mech.theme', theme);
   }, mode);
-  await page.goto('/dev/diagrams');
+  await page.goto(
+    component
+      ? `/dev/diagrams?${new URLSearchParams({ component })}`
+      : '/dev/diagrams',
+  );
+  await expect(
+    page.getByRole('heading', { name: 'Diagrams', exact: true }),
+  ).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-theme', mode);
 }
 
@@ -45,38 +66,47 @@ function fixtureImages(page: Page, primitive: string) {
     .getByRole('img');
 }
 
-for (const [primitive, count] of Object.entries(fixtures)) {
+for (const [group, fixtures] of Object.entries(fixtureGroups)) {
   for (const mode of ['light', 'high-contrast'] as const) {
-    test(`${primitive} visual fixtures in ${mode}`, async ({ page }) => {
+    test(`${group} visual fixtures in ${mode}`, async ({ page }) => {
       await openGallery(page, mode);
-      const images = fixtureImages(page, primitive);
-      await expect(images).toHaveCount(count);
       await page.evaluate(() => document.fonts.ready);
 
-      for (const [index, image] of (await images.all()).entries()) {
-        await expect(image).toHaveAccessibleName(/\S/);
-        await expect(image).toHaveAccessibleDescription(/\S/);
-        await expect(image.locator(':scope > title')).toHaveText(/\S/);
-        await expect(image.locator(':scope > desc')).toHaveText(/\S/);
-        const picture =
-          index === 1 && (primitive === 'BeamLoads' || primitive === 'VTGraph')
-            ? image.locator('..')
-            : image;
-        await expect(picture).toHaveScreenshot(
-          `${primitive}-${String(index + 1)}-${mode}.png`,
-          {
-            maxDiffPixelRatio: 0.001,
-            scale: 'css',
-          },
-        );
+      for (const [component, count] of Object.entries(fixtures)) {
+        await test.step(component, async () => {
+          const images = fixtureImages(page, component);
+          await expect(images).toHaveCount(count);
+          for (const [index, image] of (await images.all()).entries()) {
+            await expect(image).toHaveAccessibleName(/\S/);
+            await expect(image).toHaveAccessibleDescription(/\S/);
+            await expect(image.locator(':scope > title')).toHaveText(/\S/);
+            await expect(image.locator(':scope > desc')).toHaveText(/\S/);
+            const picture =
+              index === 1 &&
+              (component === 'BeamLoads' || component === 'VTGraph')
+                ? image.locator('..')
+                : image;
+            await picture.scrollIntoViewIfNeeded();
+            await expect(picture).toHaveScreenshot(
+              `${component}-${String(index + 1)}-${mode}.png`,
+              {
+                maxDiffPixelRatio: 0.001,
+                scale: 'css',
+              },
+            );
+          }
+        });
       }
     });
   }
+}
 
+for (const [primitive, count] of fixtures) {
   test(`${primitive} fixtures use only black and white paint in e-ink`, async ({
     page,
   }) => {
-    await openGallery(page, 'e-ink');
+    await openGallery(page, 'e-ink', primitive);
+    await expect(page.getByRole('main').getByRole('region')).toHaveCount(1);
     const images = fixtureImages(page, primitive);
     await expect(images).toHaveCount(count);
 
