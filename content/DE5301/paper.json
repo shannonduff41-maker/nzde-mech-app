@@ -1,0 +1,50 @@
+{
+  "code": "DE5301",
+  "title": "Thermodynamics and Heat Transfer",
+  "level": 5,
+  "credits": 15,
+  "status": "planned",
+  "order": 7,
+  "prerequisites": ["DE4101", "DE4102", "DE4103"],
+  "hasLab": true,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 50,
+      "label": "Internal assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE5301.LO1",
+      "text": "Demonstrate an understanding of thermodynamics principals for temperature, pressure, gas laws, thermal expansion, conservation of energy, change of phase, heating and thermal efficiency.",
+      "skills": []
+    },
+    {
+      "id": "DE5301.LO2",
+      "text": "Apply thermodynamics principals to practical applications for air compressors, refrigeration, heat exchanger, and solar collectors.",
+      "skills": []
+    },
+    {
+      "id": "DE5301.LO3",
+      "text": "Calculate rates of heat transfer through multiple layers and combined modes.",
+      "skills": []
+    },
+    {
+      "id": "DE5301.LO4",
+      "text": "Evaluate and compare the sources on energy in NZ.",
+      "skills": []
+    }
+  ],
+  "plannedStart": "2028-07",
+  "plannedEnd": "2028-10",
+  "modules": [],
+  "books": ["cengel-thermo-9e"]
+}

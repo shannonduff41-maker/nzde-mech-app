@@ -1,0 +1,44 @@
+{
+  "code": "DE4301",
+  "title": "Engineering CAD",
+  "level": 4,
+  "credits": 15,
+  "status": "planned",
+  "order": 5,
+  "prerequisites": ["DE4103"],
+  "hasLab": false,
+  "assessment": [
+    {
+      "kind": "internal",
+      "weightPercent": 100,
+      "label": "Internal assessment",
+      "outcomes": ["DE4301.LO1", "DE4301.LO2", "DE4301.LO3", "DE4301.LO4"]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE4301.LO1",
+      "text": "Demonstrate correct draughting practice and the use of different views and projections.",
+      "skills": []
+    },
+    {
+      "id": "DE4301.LO2",
+      "text": "Produce working drawings including projections, perspective, sectional and assemble views.",
+      "skills": []
+    },
+    {
+      "id": "DE4301.LO3",
+      "text": "Produce 3D models of parts and assemblies, and output final drawings.",
+      "skills": []
+    },
+    {
+      "id": "DE4301.LO4",
+      "text": "Explain the CAD/CAM manufacturing process.",
+      "skills": []
+    }
+  ],
+  "plannedStart": "2027-11",
+  "plannedEnd": "2028-02",
+  "modules": [],
+  "books": ["boundy-ed", "lombard-solidworks", "as1100"]
+}

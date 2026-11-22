@@ -1,0 +1,60 @@
+{
+  "code": "DE6102d",
+  "title": "Engineering Project (Mechanical)",
+  "level": 6,
+  "credits": 15,
+  "status": "planned",
+  "order": 16,
+  "prerequisites": ["DE4103", "DE4301"],
+  "prerequisiteNote": "At least 45 credits at Level 5 or above, plus DE4103 and DE4301. Some providers also require DE6101 as a co-requisite.",
+  "hasLab": false,
+  "assessment": [
+    {
+      "kind": "project",
+      "weightPercent": 100,
+      "label": "Engineering project (design, plan, output, report and presentation)",
+      "outcomes": [
+        "DE6102d.LO1",
+        "DE6102d.LO2",
+        "DE6102d.LO3",
+        "DE6102d.LO4",
+        "DE6102d.LO5",
+        "DE6102d.LO6"
+      ]
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE6102d.LO1",
+      "text": "Develop preliminary design(s), based on a given specification, for an engineering project relevant to their discipline strand.",
+      "skills": []
+    },
+    {
+      "id": "DE6102d.LO2",
+      "text": "Develop a plan or design parameters considering functionality, safety, environmental, cultural and ethical issues.",
+      "skills": []
+    },
+    {
+      "id": "DE6102d.LO3",
+      "text": "Undertake well-defined planning and produce as project output.",
+      "skills": []
+    },
+    {
+      "id": "DE6102d.LO4",
+      "text": "Produce supporting documentation relevant to project output.",
+      "skills": []
+    },
+    {
+      "id": "DE6102d.LO5",
+      "text": "Evaluate compliance of the project output against specification.",
+      "skills": []
+    },
+    {
+      "id": "DE6102d.LO6",
+      "text": "Present findings to an audience in a professional manner.",
+      "skills": []
+    }
+  ],
+  "modules": [],
+  "books": []
+}

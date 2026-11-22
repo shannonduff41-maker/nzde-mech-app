@@ -1,0 +1,304 @@
+{
+  "values": {
+    "g": {
+      "value": 9.81,
+      "unit": "m/s²",
+      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Rounded standard gravity (9.80665 m/s²), NIST SP 811 Appendix B (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). Use the stated local value when given."
+    },
+    "p_atm": {
+      "value": 101.325,
+      "unit": "kPa",
+      "source": "NIST SP 811 Appendix B, exact standard atmosphere (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). The DE4101 data sheet rounds this to 101.3 kPa. Use the stated ambient pressure when given."
+    },
+    "rho_water": {
+      "value": 1000,
+      "unit": "kg/m³",
+      "source": "US Geological Survey, Water Density (https://www.usgs.gov/water-science-school/science/water-density). Rounded freshwater density near 4 °C for introductory hydrostatics."
+    },
+    "rho_Hg": {
+      "value": 13600,
+      "unit": "kg/m³",
+      "source": "National Bureau of Standards, NBSIR 81-2401, §3, Density of Mercury (https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir81-2401.pdf). Conventional density at 0 °C rounded to three significant figures for liquid-column calculations."
+    },
+    "E_steel": {
+      "value": 200,
+      "unit": "GPa",
+      "source": "Typical structural steel. School Curriculum and Standards Authority (Western Australia), 2022 Engineering Studies Data Book, Materials table (https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0010/935767/2022-EST_Data-Book.PDF)."
+    },
+    "E_aluminium": {
+      "value": 70,
+      "unit": "GPa",
+      "source": "Typical aluminium. School Curriculum and Standards Authority (Western Australia), 2022 Engineering Studies Data Book, Materials table (https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0010/935767/2022-EST_Data-Book.PDF)."
+    },
+    "E_copper": {
+      "value": 120,
+      "unit": "GPa",
+      "source": "Copper Development Association, C11000, tensile modulus of 117 GPa rounded to two significant figures (https://alloys.copper.org/alloy/C11000)."
+    },
+    "E_high_strength_concrete": {
+      "value": 35,
+      "unit": "GPa",
+      "source": "Illustrative normalweight concrete with a specified compressive strength of 55 MPa. The ACI expression 4700 times the square root of the strength in MPa gives about 35 GPa. ACI Materials Journal, Artificial Intelligence to Investigate Modulus of Elasticity of Recycled Aggregate Concrete, Eq. (2) (https://www.concrete.org/Portals/0/Files/PDF/mj_jan2019_newswise.pdf). Actual modulus depends on the mix and aggregate."
+    },
+    "mass_per_tonne": {
+      "value": 1000,
+      "unit": "kg",
+      "source": "Mass of one tonne. BIPM SI Brochure, 9th edition, Table 8 (https://www.bipm.org/en/si-brochure-9)."
+    },
+    "energy_per_kWh": {
+      "value": 3.6,
+      "unit": "MJ",
+      "source": "Energy of one kilowatt hour. NIST SP 811 Appendix B, kilowatt hour to joule (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors)."
+    }
+  },
+  "tables": {
+    "specificHeatCapacity": {
+      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Representative teaching values for the indicated materials and phases. Specific heat varies with temperature and composition. The steam value is for sensible heating of steam.",
+      "units": {
+        "c": "J/(kg·K)"
+      },
+      "rows": [
+        {
+          "material": "liquid water",
+          "c": 4181.0
+        },
+        {
+          "material": "ice",
+          "c": 2110.0
+        },
+        {
+          "material": "steam",
+          "c": 2010.0
+        },
+        {
+          "material": "aluminium",
+          "c": 897.0
+        },
+        {
+          "material": "copper",
+          "c": 385.0
+        },
+        {
+          "material": "diamond",
+          "c": 509.0
+        },
+        {
+          "material": "iron",
+          "c": 450.0
+        },
+        {
+          "material": "magnesium",
+          "c": 1020.0
+        },
+        {
+          "material": "asphalt",
+          "c": 920.0
+        },
+        {
+          "material": "brick",
+          "c": 840.0
+        },
+        {
+          "material": "concrete",
+          "c": 880.0
+        },
+        {
+          "material": "Pyrex glass",
+          "c": 780.0
+        },
+        {
+          "material": "granite",
+          "c": 790.0
+        },
+        {
+          "material": "gypsum",
+          "c": 1090.0
+        },
+        {
+          "material": "marble",
+          "c": 880.0
+        },
+        {
+          "material": "sand",
+          "c": 835.0
+        },
+        {
+          "material": "soil",
+          "c": 800.0
+        }
+      ]
+    },
+    "latentHeat": {
+      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Approximate teaching values near standard atmospheric pressure. The sheet gives −75 °C for ammonia melting. The normal melting point is about −77.7 °C, from NBSIR 77-1409, §2, Eq. (13) (https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir77-1409.pdf). For comparison, NISTIR 5078 Table 1 gives about 2256.4 kJ/kg for water vaporisation at 100 °C (https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf). Material property calculations use the values and conditions supplied in the problem.",
+      "units": {
+        "fusion": "kJ/kg",
+        "meltingPoint": "°C",
+        "vaporisation": "kJ/kg",
+        "boilingPoint": "°C"
+      },
+      "rows": [
+        {
+          "material": "ethanol",
+          "fusion": 108.0,
+          "meltingPoint": -114.0,
+          "vaporisation": 855.0,
+          "boilingPoint": 78.3
+        },
+        {
+          "material": "ammonia",
+          "fusion": 339.0,
+          "meltingPoint": -77.7,
+          "vaporisation": 1369.0,
+          "boilingPoint": -33.34
+        },
+        {
+          "material": "water",
+          "fusion": 334.0,
+          "meltingPoint": 0.0,
+          "vaporisation": 2257.0,
+          "boilingPoint": 100.0
+        },
+        {
+          "material": "nitrogen",
+          "fusion": 25.7,
+          "meltingPoint": -210.0,
+          "vaporisation": 200.0,
+          "boilingPoint": -196.0
+        }
+      ]
+    },
+    "thermalConductivity": {
+      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Representative values for worked problems. Conductivity varies with temperature, composition, and for materials such as timber and insulation, direction or condition.",
+      "units": {
+        "k": "W/(m·K)"
+      },
+      "rows": [
+        {
+          "material": "copper",
+          "k": 385.0
+        },
+        {
+          "material": "aluminium",
+          "k": 220.0
+        },
+        {
+          "material": "cast iron",
+          "k": 52.0
+        },
+        {
+          "material": "plain carbon steel",
+          "k": 48.0
+        },
+        {
+          "material": "stainless steel",
+          "k": 22.0
+        },
+        {
+          "material": "concrete",
+          "k": 1.1
+        },
+        {
+          "material": "face brick",
+          "k": 1.33
+        },
+        {
+          "material": "common brick",
+          "k": 0.7
+        },
+        {
+          "material": "glass",
+          "k": 0.79
+        },
+        {
+          "material": "firebrick",
+          "k": 0.72
+        },
+        {
+          "material": "water",
+          "k": 0.65
+        },
+        {
+          "material": "plasterboard",
+          "k": 0.4
+        },
+        {
+          "material": "Oregon timber",
+          "k": 0.11
+        },
+        {
+          "material": "corkboard",
+          "k": 0.045
+        },
+        {
+          "material": "glass wool",
+          "k": 0.037
+        },
+        {
+          "material": "air",
+          "k": 0.025
+        }
+      ]
+    },
+    "waterSaturationPressure": {
+      "source": "A. H. Harvey, NISTIR 5078, Table 1, IAPWS-95 water saturation data (https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf). Equilibrium water vapour pressure over liquid water, converted from MPa to kPa. The first row is the triple point.",
+      "units": {
+        "temperature": "°C",
+        "pressure": "kPa"
+      },
+      "rows": [
+        {
+          "temperature": 0.01,
+          "pressure": 0.6117
+        },
+        {
+          "temperature": 5.0,
+          "pressure": 0.8726
+        },
+        {
+          "temperature": 10.0,
+          "pressure": 1.2282
+        },
+        {
+          "temperature": 15.0,
+          "pressure": 1.7058
+        },
+        {
+          "temperature": 20.0,
+          "pressure": 2.3393
+        },
+        {
+          "temperature": 25.0,
+          "pressure": 3.1699
+        },
+        {
+          "temperature": 30.0,
+          "pressure": 4.247
+        },
+        {
+          "temperature": 35.0,
+          "pressure": 5.629
+        },
+        {
+          "temperature": 40.0,
+          "pressure": 7.3849
+        },
+        {
+          "temperature": 45.0,
+          "pressure": 9.595
+        },
+        {
+          "temperature": 50.0,
+          "pressure": 12.352
+        },
+        {
+          "temperature": 55.0,
+          "pressure": 15.762
+        },
+        {
+          "temperature": 60.0,
+          "pressure": 19.946
+        }
+      ]
+    }
+  }
+}

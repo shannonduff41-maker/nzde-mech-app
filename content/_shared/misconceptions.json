@@ -1,0 +1,286 @@
+{
+  "prefix-case": {
+    "description": "Treating a lowercase m in a unit symbol as the same prefix as uppercase M.",
+    "fixLesson": "DE4101.m01.l02"
+  },
+  "engineering-exponent": {
+    "description": "Using any integer exponent in engineering notation, even when it is not a multiple of three.",
+    "fixLesson": "DE4101.m01.l02"
+  },
+  "speed-conversion-direction": {
+    "description": "Multiplying by 3.6 to convert a speed from kilometres per hour to metres per second.",
+    "fixLesson": "DE4101.m01.l03"
+  },
+  "area-prefix-once": {
+    "description": "Applying the millimetre-to-metre conversion only once when converting square millimetres.",
+    "fixLesson": "DE4101.m01.l03"
+  },
+  "action-reaction-cancel": {
+    "description": "Cancelling a Newton’s third-law pair on one free-body diagram even though the forces act on different bodies.",
+    "fixLesson": "DE4101.m01.l04"
+  },
+  "speed-as-displacement": {
+    "description": "Using the distance travelled as the signed displacement after the object reverses direction.",
+    "fixLesson": "DE4101.m02.l01"
+  },
+  "vt-slope-as-distance": {
+    "description": "Reading the gradient of a velocity–time graph as distance travelled.",
+    "fixLesson": "DE4101.m02.l02"
+  },
+  "vt-negative-area-as-distance": {
+    "description": "Subtracting the area below zero when finding total distance from a velocity–time graph.",
+    "fixLesson": "DE4101.m02.l02"
+  },
+  "projectile-zero-acceleration-at-apex": {
+    "description": "Setting the acceleration to zero at the highest point because the vertical velocity is zero there.",
+    "fixLesson": "DE4101.m02.l03"
+  },
+  "horizontal-speed-changes-fall-time": {
+    "description": "Predicting that a greater horizontal launch speed shortens fall time from the same height when air resistance is neglected.",
+    "fixLesson": "DE4101.m02.l04"
+  },
+  "reaction-distance-omitted": {
+    "description": "Reporting braking distance as total stopping distance and omitting the distance travelled during reaction time.",
+    "fixLesson": "DE4101.m02.l05"
+  },
+  "mass-as-weight": {
+    "description": "Entering a mass in kilograms directly as the downward force in newtons.",
+    "fixLesson": "DE4101.m03.l01"
+  },
+  "normal-always-equals-weight": {
+    "description": "Taking the normal reaction to equal the full weight on an incline with no other normal loads.",
+    "fixLesson": "DE4101.m03.l01"
+  },
+  "max-static-friction-always": {
+    "description": "Setting static friction to its maximum value even when a smaller force is enough to prevent slipping.",
+    "fixLesson": "DE4101.m03.l01"
+  },
+  "impulse-as-peak-force-times-time": {
+    "description": "Multiplying the peak force by the whole contact time to find impulse from a triangular force–time pulse.",
+    "fixLesson": "DE4101.m03.l02"
+  },
+  "collision-ignore-velocity-sign": {
+    "description": "Using two positive velocities for bodies approaching one another along the same line.",
+    "fixLesson": "DE4101.m03.l03"
+  },
+  "kinetic-energy-linear-in-speed": {
+    "description": "Assuming that doubling speed doubles kinetic energy for the same mass.",
+    "fixLesson": "DE4101.m03.l04"
+  },
+  "efficiency-inverted": {
+    "description": "Dividing input energy by useful output energy when calculating efficiency.",
+    "fixLesson": "DE4101.m03.l05"
+  },
+  "inelastic-conserves-ke": {
+    "description": "Conserving kinetic energy as well as momentum in a collision where the bodies stick together and the external impulse is negligible.",
+    "fixLesson": "DE4101.m03.l06"
+  },
+  "resolve-angle-from-wrong-axis": {
+    "description": "Using cosine for the horizontal component when the angle is measured from the vertical.",
+    "fixLesson": "DE4101.m04.l01"
+  },
+  "resultant-wrong-quadrant": {
+    "description": "Using the inverse tangent of the component ratio without checking the signs of both components.",
+    "fixLesson": "DE4101.m04.l02"
+  },
+  "equilibrant-matches-resultant": {
+    "description": "Giving the equilibrant the same direction as the resultant.",
+    "fixLesson": "DE4101.m04.l02"
+  },
+  "fbd-includes-force-on-neighbour": {
+    "description": "Adding the force exerted by the chosen body on a neighbouring body to the chosen body’s free-body diagram.",
+    "fixLesson": "DE4101.m04.l03"
+  },
+  "pulley-doubles-rope-tension": {
+    "description": "Doubling the tension within one leg of an ideal rope because two legs support the moving pulley.",
+    "fixLesson": "DE4101.m04.l04"
+  },
+  "moment-uses-sloping-distance": {
+    "description": "Using the distance to the point of application as the moment arm when the force is not perpendicular to that distance.",
+    "fixLesson": "DE4101.m04.l05"
+  },
+  "udl-as-point-at-edge": {
+    "description": "Placing the equivalent force of a uniform distributed load at the start of the loaded span.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "triangle-centroid-from-tip": {
+    "description": "Measuring one third of a triangle’s height from its apex when the reference for one third is the base.",
+    "fixLesson": "DE4101.m05.l02"
+  },
+  "hole-positive-area": {
+    "description": "Adding the area and first moment of a hole when finding a composite centroid.",
+    "fixLesson": "DE4101.m05.l03"
+  },
+  "diameter-as-radius": {
+    "description": "Using the diameter as the radius in the area of a circular cross-section.",
+    "fixLesson": "DE4101.m06.l01"
+  },
+  "length-units-mixed": {
+    "description": "Dividing an extension in millimetres by an original length in metres before converting them to the same unit.",
+    "fixLesson": "DE4101.m06.l02"
+  },
+  "strain-uses-final-length": {
+    "description": "Dividing the change in length by the final length to calculate engineering strain.",
+    "fixLesson": "DE4101.m06.l02"
+  },
+  "modulus-from-plastic-slope": {
+    "description": "Estimating Young’s modulus from the slope of the plastic region of a tensile stress–strain curve.",
+    "fixLesson": "DE4101.m06.l02"
+  },
+  "allowable-stress-multiplied": {
+    "description": "Multiplying the specified strength by the factor of safety to find allowable stress.",
+    "fixLesson": "DE4101.m06.l03"
+  },
+  "uts-at-fracture": {
+    "description": "Taking the stress at fracture as the ultimate tensile strength when the engineering stress has already peaked.",
+    "fixLesson": "DE4101.m06.l04"
+  },
+  "relative-density-has-units": {
+    "description": "Giving relative density in kilograms per cubic metre even though it is a ratio of densities.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "pressure-follows-slope-length": {
+    "description": "Using distance down a sloping wall as the depth in the hydrostatic pressure calculation.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "hydrostatic-ignores-atmosphere": {
+    "description": "Reporting the pressure due to an open liquid column as absolute pressure without adding the pressure at its surface.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "manometer-same-sign-both-directions": {
+    "description": "Adding the pressure change both when moving down a liquid column and when moving up.",
+    "fixLesson": "DE4101.m07.l04"
+  },
+  "hydraulic-equal-force": {
+    "description": "Assuming differently sized pistons deliver equal force because they share the same pressure at the same level.",
+    "fixLesson": "DE4101.m07.l05"
+  },
+  "parallel-resistors-add-directly": {
+    "description": "Adding the resistor values directly to find the resistance of parallel branches.",
+    "fixLesson": "DE4101.m08.l03"
+  },
+  "parallel-equal-currents": {
+    "description": "Splitting the total current equally between branches with different resistances in a parallel circuit.",
+    "fixLesson": "DE4101.m08.l03"
+  },
+  "ammeter-parallel": {
+    "description": "Placing an ammeter across a component when the goal is to measure current through it.",
+    "fixLesson": "DE4101.m08.l04"
+  },
+  "kilowatt-hour-as-power": {
+    "description": "Reporting a kilowatt hour as a unit of power instead of energy.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "rms-equals-peak": {
+    "description": "Using the peak voltage of a sine wave as its RMS voltage.",
+    "fixLesson": "DE4101.m08.l06"
+  },
+  "transmission-loss-fixed-current": {
+    "description": "Comparing transmission at two voltages by holding current constant even though the delivered power is held constant.",
+    "fixLesson": "DE4101.m09.l02"
+  },
+  "celsius-ratio-in-gas-law": {
+    "description": "Taking a ratio of temperatures in degrees Celsius for an ideal-gas calculation that requires absolute temperatures.",
+    "fixLesson": "DE4101.m10.l01"
+  },
+  "specific-heat-during-phase-change": {
+    "description": "Using a temperature change to calculate the energy absorbed as pure ice melts at fixed pressure.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "mixture-assume-all-ice-melts": {
+    "description": "Assuming all the added ice melts without checking whether the warmer liquid can supply enough energy.",
+    "fixLesson": "DE4101.m10.l04"
+  },
+  "conduction-thickness-inverted": {
+    "description": "Predicting that doubling the thickness of a slab doubles heat flow when area and face temperatures stay the same.",
+    "fixLesson": "DE4101.m10.l05"
+  },
+  "humidity-uses-total-pressure": {
+    "description": "Dividing the water vapour partial pressure by total air pressure to find relative humidity.",
+    "fixLesson": "DE4101.m10.l07"
+  },
+  "vendor-source-is-neutral": {
+    "description": "Treating a supplier’s comparison as independent evidence without checking its purpose or corroborating it.",
+    "fixLesson": "DE4103.m01.l03"
+  },
+  "catalogue-rating-without-conditions": {
+    "description": "Using a catalogue’s maximum load rating without checking the mounting or service conditions for that rating.",
+    "fixLesson": "DE4103.m01.l04"
+  },
+  "problem-statement-prescribes-solution": {
+    "description": "Naming a preferred product in the problem statement before defining the need and constraints.",
+    "fixLesson": "DE4103.m01.l05"
+  },
+  "criterion-cannot-be-scored": {
+    "description": "Using a criterion such as “good quality” without saying what observable evidence would earn each score.",
+    "fixLesson": "DE4103.m01.l06"
+  },
+  "matrix-rewards-higher-cost": {
+    "description": "Giving higher raw costs higher scores in a weighted matrix whose larger total denotes the better option.",
+    "fixLesson": "DE4103.m01.l07"
+  },
+  "reference-list-without-attribution": {
+    "description": "Assuming a reference list alone tells the reader which borrowed claim came from which source.",
+    "fixLesson": "DE4103.m01.l08"
+  },
+  "patchwriting-as-paraphrase": {
+    "description": "Replacing isolated words with synonyms while copying the source’s sentence structure and calling it a paraphrase.",
+    "fixLesson": "DE4103.m01.l09"
+  },
+  "email-request-buried": {
+    "description": "Leaving the action needed from the recipient implicit in a long description of the problem.",
+    "fixLesson": "DE4103.m02.l02"
+  },
+  "audience-knows-abbreviations": {
+    "description": "Using a specialist abbreviation for a general audience without defining it on first use.",
+    "fixLesson": "DE4103.m02.l03"
+  },
+  "conclusion-introduces-new-results": {
+    "description": "Introducing an unanalysed result for the first time in the conclusion of a recommendation report.",
+    "fixLesson": "DE4103.m02.l06"
+  },
+  "figure-no-units": {
+    "description": "Labelling an axis with a measured quantity but omitting its unit.",
+    "fixLesson": "DE4103.m02.l07"
+  },
+  "isometric-circle-drawn-round": {
+    "description": "Drawing a circle as a circle on the inclined face of an isometric view.",
+    "fixLesson": "DE4103.m03.l02"
+  },
+  "third-angle-view-reversed": {
+    "description": "Placing the right-side view to the left of the front view in a third-angle drawing.",
+    "fixLesson": "DE4103.m03.l04"
+  },
+  "centre-line-as-hidden-edge": {
+    "description": "Using a centre line to show an edge concealed behind a visible surface.",
+    "fixLesson": "DE4103.m03.l06"
+  },
+  "duplicate-dimension": {
+    "description": "Dimensioning the same feature in two views, so an edit can create contradictory requirements.",
+    "fixLesson": "DE4103.m03.l07"
+  },
+  "drawing-measurement-overrides-dimension": {
+    "description": "Using a ruler measurement from a reduced print in place of the written dimension.",
+    "fixLesson": "DE4103.m03.l08"
+  },
+  "slides-as-script": {
+    "description": "Putting the full talk on each slide and reading the text verbatim.",
+    "fixLesson": "DE4103.m04.l02"
+  },
+  "trend-as-unconnected-categories": {
+    "description": "Using equally spaced categorical labels for irregular time intervals and then interpreting the line slope as a rate.",
+    "fixLesson": "DE4103.m04.l03"
+  },
+  "listening-is-waiting-to-speak": {
+    "description": "Treating silence while someone speaks as proof of understanding without checking their main point.",
+    "fixLesson": "DE4103.m05.l01"
+  },
+  "feedback-labels-the-person": {
+    "description": "Describing a teammate’s character instead of identifying the observed behaviour and its effect.",
+    "fixLesson": "DE4103.m05.l02"
+  },
+  "meeting-action-no-owner": {
+    "description": "Recording an agreed action without a named owner or a due date.",
+    "fixLesson": "DE4103.m05.l03"
+  }
+}

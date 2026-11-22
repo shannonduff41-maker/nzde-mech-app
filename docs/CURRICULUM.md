@@ -379,6 +379,8 @@ stainless steel 22, concrete 1.1, face brick 1.33, common brick 0.70, glass 0.79
 air 0.025.
 
 **Errata and traps the app must handle:**
+- The data sheet gives −75 °C as the ammonia melting point. The shared property table uses
+  approximately −77.7 °C at standard atmospheric pressure (NBSIR 77-1409, §2, Eq. 13).
 - One past paper defines 1 kWh as 600 000 J. That is wrong: **1 kWh = 3.6 MJ**. Teach the
   correct value. Add a "spot the error" item.
 - One past paper refers to E for concrete as "in the Formulae Book", but the data sheet has

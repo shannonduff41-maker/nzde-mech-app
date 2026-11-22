@@ -20,3 +20,4 @@
 - Backup merge preserves study history from multiple devices even when their local record numbers coincide. Settings previews how many records a merge will add, update and keep.
 - Added accessible SVG diagram primitives and a gallery that follows the selected theme, with light and high-contrast visual baselines and e-ink paint checks in Chromium and WebKit.
 - Added seeded question instantiation with shared runtime and build-time validation, unit-aware text formatting, accessible inline maths and diagram property evaluation.
+- Added the 16-paper, 240-credit programme index, official learning outcomes, shared reference data, mastery settings, a glossary and common mistakes for Engineering Fundamentals and Technical Literacy.

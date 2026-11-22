@@ -13,22 +13,20 @@ export const LearningOutcome = z
   .strictObject({
     id: OutcomeId,
     text: Text,
-    skills: z
-      .array(
-        z.strictObject({
-          id: SkillId,
-          text: Text,
-          bloom: z.enum([
-            'remember',
-            'understand',
-            'apply',
-            'analyse',
-            'evaluate',
-            'create',
-          ]),
-        }),
-      )
-      .min(1, 'Add at least one skill to the learning outcome.'),
+    skills: z.array(
+      z.strictObject({
+        id: SkillId,
+        text: Text,
+        bloom: z.enum([
+          'remember',
+          'understand',
+          'apply',
+          'analyse',
+          'evaluate',
+          'create',
+        ]),
+      }),
+    ),
   })
   .superRefine(({ id, skills }, ctx) => {
     skills.forEach((skill, index) => {
@@ -104,7 +102,7 @@ export const Paper = z
   })
   .superRefine(
     (
-      { code, outcomes, assessment, modules, plannedStart, plannedEnd },
+      { code, status, outcomes, assessment, modules, plannedStart, plannedEnd },
       ctx,
     ) => {
       const outcomeIds = new Set(outcomes.map(({ id }) => id));
@@ -117,6 +115,17 @@ export const Paper = z
           });
         }
       });
+      if (status === 'complete') {
+        outcomes.forEach(({ skills }, index) => {
+          if (skills.length === 0) {
+            ctx.addIssue({
+              code: 'custom',
+              path: ['outcomes', index, 'skills'],
+              message: 'Add at least one skill to the learning outcome.',
+            });
+          }
+        });
+      }
       reportDuplicates(
         outcomes,
         ({ id }) => id,
@@ -173,7 +182,7 @@ export const Paper = z
     },
   )
   .describe(
-    'Outcomes and modules must belong to this paper and be unique. Assessments may reference only listed outcomes. Planned end must be in or after planned start.',
+    'Outcomes and modules must belong to this paper and be unique. Complete papers require at least one skill per outcome. Assessments may reference only listed outcomes. Planned end must be in or after planned start.',
   );
 
 export type LearningOutcome = z.infer<typeof LearningOutcome>;

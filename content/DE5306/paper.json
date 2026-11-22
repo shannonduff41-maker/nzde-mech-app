@@ -1,0 +1,61 @@
+{
+  "code": "DE5306",
+  "title": "Mechanical Materials",
+  "level": 5,
+  "credits": 15,
+  "status": "planned",
+  "order": 8,
+  "prerequisites": [],
+  "hasLab": true,
+  "assessment": [
+    {
+      "kind": "assignment",
+      "weightPercent": 30,
+      "label": "Assignment",
+      "outcomes": []
+    },
+    {
+      "kind": "lab",
+      "weightPercent": 20,
+      "label": "Laboratory assessment",
+      "outcomes": []
+    },
+    {
+      "kind": "exam",
+      "weightPercent": 50,
+      "label": "Exam",
+      "outcomes": []
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "DE5306.LO1",
+      "text": "Demonstrate an understanding of basic materials science chemistry.",
+      "skills": []
+    },
+    {
+      "id": "DE5306.LO2",
+      "text": "Describe and test properties of materials used in mechanical engineering.",
+      "skills": []
+    },
+    {
+      "id": "DE5306.LO3",
+      "text": "Describe and specify methods to change engineering material properties.",
+      "skills": []
+    },
+    {
+      "id": "DE5306.LO4",
+      "text": "Determine and apply selection criteria for engineering materials.",
+      "skills": []
+    },
+    {
+      "id": "DE5306.LO5",
+      "text": "Identify and explain likely causes of material failure.",
+      "skills": []
+    }
+  ],
+  "plannedStart": "2028-11",
+  "plannedEnd": "2029-02",
+  "modules": [],
+  "books": ["darbyshire"]
+}
