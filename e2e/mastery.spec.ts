@@ -43,7 +43,8 @@ test('official passes update individual requirements, persist offline and can be
     name: 'DE4101 Engineering Fundamentals',
   });
   await expect(fundamentals).not.toBeChecked();
-  await fundamentals.check();
+  await fundamentals.press('Space');
+  await expect(fundamentals).toBeChecked();
   await expect(page.getByText('Study settings saved.')).toBeVisible();
   await axe(page);
   await page.reload();
@@ -53,9 +54,11 @@ test('official passes update individual requirements, persist offline and can be
   await expect(other).toBeVisible();
 
   await page.goto('/settings');
-  await page
-    .getByRole('checkbox', { name: 'DE4102 Engineering Mathematics 1' })
-    .check();
+  const mathematics = page.getByRole('checkbox', {
+    name: 'DE4102 Engineering Mathematics 1',
+  });
+  await mathematics.click();
+  await expect(mathematics).toBeChecked();
   await expect(page.getByText('Study settings saved.')).toBeVisible();
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await context.setOffline(true);
@@ -65,7 +68,8 @@ test('official passes update individual requirements, persist offline and can be
   ).toBeVisible();
   await expect(page.getByText('Locked because…')).toHaveCount(0);
   await page.goto('/settings');
-  await fundamentals.uncheck();
+  await fundamentals.click();
+  await expect(fundamentals).not.toBeChecked();
   await expect(page.getByText('Study settings saved.')).toBeVisible();
   await page.goto(paper);
   await expect(requirement).toBeVisible();
@@ -100,7 +104,9 @@ test('module and lesson gates hold study-ahead evidence until prerequisites are 
     0,
   );
   await page.getByRole('link', { name: 'Open study settings' }).click();
-  await page.getByRole('checkbox', { name: 'Allow study ahead' }).check();
+  const studyAhead = page.getByRole('checkbox', { name: 'Allow study ahead' });
+  await studyAhead.click();
+  await expect(studyAhead).toBeChecked();
   await expect(page.getByText('Study settings saved.')).toBeVisible();
 
   await page.goto(lesson);
