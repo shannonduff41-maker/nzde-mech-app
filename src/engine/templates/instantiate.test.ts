@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { instantiate } from './instantiate';
+import { instantiate, prepareTemplate } from './instantiate';
 import { Constants, QuestionTemplate, Step } from '../../content/schema/index';
 import {
   convertQuantity,
@@ -190,6 +190,55 @@ describe('instantiate', () => {
     expect(() =>
       instantiate({ ...template, constraints: ['false'] }, 81),
     ).toThrow(`${concept.id} seed 81`);
+  });
+
+  it('applies the decimal grid, table bindings and constraints to hand-authored inputs', () => {
+    const create = prepareTemplate({
+      ...concept,
+      context: {
+        ...context,
+        constants: {
+          values: {},
+          tables: {
+            trial: {
+              units: { distance: 'm' },
+              rows: [{ id: 'short', distance: 2 }],
+              source: 'Fixture',
+            },
+          },
+        },
+      },
+      params: {
+        vehicle: { kind: 'choice', values: ['trolley'] },
+        row: { kind: 'table', table: 'trial', keyColumn: 'id' },
+        t: { kind: 'range', min: 0.1, max: 0.4, step: 0.1, unit: 's' },
+      },
+      stem: '{{vehicle}} went {{row_distance|m}} in {{t|s}}.',
+      constraints: ['t < unit(0.4, "s")'],
+    }).fromFixture;
+    const input = { vehicle: 'trolley', row: 'short', t: 0.3 };
+    expect(create(input).stemHtml).toBe('trolley went 2 m in 0.3 s.');
+    expect(() => create({ ...input, t: 0.35 })).toThrow(
+      'outside its authored domain',
+    );
+    expect(() => create({ ...input, t: 0.4 })).toThrow(
+      'Golden parameters violate constraint',
+    );
+    expect(() => create({ ...input, t: 0.5 })).toThrow(
+      'outside its authored domain',
+    );
+    expect(() => create({ ...input, t: '0.3' })).toThrow(
+      'outside its authored domain',
+    );
+    expect(() => create({ ...input, row: 'long' })).toThrow(
+      'Golden parameter "row"',
+    );
+    expect(() => create({ ...input, vehicle: 'tram' })).toThrow(
+      'Golden parameter "vehicle"',
+    );
+    expect(() => create({ ...input, row_distance: 5 })).toThrow(
+      'Unknown golden parameter "row_distance"',
+    );
   });
 
   it('uses an earlier constraint to guard a later calculation', () => {

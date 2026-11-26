@@ -40,7 +40,7 @@ export interface MarkResult {
 export type StepGrade = Omit<StepMark, 'stepId' | 'max'>;
 export type ItemStep = ItemInstance['steps'][number];
 
-/** Adapter for the P1-09 generator registry. The delegate validates the sketch's geometry. */
+/** Delegate for generator-backed grid sketches. Awarded marks use the owning step’s scale. */
 export type GridSketchMarker = (
   generatorId: string,
   item: ItemInstance,

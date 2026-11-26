@@ -12,6 +12,7 @@ import type {
   Programme,
   LessonFrontmatter,
 } from './schema/index.ts';
+import type { GeneratorRegistry } from '../engine/generators/index.ts';
 import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
 
 /** Programme and paper metadata available from the shell without fetching a paper. */
@@ -45,7 +46,7 @@ export interface PaperContent {
     { sections: { id: string; items: { template: string; seed: number }[] }[] }
   >;
   cases: CaseFile[];
-  generators: Record<string, unknown>;
+  generators: GeneratorRegistry;
   shared: SharedContent;
 }
 

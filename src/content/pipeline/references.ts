@@ -4,6 +4,7 @@ import { paperFolder, pathFor } from './catalogue.ts';
 import { parseQuantity } from '../../units/index.ts';
 
 import type { Catalogue } from './catalogue.ts';
+import type { LoadedGenerators } from './generators.ts';
 import type { Field, Issue, Located, Source } from './source.ts';
 
 function matches<T>(a: readonly T[], b: readonly T[]): boolean {
@@ -41,7 +42,11 @@ function checkGraph<T>(
 }
 
 /** Resolve authored references within one catalogue and collect extra worked-example seeds. */
-export function checkReferences(c: Catalogue, issue: Issue) {
+export function checkReferences(
+  c: Catalogue,
+  generators: LoadedGenerators,
+  issue: Issue,
+) {
   const { papers, modules, templates, lessons, blueprints, cards } = c;
   const outcomes = new Set<string>();
   const skills = new Set<string>();
@@ -347,18 +352,13 @@ export function checkReferences(c: Catalogue, issue: Issue) {
         });
       }
       if (answer.type === 'grid-sketch') {
-        const root = `${c.sample ? '_sample/' : ''}${paperFolder(source.path)}/generators/`;
-        const candidates = [
-          pathFor(source, answer.generator),
-          `${root}${answer.generator}.ts`,
-          `${root}${answer.generator}.tsx`,
-        ];
         ref(
           source,
           [...field, 'answer', 'generator'],
           'generator',
           answer.generator,
-          candidates.some((path) => c.generators.has(path)),
+          generators.get(paperFolder(source.path))?.has(answer.generator) ??
+            false,
         );
       }
     });

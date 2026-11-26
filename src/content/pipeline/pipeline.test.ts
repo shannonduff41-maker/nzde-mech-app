@@ -51,12 +51,32 @@ const overrides = z
 const templatePath =
   'DE0000/modules/m01-motion/templates/speed-and-distance.json';
 
+const copySample = (target: string) =>
+  cp(sample, target, {
+    recursive: true,
+    filter: (path) => path !== join(sample, 'generators'),
+  });
+
+const registered = 'DE0000/generators/plate.ts';
+const motionGolden = 'DE0000/fixtures/speed-and-distance.golden.json';
+async function addGenerator(root: string) {
+  await mkdir(join(root, 'DE0000/generators'));
+  await writeFile(
+    join(root, registered),
+    `export { generator } from ${JSON.stringify(join(sample, 'generators/rect-centroid.ts'))};`,
+  );
+  await cp(
+    join(sample, 'generators/rect-centroid.golden.json'),
+    join(root, registered.replace(/\.ts$/u, '.golden.json')),
+  );
+}
+
 async function workspace(production = false) {
   const dir = await mkdtemp(join(tmpdir(), 'diploma-content-'));
   temp.push(dir);
   const root = join(dir, 'content');
   const fixture = production ? root : join(root, '_sample');
-  await cp(sample, fixture, { recursive: true });
+  await copySample(fixture);
   if (production) {
     const templates = join(root, 'DE0000/modules/m01-motion/templates');
     await Promise.all(
@@ -79,6 +99,80 @@ afterEach(async () => {
 });
 
 describe('shared validator', () => {
+  it('discovers and verifies the standalone centroid generator in the real content tree', async () => {
+    const result = await validateContent(join(repo, 'content'));
+    expect(result.errors).toEqual([]);
+    expect(result.files).toContain('_sample/generators/rect-centroid.ts');
+    expect(result.generators.size).toBe(0);
+  });
+
+  it('requires valid modules and resolves a grid-sketch reference by exported ID in its paper', async () => {
+    const { root, fixture } = await workspace();
+    await addGenerator(fixture);
+    const template = QuestionTemplate.parse(
+      JSON.parse(await read(join(fixture, templatePath))),
+    );
+    const step = template.steps[0];
+    if (!step) throw new Error('Expected a sample step.');
+    // Keep the numeric fixture intact and append the generator-backed answer.
+    template.steps.push({
+      ...step,
+      id: 'plate-location',
+      answer: { type: 'grid-sketch', generator: 'rect-centroid' },
+      misconceptions: [],
+    });
+    await writeFile(join(fixture, templatePath), JSON.stringify(template));
+    const golden = join(
+      fixture,
+      'DE0000/fixtures/speed-and-distance.golden.json',
+    );
+    await writeFile(
+      golden,
+      (await read(golden)).replaceAll(
+        '"distance": ',
+        '"plate-location": null, "distance": ',
+      ),
+    );
+    expect((await validateContent(root)).errors).toEqual([]);
+
+    await writeFile(
+      join(fixture, registered),
+      'export const generator = { id: "rect-centroid" };',
+    );
+    const { errors } = await validateContent(root);
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        contains('Export a named generator created with defineGenerator'),
+        contains(
+          '[steps.2.answer.generator] Unknown generator "rect-centroid"',
+        ),
+      ]),
+    );
+  });
+
+  it('reports declarative golden mismatches and invalid fixture parameters at the fixture', async () => {
+    const { root, fixture } = await workspace();
+    const golden = join(
+      fixture,
+      'DE0000/fixtures/speed-and-distance.golden.json',
+    );
+    const file = await read(golden);
+    await writeFile(
+      golden,
+      file.replace('"speed": 4', '"speed": 5').replace('"t": 3', '"t": 3.1'),
+    );
+    expect((await validateContent(root)).errors).toEqual(
+      expect.arrayContaining([
+        contains(
+          'speed-and-distance.golden.json:8 [0.expected] DE0000.m01.t.speed-and-distance golden case 1: expected.speed: expected 5, received 4',
+        ),
+        contains(
+          'golden case 2 [params.t]: Golden parameter "t" is missing or outside its authored domain.',
+        ),
+      ]),
+    );
+  });
+
   it('validates the entire sample with stable content version and complete outcome trace', async () => {
     const { dir, root, fixture } = await workspace();
     const initial = await validateContent(root);
@@ -218,6 +312,11 @@ describe('shared validator', () => {
         .replace('"nonZero": true', '"nonZero": false')
         .replace('start_speed + $speed', 'start_speed + $speed + v'),
     );
+    const golden = join(fixture, motionGolden);
+    await writeFile(
+      golden,
+      (await read(golden)).replace(/"speed": (?:4|9|12)/gu, '"speed": 0'),
+    );
     expect((await validateContent(root)).errors).toEqual([]);
   });
 
@@ -265,6 +364,14 @@ describe('shared validator', () => {
     await writeFile(
       lesson,
       (await read(lesson)).replace('seed={2026}', 'seed={1}'),
+    );
+    const golden = join(fixture, motionGolden);
+    await writeFile(
+      golden,
+      (await read(golden)).replaceAll(
+        '"params": {',
+        `"params": { "n": ${sentinel === 1 ? '2' : '1'},`,
+      ),
     );
     expect((await validateContent(root)).errors).toEqual([]);
   });
@@ -363,7 +470,8 @@ describe('command and Vite integration', () => {
     { timeout: 15_000 },
     async () => {
       const { dir, root } = await workspace(true);
-      await cp(sample, join(root, '_sample'), { recursive: true });
+      await copySample(join(root, '_sample'));
+      await addGenerator(root);
       await mkdir(join(root, 'DE0001'));
       const planned = z
         .record(z.string(), z.unknown())
@@ -430,6 +538,19 @@ describe('command and Vite integration', () => {
           'DE0001',
         ]);
         const paper = await exposed.loadPaper('DE0000');
+        const { generators } = z
+          .object({
+            generators: z.object({
+              get: z.custom<(id: string) => unknown>(
+                (value) => typeof value === 'function',
+              ),
+            }),
+          })
+          .parse(paper);
+        expect(generators.get('rect-centroid')).toMatchObject({
+          id: 'rect-centroid',
+        });
+        expect(generators.get('plate')).toBeUndefined();
         expect(paper).toMatchObject({
           paper: { code: 'DE0000' },
           lessons: {
@@ -503,6 +624,13 @@ describe('command and Vite integration', () => {
       expect(entryChunk.imports).toEqual([]);
       expect(entryChunk.dynamicImports).toHaveLength(2);
       expect(entryChunk.code).not.toContain('leading trolley');
+      expect(entryChunk.code).not.toContain('rect-centroid');
+      expect(
+        output.output.some(
+          (chunk) =>
+            chunk.type === 'chunk' && chunk.code.includes('rect-centroid'),
+        ),
+      ).toBe(true);
       expect(
         output.output.some(
           (chunk) =>

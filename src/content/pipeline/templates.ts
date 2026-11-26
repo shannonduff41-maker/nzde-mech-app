@@ -1,4 +1,5 @@
 import { compileExpression } from '../../engine/expr.ts';
+import { firstDifference } from '../../engine/generators/accuracy.ts';
 import {
   magnitude,
   matchesRounded,
@@ -17,8 +18,10 @@ import {
 
 import type { Field, Issue, Located } from './source.ts';
 import type { ExpressionValue } from '../../engine/expr.ts';
+import type { GoldenCases } from '../../engine/generators/accuracy.ts';
 import type { Quantity } from '../../units/index.ts';
 import type { Constants, QuestionTemplate } from '../schema/index.ts';
+import type { z } from 'zod';
 
 type Scope = Record<string, ExpressionValue>;
 type Compiled = ReturnType<typeof compileExpression>;
@@ -60,6 +63,7 @@ export function checkTemplate(
   contentVersion: string,
   issue: Issue,
   additionalSeeds: Iterable<number> = [],
+  golden?: Located<z.infer<typeof GoldenCases>>,
 ): void {
   const file = `content/${source.path}`;
   const compile = (expression: string, field: Field) =>
@@ -174,6 +178,48 @@ export function checkTemplate(
     for (let i = 1; i <= seedCount; i++) seeds.add(i);
     for (seed of seeds) {
       instantiate(seed, (index, value, scope) => checks[index]?.(value, scope));
+    }
+    if (golden) {
+      for (const [caseIndex, fixture] of golden.data.entries()) {
+        const prefix = `${template.id} golden case ${String(caseIndex + 1)}`;
+        try {
+          const { steps } = instantiate.fromFixture(
+            fixture.params,
+            (index, value, scope) => checks[index]?.(value, scope),
+          );
+          const expected = Object.fromEntries(
+            steps.map(({ id, expected, answerSpec }) => [
+              id,
+              (answerSpec.type === 'numeric' ||
+                answerSpec.type === 'notation') &&
+              expected !== null &&
+              !Array.isArray(expected)
+                ? magnitude(expected, answerSpec.unit)
+                : expected === null || Array.isArray(expected)
+                  ? expected
+                  : null,
+            ]),
+          );
+          const mismatch = firstDifference(
+            fixture.expected,
+            expected,
+            'expected',
+          );
+          if (mismatch)
+            issue(
+              golden.source,
+              [caseIndex, 'expected'],
+              `${prefix}: ${mismatch}`,
+            );
+        } catch (error) {
+          if (!(error instanceof TemplateIssue)) throw error;
+          issue(
+            golden.source,
+            [caseIndex],
+            `${prefix} [${error.field.join('.')}]: ${error.message}`,
+          );
+        }
+      }
     }
   } catch (error) {
     if (!(error instanceof TemplateIssue)) throw error;

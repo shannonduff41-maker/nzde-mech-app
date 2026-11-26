@@ -19,3 +19,22 @@ The three hand-worked golden inputs give these results:
 
 Technical reference is Bird, _Science and Mathematics for Engineering_, uniformly accelerated
 motion (CURRICULUM D.3). The examples and numbers were written for this fixture.
+
+## Rectangle and L-shaped plate centroid
+
+The plate lies above and to the right of its origin. The top rectangle, when present, shares
+the base’s left edge. The solution divides the two first moments of area by the total area
+to get the centroid coordinates. The independent check integrates the area and its moments
+around the polygon’s boundary. Subtract 10 mm from the vertical coordinate to give the signed
+offset from the reference line.
+
+| Plate (width × height in mm) | Area (mm²) | ∫x dA, ∫y dA (mm³) | Centroid x, y (mm) | Offset (mm) |
+| ---------------------------- | ---------: | -----------------: | -----------------: | ----------: |
+| 100 × 40                     |       4000 |    200 000, 80 000 |             50, 20 |          10 |
+| 120 × 30, with 30 × 90 leg   |       6300 |   256 500, 256 500 |       285/7, 285/7 |       215/7 |
+| 100 × 20, with 40 × 30 leg   |       3200 |    124 000, 62 000 |      38.75, 19.375 |       9.375 |
+| 40 × 20                      |        800 |       16 000, 8000 |             20, 10 |           0 |
+
+The geometry, prose and fixture numbers are original. For further reading on the two
+approaches, see [Engineering Statics §7.5, Centroids using Composite Parts](https://engineeringstatics.org/composite-parts.html)
+and [Engineering Statics §7.7, Centroids using Integration](https://engineeringstatics.org/centroids-by-integration.html).

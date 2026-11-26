@@ -606,22 +606,30 @@ markup. Diagram expressions produce plain strings, booleans or unrounded numbers
 contributes its magnitude in its current unit. Use an explicit `to` conversion if the
 diagram component expects a different engineering unit.
 
-TS generators (for example the orthographic-projection trainer) implement:
+TS generators implement `Generator<P, A>` from `src/engine/generators`.
 
 ```ts
 export interface Generator<P, A> {
   id: string;
-  generate(rng: Rng, difficulty: Difficulty): P;          // parameters
-  solve(p: P): A;                                          // primary solution
-  independentCheck(p: P): A;                               // different algorithm (must not call solve)
+  generate(rng: Rng, difficulty: Difficulty): P;
+  solve(params: P): A;
+  independentCheck(params: P): A;
   equal(a: A, b: A): boolean;
-  render(p: P): { stem: string; diagram?: DiagramSpec };
-  mark(p: P, response: unknown): MarkResult;
+  render(params: P): { stem: string; diagram?: DiagramSpec };
+  mark(params: P, response: unknown): MarkResult;
 }
 ```
 
-Every generator is property-tested with `fast-check`: for 1 000 random seeds,
-`equal(solve(p), independentCheck(p))`, and `mark(p, solve(p)).score === max`.
+Each `content/<paper>/generators/<name>.ts` exports `generator`, created by calling
+`defineGenerator(definition, parameterSchema)`. Use a Zod schema for the authored parameter
+domain and explicit `.ts` extensions for local imports. The pipeline loads the committed
+module under Node and the browser loads it with its paper. The optional diagram has a component
+name and JSON props, and the stem is plain text. The supplied RNG is seeded by generator ID and
+unsigned seed. Replaying the seed and difficulty recreates the same question.
+
+A grid-sketch step references a registered ID from its own paper. IDs are lowercase slugs
+and unique within a paper. Use the exported ID, which can differ from the filename. Standalone
+examples in `content/_sample/generators/` are validated with the sample catalogue.
 
 ### 6.4 Independent verification policy
 
@@ -635,9 +643,40 @@ compute the answer by a different route, such as:
 - series/parallel reduction versus nodal analysis (solve the linear system) for circuits;
 - direct `Q = mcΔT` sums versus an enthalpy-table lookup.
 
-Golden fixtures provide hand-verified values (computed outside the code, ideally against a
-textbook worked answer using our own parameters). For sign, direction and angle answers,
-tests check quadrant and sense explicitly.
+Keep at least three hand-verified cases in a `*.golden.json` file beside each generator
+module. Each case has `params` and `expected`. Use the generator's parameter schema and
+record its complete expected answer in JSON with unrounded numbers. Put the independent
+working in the sample or paper notes and include an edge case. Check sign, direction and
+angle answers for quadrant and sense where relevant.
+
+The content test suite discovers every registered generator and runs the shared harness.
+To use the harness in a focused Vitest suite, import the registration and fixture.
+
+```ts
+import { describeGenerator } from './harness.test-utils.ts';
+import { generator } from '../../../content/_sample/generators/rect-centroid.ts';
+import golden from '../../../content/_sample/generators/rect-centroid.golden.json';
+
+const gen = { ...generator, golden };
+describeGenerator(gen, { seeds: 1000 });
+```
+
+The harness runs 1 000 reproducibly sampled unsigned seeds at every difficulty. It checks
+the author’s `equal` and compares both JSON answers field by field. Numeric fields must be
+finite and differ by at most `1e-9 × max(abs(a), abs(b))`. Other values and array order must
+match exactly. Both solutions must agree with the golden answer. The marker must give the
+model answer full marks with a positive maximum. The harness checks the stem and optional
+diagram through JSON serialisation and seed replay. Use separate marker tests for follow-through,
+misconceptions and blank responses. `pnpm content:validate` and the production build also check
+the fixtures and replay seeds 1–500 at every difficulty.
+
+For a declarative template, its existing `goldenCases` reference selects the fixture.
+Supply exactly the authored input keys. Write numeric inputs in their parameter
+unit or as a table key. Record `expected` as an object keyed by step ID, with numeric answers
+in the declared answer unit. Use the authored string arrays for objective answers, pairs for
+matching, and `null` for steps whose answers come from a sketch generator or self-marking.
+The validator uses the same bindings, constraints and answer chain as seeded instantiation,
+including independent numeric checks.
 
 ### 6.5 Marking (`src/engine/marking`)
 
@@ -681,9 +720,9 @@ Rules:
   with right labels as values and gives equal credit per correct pair. Blank answers use the
   configured normalisers. List irregular plurals and synonyms as accepted answers.
 - Sketch responses are JSON objects supplied to `options.markGridSketch(generatorId, item,
-  step, raw)`. P1-09 can adapt the registered generator's `mark` to this contract. The delegate
-  validates the geometry, returning awarded marks on the step's scale and feedback, or
-  `undefined` if unavailable. The marker awards zero with feedback if marking is unavailable.
+  step, raw)`. Pass the loaded paper’s `generators.markGridSketch` as that delegate. It replays
+  the item seed and difficulty, calls the generator marker and scales its mark fraction to the
+  owning step’s marks. The marker awards zero with feedback if marking is unavailable.
 - Self-marked responses list ticked key points by zero-based index as strings. The marks are the
   sum of those key points. For evidence on a skill, pass the mark and the same responses to
   `calculateMasteryCredit`. The self-marked credit is capped at 0.6 of the step's available
@@ -921,7 +960,7 @@ that none of those chunks contain mathjs (ADR-0010).
 |---|---|---|
 | Units, random, expr, marking, mastery, SRS, exam assembly | Vitest + fast-check | Exhaustive and property tests; thresholds per AGENTS §6 |
 | Content | `content:validate` | Schema, refs, coverage, dimension check, template self-check (500 seeds), misconception distinctness |
-| Generators | Vitest | 1 000-seed property test; golden fixtures; marker tests (full / follow-through / misconception / blank) |
+| Generators | Vitest + fast-check | 1 000-seed property test per difficulty, render replay, golden fixtures and marker tests (full / follow-through / misconception / blank) |
 | Components | Testing Library | Behaviour, keyboard, ARIA |
 | Diagrams | Playwright screenshots | `/dev/diagrams` visual regression |
 | Flows | Playwright | Onboarding → lesson → practice → checkpoint → unlock; review queue; full mock exam (with a fake clock); export/import round trip; offline |

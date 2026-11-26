@@ -1,4 +1,5 @@
 import { basename, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 import { paperFolder, pathFor } from './pipeline/catalogue.ts';
@@ -13,6 +14,9 @@ const prefix = 'virtual:content/';
 const index = `${prefix}index`;
 const shared = `${prefix}shared`;
 const budget = 350_000;
+const registryPath = fileURLToPath(
+  new URL('../engine/generators/index.ts', import.meta.url),
+);
 const encode = (data: unknown) =>
   `JSON.parse(${JSON.stringify(JSON.stringify(data))})`;
 const resolvedIndex = `\0${index}`;
@@ -81,7 +85,7 @@ export function contentPlugin(): Plugin {
     },
     async load(id) {
       if (!id.startsWith(`\0${prefix}`)) return undefined;
-      const { catalogue: c, contentVersion, errors } = await load();
+      const { catalogue: c, generators, contentVersion, errors } = await load();
       if (errors.length) this.error(errors.join('\n'));
       if (id === resolvedShared) {
         const data: SharedContent = {
@@ -139,23 +143,20 @@ export async function loadPaper(code) { return loaders.get(code)?.(); }`;
         ),
         cases: records(c.cases.values(), code),
       };
-      const paths = [...c.generators].filter(
-        (path) => paperFolder(path) === code,
+      const imports = [...(generators.get(code)?.values() ?? [])].map(
+        ({ source }, i) =>
+          `import { generator as generator${String(i)} } from ${JSON.stringify(resolve(root, source.path))};`,
       );
-      const imports = paths.map(
-        (path, i) =>
-          `import * as generator${String(i)} from ${JSON.stringify(resolve(root, path))};`,
-      );
-      const generators = paths.map(
-        (path, i) =>
-          `${JSON.stringify(basename(path).replace(/\.tsx?$/u, ''))}: generator${String(i)}`,
-      );
+      const registrations = imports
+        .map((_, i) => `generator${String(i)}`)
+        .join(', ');
       return `import { shared } from ${JSON.stringify(shared)};
+import { createGeneratorRegistry } from ${JSON.stringify(registryPath)};
 ${imports.join('\n')}
 const payload = ${encode(payload)};
 const context = { contentVersion: ${JSON.stringify(contentVersion)}, constants: shared.constants, misconceptions: shared.misconceptions };
 const templates = payload.templates.map(template => ({ ...template, context }));
-export const paperContent = { ...payload, templates, shared, generators: { ${generators.join(', ')} } };`;
+export const paperContent = { ...payload, templates, shared, generators: createGeneratorRegistry([${registrations}]) };`;
     },
     async generateBundle(_, bundle) {
       for (const file of Object.values(bundle)) {

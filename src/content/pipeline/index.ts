@@ -1,5 +1,6 @@
-import { readCatalogue } from './catalogue.ts';
+import { readCatalogue, pathFor } from './catalogue.ts';
 import { measureCoverage } from './coverage.ts';
+import { loadGenerators } from './generators.ts';
 import { checkConstantUnits, checkReferences } from './references.ts';
 import { readSources } from './source.ts';
 import { checkTemplate } from './templates.ts';
@@ -18,8 +19,16 @@ export async function validateContent(root: string) {
   const { sources, contentVersion } = await readSources(root, issue);
   const catalogue = readCatalogue(sources, false, issue);
   const sample = readCatalogue(sources, true, issue);
+  const [generators, sampleGenerators] = await Promise.all([
+    loadGenerators(root, catalogue, contentVersion, issue),
+    loadGenerators(root, sample, contentVersion, issue),
+  ]);
   const coverage = [catalogue, sample].flatMap((collection) => {
-    const seeds = checkReferences(collection, issue);
+    const seeds = checkReferences(
+      collection,
+      collection.sample ? sampleGenerators : generators,
+      issue,
+    );
     if (checkConstantUnits(collection, issue)) {
       const constants = collection.constants?.data ?? {
         values: {},
@@ -32,17 +41,26 @@ export async function validateContent(root: string) {
           contentVersion,
           issue,
           seeds.get(id),
+          collection.golden.get(
+            pathFor(template.source, template.data.goldenCases),
+          ),
         );
       }
     }
     return measureCoverage(collection, issue);
   });
   const templates = catalogue.templates.size + sample.templates.size;
+  const generatorFixtures = [
+    ...generators.values(),
+    ...sampleGenerators.values(),
+  ].flatMap((paper) => [...paper.values()]);
   return {
     catalogue,
+    generators,
     contentVersion,
     coverage,
     errors,
+    generatorFixtures,
     templates,
     files: [...sources.keys()],
   };

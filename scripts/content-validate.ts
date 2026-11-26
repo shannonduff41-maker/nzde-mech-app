@@ -19,12 +19,14 @@ await Promise.all(
   ),
 );
 
-const { errors, templates } = await validateContent(resolve('content'));
+const { errors, generatorFixtures, templates } = await validateContent(
+  resolve('content'),
+);
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
   console.log(
-    `Validated ${String(templates)} templates over 500 seeds each in ${((performance.now() - started) / 1000).toFixed(3)} s. Exported ${String(schemas.length)} JSON Schemas.`,
+    `Validated ${String(templates)} templates and ${String(generatorFixtures.length)} generators over 500 seeds each, plus their golden fixtures, in ${((performance.now() - started) / 1000).toFixed(3)} s. Exported ${String(schemas.length)} JSON Schemas.`,
   );
 }
