@@ -5,6 +5,8 @@ import { fromSuperscript } from '../../units/notation.ts';
 
 import type { Quantity } from '../../units/index.ts';
 
+export type MathOutput = 'htmlAndMathml' | 'mathml';
+
 type TextValues = Readonly<Record<string, Quantity | string>>;
 const interpolation = /\{\{([^{}]*)\}\}|\{\{(?!\{)/gu;
 const inlineMath = /\\[\s\S]|\$([^$\\]*(?:\\[\s\S][^$\\]*)*)\$|\$/gu;
@@ -90,9 +92,9 @@ function compileInterpolation(source: string, math: boolean) {
   };
 }
 
-const katex = (tex: string) =>
+const katex = (tex: string, output: MathOutput) =>
   renderToString(tex, {
-    output: 'htmlAndMathml',
+    output,
     trust: false,
     throwOnError: true,
     strict: 'ignore',
@@ -101,6 +103,7 @@ const katex = (tex: string) =>
 /** Prepare template prose with unit interpolation and dollar-delimited inline maths. */
 export function compileTemplateText(
   source: string,
+  output: MathOutput = 'htmlAndMathml',
 ): (values: TextValues) => string {
   const parts: ((values: TextValues) => string)[] = [];
   let start = 0;
@@ -113,9 +116,9 @@ export function compileTemplateText(
     );
     const math = compileInterpolation(token[1], true);
     if (math.hasValues) {
-      parts.push((values) => katex(math.render(values)));
+      parts.push((values) => katex(math.render(values), output));
     } else {
-      const html = katex(math.render({}));
+      const html = katex(math.render({}), output);
       parts.push(() => html);
     }
     start = token.index + token[0].length;
@@ -125,6 +128,10 @@ export function compileTemplateText(
 }
 
 /** Render escaped template prose and local KaTeX HTML with accessible MathML. */
-export function renderTemplateText(source: string, values: TextValues): string {
-  return compileTemplateText(source)(values);
+export function renderTemplateText(
+  source: string,
+  values: TextValues,
+  output?: MathOutput,
+): string {
+  return compileTemplateText(source, output)(values);
 }

@@ -48,8 +48,14 @@ test('keyboard-only navigation reaches all primary destinations, breadcrumbs and
   await open(nav.getByRole('link', { name: 'Study' }), 'Study', 'Shift+Tab');
   await open(main.getByRole('link', { name: 'Example paper' }), 'Paper');
   await open(main.getByRole('link', { name: 'Example module' }), 'Module');
-  await open(main.getByRole('link', { name: 'Example lesson' }), 'Lesson');
-  await open(main.getByRole('link', { name: 'Example practice' }), 'Practice');
+  await open(
+    main.getByRole('link', { name: 'Example lesson' }),
+    'Speed and distance along a straight track',
+  );
+  await open(
+    main.getByRole('link', { name: 'Practice this lesson' }),
+    'Practice',
+  );
 
   const breadcrumbs = page.getByRole('navigation', { name: 'Breadcrumbs' });
   await open(

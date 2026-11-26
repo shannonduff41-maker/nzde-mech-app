@@ -1,6 +1,8 @@
 import { requestPersistence } from './browser-storage';
-import { StudyDatabase } from './db';
+import { studyDatabase } from './db';
 import { evidenceFromAttempt, rebuildEvidence } from './evidence';
+import { createLessonStorage } from './lesson';
+import { parseRecord } from './record';
 import {
   attemptInput,
   cardRow,
@@ -15,6 +17,7 @@ import {
   rowId,
 } from './schema';
 
+import type { StudyDatabase } from './db';
 import type { Table } from 'dexie';
 import type { z } from 'zod';
 
@@ -23,12 +26,6 @@ function readRepository<Row, Key, Insert>(table: Table<Row, Key, Insert>) {
     get: (key: Key) => table.get(key),
     list: () => table.toArray(),
   };
-}
-
-// Keep IndexedDB records JSON-compatible so a backup preserves their exact shape.
-function parseRecord<Row>(schema: z.ZodType<Row>, record: Row) {
-  const serialised = JSON.stringify(schema.parse(record));
-  return schema.parse(JSON.parse(serialised));
 }
 
 function writableRepository<Row, Key, Insert>(
@@ -132,6 +129,7 @@ export function createRepositories(db: StudyDatabase) {
         db.reviewLog.where('cardId').equals(cardId).toArray(),
     },
     lessonProgress: writableRepository(db.lessonProgress, lessonProgressRow),
+    lesson: createLessonStorage(db),
     checkpoints: {
       ...identifiedRepository(
         db.checkpoints,
@@ -179,5 +177,5 @@ export function createRepositories(db: StudyDatabase) {
   };
 }
 
-export const studyDatabase = new StudyDatabase();
+export { studyDatabase } from './db';
 export const studyRepositories = createRepositories(studyDatabase);

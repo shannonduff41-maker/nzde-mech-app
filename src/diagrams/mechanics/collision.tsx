@@ -1,6 +1,7 @@
 import { collisionVelocities } from '../../engine/mechanics';
 import { Diagram } from '../diagram';
-import { ForceSet, Line, WorldLabel, valueText } from '../drawing';
+import { Line, WorldLabel, valueText } from '../drawing';
+import { ForceSet } from '../force-set';
 import { Body } from '../primitives/body';
 
 import type { MovingMass } from '../../engine/mechanics';

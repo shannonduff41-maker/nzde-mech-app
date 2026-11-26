@@ -1,6 +1,6 @@
 import { markNumeric } from './numeric.ts';
 import { markObjective, scored, wrong } from './objective.ts';
-import mastery from '../../../content/_shared/mastery.json';
+import mastery from '../../../content/_shared/mastery.json' with { type: 'json' };
 
 import type {
   GridSketchMarker,

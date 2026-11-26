@@ -139,6 +139,13 @@
   scroll-padding-block: var(--space-4);
 }
 
+@media (width < 48rem) {
+  .content:has([data-lesson]) {
+    /* Keep WebKit's rounded clip edge above the phone navigation. */
+    margin-block-end: 1px;
+  }
+}
+
 .breadcrumbs ol {
   display: flex;
   flex-wrap: wrap;

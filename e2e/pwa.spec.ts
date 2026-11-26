@@ -191,7 +191,7 @@ test('first visit installs the app, then every registered route opens offline', 
       'Example paper',
       'Example module',
       'Example lesson',
-      'Example practice',
+      'Practice this lesson',
     ])
       await page.getByRole('link', { name }).click();
     await expect(page.getByRole('heading', { name: 'Practice' })).toBeVisible();

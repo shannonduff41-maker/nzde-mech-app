@@ -7,12 +7,14 @@ import { validateContent, writeCoverage } from './pipeline/index.ts';
 import { PaperCode } from './schema/index.ts';
 
 import type { ContentIndex, PaperContent, SharedContent } from './load.ts';
+import type { Catalogue } from './pipeline/catalogue.ts';
 import type { Located, Source } from './pipeline/source.ts';
 import type { Plugin } from 'vite';
 
 const prefix = 'virtual:content/';
 const index = `${prefix}index`;
 const shared = `${prefix}shared`;
+const example = `${prefix}example/`;
 const budget = 350_000;
 const registryPath = fileURLToPath(
   new URL('../engine/generators/index.ts', import.meta.url),
@@ -21,6 +23,28 @@ const encode = (data: unknown) =>
   `JSON.parse(${JSON.stringify(JSON.stringify(data))})`;
 const resolvedIndex = `\0${index}`;
 const resolvedShared = `\0${shared}`;
+const exampleShared = `${example}shared`;
+
+const lessonUrl = (id: string) => {
+  const [paper, module, lesson] = id.split('.');
+  return `/p/${paper ?? ''}/m/${module ?? ''}/l/${lesson ?? ''}`;
+};
+
+function linkTargets(catalogue: Catalogue) {
+  return new Map([
+    ...[...catalogue.lessons.values()].map(
+      ({ source, data }) =>
+        [source.path, lessonUrl(data.id)] satisfies [string, string],
+    ),
+    ...[...catalogue.blueprints.values()].map(
+      ({ source, data }) =>
+        [
+          pathFor(source, data.formulaSheet),
+          `/formulas/${data.paper}`,
+        ] satisfies [string, string],
+    ),
+  ]);
+}
 
 function inPaper<T extends { source: Source }>(
   values: Iterable<T>,
@@ -77,6 +101,9 @@ export function contentPlugin(): Plugin {
       if (
         id === index ||
         id === shared ||
+        id === exampleShared ||
+        (id.startsWith(example) &&
+          PaperCode.safeParse(id.slice(example.length)).success) ||
         (id.startsWith(prefix) &&
           PaperCode.safeParse(id.slice(prefix.length)).success)
       )
@@ -85,9 +112,19 @@ export function contentPlugin(): Plugin {
     },
     async load(id) {
       if (!id.startsWith(`\0${prefix}`)) return undefined;
-      const { catalogue: c, generators, contentVersion, errors } = await load();
+      const {
+        catalogue,
+        sample,
+        generators,
+        sampleGenerators,
+        workedExamples,
+        contentVersion,
+        errors,
+      } = await load();
       if (errors.length) this.error(errors.join('\n'));
-      if (id === resolvedShared) {
+      const isExample = id.startsWith(`\0${example}`);
+      const c = isExample ? sample : catalogue;
+      if (id === resolvedShared || id === `\0${exampleShared}`) {
         const data: SharedContent = {
           books: c.books?.data ?? {},
           constants: c.constants?.data ?? { values: {}, tables: {} },
@@ -106,28 +143,30 @@ export function contentPlugin(): Plugin {
             .map(({ data }) => data)
             .sort((a, b) => a.order - b.order || a.code.localeCompare(b.code)),
         };
-        const loaders = data.papers.map(
-          ({ code }) =>
-            `${JSON.stringify(code)}: () => import(${JSON.stringify(prefix + code)}).then(module => module.paperContent)`,
-        );
+        const loaders = (codes: Iterable<string>, base: string) =>
+          [...codes]
+            .map(
+              (code) =>
+                `${JSON.stringify(code)}: () => import(${JSON.stringify(base + code)}).then(module => module.paperContent)`,
+            )
+            .join(', ');
         return `export const contentIndex = ${encode(data)};
-const loaders = new Map(Object.entries({ ${loaders.join(', ')} }));
-export async function loadPaper(code) { return loaders.get(code)?.(); }`;
+const loaders = new Map(Object.entries({ ${loaders(c.papers.keys(), prefix)} }));
+const examples = new Map(Object.entries({ ${loaders(sample.papers.keys(), example)} }));
+export async function loadPaper(code) { return loaders.get(code)?.(); }
+export async function loadExamplePaper(code) { return examples.get(code)?.(); }`;
       }
 
-      const code = id.slice(prefix.length + 1);
+      const code = id.slice((isExample ? example : prefix).length + 1);
       const paper = c.papers.get(code)?.data;
       if (!paper) this.error(`Unknown content paper "${code}".`);
       const blueprint = c.blueprints.get(code);
-      const payload: Omit<PaperContent, 'generators' | 'shared'> = {
+      const payload: Omit<
+        PaperContent,
+        'generators' | 'shared' | 'lessons' | 'loadFormulaSheet'
+      > = {
         paper,
         modules: paper.modules.flatMap((id) => c.modules.get(id)?.data ?? []),
-        lessons: Object.fromEntries(
-          inPaper(c.lessons.values(), code).map(({ data, source }) => [
-            data.id,
-            { frontmatter: data, mdx: source.text },
-          ]),
-        ),
         templates: records(c.templates.values(), code),
         cards: records(c.cards.values(), code).flat(),
         blueprint: blueprint?.data ?? null,
@@ -143,20 +182,57 @@ export async function loadPaper(code) { return loaders.get(code)?.(); }`;
         ),
         cases: records(c.cases.values(), code),
       };
-      const imports = [...(generators.get(code)?.values() ?? [])].map(
+      const targets = linkTargets(c);
+      const lessonImports: string[] = [];
+      const lessons = inPaper(c.lessons.values(), code).map(
+        ({ data, source, references }, i) => {
+          const binding = `Lesson${String(i)}`;
+          lessonImports.push(
+            `import ${binding} from ${JSON.stringify(resolve(root, source.path))};`,
+          );
+          const load = `() => Promise.resolve({ default: ${binding} })`;
+          const examples = workedExamples.get(source.path) ?? {};
+          const links = Object.fromEntries(
+            references.flatMap(({ kind, value }) => {
+              if (kind !== 'link' || /^(?:[a-z]+:|\/\/|#)/iu.test(value))
+                return [];
+              const url = new URL(
+                value,
+                `https://content.invalid/${source.path}`,
+              );
+              const target = targets.get(
+                decodeURIComponent(url.pathname.slice(1)),
+              );
+              return target ? [[value, target + url.hash]] : [];
+            }),
+          );
+          return `${JSON.stringify(data.id)}: { ...${encode({ frontmatter: data, mdx: source.text, examples, links })}, load: ${load} }`;
+        },
+      );
+      const loadFormulaSheet = blueprint
+        ? `() => import(${JSON.stringify(resolve(root, pathFor(blueprint.source, blueprint.data.formulaSheet)))})`
+        : 'null';
+      const imports = [
+        ...((isExample ? sampleGenerators : generators).get(code)?.values() ??
+          []),
+      ].map(
         ({ source }, i) =>
           `import { generator as generator${String(i)} } from ${JSON.stringify(resolve(root, source.path))};`,
       );
       const registrations = imports
         .map((_, i) => `generator${String(i)}`)
         .join(', ');
-      return `import { shared } from ${JSON.stringify(shared)};
+      return `import { shared } from ${JSON.stringify(isExample ? exampleShared : shared)};
 import { createGeneratorRegistry } from ${JSON.stringify(registryPath)};
 ${imports.join('\n')}
+${lessonImports.join('\n')}
 const payload = ${encode(payload)};
 const context = { contentVersion: ${JSON.stringify(contentVersion)}, constants: shared.constants, misconceptions: shared.misconceptions };
 const templates = payload.templates.map(template => ({ ...template, context }));
-export const paperContent = { ...payload, templates, shared, generators: createGeneratorRegistry([${registrations}]) };`;
+export const paperContent = {
+  ...payload, templates, shared, generators: createGeneratorRegistry([${registrations}]),
+  lessons: { ${lessons.join(', ')} }, loadFormulaSheet: ${loadFormulaSheet}
+};`;
     },
     async generateBundle(_, bundle) {
       for (const file of Object.values(bundle)) {

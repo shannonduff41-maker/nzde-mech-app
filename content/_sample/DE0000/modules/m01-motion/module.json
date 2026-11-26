@@ -1,7 +1,7 @@
 {
   "id": "DE0000.m01",
   "title": "Straight-line motion",
-  "summary": "Connect the gradient and area of a speed–time graph to motion.",
+  "summary": "Connect the gradient and area of a speed\u2013time graph to motion.",
   "outcomes": ["DE0000.LO1"],
   "skills": ["DE0000.LO1.s01"],
   "prerequisites": [],
@@ -18,6 +18,14 @@
         "DE0000.m01.t.acceleration-notation",
         "DE0000.m01.t.speed-concept"
       ]
+    },
+    {
+      "id": "DE0000.m01.l02",
+      "file": "l02-acceleration.mdx",
+      "title": "Calculating acceleration",
+      "minutes": 10,
+      "skills": ["DE0000.LO1.s01"],
+      "templates": ["DE0000.m01.t.acceleration-notation"]
     }
   ],
   "checkpoint": {

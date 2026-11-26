@@ -15,6 +15,7 @@ import {
   touchIcon,
 } from './scripts/pwa-icons';
 import { contentPlugin } from './src/content/vite-plugin-content';
+import { lessonComponents, lessonMdx } from './src/content/vite-plugin-mdx';
 import vercel from './vercel.json';
 
 const cspHeader = vercel.headers
@@ -50,7 +51,13 @@ for (const path of contentPaths) {
 
 export default defineConfig({
   define: { __CONTENT_VERSION__: JSON.stringify(contentHash.digest('hex')) },
+  build: {
+    assetsInlineLimit: (file) =>
+      /\.(?:woff2?|ttf)$/u.test(file) ? false : undefined,
+  },
+  resolve: { alias: { '@lesson': lessonComponents } },
   plugins: [
+    lessonMdx(),
     react(),
     contentPlugin(),
     initialJsBudget(),

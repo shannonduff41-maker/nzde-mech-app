@@ -35,7 +35,14 @@ export function App() {
     ...pages,
   ];
 
-  const title = current?.title;
+  const page = matches.at(-1)?.loaderData;
+  const title =
+    typeof page === 'object' &&
+    page !== null &&
+    'pageTitle' in page &&
+    typeof page.pageTitle === 'string'
+      ? page.pageTitle
+      : current?.title;
   useEffect(() => {
     document.title =
       pathname === '/' || !title ? 'Diploma Mech' : `${title} | Diploma Mech`;
@@ -80,7 +87,7 @@ export function App() {
         </ul>
       </nav>
       <div className={styles.panel}>
-        <div className={styles.content} ref={content}>
+        <div className={styles.content} ref={content} data-study-scroll>
           {pathname !== '/' && (
             <nav aria-label="Breadcrumbs" className={styles.breadcrumbs}>
               <ol>

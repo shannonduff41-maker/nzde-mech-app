@@ -1,6 +1,7 @@
 import { Diagram } from '../diagram';
 import { useDiagram } from '../diagram-context';
-import { Dot, ForceSet, Line, WorldLabel, valueText } from '../drawing';
+import { Dot, Line, WorldLabel, valueText } from '../drawing';
+import { ForceSet } from '../force-set';
 import { coordinates } from '../geometry';
 import { Body } from '../primitives/body';
 import { Hatch } from '../primitives/hatch';

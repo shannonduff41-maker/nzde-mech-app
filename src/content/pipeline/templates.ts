@@ -1,3 +1,4 @@
+import { getDiagramSchema } from '../../diagrams/diagram-props.ts';
 import { compileExpression } from '../../engine/expr.ts';
 import { firstDifference } from '../../engine/generators/accuracy.ts';
 import {
@@ -174,19 +175,38 @@ export function checkTemplate(
         };
       },
     );
+    const diagram = template.diagram;
+    const diagramSchema = diagram && getDiagramSchema(diagram.component);
+    if (diagram && !diagramSchema)
+      throw new TemplateIssue(
+        ['diagram', 'component'],
+        `Unknown diagram "${diagram.component}".`,
+      );
+    function verifyDiagram(props: unknown) {
+      const result = diagramSchema?.safeParse(props);
+      if (result && !result.success)
+        throw new TemplateIssue(
+          ['diagram', 'props'],
+          result.error.issues[0]?.message ?? 'Invalid diagram props.',
+        );
+    }
     const seeds = new Set(additionalSeeds);
     for (let i = 1; i <= seedCount; i++) seeds.add(i);
     for (seed of seeds) {
-      instantiate(seed, (index, value, scope) => checks[index]?.(value, scope));
+      const item = instantiate(seed, (index, value, scope) =>
+        checks[index]?.(value, scope),
+      );
+      verifyDiagram(item.diagramProps);
     }
     if (golden) {
       for (const [caseIndex, fixture] of golden.data.entries()) {
         const prefix = `${template.id} golden case ${String(caseIndex + 1)}`;
         try {
-          const { steps } = instantiate.fromFixture(
+          const { steps, diagramProps } = instantiate.fromFixture(
             fixture.params,
             (index, value, scope) => checks[index]?.(value, scope),
           );
+          verifyDiagram(diagramProps);
           const expected = Object.fromEntries(
             steps.map(({ id, expected, answerSpec }) => [
               id,

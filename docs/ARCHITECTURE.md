@@ -281,7 +281,7 @@ strings. The step checks that self-marked key-point marks sum exactly to its mar
   },
   "constraints": ["sigma < 250 MPa"],
   "stem": "A {{L}} m long steel tie bar of diameter {{d}} mm carries an axial tensile load of {{F}} kN. Take E = {{E}} GPa.",
-  "diagram": { "component": "mechanics/TieBar", "props": { "length": "L", "diameter": "d", "load": "F" } },
+  "diagram": { "component": "materials/TieBar", "props": { "length": "L to mm", "diameter": "d", "force": "F" } },
   "steps": [
     {
       "id": "area", "prompt": "Find the cross-sectional area $A$.", "marks": 1,
@@ -351,11 +351,11 @@ title: Strain and Young's modulus
 skills: [DE4101.LO2.s02, DE4101.LO2.s03]
 minutes: 20
 ---
-import { Figure, Formula, WorkedExample, Check, Mistake, FurtherReading, Cite } from '@lesson';
+import { Why, Figure, Formula, WorkedExample, Check, Mistake, FurtherReading, Cite } from '@lesson';
 
 <Why>…</Why>
 <Formula id="youngs-modulus" tex="E = \frac{\sigma}{\varepsilon}" symbols={{E:'GPa', sigma:'MPa', varepsilon:'1'}} />
-<Figure component="materials/StressStrainCurve" props={{ material: 'mild-steel', interactive: true }} caption="…" alt="…" />
+<Figure component="materials/StressStrainCurve" props={{ material: 'mild-steel' }} caption="…" alt="…" />
 <WorkedExample template="DE4101.m05.t.tie-bar-extension" seed={4101} />   {/* rendered from the generator: numbers are verified */}
 <Check template="DE4101.m05.t.strain-quick" count={3} />
 <Mistake id="strain-units">…</Mistake>
@@ -364,7 +364,11 @@ import { Figure, Formula, WorkedExample, Check, Mistake, FurtherReading, Cite } 
 
 Rules: numbers in worked examples come from `<WorkedExample template seed>`, so they are
 generated and verified. Hard-coded numbers in prose are allowed only for physical constants
-from `constants.json`, which the validator checks.
+from `constants.json`, which the validator checks. Lesson MDX supports named imports from `@lesson`, literal
+attributes and Markdown. Use Markdown links to routable content and `Figure` for diagrams.
+The dimension check supports arithmetic equations, grouped exponents, fractions, roots
+and named symbols supplied in the table. Inline checks use templates from their lesson’s
+own paper. Diagram-selection and sketch questions use the practice player.
 
 ### 3.5 Exam blueprint
 
@@ -468,8 +472,12 @@ The index carries the programme, paper metadata and content version. Each dynami
 module exports `paperContent` with ordered modules, lesson frontmatter and MDX source,
 templates, cards, exam data, studio cases and generator modules. Reference catalogues load
 with the papers that use them. Loaded templates carry their shared constants and the
-catalogue content version, ready for `instantiate(template, seed)`. MDX rendering lands in P1-13
-and the generator contract and harness land in P1-09.
+catalogue content version, ready for `instantiate(template, seed)`. Lessons expose a lazy compiled component alongside
+their source and metadata. MDX compilation strips frontmatter, produces native MathML with KaTeX,
+and generates the same heading IDs used in link validation. Fixed worked examples are prepared
+by the instantiation engine at build time. Inline checks load that engine and the marker when
+started. The fictional catalogue is available through the separate `loadExamplePaper(code)`
+entry point and stays outside the programme index (ADR-0015).
 
 Authoring notes:
 
@@ -895,6 +903,11 @@ confirms. Device appearance stays in the local preference (ADR-0007).
 The browser reports an origin-wide usage estimate. A successful study write or import
 requests persistence once on that browser.
 
+Lesson writes merge completion, scroll and check results in one transaction per update.
+One editable note and bookmark share a lesson note row. Check inputs and problem drafts are
+stored locally in the existing drafts table under the lesson ID and reserved artefact keys.
+They are included in backups with the other study records.
+
 ## 11. PWA
 
 - `vite-plugin-pwa` with `injectManifest` and a custom `sw.ts`: precache the app shell, the
@@ -949,8 +962,8 @@ superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, d
 `StepCard`, `HintLadder`, `WorkedSolution`, `Timer` (exam phases), `FormulaSheetPanel`,
 `MasteryRing`, `CreditTracker`, `Heatmap`. Each has unit tests and an axe test.
 
-Performance: route-level code splitting, KaTeX CSS loaded once, and fonts subset with
-`font-display: swap`. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks
+Performance: route-level code splitting and self-hosted fonts with `font-display: swap`.
+Lessons render native MathML without a KaTeX font download. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks
 that each entry and its static imports total at most 200 000 bytes of gzip JavaScript and
 that none of those chunks contain mathjs (ADR-0010).
 

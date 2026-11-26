@@ -1,3 +1,5 @@
+import 'fake-indexeddb/auto';
+
 import {
   act,
   cleanup,
@@ -20,14 +22,22 @@ afterEach(() => {
   localStorage.clear();
   delete document.documentElement.dataset.theme;
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 test('keeps the study hierarchy and indicates the current page and section', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
   const router = createMemoryRouter(appRoutes, {
-    initialEntries: ['/p/DE4101/m/m07/l/l03'],
+    initialEntries: ['/p/DE0000/m/m01/l/l01'],
   });
   render(<RouterProvider router={router} />);
-  await screen.findByRole('heading', { name: 'Lesson' });
+  await screen.findByRole('heading', {
+    name: 'Speed and distance along a straight track',
+  });
+  expect(document.title).toBe(
+    'Speed and distance along a straight track | Diploma Mech',
+  );
   const main = screen.getByRole('main');
   const breadcrumbs = screen.getByRole('navigation', { name: 'Breadcrumbs' });
   const trail = within(breadcrumbs).getAllByRole('listitem');
@@ -48,9 +58,9 @@ test('keeps the study hierarchy and indicates the current page and section', asy
   ).toBe('location');
   expect(
     within(main)
-      .getByRole('link', { name: 'Example practice' })
+      .getByRole('link', { name: 'Practice this lesson' })
       .getAttribute('href'),
-  ).toBe('/practice/DE4101.m07.l03');
+  ).toBe('/practice/DE0000.m01.l01');
 
   fireEvent.click(within(breadcrumbs).getByRole('link', { name: 'Module' }));
   await within(main).findByRole('heading', { level: 1, name: 'Module' });

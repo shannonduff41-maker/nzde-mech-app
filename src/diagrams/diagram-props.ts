@@ -1,0 +1,249 @@
+import { z } from '../content/schema/zod-browser.ts';
+
+const number = z.number();
+const positive = number.positive();
+const text = z.string().min(1);
+const bool = z.boolean().optional();
+const point = z.strictObject({ x: number, y: number });
+const velocity = z.strictObject({
+  time: number.nonnegative(),
+  velocity: number,
+});
+const mass = z.strictObject({ mass: positive, velocity: number });
+const fluid = z.strictObject({ depth: positive, density: positive });
+const voxels = z.array(point.extend({ z: z.int() })).min(1);
+const gridPoint = z.strictObject({
+  column: z.int().nonnegative(),
+  row: z.int().nonnegative(),
+});
+const segments = z.array(
+  z.strictObject({
+    from: gridPoint,
+    to: gridPoint,
+    line: z.enum(['visible', 'hidden', 'centre']),
+  }),
+);
+const grid = z.strictObject({
+  columns: z.int().min(1).max(30).optional(),
+  rows: z.int().min(1).max(30).optional(),
+  title: text.optional(),
+  segments: segments.optional(),
+  reference: segments.optional(),
+});
+const area = z.discriminatedUnion('kind', [
+  point.extend({
+    kind: z.literal('rectangle'),
+    width: positive,
+    height: positive,
+    hole: bool,
+  }),
+  point.extend({ kind: z.literal('circle'), radius: positive, hole: bool }),
+  z.strictObject({
+    kind: z.literal('triangle'),
+    vertices: z.tuple([point, point, point]),
+    hole: bool,
+  }),
+]);
+
+export const diagramSchemas = {
+  'mechanics/VTGraph': z
+    .strictObject({
+      knots: z
+        .array(velocity)
+        .min(2)
+        .refine(
+          (knots) =>
+            knots.every(
+              (knot, i) => i === 0 || knot.time > (knots[i - 1]?.time ?? 0),
+            ),
+          'Times must be strictly increasing.',
+        ),
+      interactive: z
+        .strictObject({
+          minVelocity: number,
+          maxVelocity: number,
+          velocityStep: positive,
+          timeStep: positive.optional(),
+        })
+        .refine(({ minVelocity, maxVelocity }) => maxVelocity > minVelocity)
+        .optional(),
+    })
+    .refine(
+      ({ knots, interactive }) =>
+        !interactive ||
+        knots.every(
+          ({ velocity }) =>
+            velocity >= interactive.minVelocity &&
+            velocity <= interactive.maxVelocity,
+        ),
+      {
+        path: ['interactive'],
+        message: 'The velocity range must include every knot.',
+      },
+    ),
+  'mechanics/Collision': z.strictObject({
+    a: mass,
+    b: mass,
+    restitution: number.min(0).max(1),
+  }),
+  'mechanics/CompositeArea': z.strictObject({ parts: z.array(area).min(1) }),
+  'mechanics/ParticleFBD': z.strictObject({
+    forces: z
+      .array(
+        z.strictObject({
+          label: text,
+          angle: number,
+          magnitude: number.nonnegative().optional(),
+        }),
+      )
+      .min(1),
+  }),
+  'mechanics/ForcePolygon': z.strictObject({
+    vectors: z.array(point.extend({ label: text })).min(1),
+    scaleInterval: positive.optional(),
+  }),
+  'mechanics/Projectile': z.strictObject({
+    launch: z.strictObject({
+      height: number.nonnegative(),
+      vx: number,
+      vy: number,
+      gravity: positive.optional(),
+    }),
+  }),
+  'mechanics/PulleySystem': z.strictObject({
+    kind: z.enum(['fixed', 'moving']),
+    load: positive,
+  }),
+  'mechanics/BeamLoads': z.strictObject({
+    model: z
+      .strictObject({
+        length: positive,
+        supports: z.strictObject({ a: number, b: number }).optional(),
+        points: z.array(z.strictObject({ at: number, force: number })),
+        distributed: z.array(
+          z.strictObject({ from: number, to: number, rate: number }),
+        ),
+        selfWeight: number.optional(),
+      })
+      .refine(
+        ({ supports, length }) =>
+          !supports ||
+          (supports.a >= 0 && supports.b > supports.a && supports.b <= length),
+        {
+          path: ['supports'],
+          message: 'Place the left and right supports in order on the beam.',
+        },
+      ),
+    plots: bool,
+    showReactions: bool,
+    interactive: z
+      .strictObject({
+        pointIndex: z.int().nonnegative(),
+        step: positive.optional(),
+      })
+      .optional(),
+  }),
+  'materials/TieBar': z.strictObject({
+    length: positive,
+    diameter: positive,
+    force: number,
+  }),
+  'materials/TensileSpecimen': z.strictObject({
+    gaugeLength: positive,
+    diameter: positive,
+  }),
+  'materials/StressStrainCurve': z.strictObject({
+    material: z.enum(['mild-steel', 'aluminium', 'brittle']),
+  }),
+  'fluids/Manometer': z.strictObject({
+    kind: z.enum(['u-tube', 'bulb']).optional(),
+    model: z.strictObject({
+      pressure: number,
+      reference: number.optional(),
+      density: positive,
+      leftLiquid: fluid.optional(),
+      angle: positive.max(90).optional(),
+      areaRatio: positive.optional(),
+    }),
+  }),
+  'fluids/Barometer': z.strictObject({
+    density: positive,
+    atmosphere: positive.optional(),
+    vapourPressure: number.nonnegative().optional(),
+    liquid: text,
+  }),
+  'fluids/TankLayers': z.strictObject({
+    layers: z.array(fluid.extend({ name: text })).min(1),
+  }),
+  'electrical/Circuit': z.strictObject({
+    netlist: z.strictObject({
+      elements: z
+        .array(
+          z.strictObject({
+            id: text,
+            kind: z.enum([
+              'cell',
+              'battery',
+              'resistor',
+              'lamp',
+              'switch',
+              'ammeter',
+              'voltmeter',
+              'ac',
+              'fuse',
+              'rcd',
+            ]),
+            from: text,
+            to: text,
+            label: text.optional(),
+            closed: bool,
+          }),
+        )
+        .min(1),
+      terminals: z.tuple([text, text]).optional(),
+    }),
+    title: text.optional(),
+  }),
+  'electrical/Waveform': z.strictObject({
+    peak: positive,
+    frequency: positive,
+  }),
+  'electrical/MENDiagram': z.strictObject({ showFault: bool }),
+  'electrical/GridTransmission': z.strictObject({}),
+  'thermal/HeatingCurve': z.strictObject({
+    mass: positive,
+    start: number,
+    end: number,
+    properties: z.strictObject({
+      solidCapacity: positive,
+      liquidCapacity: positive,
+      vapourCapacity: positive,
+      fusion: positive,
+      vaporisation: positive,
+    }),
+  }),
+  'thermal/WallConduction': z.strictObject({
+    layers: z
+      .array(
+        z.strictObject({
+          name: text,
+          thickness: positive,
+          conductivity: positive,
+        }),
+      )
+      .min(1),
+    left: number,
+    right: number,
+  }),
+  'drawing/IsoView': z.strictObject({ voxels, title: text.optional() }),
+  'drawing/OrthoViews': z.strictObject({ voxels, showHidden: bool }),
+  'drawing/OrthoGrid': grid,
+  'drawing/IsoGrid': grid,
+};
+
+const schemas = new Map<string, z.ZodType>(Object.entries(diagramSchemas));
+
+/** Find the authored props schema without loading a React component. */
+export function getDiagramSchema(id: string) {
+  return schemas.get(id);
+}

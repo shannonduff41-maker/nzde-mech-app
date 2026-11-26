@@ -1,7 +1,8 @@
 import { projectileMotion } from '../../engine/mechanics';
 import { Diagram } from '../diagram';
 import { useDiagram } from '../diagram-context';
-import { Dot, ForceSet, Line, WorldLabel, valueText } from '../drawing';
+import { Dot, Line, WorldLabel, valueText } from '../drawing';
+import { ForceSet } from '../force-set';
 import { coordinates } from '../geometry';
 
 import type { ProjectileLaunch } from '../../engine/mechanics';

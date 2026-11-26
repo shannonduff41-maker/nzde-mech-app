@@ -1,13 +1,18 @@
-# Formula sheet
+import { Formula } from '@lesson';
 
 ## Constant acceleration
 
-Forwards is positive. Use $u$ for the starting speed in metres per second,
-$v$ for the final speed in metres per second, $a$ for acceleration in metres per
-second squared and $t$ for elapsed time in seconds.
+Forwards is positive.
 
-$$
-v = u + at
-$$
+<Formula
+  id="constant-acceleration-equation"
+  tex="v = u + at"
+  symbols={{
+    v: { meaning: 'Final velocity', unit: 'm/s' },
+    u: { meaning: 'Initial velocity', unit: 'm/s' },
+    a: { meaning: 'Acceleration', unit: 'm/s²' },
+    t: { meaning: 'Elapsed time', unit: 's' },
+  }}
+/>
 
 See the [motion lesson](/p/DE0000/m/m01/l/l01#from-speed-to-distance) to practise using this equation.
