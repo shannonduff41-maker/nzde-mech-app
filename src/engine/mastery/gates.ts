@@ -1,5 +1,7 @@
+import { available, templateModule } from './access.ts';
 import { isMastered, outcomeHistory } from './scores.ts';
 
+import type { UnlockState, UnlockStatus } from './access.ts';
 import type { MockAssessment } from './assessments.ts';
 import type { Checkpoint, MasteryEvidence, Outcome } from './scores.ts';
 import type {
@@ -70,14 +72,6 @@ export interface StudyEvidence<
   assessments?: ReadonlyMap<string, PaperAssessment>;
 }
 
-export type UnlockStatus =
-  'locked' | 'available' | 'in-progress' | 'mastered' | 'needs-refresh';
-export interface UnlockState {
-  status: UnlockStatus;
-  reasons: readonly string[];
-}
-const available: UnlockState = { status: 'available', reasons: [] };
-
 /** Find the first cycle and return only its closed path, in traversal order. */
 export function prerequisiteCycle(
   edges: ReadonlyMap<string, readonly string[]>,
@@ -116,14 +110,23 @@ export function gateGraph({
   const moduleById = new Map(modules.map((entry) => [entry.id, entry]));
   const previous = new Map<string, string>();
   const parent = new Map<string, string>();
+  const creditRules = new Map<string, CreditRule>();
+  for (const { code, creditPrerequisite } of creditRequirements ?? []) {
+    if (creditPrerequisite) creditRules.set(code, creditPrerequisite);
+  }
+  const gated = new Set<string>();
   for (const paper of papers) {
     edges.set(paper.code, paper.prerequisites);
+    if (paper.prerequisites.length || creditRules.has(paper.code))
+      gated.add(paper.code);
     paper.modules.forEach((id, index) => {
       const module = moduleById.get(id);
       if (!module) return;
       const prior = paper.modules[index - 1];
       if (prior) previous.set(id, prior);
       parent.set(id, paper.code);
+      if (prior || module.prerequisites.length || gated.has(paper.code))
+        gated.add(id);
       edges.set(id, [
         paper.code,
         ...module.prerequisites,
@@ -132,14 +135,19 @@ export function gateGraph({
       for (const lesson of module.lessons) {
         parent.set(lesson.id, id);
         edges.set(lesson.id, [id]);
+        if (gated.has(id)) gated.add(lesson.id);
       }
     });
   }
-  const creditRules = new Map<string, CreditRule>();
-  for (const { code, creditPrerequisite } of creditRequirements ?? []) {
-    if (creditPrerequisite) creditRules.set(code, creditPrerequisite);
-  }
-  return { edges, papers, modules: moduleById, parent, previous, creditRules };
+  return {
+    edges,
+    papers,
+    modules: moduleById,
+    parent,
+    previous,
+    creditRules,
+    gated,
+  };
 }
 
 /** Validate the paths to paper completion as well as the visible study routes. */
@@ -194,21 +202,6 @@ export function prerequisiteProblem(graph: ReturnType<typeof gateGraph>) {
         message: `Credit prerequisite for ${id} requires ${String(rule.minimumCredits)} credits at Level ${String(rule.minimumLevel)} or above, but only ${String(credits)} can be earned before this gate opens. Check the credit threshold and prerequisite paths.`,
       };
   }
-}
-
-/** Identify the module containing a template, for practice and evidence eligibility. */
-export function templateModule(templateId: string): string {
-  return templateId.split('.t.', 1)[0] ?? '';
-}
-
-/** Apply the study-ahead preference while retaining the underlying lock reasons. */
-export function studyAccess(state: UnlockState, studyAhead: boolean) {
-  const locked = state.status === 'locked';
-  return {
-    ...state,
-    blocked: locked && !studyAhead,
-    ahead: locked && studyAhead,
-  };
 }
 
 /** Determine whether the submitted work meets the configured paper assessment requirements. */

@@ -8,6 +8,7 @@ import { preparePractice } from './pipeline/practice.ts';
 import { initialPracticeSeed } from './practice.ts';
 import { PaperCode } from './schema/index.ts';
 import { masteryConfig } from '../engine/mastery/config.ts';
+import { gateGraph } from '../engine/mastery/gates.ts';
 
 import type { ContentIndex, PaperContent, SharedContent } from './load.ts';
 import type { Catalogue } from './pipeline/catalogue.ts';
@@ -197,6 +198,13 @@ export function contentPlugin(): Plugin {
             ],
           ),
         );
+        const gateIndex = (catalogue: typeof c) => [
+          ...gateGraph({
+            papers: [...catalogue.papers.values()].map(({ data }) => data),
+            modules: [...catalogue.modules.values()].map(({ data }) => data),
+            creditRequirements: catalogue.programme?.data.papers ?? [],
+          }).gated,
+        ];
         const data: ContentIndex = {
           contentVersion,
           programme: c.programme?.data ?? null,
@@ -204,6 +212,7 @@ export function contentPlugin(): Plugin {
           exampleMastery: sample.mastery?.data ?? masteryConfig,
           gateModules: gateModules(c),
           mockGates: Object.fromEntries(mockGates),
+          gatedStudyNodes: [...gateIndex(c), ...gateIndex(sample)],
           exampleGateModules: gateModules(sample),
           examplePapers: [...sample.papers.values()].map(({ data }) => data),
           papers: [...c.papers.values()]

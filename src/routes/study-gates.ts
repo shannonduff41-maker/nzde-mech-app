@@ -1,13 +1,9 @@
 import { contentIndex } from '../content/load';
+import { studyAccess, templateModule } from '../engine/mastery/access';
 import { mockAssessment } from '../engine/mastery/assessments';
-import {
-  gateGraph,
-  studyAccess,
-  templateModule,
-  unlockState,
-} from '../engine/mastery/gates';
+import { gateGraph, unlockState } from '../engine/mastery/gates';
 import { isUnaidedCorrect } from '../engine/mastery/scores';
-import { studyRepositories } from '../storage/repositories';
+import { readMasterySnapshot } from '../storage/mastery-snapshot';
 
 import type { PaperAssessment } from '../engine/mastery/gates';
 
@@ -29,7 +25,7 @@ const examples = gateGraph({
   modules: contentIndex.exampleGateModules,
 });
 
-type Snapshot = Awaited<ReturnType<typeof studyRepositories.masterySnapshot>>;
+type Snapshot = Awaited<ReturnType<typeof readMasterySnapshot>>;
 
 /** Translate authored assessment results from the study records into paper mastery evidence. */
 function assessmentEvidence(snapshot: Snapshot, now: Date) {
@@ -59,7 +55,7 @@ function assessmentEvidence(snapshot: Snapshot, now: Date) {
 
 /** Read progress and evaluate study gates together, with a clock supplied by the caller. */
 export async function loadStudyGates(now = new Date()) {
-  const snapshot = await studyRepositories.masterySnapshot();
+  const snapshot = await readMasterySnapshot();
   const officialPasses = new Set(
     Object.entries(snapshot.profile?.officialResults ?? {}).flatMap(
       ([code, result]) => (result?.passed ? [code] : []),
@@ -81,7 +77,7 @@ export async function loadStudyGates(now = new Date()) {
   function questionAccess(templateId: string, scope?: string) {
     const owner = access(templateModule(templateId));
     const source = scope ? access(scope) : undefined;
-    const reasons = [
+    const reasons: readonly string[] = [
       ...new Set([...(source?.reasons ?? []), ...owner.reasons]),
     ];
     return {

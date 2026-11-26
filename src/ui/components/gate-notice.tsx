@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 
-import type { studyAccess } from '../../engine/mastery/gates';
+import type { studyAccess } from '../../engine/mastery/access';
 
 /** Explain the unmet prerequisites on the route or the study outline. */
 export function GateNotice({

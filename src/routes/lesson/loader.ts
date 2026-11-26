@@ -1,4 +1,9 @@
-import { loadExamplePaper, loadPaper } from '../../content/load';
+import {
+  loadExamplePaper,
+  loadPaper,
+  requiresStudyGate,
+} from '../../content/load';
+import { openStudyAccess } from '../../engine/mastery/access';
 
 import type { LoaderFunctionArgs } from 'react-router';
 
@@ -14,8 +19,11 @@ export async function lessonLoader({ params }: LoaderFunctionArgs) {
   const index = ordered.findIndex((entry) => entry.id === id);
   const previous = ordered[index - 1];
   const next = ordered[index + 1];
-  const { loadStudyGates } = await import('../study-gates');
-  const access = (await loadStudyGates()).access(id);
+  const access = requiresStudyGate(id)
+    ? await import('../study-gates').then(async ({ loadStudyGates }) =>
+        (await loadStudyGates()).access(id),
+      )
+    : openStudyAccess;
   const Body = access.blocked ? undefined : (await lesson.load()).default;
   return {
     paper,

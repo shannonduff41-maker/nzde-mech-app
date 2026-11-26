@@ -1,13 +1,13 @@
 // @vitest-environment node
 import { describe, expect, test } from 'vitest';
 
+import { studyAccess } from './access.ts';
 import { mockAssessment } from './assessments.ts';
 import {
   gateGraph,
   passesPaperAssessment,
   prerequisiteCycle,
   prerequisiteProblem,
-  studyAccess,
   unlockState,
 } from './gates.ts';
 import { isMastered, outcomeScore, skillScore } from './scores.ts';
@@ -657,4 +657,29 @@ describe('submitted mock evidence', () => {
   ])('incomplete or malformed mock %j does not count', (result) => {
     expect(mockAssessment(result, blueprint)).toBeUndefined();
   });
+});
+
+test('identifies study routes that can skip gate evaluation', () => {
+  const graph = gateGraph({
+    papers: [
+      paper('P', { modules: ['P.m01', 'P.m02'] }),
+      paper('Q', { prerequisites: ['P'], modules: ['Q.m01'] }),
+      paper('R'),
+    ],
+    modules: [module('P.m01'), module('P.m02'), module('Q.m01')],
+    creditRequirements: [
+      {
+        code: 'R',
+        creditPrerequisite: { minimumCredits: 15, minimumLevel: 4 },
+      },
+    ],
+  });
+  expect([...graph.gated]).toEqual([
+    'P.m02',
+    'P.m02.l01',
+    'Q',
+    'Q.m01',
+    'Q.m01.l01',
+    'R',
+  ]);
 });

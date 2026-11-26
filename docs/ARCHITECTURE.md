@@ -1032,7 +1032,9 @@ The review result shows the recorded grade and next due time in Pacific/Auckland
 
 Study lists the programme papers and uses the same gates for outlines and direct lesson links.
 Locked routes explain the next requirements and link to Settings. Practice and review apply
-the gates to their scoped lesson or module and the template's owning module.
+the gates to their scoped lesson or module and the template's owning module. The content index
+identifies routes with potential locks so unconditional lesson and practice links can open
+without loading the evaluator. Practice reads resumable drafts before loading repositories for writes.
 Practice URLs use the full lesson, module or paper ID as the scope. Weak spots use the
 latest eligible evidence for each skill and the configured mastery threshold. In-progress
 and marked questions remain resumable as the queue changes. The first draw's presentation

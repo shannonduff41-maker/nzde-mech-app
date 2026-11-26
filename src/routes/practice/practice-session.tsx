@@ -9,7 +9,6 @@ import { TemplateText } from '../../ui/lesson/template-text';
 import styles from '../../ui/practice/practice.module.css';
 import { StepCard } from '../../ui/practice/step-card';
 import { saveFailed, useDraftSave } from '../../ui/practice/use-draft-save';
-import { loadStudyGates } from '../study-gates';
 
 import type { PracticeQuestion } from './loader';
 import type { PracticePresentation } from '../../content/practice';
@@ -195,7 +194,7 @@ export function PracticeSession({
         import('../../engine/templates/instantiate'),
         import('../../engine/marking'),
         loadPracticeTemplate(question),
-        loadStudyGates(),
+        import('../study-gates').then(({ loadStudyGates }) => loadStudyGates()),
       ]);
       const instance = instantiate(
         source.template,

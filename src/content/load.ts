@@ -1,3 +1,10 @@
+import {
+  contentIndex,
+  loadExamplePaper,
+  loadPaper,
+  loadPracticePaper,
+} from 'virtual:content/index';
+
 import type { PreparedWorkedExample } from './pipeline/worked-example.ts';
 import type {
   Books,
@@ -30,6 +37,7 @@ export interface ContentIndex {
   exampleGateModules: GateModule[];
   examplePapers: Paper[];
   mockGates: Record<string, MockGate>;
+  gatedStudyNodes: string[];
 }
 
 /** Shared reference data used by the lazy paper payloads. */
@@ -76,9 +84,11 @@ export interface PaperContent {
   shared: SharedContent;
 }
 
-export {
-  contentIndex,
-  loadExamplePaper,
-  loadPaper,
-  loadPracticePaper,
-} from 'virtual:content/index';
+export { contentIndex, loadExamplePaper, loadPaper, loadPracticePaper };
+
+const gatedStudyNodes = new Set(contentIndex.gatedStudyNodes);
+
+/** Check whether the catalogue has any conditions that may lock this study node. */
+export function requiresStudyGate(id: string) {
+  return gatedStudyNodes.has(id);
+}

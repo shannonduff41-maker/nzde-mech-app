@@ -136,26 +136,6 @@ export function createRepositories(db: StudyDatabase) {
         return next;
       },
     },
-    masterySnapshot() {
-      const tables = [
-        db.profile,
-        db.evidence,
-        db.checkpoints,
-        db.lessonProgress,
-        db.exams,
-      ];
-      return db.transaction('r', tables, async () => {
-        const [profile, evidence, checkpoints, progress, exams] =
-          await Promise.all([
-            db.profile.get('me'),
-            db.evidence.toArray(),
-            db.checkpoints.toArray(),
-            db.lessonProgress.toArray(),
-            db.exams.toArray(),
-          ]);
-        return { profile, evidence, checkpoints, progress, exams };
-      });
-    },
     attempts: {
       ...readRepository(db.attempts),
       byTemplate: (templateId: string, from: string, to: string) =>

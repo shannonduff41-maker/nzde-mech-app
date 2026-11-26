@@ -1,10 +1,16 @@
-import { contentIndex, loadPracticePaper } from '../../content/load';
+import {
+  contentIndex,
+  loadPracticePaper,
+  requiresStudyGate,
+} from '../../content/load';
 import { initialPracticeSeed } from '../../content/practice';
-import { studyRepositories } from '../../storage/repositories';
-import { loadStudyGates } from '../study-gates';
+import { openStudyAccess, templateModule } from '../../engine/mastery/access';
+import { hasMasteryEvidence } from '../../storage/mastery-snapshot';
+import { readPracticeDraft } from '../../storage/practice';
 
 import type { PracticePaper, PracticeTemplate } from '../../content/practice';
 import type { Evidence } from '../../storage/schema';
+import type { loadStudyGates } from '../study-gates';
 import type { LoaderFunctionArgs } from 'react-router';
 
 export interface PracticeQuestion {
@@ -83,14 +89,16 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const scope = params.scope ?? '';
   const { contentVersion } = contentIndex;
   const weak = scope === 'weak-spots';
-  const [saved, gates, scopedPaper] = await Promise.all([
-    studyRepositories.practice.get(scope, contentVersion),
-    loadStudyGates(),
+  const [saved, hasEvidence, scopedPaper] = await Promise.all([
+    readPracticeDraft(scope, contentVersion),
+    weak && hasMasteryEvidence(),
     weak ? undefined : loadPracticePaper(scope.split('.')[0] ?? ''),
   ]);
-  const credits = weaknesses(weak ? [...gates.evidence] : []);
+  const readGates = () =>
+    import('../study-gates').then(({ loadStudyGates }) => loadStudyGates());
+  const weakGates = hasEvidence ? await readGates() : undefined;
+  const credits = weaknesses(weakGates?.evidence ?? []);
   const gateScope = weak ? undefined : scope;
-  const access = gates.access(scope);
   const codes = new Set(
     [...credits.keys()].map((id) => id.split('.')[0] ?? ''),
   );
@@ -98,15 +106,26 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const papers = weak
     ? await Promise.all([...codes].map(loadPracticePaper))
     : [scopedPaper];
-  const candidates = papers.flatMap((paper) =>
-    paper
-      ? questions(paper, scope).map((question) => ({
-          ...question,
-          ...(gateScope ? { gateScope } : {}),
-          access: gates.questionAccess(question.template.id, gateScope),
-        }))
-      : [],
+  const scoped = papers.flatMap((paper) =>
+    paper ? questions(paper, scope) : [],
   );
+  const gates =
+    weakGates ??
+    (requiresStudyGate(scope) ||
+    scoped.some(({ template }) =>
+      requiresStudyGate(templateModule(template.id)),
+    )
+      ? await readGates()
+      : undefined);
+  const access = gates?.access(scope) ?? openStudyAccess;
+  const candidates = scoped.map((question) => ({
+    ...question,
+    ...(gateScope ? { gateScope } : {}),
+    access: gates?.questionAccess(question.template.id, gateScope) ?? {
+      ...openStudyAccess,
+      aheadFrom: undefined,
+    },
+  }));
   const available = candidates.filter((question) => !question.access.blocked);
   const reasons = access.reasons.length
     ? access.reasons
