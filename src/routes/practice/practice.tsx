@@ -9,7 +9,7 @@ import type { loader } from './loader';
 export default function Practice() {
   const data = useLoaderData<typeof loader>();
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-practice>
       <header className={styles.intro}>
         <h1>Practice</h1>
         {data.sourceTitle && <p>{data.sourceTitle}</p>}
