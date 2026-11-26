@@ -1,6 +1,7 @@
 import { contentIndex, loadPracticePaper } from '../../content/load';
 import { initialPracticeSeed } from '../../content/practice';
 import { studyRepositories } from '../../storage/repositories';
+import { loadStudyGates } from '../study-gates';
 
 import type { PracticePaper, PracticeTemplate } from '../../content/practice';
 import type { Evidence } from '../../storage/schema';
@@ -9,6 +10,10 @@ import type { LoaderFunctionArgs } from 'react-router';
 export interface PracticeQuestion {
   template: PracticeTemplate;
   paper: Omit<PracticePaper, 'load'>;
+  gateScope?: string;
+  access?: ReturnType<
+    Awaited<ReturnType<typeof loadStudyGates>>['questionAccess']
+  >;
 }
 
 function questions(paper: PracticePaper, scope: string): PracticeQuestion[] {
@@ -39,7 +44,7 @@ function weaknesses(evidence: Evidence[]) {
   for (const event of evidence.sort(
     (a, b) => b.at.localeCompare(a.at) || b.id - a.id,
   )) {
-    if (!event.ahead && !latest.has(event.skillId))
+    if (!latest.has(event.skillId))
       latest.set(event.skillId, event.masteryCredit);
   }
   return latest;
@@ -78,12 +83,14 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const scope = params.scope ?? '';
   const { contentVersion } = contentIndex;
   const weak = scope === 'weak-spots';
-  const [saved, evidence, scopedPaper] = await Promise.all([
+  const [saved, gates, scopedPaper] = await Promise.all([
     studyRepositories.practice.get(scope, contentVersion),
-    weak ? studyRepositories.evidence.list() : [],
+    loadStudyGates(),
     weak ? undefined : loadPracticePaper(scope.split('.')[0] ?? ''),
   ]);
-  const credits = weaknesses(evidence);
+  const credits = weaknesses(weak ? [...gates.evidence] : []);
+  const gateScope = weak ? undefined : scope;
+  const access = gates.access(scope);
   const codes = new Set(
     [...credits.keys()].map((id) => id.split('.')[0] ?? ''),
   );
@@ -91,9 +98,21 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const papers = weak
     ? await Promise.all([...codes].map(loadPracticePaper))
     : [scopedPaper];
-  const available = papers.flatMap((paper) =>
-    paper ? questions(paper, scope) : [],
+  const candidates = papers.flatMap((paper) =>
+    paper
+      ? questions(paper, scope).map((question) => ({
+          ...question,
+          ...(gateScope ? { gateScope } : {}),
+          access: gates.questionAccess(question.template.id, gateScope),
+        }))
+      : [],
   );
+  const available = candidates.filter((question) => !question.access.blocked);
+  const reasons = access.reasons.length
+    ? access.reasons
+    : available.length
+      ? []
+      : [...new Set(candidates.flatMap(({ access }) => access.reasons))];
   const resumed = available.find(
     ({ template }) => template.id === saved.draft?.templateId,
   );
@@ -101,12 +120,16 @@ export async function loader({ params }: LoaderFunctionArgs) {
     Math.min(...template.skills.map((id) => credits.get(id) ?? 1));
   const queue = weak
     ? available
-        .filter((question) => score(question) < 0.8)
+        .filter(
+          (question) =>
+            score(question) * 100 < contentIndex.mastery.masteredPercent,
+        )
         .sort((a, b) => score(a) - score(b))
     : available;
   const initial = resumed ?? queue[0];
   return {
     scope,
+    access: { ...access, reasons },
     contentVersion,
     queue,
     saved,

@@ -752,3 +752,61 @@ test('commits practice draft, attempt and evidence together and rejects stale ta
     '"result"',
   );
 });
+
+test('study settings patch the profile without replacing other settings or official results', async () => {
+  await repo.profile.save({
+    id: 'me',
+    name: 'Learner',
+    settings: { reviewCap: 20 },
+    officialResults: { DE4102: { passed: true, percent: 75 } },
+    updatedAt: at,
+  });
+  const now = new Date(at);
+  await Promise.all([
+    repo.profile.updateStudySettings({ paper: 'DE4101', passed: true }, now),
+    repo.profile.updateStudySettings({ studyAhead: true }, now),
+  ]);
+  expect(await repo.profile.get('me')).toMatchObject({
+    name: 'Learner',
+    settings: { reviewCap: 20, studyAhead: true },
+    officialResults: {
+      DE4101: { passed: true },
+      DE4102: { passed: true, percent: 75 },
+    },
+  });
+  await repo.profile.updateStudySettings(
+    { paper: 'DE4101', passed: false },
+    now,
+  );
+  expect(await repo.profile.get('me')).toMatchObject({
+    officialResults: { DE4101: { passed: false } },
+  });
+});
+
+test('backup evidence rebuilding preserves ahead scope and skill-specific credit', async () => {
+  await repo.attempts.add({
+    ...attempt,
+    ahead: true,
+    aheadFrom: 'DE4101.m02',
+    skillCredits: { 'DE4101.LO2.s01': 0.5 },
+  });
+  const saved = await repo.evidence.list();
+  expect(saved).toMatchObject([
+    {
+      skillId,
+      ahead: true,
+      aheadFrom: 'DE4101.m02',
+      masteryCredit: 0.4,
+      unaidedCorrect: false,
+    },
+    {
+      skillId: 'DE4101.LO2.s01',
+      ahead: true,
+      aheadFrom: 'DE4101.m02',
+      masteryCredit: 0.5,
+      unaidedCorrect: false,
+    },
+  ]);
+  await repo.evidence.rebuild();
+  expect(await repo.evidence.list()).toStrictEqual(saved);
+});

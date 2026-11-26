@@ -10,6 +10,7 @@ import { useLessonStudy } from './use-lesson-study';
 import { Button } from '../../ui/components/button';
 import { Dialog } from '../../ui/components/dialog';
 import { Disclosure } from '../../ui/components/disclosure';
+import { GateNotice } from '../../ui/components/gate-notice';
 import { LessonContext } from '../../ui/lesson/lesson-context';
 import { LessonLink } from '../../ui/lesson/lesson-link';
 import styles from '../../ui/lesson/lesson.module.css';
@@ -28,7 +29,10 @@ function LessonContent({
   Body,
   previous,
   next,
-}: Awaited<ReturnType<typeof lessonLoader>>) {
+  access,
+}: Awaited<ReturnType<typeof lessonLoader>> & {
+  Body: NonNullable<Awaited<ReturnType<typeof lessonLoader>>['Body']>;
+}) {
   const { theme } = useOutletContext<ThemeContext>();
   const { hash } = useLocation();
   const { frontmatter } = lesson;
@@ -69,6 +73,7 @@ function LessonContent({
           )}
         </div>
       </header>
+      <GateNotice access={access} />
       <div className={styles.lessonBody}>
         <LessonContext value={{ paper, lesson, theme }}>
           <Body components={{ a: LessonLink }} />
@@ -174,5 +179,18 @@ function LessonContent({
 
 export default function Lesson() {
   const result = useLoaderData<typeof lessonLoader>();
-  return <LessonContent key={result.lesson.frontmatter.id} {...result} />;
+  if (!result.Body)
+    return (
+      <>
+        <h1>{result.pageTitle}</h1>
+        <GateNotice access={result.access} />
+      </>
+    );
+  return (
+    <LessonContent
+      key={result.lesson.frontmatter.id}
+      {...result}
+      Body={result.Body}
+    />
+  );
 }

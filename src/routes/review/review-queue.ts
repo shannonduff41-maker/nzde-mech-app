@@ -4,23 +4,36 @@ import { contentIndex, loadPracticePaper } from '../../content/load';
 import { reviewCards } from '../../content/review-cards';
 import { buildReviewQueue } from '../../engine/srs/queue';
 import { reviewRepository } from '../../storage/review';
+import { loadStudyGates } from '../study-gates';
 
 export async function loadReviewQueue(now: Date) {
   const { contentVersion } = contentIndex;
-  const snapshot = await reviewRepository.snapshot(now, contentVersion);
+  const [snapshot, gates] = await Promise.all([
+    reviewRepository.snapshot(now, contentVersion),
+    loadStudyGates(now),
+  ]);
   const codes = new Set(
     [...snapshot.studied].map((id) => id.split('.')[0] ?? ''),
   );
   const papers = await Promise.all([...codes].map(loadPracticePaper));
+  const studied = new Set(
+    [...snapshot.studied].filter((id) => !gates.access(id).blocked),
+  );
   const candidates = papers.flatMap((paper) =>
     paper
-      ? reviewCards(paper, snapshot.studied).map((card) => {
+      ? reviewCards(paper, studied).flatMap((card) => {
+          const access =
+            card.kind === 'template'
+              ? gates.questionAccess(card.template, card.lesson)
+              : gates.access(card.lesson);
+          if (access.blocked) return [];
           const state = snapshot.states.get(card.id);
           return {
             id: card.id,
             lesson: card.lesson,
             card,
             paper,
+            access,
             state,
             ...(state?.schedule
               ? {
@@ -39,13 +52,13 @@ export async function loadReviewQueue(now: Date) {
     candidates,
     queue: buildReviewQueue(
       candidates,
-      snapshot.studied,
+      studied,
       now,
       snapshot.limits,
       snapshot.used,
       history,
     ),
-    studied: snapshot.studied,
+    studied,
     used: snapshot.used,
     limits: snapshot.limits,
     drafts: snapshot.drafts,

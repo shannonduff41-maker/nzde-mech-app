@@ -77,12 +77,24 @@ export async function loader() {
           };
     return {
       ...info,
-      active: { card, draft, target, lessonTitle, kind: card.kind },
+      active: {
+        card,
+        draft,
+        target,
+        lessonTitle,
+        kind: card.kind,
+        access: next.access,
+      },
     };
   }
   const template = next.paper.templates.find(({ id }) => id === card.template);
   if (!template) throw new Error('The review question is unavailable.');
-  const question: PracticeQuestion = { template, paper: next.paper };
+  const question: PracticeQuestion = {
+    template,
+    paper: next.paper,
+    gateScope: next.lesson,
+    ...('aheadFrom' in next.access ? { access: next.access } : {}),
+  };
   const previous = resumed?.kind === 'template' ? resumed : undefined;
   if (previous) {
     const view = await practicePresentation(question, previous.question.seed);
@@ -124,6 +136,10 @@ export async function loader() {
       seed: draw.seed,
       units: {},
       responses: [],
+      ...(question.access?.ahead ? { ahead: true } : {}),
+      ...(question.access?.aheadFrom
+        ? { aheadFrom: question.access.aheadFrom }
+        : {}),
     },
   };
   return {

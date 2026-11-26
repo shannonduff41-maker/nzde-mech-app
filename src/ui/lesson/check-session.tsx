@@ -6,12 +6,13 @@ import { Figure } from './figure';
 import { useLesson } from './lesson-context';
 import styles from './lesson.module.css';
 import { TemplateText } from './template-text';
-import { markItem } from '../../engine/marking';
+import { calculateMasteryCredit, markItem } from '../../engine/marking';
 import { prepareTemplate } from '../../engine/templates/instantiate';
 import { renderTemplateText } from '../../engine/templates/text';
 import { holdUpdate } from '../../pwa/update-guard';
-import { lessonStorage as storage } from '../../storage/lesson';
+import { loadStudyGates } from '../../routes/study-gates';
 import { markResult } from '../../storage/lesson-schema';
+import { studyRepositories } from '../../storage/repositories';
 import { Button } from '../components/button';
 
 import type { Response } from '../../engine/marking';
@@ -31,6 +32,7 @@ const draftSchema = z.strictObject({
   result: markResult.optional(),
 });
 type Draft = z.infer<typeof draftSchema>;
+const storage = studyRepositories.lesson;
 const start: Draft = { index: 0, answers: {}, hints: {} };
 
 /** Resume a seeded inline check and save the draft and its marks on this device. */
@@ -85,14 +87,12 @@ export function CheckSession({
     if (index !== undefined) place.current?.focus();
   }, [index]);
 
-  async function save(next: Draft, recordResult = false) {
+  async function save(next: Draft) {
     const release = holdUpdate();
     setError(false);
     try {
       const text = JSON.stringify(next);
-      if (recordResult && next.result)
-        await storage.saveCheck(lessonId, draftId, text, next.result);
-      else await storage.saveDraft(lessonId, draftId, text);
+      await storage.saveDraft(lessonId, draftId, text);
       return true;
     } catch {
       setError(true);
@@ -116,6 +116,8 @@ export function CheckSession({
   async function mark(current: Draft) {
     if (!item || busy || current.result) return;
     setBusy(true);
+    setError(false);
+    const release = holdUpdate();
     try {
       const responses = item.steps.map(
         ({ id: stepId, answerSpec }): Response => {
@@ -132,9 +134,56 @@ export function CheckSession({
           };
         },
       );
-      const next = { ...current, result: markItem(item, responses) };
-      if (await save(next, true)) setDraft(next);
+      const now = new Date();
+      const gates = await loadStudyGates(now);
+      const access = gates.questionAccess(templateId, lessonId);
+      const [skillId, ...additionalSkills] = template?.skills ?? [];
+      if (!skillId || access.blocked) throw new Error('This check is locked.');
+      const result = markItem(item, responses, {
+        markGridSketch: paper.generators.markGridSketch,
+      });
+      const policy = paper.shared.mastery;
+      const credit = (id: string) =>
+        calculateMasteryCredit(result, responses, {
+          objectivePass: gates.objectiveSkills.has(id),
+          ...(policy ? { policy } : {}),
+        });
+      const next = { ...current, result };
+      await storage.submitCheck(
+        lessonId,
+        draftId,
+        JSON.stringify(current),
+        JSON.stringify(next),
+        {
+          templateId,
+          seed: item.seed,
+          contentVersion: item.contentVersion,
+          loId: skillId.slice(0, skillId.lastIndexOf('.')),
+          skillId,
+          additionalSkills,
+          difficulty: item.difficulty,
+          responses,
+          mark: result,
+          masteryCredit: credit(skillId),
+          ...(additionalSkills.length
+            ? {
+                skillCredits: Object.fromEntries(
+                  additionalSkills.map((id) => [id, credit(id)]),
+                ),
+              }
+            : {}),
+          ...(access.ahead ? { ahead: true } : {}),
+          ...(access.aheadFrom ? { aheadFrom: access.aheadFrom } : {}),
+          timed: false,
+          context: 'practice',
+          at: now.toISOString(),
+        },
+      );
+      setDraft(next);
+    } catch {
+      setError(true);
     } finally {
+      release();
       setBusy(false);
     }
   }

@@ -4,6 +4,7 @@ import { PracticeSession, startQuestion } from './practice-session';
 import { initialPracticeSeed } from '../../content/practice';
 import { studyRepositories } from '../../storage/repositories';
 import { EmptyState } from '../../ui/components/empty-state';
+import { GateNotice } from '../../ui/components/gate-notice';
 import styles from '../../ui/practice/practice.module.css';
 
 import type { loader } from './loader';
@@ -11,6 +12,7 @@ import type { loader } from './loader';
 export default function Practice() {
   const {
     scope,
+    access,
     contentVersion,
     saved,
     initial,
@@ -24,7 +26,8 @@ export default function Practice() {
         <h1>Practice</h1>
         {sourceTitle && <p>{sourceTitle}</p>}
       </header>
-      {initial && presentation ? (
+      {!initial && <GateNotice access={access} />}
+      {access.blocked ? null : initial && presentation ? (
         <PracticeSession
           key={`${scope}:${contentVersion}`}
           queue={queue}

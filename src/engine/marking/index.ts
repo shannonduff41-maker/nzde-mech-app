@@ -1,6 +1,6 @@
 import { markNumeric } from './numeric.ts';
 import { markObjective, scored, wrong } from './objective.ts';
-import mastery from '../../../content/_shared/mastery.json' with { type: 'json' };
+import { masteryConfig } from '../mastery/config.ts';
 
 import type {
   GridSketchMarker,
@@ -149,7 +149,7 @@ export function markItem(
 export function calculateMasteryCredit(
   result: MarkResult,
   responses: readonly Response[],
-  { objectivePass = false, policy = mastery }: MasteryCreditOptions = {},
+  { objectivePass = false, policy = masteryConfig }: MasteryCreditOptions = {},
 ): number {
   if (result.max === 0) return 0;
   const byStep = responsesByStep(responses);

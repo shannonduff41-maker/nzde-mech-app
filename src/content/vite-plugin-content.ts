@@ -7,11 +7,13 @@ import { validateContent, writeCoverage } from './pipeline/index.ts';
 import { preparePractice } from './pipeline/practice.ts';
 import { initialPracticeSeed } from './practice.ts';
 import { PaperCode } from './schema/index.ts';
+import { masteryConfig } from '../engine/mastery/config.ts';
 
 import type { ContentIndex, PaperContent, SharedContent } from './load.ts';
 import type { Catalogue } from './pipeline/catalogue.ts';
 import type { Located, Source } from './pipeline/source.ts';
 import type { PracticePaper } from './practice.ts';
+import type { MockGate } from '../engine/mastery/assessments.ts';
 import type { Plugin } from 'vite';
 
 const prefix = 'virtual:content/';
@@ -132,6 +134,7 @@ export function contentPlugin(): Plugin {
         sampleGenerators,
         workedExamples,
         contentVersion,
+        coverage,
         errors,
       } = await load();
       if (errors.length) this.error(errors.join('\n'));
@@ -149,9 +152,60 @@ export function contentPlugin(): Plugin {
         return `export const shared = ${encode(data)};`;
       }
       if (id === resolvedIndex) {
+        const gateModules = (catalogue: typeof c) => {
+          const checkpoints = new Map<string, string[]>();
+          for (const paper of coverage) {
+            if (paper.sample !== catalogue.sample) continue;
+            for (const outcome of paper.outcomes) {
+              for (const id of outcome.checkpoints) {
+                const mapped = checkpoints.get(id);
+                if (mapped) mapped.push(outcome.id);
+                else checkpoints.set(id, [outcome.id]);
+              }
+            }
+          }
+          return [...catalogue.modules.values()].map(({ data }) => {
+            const { id, title, skills, outcomes, prerequisites, lessons } =
+              data;
+            return {
+              id,
+              title,
+              skills,
+              outcomes,
+              prerequisites,
+              checkpointOutcomes: checkpoints.get(id) ?? [],
+              lessons: lessons.map(({ id, skills }) => ({ id, skills })),
+            };
+          });
+        };
+        const mockGates = [c, sample].flatMap((catalogue) =>
+          [...catalogue.blueprints].map(
+            ([code, { data }]): [string, MockGate] => [
+              code,
+              {
+                totalMarks: data.totalMarks,
+                chooseN: data.rules.chooseN ?? 0,
+                sections: data.sections.map(({ id, marks, compulsory }) => ({
+                  id,
+                  marks,
+                  compulsory,
+                })),
+                fixedMocks: inPaper(catalogue.mocks.values(), code).map(
+                  ({ source }) => basename(source.path, '.json'),
+                ),
+              },
+            ],
+          ),
+        );
         const data: ContentIndex = {
           contentVersion,
           programme: c.programme?.data ?? null,
+          mastery: c.mastery?.data ?? masteryConfig,
+          exampleMastery: sample.mastery?.data ?? masteryConfig,
+          gateModules: gateModules(c),
+          mockGates: Object.fromEntries(mockGates),
+          exampleGateModules: gateModules(sample),
+          examplePapers: [...sample.papers.values()].map(({ data }) => data),
           papers: [...c.papers.values()]
             .map(({ data }) => data)
             .sort((a, b) => a.order - b.order || a.code.localeCompare(b.code)),

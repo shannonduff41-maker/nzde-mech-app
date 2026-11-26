@@ -11,6 +11,18 @@ export function evidenceUid(attemptUid: string, skillId: string) {
 export function evidenceFromAttempt(
   attempt: Omit<Attempt, 'id'>,
 ): EvidenceEvent[] {
+  const responses = new Map(
+    attempt.responses.map((response) => [response.stepId, response]),
+  );
+  const unaidedCorrect =
+    attempt.mark.awarded === attempt.mark.max &&
+    attempt.mark.steps.length > 0 &&
+    attempt.mark.steps.every(({ outcome, stepId }) => {
+      const response = responses.get(stepId);
+      return (
+        outcome === 'correct' && response?.usedHints === 0 && !response.revealed
+      );
+    });
   return [
     ...new Set([attempt.skillId, ...(attempt.additionalSkills ?? [])]),
   ].map((skillId) => ({
@@ -21,9 +33,11 @@ export function evidenceFromAttempt(
     templateId: attempt.templateId,
     difficulty: attempt.difficulty,
     scoreFraction: attempt.mark.awarded / attempt.mark.max,
-    masteryCredit: attempt.masteryCredit,
+    masteryCredit: attempt.skillCredits?.[skillId] ?? attempt.masteryCredit,
+    unaidedCorrect,
     timed: attempt.timed,
     ...(attempt.ahead === undefined ? {} : { ahead: attempt.ahead }),
+    ...(attempt.aheadFrom ? { aheadFrom: attempt.aheadFrom } : {}),
     at: attempt.at,
   }));
 }

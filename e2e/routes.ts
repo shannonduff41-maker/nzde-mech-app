@@ -1,8 +1,11 @@
 export const routes = [
   { path: '/', heading: 'Diploma Mech' },
   { path: '/study', heading: 'Study' },
-  { path: '/p/DE0000', heading: 'Paper' },
-  { path: '/p/DE0000/m/m01', heading: 'Module' },
+  { path: '/p/DE0000', heading: 'Sample mechanics' },
+  { path: '/p/DE5304', heading: 'Electrical Fundamentals' },
+  { path: '/p/DE0000/m/m02', heading: 'Motion review' },
+  { path: '/p/DE0000/m/m02/l/l01', heading: 'Checking a change in speed' },
+  { path: '/p/DE0000/m/m01', heading: 'Straight-line motion' },
   {
     path: '/p/DE0000/m/m01/l/l01',
     heading: 'Speed and distance along a straight track',

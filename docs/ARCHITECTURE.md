@@ -780,12 +780,31 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   exam 1.0, stretch 1.1 (capped at 1).
 - LO score = min(mean of its skill scores, 1.15 × the lowest skill score) × 100. One weak
   skill holds the LO back.
-- LO mastered: see PRODUCT §3.3. Implement as a pure function
-  `isMastered(lo, evidence, checkpoints, now, cfg)` with exhaustive unit tests (boundary
-  values at 79/80, stale evidence, hint-heavy evidence).
-- Gating graph: modules and papers form a DAG (validated to be acyclic). `unlockState(node)`
-  returns `locked | available | in-progress | mastered | needs-refresh`, plus the reasons it
-  is locked (shown in the UI: "Unlocks when *Forces* LO1 ≥ 70 and Checkpoint 3 is passed").
+- `isMastered(lo, evidence, checkpoints, now, cfg)` takes eligible events and the
+  checkpoint module IDs for that outcome. It checks all skills, the latest relevant
+  checkpoint and a fully correct, unaided objective item at exam or stretch difficulty in
+  the preceding configured age window. The limit is inclusive. The score formula is the
+  same for timed and untimed evidence. Timed assessment enters through the checkpoint and
+  mock requirements.
+- `unlockState(graph, study, now, cfg)` returns access states and lock reasons. A lesson
+  inherits its module's gate. A module inherits the paper gate, checks the working threshold
+  for the skills in each declared prerequisite module and requires a pass in the immediately
+  preceding module's checkpoint. Past attainment is reconstructed from the saved events;
+  a lapsed outcome needs refresh and a gate earned by prior study stays open.
+- Named paper prerequisites accept in-app mastery or an official pass. Credit prerequisites
+  sum the credits of distinct qualifying papers at or above the required level. A paper
+  cannot count towards its own entry requirements. Content validation checks explicit
+  and implicit prerequisite cycles, including paths through paper completion. It also
+  checks that credit gates are reachable through the programme.
+- An exam paper requires distinct qualifying mocks and, where applicable, completion of
+  the lab companion. Internal papers require studio completion alongside objective mastery.
+  The runtime consumes submitted exam results keyed by blueprint section ID and `paperCompletion`
+  flags for the later studio and lab runners. Retakes of a fixed mock share its identity.
+  Generated mock identity includes the seed.
+- The study-ahead override allows access while showing the unmet requirements. The saved
+  attempt keeps its ahead tag, including after evidence becomes eligible. Credit becomes
+  eligible when the template's module and the module where the learner practised are open.
+  Ahead evidence cannot make its own gate open.
 
 ## 9. Diagrams (`src/diagrams`)
 
@@ -903,7 +922,12 @@ records with Zod and store JSON-compatible data. Use UTC timestamps with millise
 primary outcome and skill, optional additional skills and the mastery credit awarded at
 marking time. Saving it writes one evidence event per distinct skill in the same
 transaction. Rebuilding regenerates the evidence table from the saved marks and credits.
-P1-16 computes mastery from these records.
+Mastery reads these records with the profile, lesson progress, checkpoints and exams in a
+single snapshot. New attempts can record separate credit per skill when a prior objective
+pass lifts that skill's self-marked cap. The evidence projection preserves the optional
+ahead scope and identifies objective unaided success from the saved marks and responses.
+Older attempts and backups remain readable. Settings updates official results and the
+study-ahead preference with transactional profile patches.
 
 The IndexedDB and backup format versions are tracked independently. Settings writes v2
 backups with the Pacific/Auckland date in the filename. It checks the original file with
@@ -930,7 +954,8 @@ requests persistence once on that browser.
 Lesson writes merge completion, scroll and check results in one transaction per update.
 One editable note and bookmark share a lesson note row. Check inputs and problem drafts are
 stored locally in the existing drafts table under the lesson ID and reserved artefact keys.
-They are included in backups with the other study records.
+They are included in backups with the other study records. Submitting an inline check
+commits its marked draft, lesson result, attempt and evidence together.
 
 Practice resumes from a draft keyed by scope and content version. Drafts hold the
 template ID, unsigned seed, answer inputs, assistance and elapsed step time. They live in
@@ -1005,8 +1030,11 @@ superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, d
 reuse the practice player, including its answer controls and generator-backed marking.
 The review result shows the recorded grade and next due time in Pacific/Auckland.
 
+Study lists the programme papers and uses the same gates for outlines and direct lesson links.
+Locked routes explain the next requirements and link to Settings. Practice and review apply
+the gates to their scoped lesson or module and the template's owning module.
 Practice URLs use the full lesson, module or paper ID as the scope. Weak spots use the
-latest eligible evidence for each skill and prioritise skills below 80% credit. In-progress
+latest eligible evidence for each skill and the configured mastery threshold. In-progress
 and marked questions remain resumable as the queue changes. The first draw's presentation
 is prepared with the seeded engine during the build. Marking and later draws load the engine
 on demand. The calculator also loads on demand,

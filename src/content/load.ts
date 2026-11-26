@@ -14,6 +14,8 @@ import type {
   LessonFrontmatter,
 } from './schema/index.ts';
 import type { GeneratorRegistry } from '../engine/generators/index.ts';
+import type { MockGate } from '../engine/mastery/assessments.ts';
+import type { GateModule } from '../engine/mastery/gates.ts';
 import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
 import type { ComponentType, ComponentProps } from 'react';
 
@@ -22,6 +24,12 @@ export interface ContentIndex {
   contentVersion: string;
   programme: Programme | null;
   papers: Paper[];
+  mastery: MasteryConfig;
+  exampleMastery: MasteryConfig;
+  gateModules: GateModule[];
+  exampleGateModules: GateModule[];
+  examplePapers: Paper[];
+  mockGates: Record<string, MockGate>;
 }
 
 /** Shared reference data used by the lazy paper payloads. */

@@ -1,0 +1,39 @@
+{
+  "id": "DE0000.m02",
+  "title": "Motion review",
+  "summary": "Revisit the relationship between acceleration, speed and time.",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "prerequisites": ["DE0000.m01"],
+  "estimatedHours": 1,
+  "lessons": [
+    {
+      "id": "DE0000.m02.l01",
+      "file": "l01-motion-review.mdx",
+      "title": "Checking a change in speed",
+      "minutes": 10,
+      "skills": ["DE0000.LO1.s01"],
+      "templates": ["DE0000.m01.t.acceleration-notation"]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 8,
+    "items": [
+      {
+        "template": "DE0000.m01.t.speed-and-distance",
+        "difficulty": "exam",
+        "marks": 3
+      },
+      {
+        "template": "DE0000.m01.t.acceleration-notation",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE0000.m01.t.speed-concept",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  }
+}

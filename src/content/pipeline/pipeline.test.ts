@@ -199,14 +199,14 @@ describe('shared validator', () => {
         outcomes: [
           {
             id: 'DE0000.LO1',
-            lessons: ['DE0000.m01.l01', 'DE0000.m01.l02'],
+            lessons: ['DE0000.m01.l01', 'DE0000.m01.l02', 'DE0000.m02.l01'],
             templates: [
               'DE0000.m01.t.acceleration-notation',
               'DE0000.m01.t.speed-and-distance',
               'DE0000.m01.t.speed-concept',
               'DE0000.m01.t.trolley-run',
             ],
-            checkpoints: ['DE0000.m01'],
+            checkpoints: ['DE0000.m01', 'DE0000.m02'],
             examSections: ['motion'],
             gaps: [],
           },
@@ -269,12 +269,12 @@ describe('shared validator', () => {
   });
 
   it.each([
-    ['in-development', 'DE0000.m02.l01', 'future-mistake', true],
+    ['in-development', 'DE0000.m03.l01', 'future-mistake', true],
     ['in-development', 'DE0000.m01.l99', 'future-mistake', false],
     ['in-development', 'DE0001.m02.l01', 'future-mistake', false],
-    ['planned', 'DE0000.m02.l01', 'future-mistake', false],
-    ['complete', 'DE0000.m02.l01', 'future-mistake', false],
-    ['in-development', 'DE0000.m02.l01', 'omit-start-speed', false],
+    ['planned', 'DE0000.m03.l01', 'future-mistake', false],
+    ['complete', 'DE0000.m03.l01', 'future-mistake', false],
+    ['in-development', 'DE0000.m03.l01', 'omit-start-speed', false],
   ] as const)(
     '%s paper with fix lesson %s for %s: allows reservation = %s',
     async (status, fixLesson, misconceptionId, allowsReservation) => {
@@ -498,6 +498,28 @@ describe('shared validator', () => {
 });
 
 describe('command and Vite integration', () => {
+  it('reports an explicit prerequisite cycle closed by the previous checkpoint gate', async () => {
+    const { dir, fixture } = await workspace();
+    const file = join(fixture, 'DE0000/modules/m01-motion/module.json');
+    await writeFile(
+      file,
+      (await read(file)).replace(
+        '"prerequisites": []',
+        '"prerequisites": ["DE0000.m02"]',
+      ),
+    );
+    await expect(
+      run(process.execPath, [join(repo, 'scripts/content-validate.ts')], {
+        cwd: dir,
+      }),
+    ).rejects.toMatchObject({
+      code: 1,
+      stderr: contains(
+        'Prerequisite cycle: DE0000.m01 → DE0000.m02 → DE0000.m01.',
+      ),
+    });
+  });
+
   it('writes both reports and exits unsuccessfully for complete coverage gaps', async () => {
     const { dir, fixture } = await workspace();
     await cp(

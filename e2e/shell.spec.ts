@@ -39,17 +39,31 @@ test('keyboard-only navigation reaches all primary destinations, breadcrumbs and
   await expect(main).toBeFocused();
 
   await open(nav.getByRole('link', { name: 'Study' }), 'Study', 'Shift+Tab');
-  await open(main.getByRole('link', { name: 'Example paper' }), 'Paper');
-  await open(main.getByRole('link', { name: 'Example module' }), 'Module');
+  await open(
+    main.getByRole('link', { name: 'Example paper' }),
+    'Sample mechanics',
+  );
+  await open(
+    main.getByRole('link', { name: 'Straight-line motion' }),
+    'Straight-line motion',
+  );
   await open(
     main.getByRole('link', { name: 'Example checkpoint' }),
     'Checkpoint',
   );
   await open(nav.getByRole('link', { name: 'Study' }), 'Study', 'Shift+Tab');
-  await open(main.getByRole('link', { name: 'Example paper' }), 'Paper');
-  await open(main.getByRole('link', { name: 'Example module' }), 'Module');
   await open(
-    main.getByRole('link', { name: 'Example lesson' }),
+    main.getByRole('link', { name: 'Example paper' }),
+    'Sample mechanics',
+  );
+  await open(
+    main.getByRole('link', { name: 'Straight-line motion' }),
+    'Straight-line motion',
+  );
+  await open(
+    main.getByRole('link', {
+      name: 'Speed and distance along a straight track',
+    }),
     'Speed and distance along a straight track',
   );
   await open(

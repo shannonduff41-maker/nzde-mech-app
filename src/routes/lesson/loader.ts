@@ -14,11 +14,14 @@ export async function lessonLoader({ params }: LoaderFunctionArgs) {
   const index = ordered.findIndex((entry) => entry.id === id);
   const previous = ordered[index - 1];
   const next = ordered[index + 1];
-  const { default: Body } = await lesson.load();
+  const { loadStudyGates } = await import('../study-gates');
+  const access = (await loadStudyGates()).access(id);
+  const Body = access.blocked ? undefined : (await lesson.load()).default;
   return {
     paper,
     lesson,
     Body,
+    access,
     previous,
     next,
     pageTitle: lesson.frontmatter.title,

@@ -147,3 +147,10 @@ Otherwise use the template ID after a mapped lesson is completed. Count each rev
 against the Pacific/Auckland daily limits.
 **Consequences** Assisted work retains marking feedback and updates the recall schedule from
 the steps the learner retrieved. Shared practice templates keep one implicit FSRS history.
+
+## ADR-0017 — Mastery gate history and study-ahead evidence — 27 November 2026 — Accepted
+
+**Context** One outcome can span several modules. Ahead work can reuse a template owned by a different module.
+**Decision** Evaluate a module's working threshold on the skills it teaches, and evaluate paper outcomes across their full skill lists. Keep achieved working thresholds and checkpoint passes through later decay. Reconstruct past attainment from timestamped events.
+**Decision** Keep ahead tags on saved attempts and hold their credit until both the template's module and the scope where the learner practised are available. Count qualifying credits as a pool of distinct paper awards.
+**Consequences** A learner can review earlier material after skill scores fall. Imported attempts and rebuilt evidence use the same gates, and a withdrawn official pass can affect dependent gates.
