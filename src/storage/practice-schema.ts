@@ -1,5 +1,4 @@
-import { count, markResult } from './lesson-schema';
-import { response } from './schema';
+import { count, markResult, response } from './lesson-schema';
 import { TemplateId } from '../content/schema/identifiers';
 import { z } from '../content/schema/zod-browser';
 

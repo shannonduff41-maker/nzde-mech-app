@@ -74,3 +74,16 @@ export const draftRow = z.strictObject({
   text: z.string(),
   ...mutable,
 });
+
+export const response = z.strictObject({
+  stepId: text,
+  raw: z.union([
+    z.string(),
+    z.array(z.string()),
+    z.record(z.string(), z.json()),
+    z.null(),
+  ]),
+  usedHints: count.max(4),
+  revealed: z.boolean(),
+  ms: count,
+});

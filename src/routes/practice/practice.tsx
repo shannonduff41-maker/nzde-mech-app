@@ -1,36 +1,61 @@
 import { Link, useLoaderData } from 'react-router';
 
-import { PracticeSession } from './practice-session';
+import { PracticeSession, startQuestion } from './practice-session';
+import { initialPracticeSeed } from '../../content/practice';
+import { studyRepositories } from '../../storage/repositories';
 import { EmptyState } from '../../ui/components/empty-state';
 import styles from '../../ui/practice/practice.module.css';
 
 import type { loader } from './loader';
 
 export default function Practice() {
-  const data = useLoaderData<typeof loader>();
+  const {
+    scope,
+    contentVersion,
+    saved,
+    initial,
+    presentation,
+    queue,
+    sourceTitle,
+  } = useLoaderData<typeof loader>();
   return (
     <div className={styles.page} data-practice>
       <header className={styles.intro}>
         <h1>Practice</h1>
-        {data.sourceTitle && <p>{data.sourceTitle}</p>}
+        {sourceTitle && <p>{sourceTitle}</p>}
       </header>
-      {data.initial && data.presentation ? (
+      {initial && presentation ? (
         <PracticeSession
-          key={`${data.scope}:${data.contentVersion}`}
-          {...data}
-          initial={data.initial}
-          view={data.presentation}
+          key={`${scope}:${contentVersion}`}
+          queue={queue}
+          initialDraft={
+            saved.draft?.templateId === initial.template.id
+              ? saved.draft
+              : startQuestion(initial, initialPracticeSeed)
+          }
+          savedText={saved.text}
+          persist={(previous, draft, attempt) =>
+            studyRepositories.practice.save(
+              scope,
+              contentVersion,
+              previous,
+              draft,
+              attempt,
+            )
+          }
+          initial={initial}
+          view={presentation}
         />
       ) : (
         <EmptyState
           title={
-            data.scope === 'weak-spots'
+            scope === 'weak-spots'
               ? 'No weak spots to practise yet'
               : 'No questions available'
           }
         >
           <p>
-            {data.scope === 'weak-spots'
+            {scope === 'weak-spots'
               ? 'Complete some practice questions. Skills that need more work will appear here.'
               : 'Choose a lesson, module or paper with practice questions.'}
           </p>

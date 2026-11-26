@@ -135,3 +135,15 @@ separate lazy loader used by the existing example routes. Compile authored maths
 fixed worked examples at build time with the same seeded engine used for interactive marking.
 **Consequences** The programme index and coverage stay separate. A lesson starts without
 downloading the maths engine. Inline checks load it on demand and all lesson assets are precached.
+
+
+## ADR-0016 — Recall grades and review card identity — 27 November 2026 — Accepted
+
+**Context** PRODUCT §3.4 leaves “quickly” and revealed solutions open. Practice templates can
+appear in more than one lesson and do not always have an explicit card.
+**Decision** Use 30 seconds per available mark, count revealed steps as zero for recall, and
+keep hinted full recall at Good. An explicit template card keeps its authored identity.
+Otherwise use the template ID after a mapped lesson is completed. Count each review
+against the Pacific/Auckland daily limits.
+**Consequences** Assisted work retains marking feedback and updates the recall schedule from
+the steps the learner retrieved. Shared practice templates keep one implicit FSRS history.

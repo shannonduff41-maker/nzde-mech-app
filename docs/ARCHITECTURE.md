@@ -741,11 +741,35 @@ Rules:
 
 ## 7. Spaced repetition (`src/engine/srs`)
 
-`ts-fsrs` with `request_retention = 0.9` and `maximum_interval = 365` days. Cards come in two
-kinds: `concept` (flashcards with typed recall or self-grade) and `template` (a fresh seed per
-review). The queue builder takes due cards, caps them by the daily limit, interleaves
-papers/modules, puts lapsed cards first, and adds new cards up to the new-card limit (default
-10/day) only from unlocked lessons that have been studied.
+The wrapper pins `ts-fsrs` at 5.4.2 with `request_retention = 0.9`,
+`maximum_interval = 365` days and interval fuzz disabled. It takes the review instant
+as a `Date`. The library handles learning and relearning steps.
+
+Cards come in two kinds. Concept cards have typed recall when the author provides `accept`
+and self-grading otherwise. Template cards use practice prompts, step marking, hints and
+worked solutions. Each review records an unsigned seed. The deterministic sequence skips
+immediately repeated visible presentation when another draw is found within 32 seeds.
+Fixed templates still advance their seed. On reload a draft replays its saved seed.
+
+Completing a lesson makes its authored cards and mapped practice templates eligible.
+An explicit template card supplies its ID and lesson. Otherwise the template ID is the
+card key, and the first completed lesson that maps it supplies its lesson. Before the
+mastery gates land in P1-16, completion is the review queue’s study signal.
+
+The queue orders due relearning cards, other due cards and new cards in that order.
+It rotates papers and modules within each group and uses today’s review history so that
+interleaving survives each rebuild. Daily allowance is based on completed review events in
+Pacific/Auckland, including repeats within a day. Profile settings `reviewCap` and
+`newCardLimit` default to 30 and 10. A value of 0 disables reviews or new introductions,
+respectively. Dashboard consumers can call `loadDailyReviewCount(now?)` in
+`src/routes/review/review-queue.ts` to count the currently available queue, including
+new cards within the remaining allowance.
+
+Template scores keep the original marking feedback. For scheduling, revealed steps
+contribute zero recall marks. Zero recall is Again, partial recall is Hard, and full
+recall is Good. Full recall within 30 seconds per available mark without a hint is Easy.
+Timing runs from presentation to submission. The same rule grades typed concept recall
+as a one-mark response. Self-graded concept cards use the learner’s selected grade.
 
 ## 8. Mastery (`src/engine/mastery`)
 
@@ -914,6 +938,14 @@ the existing backup-compatible drafts table. A submission commits the marked dra
 attempt and its evidence atomically. Writes check the last saved draft to prevent stale tabs
 from replacing newer work or submitting duplicate attempts.
 
+Review drafts use the card ID and content version in the same drafts table. The
+transactional review repository checks the saved draft, previous schedule, lesson
+completion and daily allowance at submission. One successful write stores the FSRS
+state (with the last seed for a template), its review log, the marked draft, and for
+templates the usual attempt and evidence with context `review`. Review state and
+log details use the existing JSON fields. The backup format accepts authored card
+IDs and template IDs and continues to read older card and log records.
+
 ## 11. PWA
 
 - `vite-plugin-pwa` with `injectManifest` and a custom `sw.ts`: precache the app shell, the
@@ -968,6 +1000,10 @@ Core UI components: `UnitInput` (a numeric field + unit field with a unit picker
 superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, deg/rad),
 `StepCard`, `HintLadder`, `WorkedSolution`, `Timer` (exam phases), `FormulaSheetPanel`,
 `MasteryRing`, `CreditTracker`, `Heatmap`. Each has unit tests and an axe test.
+
+`/review` opens the next eligible card or resumes a saved review. Template reviews
+reuse the practice player, including its answer controls and generator-backed marking.
+The review result shows the recorded grade and next due time in Pacific/Auckland.
 
 Practice URLs use the full lesson, module or paper ID as the scope. Weak spots use the
 latest eligible evidence for each skill and prioritise skills below 80% credit. In-progress

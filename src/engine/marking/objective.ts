@@ -30,9 +30,9 @@ function unique(values: readonly unknown[]) {
   return new Set(values).size === values.length;
 }
 
-function normaliseBlank(
+export function normaliseBlank(
   raw: string,
-  rules: Extract<AnswerSpec, { type: 'blank' }>['normalise'],
+  rules: Readonly<Extract<AnswerSpec, { type: 'blank' }>['normalise']>,
 ) {
   let text = raw;
   if (rules.includes('case')) text = text.toLowerCase();

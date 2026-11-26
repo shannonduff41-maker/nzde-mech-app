@@ -8,7 +8,7 @@ import type { LoaderFunctionArgs } from 'react-router';
 
 export interface PracticeQuestion {
   template: PracticeTemplate;
-  paper: PracticePaper;
+  paper: Omit<PracticePaper, 'load'>;
 }
 
 function questions(paper: PracticePaper, scope: string): PracticeQuestion[] {
@@ -47,11 +47,14 @@ function weaknesses(evidence: Evidence[]) {
 
 /** Load the authored template and its marking catalogue when they are needed. */
 export async function loadPracticeTemplate(question: PracticeQuestion) {
-  const paper = await question.paper.load();
-  const template = paper.templates.find(
+  const paper = await (
+    await loadPracticePaper(question.paper.paper.code)
+  )?.load();
+  const template = paper?.templates.find(
     ({ id }) => id === question.template.id,
   );
-  if (!template) throw new Error('The practice template is unavailable.');
+  if (!paper || !template)
+    throw new Error('The practice template is unavailable.');
   return { paper, template };
 }
 

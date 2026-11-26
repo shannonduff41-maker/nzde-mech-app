@@ -2,19 +2,22 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { useOutletContext } from 'react-router';
 
 import { loadPracticeTemplate, practicePresentation } from './loader';
-import { usePracticeSave } from './use-practice-save';
-import { initialPracticeSeed } from '../../content/practice';
 import { Button } from '../../ui/components/button';
 import { Dialog } from '../../ui/components/dialog';
 import { TemplateText } from '../../ui/lesson/template-text';
 import styles from '../../ui/practice/practice.module.css';
 import { StepCard } from '../../ui/practice/step-card';
+import { saveFailed, useDraftSave } from '../../ui/practice/use-draft-save';
 
-import type { loader, PracticeQuestion } from './loader';
+import type { PracticeQuestion } from './loader';
 import type { PracticePresentation } from '../../content/practice';
 import type { Response } from '../../engine/marking';
 import type { PracticeDraft } from '../../storage/practice-schema';
+import type { attemptInput } from '../../storage/schema';
+import type { SaveDraft } from '../../ui/practice/use-draft-save';
 import type { ThemeContext } from '../../ui/theme';
+import type { ReactNode } from 'react';
+import type { z } from 'zod';
 
 const Calculator = lazy(() =>
   import('../../ui/practice/calculator').then((module) => ({
@@ -27,20 +30,37 @@ const Figure = lazy(() =>
   })),
 );
 
-type SessionProps = Pick<
-  Awaited<ReturnType<typeof loader>>,
-  'scope' | 'contentVersion' | 'saved' | 'queue'
-> & {
+export type QuestionAttempt = z.infer<typeof attemptInput>;
+
+type SessionProps = {
   initial: PracticeQuestion;
   view: PracticePresentation;
-};
+  initialDraft: PracticeDraft;
+  savedText: string | undefined;
+  persist: SaveDraft<PracticeDraft, QuestionAttempt>;
+} & (
+  | {
+      queue: PracticeQuestion[];
+      review?: never;
+    }
+  | {
+      queue?: never;
+      review: {
+        onNext: () => void;
+        feedback: ReactNode;
+        pending: boolean;
+        focus: boolean;
+      };
+    }
+);
 
-const start = (question: PracticeQuestion, seed: number): PracticeDraft => ({
-  templateId: question.template.id,
-  seed,
-  units: {},
-  responses: [],
-});
+/** Start a fresh question with the selected reproducible seed. */
+export function startQuestion(
+  question: PracticeQuestion,
+  seed: number,
+): PracticeDraft {
+  return { templateId: question.template.id, seed, units: {}, responses: [] };
+}
 
 function emptyResponse(stepId: string): Response {
   return { stepId, raw: null, ms: 0, usedHints: 0, revealed: false };
@@ -52,22 +72,19 @@ function interactionTime() {
 
 /** Play, resume and mark one seeded item inside the selected practice scope. */
 export function PracticeSession({
-  scope,
-  contentVersion,
-  saved,
-  queue,
   initial,
   view,
+  initialDraft,
+  savedText,
+  persist,
+  queue,
+  review,
 }: SessionProps) {
   const { theme } = useOutletContext<ThemeContext>();
-  const { save, status } = usePracticeSave(scope, contentVersion, saved.text);
+  const { save, status } = useDraftSave(persist, savedText);
   const [question, setQuestion] = useState(initial);
   const [item, setItem] = useState(view);
-  const [draft, setDraft] = useState(() =>
-    saved.draft?.templateId === initial.template.id
-      ? saved.draft
-      : start(initial, initialPracticeSeed),
-  );
+  const [draft, setDraft] = useState(initialDraft);
   const current = useRef(draft);
   const [pending, setPending] = useState(false);
   const [operationError, setOperationError] = useState('');
@@ -77,23 +94,22 @@ export function PracticeSession({
   const clock = useRef<{ stepId: string; at: number } | null>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const itemHeading = useRef<HTMLHeadingElement>(null);
-  const focusQuestion = useRef(false);
+  const focusQuestion = useRef(review?.focus ?? false);
   const { template } = question;
   const { result } = draft;
-  const position = queue.findIndex(
-    (entry) => entry.template.id === template.id,
-  );
-  const next = queue[position + 1];
+  const position =
+    queue?.findIndex((entry) => entry.template.id === template.id) ?? -1;
+  const next = queue?.[position + 1];
 
   useLayoutEffect(() => {
     if (result) resultHeading.current?.focus();
   }, [result]);
   useLayoutEffect(() => {
-    if (focusQuestion.current) {
+    if (!result && focusQuestion.current) {
       focusQuestion.current = false;
       itemHeading.current?.focus();
     }
-  }, [item]);
+  }, [item, result]);
 
   function show(value: PracticeDraft) {
     current.current = value;
@@ -214,7 +230,7 @@ export function PracticeSession({
           mark: result,
           masteryCredit,
           timed: false,
-          context: 'practice',
+          context: review ? 'review' : 'practice',
           at: new Date().toISOString(),
         })
       )
@@ -224,7 +240,7 @@ export function PracticeSession({
 
   function advance(target: PracticeQuestion) {
     void commit(async () => {
-      const value = start(target, (draft.seed + 1) >>> 0);
+      const value = startQuestion(target, (draft.seed + 1) >>> 0);
       const presentation = await practicePresentation(target, value.seed);
       if (await save(value)) {
         focusQuestion.current = true;
@@ -279,26 +295,35 @@ export function PracticeSession({
                 {result.awarded} / {result.max} marks
               </strong>
             </p>
+            {review?.feedback}
             <p>Review each step for feedback and the worked solution.</p>
             <div className={styles.tools}>
-              <Button
-                disabled={pending}
-                onClick={() => {
-                  advance(question);
-                }}
-              >
-                Try a similar one
-              </Button>
-              {next && (
-                <Button
-                  variant="secondary"
-                  disabled={pending}
-                  onClick={() => {
-                    advance(next);
-                  }}
-                >
-                  Next question
+              {review ? (
+                <Button disabled={review.pending} onClick={review.onNext}>
+                  Next card
                 </Button>
+              ) : (
+                <>
+                  <Button
+                    disabled={pending}
+                    onClick={() => {
+                      advance(question);
+                    }}
+                  >
+                    Try a similar one
+                  </Button>
+                  {next && (
+                    <Button
+                      variant="secondary"
+                      disabled={pending}
+                      onClick={() => {
+                        advance(next);
+                      }}
+                    >
+                      Next question
+                    </Button>
+                  )}
+                </>
               )}
             </div>
           </section>
@@ -373,17 +398,16 @@ export function PracticeSession({
           <p className={styles.save} role="status">
             {operationError || status}
           </p>
-          {status === 'Could not save on this device. Try again.' &&
-            !result && (
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  void save(current.current);
-                }}
-              >
-                Retry autosave
-              </Button>
-            )}
+          {status === saveFailed && !result && (
+            <Button
+              variant="secondary"
+              onClick={() => {
+                void save(current.current);
+              }}
+            >
+              Retry autosave
+            </Button>
+          )}
         </form>
       </article>
       <Dialog

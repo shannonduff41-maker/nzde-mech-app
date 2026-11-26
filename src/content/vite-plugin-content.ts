@@ -196,6 +196,7 @@ export async function loadExamplePaper(code) { return examples.get(code)?.(); }`
         const payload: Omit<PracticePaper, 'load'> = {
           paper: { code, title: paper.title },
           modules,
+          cards: records(c.cards.values(), code).flat(),
           templates: templates.map(
             ({ id, title, difficulty, skills, calculator, steps }) => ({
               id,
