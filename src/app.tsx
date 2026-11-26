@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import {
   Link,
   Outlet,
@@ -43,16 +43,19 @@ export function App() {
     typeof page.pageTitle === 'string'
       ? page.pageTitle
       : current?.title;
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title =
       pathname === '/' || !title ? 'Diploma Mech' : `${title} | Diploma Mech`;
+  }, [pathname, title]);
+
+  useEffect(() => {
     if (previousPath.current !== pathname) {
       previousPath.current = pathname;
       if (content.current) content.current.scrollTop = 0;
       document.documentElement.scrollTop = 0;
       main.current?.focus({ preventScroll: true });
     }
-  }, [pathname, title]);
+  }, [pathname]);
 
   function currentSection(to: string) {
     if (to !== sectionLink?.to) return undefined;
