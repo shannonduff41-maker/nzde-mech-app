@@ -908,6 +908,12 @@ One editable note and bookmark share a lesson note row. Check inputs and problem
 stored locally in the existing drafts table under the lesson ID and reserved artefact keys.
 They are included in backups with the other study records.
 
+Practice resumes from a draft keyed by scope and content version. Drafts hold the
+template ID, unsigned seed, answer inputs, assistance and elapsed step time. They live in
+the existing backup-compatible drafts table. A submission commits the marked draft, the
+attempt and its evidence atomically. Writes check the last saved draft to prevent stale tabs
+from replacing newer work or submitting duplicate attempts.
+
 ## 11. PWA
 
 - `vite-plugin-pwa` with `injectManifest` and a custom `sw.ts`: precache the app shell, the
@@ -955,12 +961,22 @@ Theme tokens live in `src/ui/tokens.css`. Settings applies `light`, `high-contra
 to the document and remembers the preference locally. Startup applies the stored theme
 while the router loads the first page. The base components live in
 `src/ui/components/`. `/dev/components` exercises their interactive states for axe and keyboard
-checks. Lighthouse CI audits the dashboard and the example lesson, practice and mock exam routes.
+checks. Lighthouse CI audits the dashboard, example lesson and mock exam, the weak-spots
+entry and a loaded three-step practice question.
 
 Core UI components: `UnitInput` (a numeric field + unit field with a unit picker and a
 superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, deg/rad),
 `StepCard`, `HintLadder`, `WorkedSolution`, `Timer` (exam phases), `FormulaSheetPanel`,
 `MasteryRing`, `CreditTracker`, `Heatmap`. Each has unit tests and an axe test.
+
+Practice URLs use the full lesson, module or paper ID as the scope. Weak spots use the
+latest eligible evidence for each skill and prioritise skills below 80% credit. In-progress
+and marked questions remain resumable as the queue changes. The first draw's presentation
+is prepared with the seeded engine during the build. Marking and later draws load the engine
+on demand. The calculator also loads on demand,
+accepts scalar expressions through the shared sandbox and keeps 15 internal digits separate
+from its ten-digit, scientific or engineering display. The normal display follows the Casio
+fx-82MS Norm 1 and Norm 2 ranges.
 
 Performance: route-level code splitting and self-hosted fonts with `font-display: swap`.
 Lessons render native MathML without a KaTeX font download. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks

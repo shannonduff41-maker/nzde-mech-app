@@ -1,0 +1,14 @@
+[
+  {
+    "params": { "u": 2, "a": 1, "t": 3 },
+    "expected": { "final": 5, "mean": 3.5, "travel": 10.5 }
+  },
+  {
+    "params": { "u": 4, "a": 1, "t": 5 },
+    "expected": { "final": 9, "mean": 6.5, "travel": 32.5 }
+  },
+  {
+    "params": { "u": 4, "a": 2, "t": 6 },
+    "expected": { "final": 16, "mean": 10, "travel": 60 }
+  }
+]

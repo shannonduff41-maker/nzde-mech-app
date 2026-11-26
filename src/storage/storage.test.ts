@@ -705,3 +705,50 @@ test('lesson updates merge independent fields and preserve stable records for ba
     await db.delete();
   }
 });
+
+test('commits practice draft, attempt and evidence together and rejects stale tabs', async () => {
+  const version = attempt.contentVersion;
+  const scope = 'DE4101.m01';
+  const draft = {
+    templateId,
+    seed: 42,
+    units: { force: 'N' },
+    responses: [
+      { stepId: 'force', raw: '50', usedHints: 1, revealed: false, ms: 1230 },
+    ],
+  };
+  expect(await repo.practice.get(scope, version)).toEqual({
+    text: undefined,
+    draft: undefined,
+  });
+  const saved = await repo.practice.save(scope, version, undefined, draft);
+  expect((await repo.practice.get(scope, version)).draft).toEqual(draft);
+  const marked = { ...draft, result: mark };
+  await expect(
+    repo.practice.save(scope, version, saved, marked, {
+      ...attempt,
+      masteryCredit: 2,
+    }),
+  ).rejects.toThrow();
+  expect(await repo.attempts.list()).toEqual([]);
+  expect(await repo.evidence.list()).toEqual([]);
+  const submission: typeof attempt = { ...attempt, context: 'practice' };
+  const outcomes = await Promise.allSettled([
+    repo.practice.save(scope, version, saved, marked, submission),
+    repo.practice.save(scope, version, saved, marked, submission),
+  ]);
+  expect(outcomes.map(({ status }) => status).sort()).toEqual([
+    'fulfilled',
+    'rejected',
+  ]);
+  expect(await repo.attempts.list()).toHaveLength(1);
+  expect(await repo.evidence.list()).toHaveLength(2);
+  expect((await repo.practice.get(scope, version)).draft).toEqual(marked);
+  expect(
+    (await repo.practice.get(scope, 'new-catalogue')).draft,
+  ).toBeUndefined();
+  const backup = await snapshot();
+  expect(backup.drafts.find(({ caseId }) => caseId === scope)?.text).toContain(
+    '"result"',
+  );
+});

@@ -1,0 +1,236 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 58rem;
+  margin-inline: auto;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.intro h1 {
+  font-size: var(--text-display);
+}
+
+.intro p {
+  color: var(--ink-soft);
+  font-size: var(--text-lead);
+}
+
+.item {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--space-4);
+}
+
+.itemHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-block-start: 2px solid var(--accent);
+  padding-block-start: var(--space-4);
+}
+
+.itemHeader h2 {
+  font-size: var(--text-heading);
+}
+
+.meta {
+  margin-block-end: var(--space-1);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  text-transform: capitalize;
+}
+
+.stem {
+  font-size: var(--text-lead);
+}
+
+.steps,
+.entry,
+.calculator,
+.results {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.step {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  background: var(--paper);
+}
+
+.stepHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+}
+
+.stepHeader span,
+.save,
+.register {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.question {
+  display: block;
+
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.question legend {
+  max-inline-size: 100%;
+  margin-block-end: var(--space-3);
+  padding: 0;
+  font-weight: 650;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  max-inline-size: 26rem;
+}
+
+.fieldRow label,
+.expression,
+.setting {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.page input:not([type='checkbox'], [type='radio']),
+.page select {
+  min-block-size: var(--target-size);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  padding: var(--space-2);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.page input:disabled,
+.page select:disabled {
+  background: var(--surface);
+  opacity: 1;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.entry .tools button {
+  min-inline-size: var(--target-size);
+  padding-inline: var(--space-2);
+}
+
+.choice {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: var(--target-size);
+}
+
+.hints {
+  margin-block-start: var(--space-2);
+}
+
+.hints ol {
+  margin-block: 0 var(--space-3);
+  padding-inline-start: var(--space-5);
+}
+
+.hints li + li {
+  margin-block-start: var(--space-2);
+}
+
+.solution,
+.mark {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: var(--space-3);
+}
+
+.results {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.disclosure summary {
+  min-block-size: var(--target-size);
+  padding-block: var(--space-2);
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.submit {
+  justify-self: start;
+}
+
+.save {
+  min-block-size: 1.5em;
+}
+
+.calculator {
+  max-inline-size: 30rem;
+}
+
+.display {
+  display: block;
+  min-block-size: var(--target-size);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.keypad button {
+  min-inline-size: 0;
+  padding-inline: var(--space-1);
+}
+
+.equals {
+  grid-column: span 2;
+}
+
+.history {
+  display: grid;
+  gap: var(--space-3);
+  padding-inline-start: var(--space-5);
+}
+
+.history li button {
+  margin-inline-start: var(--space-2);
+}

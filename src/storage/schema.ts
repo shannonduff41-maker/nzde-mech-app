@@ -35,7 +35,7 @@ export {
 export const contentVersionId = text;
 const fraction = z.number().min(0).max(1);
 
-const response = z.strictObject({
+export const response = z.strictObject({
   stepId: text,
   raw: z.union([
     z.string(),

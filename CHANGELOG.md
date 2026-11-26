@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added offline practice by lesson, module, paper and weak spots. Questions save answers and hints as you work, award follow-through marks, and offer worked solutions and a scientific calculator.
+
 - Added offline lessons with accessible maths, interactive diagrams, worked steps and inline checks. Reading position, completion, bookmarks, notes and problem drafts are saved on the device.
 
 - Added seeded TypeScript question generators and verified hand-calculated fixtures for generated and declarative questions during content validation and build.

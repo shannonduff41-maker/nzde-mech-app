@@ -51,7 +51,13 @@ const routes: RouteObject[] = [
       title: 'Paper',
       section: 'study',
       description: 'Modules and assessments for this paper will appear here.',
-      links: [{ to: `m/${sampleModule}`, label: 'Example module' }],
+      links: ({ paper }) => [
+        { to: `m/${sampleModule}`, label: 'Example module' },
+        {
+          to: `/practice/${paper ?? samplePaper}`,
+          label: 'Practise this paper',
+        },
+      ],
     },
     [
       page(
@@ -62,6 +68,10 @@ const routes: RouteObject[] = [
             'Lessons and the checkpoint for this module will appear here.',
           links: ({ paper, module }) => [
             { to: `l/${sampleLesson}`, label: 'Example lesson' },
+            {
+              to: `/practice/${paper ?? samplePaper}.${module ?? sampleModule}`,
+              label: 'Practise this module',
+            },
             {
               to: `/checkpoint/${paper ?? samplePaper}.${module ?? sampleModule}`,
               label: 'Example checkpoint',
@@ -81,11 +91,15 @@ const routes: RouteObject[] = [
       ),
     ],
   ),
-  page('practice/:scope', {
-    title: 'Practice',
-    section: 'study',
-    description: 'Practice questions will appear here when they’re available.',
-  }),
+  {
+    path: 'practice/:scope',
+    handle: { title: 'Practice', section: 'study' },
+    loader: async (args) =>
+      (await import('./routes/practice/loader')).loader(args),
+    lazy: async () => ({
+      Component: (await import('./routes/practice/practice')).default,
+    }),
+  },
   page('review', {
     title: 'Review',
     section: 'review',

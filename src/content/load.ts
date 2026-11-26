@@ -72,4 +72,5 @@ export {
   contentIndex,
   loadExamplePaper,
   loadPaper,
+  loadPracticePaper,
 } from 'virtual:content/index';

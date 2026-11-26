@@ -14,6 +14,7 @@
       "minutes": 10,
       "skills": ["DE0000.LO1.s01"],
       "templates": [
+        "DE0000.m01.t.trolley-run",
         "DE0000.m01.t.speed-and-distance",
         "DE0000.m01.t.acceleration-notation",
         "DE0000.m01.t.speed-concept"
