@@ -11,8 +11,6 @@ import type { PageHandle } from './ui/shell-navigation';
 import type { RouteObject } from 'react-router';
 
 const samplePaper = 'DE0000';
-const sampleModule = 'm01';
-const sampleLesson = 'l01';
 
 function page(
   path: string,
@@ -30,6 +28,12 @@ function page(
     : { path, handle, lazy };
 }
 
+async function outline() {
+  const { StudyOutline: Component, outlineLoader: loader } =
+    await import('./routes/study-outline');
+  return { Component, loader };
+}
+
 const routes: RouteObject[] = [
   {
     index: true,
@@ -38,47 +42,25 @@ const routes: RouteObject[] = [
       Component: (await import('./routes/dashboard/dashboard')).default,
     }),
   },
-  page('study', {
-    title: 'Study',
-    section: 'study',
-    description:
-      'Open an example paper to see how modules and lessons are organised.',
-    links: [{ to: `/p/${samplePaper}`, label: 'Example paper' }],
-  }),
-  page(
-    'p/:paper',
-    {
-      title: 'Paper',
-      section: 'study',
-      description: 'Modules and assessments for this paper will appear here.',
-      links: ({ paper }) => [
-        { to: `m/${sampleModule}`, label: 'Example module' },
-        {
-          to: `/practice/${paper ?? samplePaper}`,
-          label: 'Practise this paper',
-        },
-      ],
+  {
+    path: 'study',
+    handle: { title: 'Study', section: 'study' },
+    lazy: async () => {
+      const { default: Component, loader } =
+        await import('./routes/study-index');
+      return { Component, loader };
     },
-    [
-      page(
-        'm/:module',
-        {
-          title: 'Module',
-          description:
-            'Lessons and the checkpoint for this module will appear here.',
-          links: ({ paper, module }) => [
-            { to: `l/${sampleLesson}`, label: 'Example lesson' },
-            {
-              to: `/practice/${paper ?? samplePaper}.${module ?? sampleModule}`,
-              label: 'Practise this module',
-            },
-            {
-              to: `/checkpoint/${paper ?? samplePaper}.${module ?? sampleModule}`,
-              label: 'Example checkpoint',
-            },
-          ],
-        },
-        [
+  },
+  {
+    path: 'p/:paper',
+    handle: { title: 'Paper', section: 'study' },
+    children: [
+      { index: true, lazy: outline },
+      {
+        path: 'm/:module',
+        handle: { title: 'Module' },
+        children: [
+          { index: true, lazy: outline },
           {
             path: 'l/:lesson',
             handle: { title: 'Lesson' },
@@ -88,9 +70,9 @@ const routes: RouteObject[] = [
             }),
           },
         ],
-      ),
+      },
     ],
-  ),
+  },
   {
     path: 'practice/:scope',
     handle: { title: 'Practice', section: 'study' },
@@ -158,9 +140,11 @@ const routes: RouteObject[] = [
   {
     path: 'settings',
     handle: { title: 'Settings', section: 'more' },
-    lazy: async () => ({
-      Component: (await import('./routes/settings/settings')).default,
-    }),
+    lazy: async () => {
+      const { default: Component, loader } =
+        await import('./routes/settings/settings');
+      return { Component, loader };
+    },
   },
   {
     path: 'dev/diagrams',

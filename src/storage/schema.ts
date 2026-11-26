@@ -50,6 +50,15 @@ export const profileRow = z.strictObject({
     }),
   ),
   settings: z.record(z.string(), z.json()),
+  paperCompletion: z
+    .partialRecord(
+      PaperCode,
+      z.strictObject({
+        studioComplete: z.boolean().optional(),
+        labComplete: z.boolean().optional(),
+      }),
+    )
+    .optional(),
   ...mutable,
 });
 
@@ -64,8 +73,10 @@ const newAttempt = z.strictObject({
   responses: z.array(response),
   mark: markResult,
   masteryCredit: fraction,
+  skillCredits: z.record(SkillId, fraction).optional(),
   timed: z.boolean(),
   ahead: z.boolean().optional(),
+  aheadFrom: ModuleId.optional(),
   context: z.enum(['practice', 'review', 'checkpoint', 'exam']),
   at: timestamp,
 });
@@ -73,19 +84,30 @@ const newAttempt = z.strictObject({
 const checkAttemptTarget = ({ skillId, loId }: z.infer<typeof newAttempt>) =>
   skillId.startsWith(`${loId}.s`);
 
-export const attemptInput = newAttempt.refine(
-  checkAttemptTarget,
-  'The primary skill must belong to the primary outcome.',
-);
-export const legacyAttemptRow = newAttempt
-  .extend({ id: rowId })
-  .refine(checkAttemptTarget);
-export const attemptRow = newAttempt
-  .extend(identified)
+const validAttempt = newAttempt
   .refine(
     checkAttemptTarget,
     'The primary skill must belong to the primary outcome.',
-  );
+  )
+  .refine(
+    ({ skillCredits, skillId, additionalSkills }) => {
+      const assigned = new Set([skillId, ...(additionalSkills ?? [])]);
+      return Object.keys(skillCredits ?? {}).every((id) => assigned.has(id));
+    },
+    {
+      path: ['skillCredits'],
+      message:
+        'Mastery credit must belong to a skill assessed by this attempt.',
+    },
+  )
+  .refine(({ aheadFrom, ahead }) => !aheadFrom || ahead === true, {
+    path: ['aheadFrom'],
+    message: 'An ahead scope must belong to a study-ahead attempt.',
+  });
+
+export const attemptInput = validAttempt;
+export const legacyAttemptRow = validAttempt.safeExtend({ id: rowId });
+export const attemptRow = validAttempt.safeExtend(identified);
 export const evidenceRow = z.strictObject({
   id: rowId,
   uid: z.string(),
@@ -98,6 +120,8 @@ export const evidenceRow = z.strictObject({
   masteryCredit: fraction,
   timed: z.boolean(),
   ahead: z.boolean().optional(),
+  aheadFrom: ModuleId.optional(),
+  unaidedCorrect: z.boolean().optional(),
   at: timestamp,
 });
 

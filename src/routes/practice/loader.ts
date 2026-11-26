@@ -1,14 +1,25 @@
-import { contentIndex, loadPracticePaper } from '../../content/load';
+import {
+  contentIndex,
+  loadPracticePaper,
+  requiresStudyGate,
+} from '../../content/load';
 import { initialPracticeSeed } from '../../content/practice';
-import { studyRepositories } from '../../storage/repositories';
+import { openStudyAccess, templateModule } from '../../engine/mastery/access';
+import { hasMasteryEvidence } from '../../storage/mastery-snapshot';
+import { readPracticeDraft } from '../../storage/practice';
 
 import type { PracticePaper, PracticeTemplate } from '../../content/practice';
 import type { Evidence } from '../../storage/schema';
+import type { loadStudyGates } from '../study-gates';
 import type { LoaderFunctionArgs } from 'react-router';
 
 export interface PracticeQuestion {
   template: PracticeTemplate;
   paper: Omit<PracticePaper, 'load'>;
+  gateScope?: string;
+  access?: ReturnType<
+    Awaited<ReturnType<typeof loadStudyGates>>['questionAccess']
+  >;
 }
 
 function questions(paper: PracticePaper, scope: string): PracticeQuestion[] {
@@ -39,7 +50,7 @@ function weaknesses(evidence: Evidence[]) {
   for (const event of evidence.sort(
     (a, b) => b.at.localeCompare(a.at) || b.id - a.id,
   )) {
-    if (!event.ahead && !latest.has(event.skillId))
+    if (!latest.has(event.skillId))
       latest.set(event.skillId, event.masteryCredit);
   }
   return latest;
@@ -78,12 +89,16 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const scope = params.scope ?? '';
   const { contentVersion } = contentIndex;
   const weak = scope === 'weak-spots';
-  const [saved, evidence, scopedPaper] = await Promise.all([
-    studyRepositories.practice.get(scope, contentVersion),
-    weak ? studyRepositories.evidence.list() : [],
+  const [saved, hasEvidence, scopedPaper] = await Promise.all([
+    readPracticeDraft(scope, contentVersion),
+    weak && hasMasteryEvidence(),
     weak ? undefined : loadPracticePaper(scope.split('.')[0] ?? ''),
   ]);
-  const credits = weaknesses(evidence);
+  const readGates = () =>
+    import('../study-gates').then(({ loadStudyGates }) => loadStudyGates());
+  const weakGates = hasEvidence ? await readGates() : undefined;
+  const credits = weaknesses(weakGates?.evidence ?? []);
+  const gateScope = weak ? undefined : scope;
   const codes = new Set(
     [...credits.keys()].map((id) => id.split('.')[0] ?? ''),
   );
@@ -91,9 +106,40 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const papers = weak
     ? await Promise.all([...codes].map(loadPracticePaper))
     : [scopedPaper];
-  const available = papers.flatMap((paper) =>
+  const scoped = papers.flatMap((paper) =>
     paper ? questions(paper, scope) : [],
   );
+  const gates =
+    weakGates ??
+    (requiresStudyGate(scope) ||
+    scoped.some(({ template }) =>
+      requiresStudyGate(templateModule(template.id)),
+    )
+      ? await readGates()
+      : undefined);
+  const access = gates?.access(scope) ?? openStudyAccess;
+  const candidates = scoped.map((question) => ({
+    ...question,
+    ...(gateScope ? { gateScope } : {}),
+    access: gates?.questionAccess(question.template.id, gateScope) ?? {
+      ...openStudyAccess,
+      aheadFrom: undefined,
+    },
+  }));
+  const heldDraft = candidates.find(
+    ({ template, access }) =>
+      access.blocked && template.id === saved.draft?.templateId,
+  );
+  const available = heldDraft
+    ? []
+    : candidates.filter(({ access }) => !access.blocked);
+  const reasons =
+    heldDraft?.access.reasons ??
+    (access.reasons.length
+      ? access.reasons
+      : available.length
+        ? []
+        : [...new Set(candidates.flatMap(({ access }) => access.reasons))]);
   const resumed = available.find(
     ({ template }) => template.id === saved.draft?.templateId,
   );
@@ -101,12 +147,16 @@ export async function loader({ params }: LoaderFunctionArgs) {
     Math.min(...template.skills.map((id) => credits.get(id) ?? 1));
   const queue = weak
     ? available
-        .filter((question) => score(question) < 0.8)
+        .filter(
+          (question) =>
+            score(question) * 100 < (weakGates?.masteredPercent ?? 0),
+        )
         .sort((a, b) => score(a) - score(b))
     : available;
   const initial = resumed ?? queue[0];
   return {
     scope,
+    access: { ...access, reasons, blocked: access.blocked || !!heldDraft },
     contentVersion,
     queue,
     saved,

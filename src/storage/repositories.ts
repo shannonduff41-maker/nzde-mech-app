@@ -3,7 +3,7 @@ import { studyDatabase } from './db';
 import { evidenceFromAttempt, rebuildEvidence } from './evidence';
 import { createLessonStorage } from './lesson';
 import { createPracticeStorage } from './practice';
-import { parseRecord } from './record';
+import { parseRecord, StudyDraftConflict } from './record';
 import {
   attemptInput,
   cardRow,
@@ -19,6 +19,7 @@ import {
 } from './schema';
 
 import type { StudyDatabase } from './db';
+import type { BackupTables } from './schema';
 import type { Table } from 'dexie';
 import type { z } from 'zod';
 
@@ -95,7 +96,46 @@ export function createRepositories(db: StudyDatabase) {
     return id;
   }
   return {
-    profile: writableRepository(db.profile, profileRow),
+    profile: {
+      ...writableRepository(db.profile, profileRow),
+      async updateStudySettings(
+        change: { studyAhead: boolean } | { paper: string; passed: boolean },
+        now = new Date(),
+      ) {
+        const next = await db.transaction('rw', db.profile, async () => {
+          const current = await db.profile.get('me');
+          const draft: Omit<BackupTables['profile'][number], 'updatedAt'> =
+            current ?? {
+              id: 'me',
+              name: '',
+              settings: {},
+              officialResults: {},
+            };
+          const profile = parseRecord(profileRow, {
+            ...draft,
+            updatedAt: now.toISOString(),
+            settings:
+              'studyAhead' in change
+                ? { ...draft.settings, studyAhead: change.studyAhead }
+                : draft.settings,
+            officialResults:
+              'paper' in change
+                ? {
+                    ...draft.officialResults,
+                    [change.paper]: {
+                      ...draft.officialResults[change.paper],
+                      passed: change.passed,
+                    },
+                  }
+                : draft.officialResults,
+          });
+          await db.profile.put(profile);
+          return profile;
+        });
+        void requestPersistence();
+        return next;
+      },
+    },
     attempts: {
       ...readRepository(db.attempts),
       byTemplate: (templateId: string, from: string, to: string) =>
@@ -132,7 +172,28 @@ export function createRepositories(db: StudyDatabase) {
         db.reviewLog.where('cardId').equals(cardId).toArray(),
     },
     lessonProgress: writableRepository(db.lessonProgress, lessonProgressRow),
-    lesson,
+    lesson: {
+      ...lesson,
+      async submitCheck(
+        lessonId: string,
+        draftId: string,
+        previous: string,
+        text: string,
+        attempt: z.infer<typeof attemptInput>,
+      ) {
+        await db.transaction(
+          'rw',
+          [db.lessonProgress, db.drafts, db.attempts, db.evidence],
+          async () => {
+            const saved = await lesson.getDraft(lessonId, draftId);
+            if (saved && saved.text !== previous)
+              throw new StudyDraftConflict();
+            await lesson.saveCheck(lessonId, draftId, text, attempt.mark);
+            await addAttempt(attempt);
+          },
+        );
+      },
+    },
     practice: createPracticeStorage(db, lesson, addAttempt),
     checkpoints: {
       ...identifiedRepository(

@@ -1,3 +1,10 @@
+import {
+  contentIndex,
+  loadExamplePaper,
+  loadPaper,
+  loadPracticePaper,
+} from 'virtual:content/index';
+
 import type { PreparedWorkedExample } from './pipeline/worked-example.ts';
 import type {
   Books,
@@ -14,6 +21,8 @@ import type {
   LessonFrontmatter,
 } from './schema/index.ts';
 import type { GeneratorRegistry } from '../engine/generators/index.ts';
+import type { MockGate } from '../engine/mastery/assessments.ts';
+import type { GateModule } from '../engine/mastery/gates.ts';
 import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
 import type { ComponentType, ComponentProps } from 'react';
 
@@ -22,6 +31,17 @@ export interface ContentIndex {
   contentVersion: string;
   programme: Programme | null;
   papers: Paper[];
+  gatedStudyNodes: string[];
+}
+
+/** Assessment and module metadata loaded when mastery evaluation is needed. */
+export interface MasteryContent {
+  mastery: MasteryConfig;
+  exampleMastery: MasteryConfig;
+  gateModules: GateModule[];
+  exampleGateModules: GateModule[];
+  examplePapers: Paper[];
+  mockGates: Record<string, MockGate>;
 }
 
 /** Shared reference data used by the lazy paper payloads. */
@@ -68,9 +88,11 @@ export interface PaperContent {
   shared: SharedContent;
 }
 
-export {
-  contentIndex,
-  loadExamplePaper,
-  loadPaper,
-  loadPracticePaper,
-} from 'virtual:content/index';
+export { contentIndex, loadExamplePaper, loadPaper, loadPracticePaper };
+
+const gatedStudyNodes = new Set(contentIndex.gatedStudyNodes);
+
+/** Check whether the catalogue has any conditions that may lock this study node. */
+export function requiresStudyGate(id: string) {
+  return gatedStudyNodes.has(id);
+}

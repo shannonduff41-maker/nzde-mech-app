@@ -28,6 +28,6 @@
       ]
     }
   ],
-  "modules": ["DE0000.m02"],
+  "modules": ["DE0000.m99"],
   "books": ["bird-sme"]
 }

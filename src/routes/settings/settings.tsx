@@ -1,10 +1,14 @@
-import { useOutletContext } from 'react-router';
+import { useLoaderData, useOutletContext } from 'react-router';
 
 import styles from './settings.module.css';
 import { StorageSettings } from './storage-settings';
+import { StudySettings } from './study-settings';
+import { studyRepositories } from '../../storage/repositories';
 import { themes } from '../../ui/theme';
 
 import type { ThemeContext } from '../../ui/theme';
+
+export const loader = () => studyRepositories.profile.get('me');
 
 export default function Settings() {
   const { theme, setTheme } = useOutletContext<ThemeContext>();
@@ -34,6 +38,7 @@ export default function Settings() {
           </label>
         ))}
       </fieldset>
+      <StudySettings profile={useLoaderData<typeof loader>()} />
       <StorageSettings />
     </>
   );

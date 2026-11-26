@@ -7,8 +7,10 @@ import { holdUpdate } from '../../pwa/update-guard';
 import { reviewRepository } from '../../storage/review';
 import { reviewDraft } from '../../storage/review-schema';
 import { EmptyState } from '../../ui/components/empty-state';
+import { GateNotice } from '../../ui/components/gate-notice';
 import styles from '../../ui/practice/practice.module.css';
 import { PracticeSession } from '../practice/practice-session';
+import { loadStudyGates } from '../study-gates';
 
 import type { loader } from './loader';
 import type { ReviewResult } from '../../storage/review-schema';
@@ -62,6 +64,7 @@ export default function Review() {
         </p>
         {active && <p>{active.lessonTitle}</p>}
       </header>
+      {active?.kind === 'concept' && <GateNotice access={active.access} />}
       {active?.kind === 'concept' ? (
         <ConceptReview
           key={key}
@@ -74,6 +77,12 @@ export default function Review() {
             void advance(at);
           }}
           persist={async (previous, draft, completion) => {
+            if (
+              completion &&
+              (await loadStudyGates()).access(active.target.lesson).blocked
+            ) {
+              throw new Error('This lesson is locked.');
+            }
             const text = await reviewRepository.save(
               contentVersion,
               previous,

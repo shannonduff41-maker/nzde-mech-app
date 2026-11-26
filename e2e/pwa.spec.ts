@@ -189,8 +189,8 @@ test('first visit installs the app, then every registered route opens offline', 
     await navigation.getByRole('link', { name: 'Study' }).click();
     for (const name of [
       'Example paper',
-      'Example module',
-      'Example lesson',
+      'Straight-line motion',
+      'Speed and distance along a straight track',
       'Practice this lesson',
     ])
       await page.getByRole('link', { name }).click();

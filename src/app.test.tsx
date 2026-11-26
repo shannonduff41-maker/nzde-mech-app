@@ -63,10 +63,13 @@ test('keeps the study hierarchy and indicates the current page and section', asy
   ).toBe('/practice/DE0000.m01.l01');
 
   fireEvent.click(within(breadcrumbs).getByRole('link', { name: 'Module' }));
-  await within(main).findByRole('heading', { level: 1, name: 'Module' });
+  await within(main).findByRole('heading', {
+    level: 1,
+    name: 'Straight-line motion',
+  });
   await waitFor(() => {
     expect(document.activeElement).toBe(main);
-    expect(document.title).toBe('Module | Diploma Mech');
+    expect(document.title).toBe('Straight-line motion | Diploma Mech');
   });
 });
 

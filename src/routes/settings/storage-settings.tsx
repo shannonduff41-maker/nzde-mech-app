@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRevalidator } from 'react-router';
 
 import styles from './settings.module.css';
 import { holdUpdate, useUpdateGuard } from '../../pwa/update-guard';
@@ -42,6 +43,7 @@ async function readSummary(): Promise<StorageSummary> {
 
 /** Manage local storage, backup files and the evidence projection. */
 export function StorageSettings() {
+  const { revalidate } = useRevalidator();
   const [summary, setSummary] = useState<StorageSummary>();
   const [preview, setPreview] = useState<ImportPreview>();
   const [mode, setMode] = useState<ImportMode>('merge');
@@ -297,6 +299,7 @@ export function StorageSettings() {
                   onClick={() => {
                     void run(async () => {
                       await preview.apply(mode);
+                      await revalidate();
                       setPreview(undefined);
                       setSummary(await readSummary());
                       setStatus(

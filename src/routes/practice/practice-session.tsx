@@ -4,6 +4,7 @@ import { useOutletContext } from 'react-router';
 import { loadPracticeTemplate, practicePresentation } from './loader';
 import { Button } from '../../ui/components/button';
 import { Dialog } from '../../ui/components/dialog';
+import { GateNotice } from '../../ui/components/gate-notice';
 import { TemplateText } from '../../ui/lesson/template-text';
 import styles from '../../ui/practice/practice.module.css';
 import { StepCard } from '../../ui/practice/step-card';
@@ -59,7 +60,16 @@ export function startQuestion(
   question: PracticeQuestion,
   seed: number,
 ): PracticeDraft {
-  return { templateId: question.template.id, seed, units: {}, responses: [] };
+  return {
+    templateId: question.template.id,
+    seed,
+    units: {},
+    responses: [],
+    ...(question.access?.ahead ? { ahead: true } : {}),
+    ...(question.access?.aheadFrom
+      ? { aheadFrom: question.access.aheadFrom }
+      : {}),
+  };
 }
 
 function emptyResponse(stepId: string): Response {
@@ -175,12 +185,17 @@ export function PracticeSession({
         show(patch(active.stepId, {}, interactionTime()));
         clock.current = null;
       }
-      const [{ instantiate }, { markItem, calculateMasteryCredit }, source] =
-        await Promise.all([
-          import('../../engine/templates/instantiate'),
-          import('../../engine/marking'),
-          loadPracticeTemplate(question),
-        ]);
+      const [
+        { instantiate },
+        { markItem, calculateMasteryCredit },
+        source,
+        gates,
+      ] = await Promise.all([
+        import('../../engine/templates/instantiate'),
+        import('../../engine/marking'),
+        loadPracticeTemplate(question),
+        import('../study-gates').then(({ loadStudyGates }) => loadStudyGates()),
+      ]);
       const instance = instantiate(
         source.template,
         current.current.seed,
@@ -208,15 +223,34 @@ export function PracticeSession({
       const result = markItem(instance, responses, {
         markGridSketch: source.paper.generators.markGridSketch,
       });
-      const value = { ...current.current, result };
       const [skillId, ...additionalSkills] = template.skills;
       if (!skillId) throw new Error('The practice template has no skill.');
       const policy = source.paper.shared.mastery;
-      const masteryCredit = calculateMasteryCredit(
-        result,
-        responses,
-        policy ? { policy } : undefined,
+      const access = gates.questionAccess(template.id, question.gateScope);
+      if (access.blocked)
+        throw new Error(
+          'This question is locked. Reopen practice to see its prerequisites.',
+        );
+      const credit = (id: string) =>
+        calculateMasteryCredit(result, responses, {
+          objectivePass: gates.objectiveSkills.has(id),
+          ...(policy ? { policy } : {}),
+        });
+      const masteryCredit = credit(skillId);
+      const skillCredits = Object.fromEntries(
+        additionalSkills.map((id) => [id, credit(id)]),
       );
+      const ahead =
+        access.ahead || current.current.ahead || question.access?.ahead;
+      const aheadFrom =
+        access.aheadFrom ??
+        current.current.aheadFrom ??
+        question.access?.aheadFrom;
+      const tags = {
+        ...(ahead ? { ahead: true } : {}),
+        ...(aheadFrom ? { aheadFrom } : {}),
+      };
+      const value = { ...current.current, result, ...tags };
       if (
         await save(value, {
           templateId: instance.templateId,
@@ -229,6 +263,8 @@ export function PracticeSession({
           responses,
           mark: result,
           masteryCredit,
+          ...(additionalSkills.length ? { skillCredits } : {}),
+          ...tags,
           timed: false,
           context: review ? 'review' : 'practice',
           at: new Date().toISOString(),
@@ -277,6 +313,11 @@ export function PracticeSession({
             </Button>
           )}
         </header>
+        {question.access?.ahead ? (
+          <GateNotice access={question.access} />
+        ) : (
+          draft.ahead && <p>Recorded as study-ahead work.</p>
+        )}
         <p className={styles.stem}>
           <TemplateText html={item.stemHtml} />
         </p>

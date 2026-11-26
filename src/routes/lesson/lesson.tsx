@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Link,
   useLoaderData,
@@ -17,6 +17,12 @@ import styles from '../../ui/lesson/lesson.module.css';
 import type { lessonLoader } from './loader';
 import type { ThemeContext } from '../../ui/theme';
 
+const GateNotice = lazy(() =>
+  import('../../ui/components/gate-notice').then(({ GateNotice }) => ({
+    default: GateNotice,
+  })),
+);
+
 function canonicalLesson(id: string) {
   const [paper, module, lesson] = id.split('.');
   return `/p/${paper ?? ''}/m/${module ?? ''}/l/${lesson ?? ''}`;
@@ -28,7 +34,10 @@ function LessonContent({
   Body,
   previous,
   next,
-}: Awaited<ReturnType<typeof lessonLoader>>) {
+  access,
+}: Awaited<ReturnType<typeof lessonLoader>> & {
+  Body: NonNullable<Awaited<ReturnType<typeof lessonLoader>>['Body']>;
+}) {
   const { theme } = useOutletContext<ThemeContext>();
   const { hash } = useLocation();
   const { frontmatter } = lesson;
@@ -69,6 +78,11 @@ function LessonContent({
           )}
         </div>
       </header>
+      {access.reasons.length > 0 && (
+        <Suspense fallback={null}>
+          <GateNotice access={access} />
+        </Suspense>
+      )}
       <div className={styles.lessonBody}>
         <LessonContext value={{ paper, lesson, theme }}>
           <Body components={{ a: LessonLink }} />
@@ -174,5 +188,20 @@ function LessonContent({
 
 export default function Lesson() {
   const result = useLoaderData<typeof lessonLoader>();
-  return <LessonContent key={result.lesson.frontmatter.id} {...result} />;
+  if (!result.Body)
+    return (
+      <>
+        <h1>{result.pageTitle}</h1>
+        <Suspense fallback={null}>
+          <GateNotice access={result.access} />
+        </Suspense>
+      </>
+    );
+  return (
+    <LessonContent
+      key={result.lesson.frontmatter.id}
+      {...result}
+      Body={result.Body}
+    />
+  );
 }

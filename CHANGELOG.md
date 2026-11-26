@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added mastery scores and prerequisite explanations for papers, modules and lessons. Settings remembers official passes and lets you study ahead. Study-ahead attempts count once you meet the prerequisites.
+
 - Added daily offline review for completed lessons. Recall concepts or practise with fresh question parameters, then see when each card is next due.
 
 - Added offline practice by lesson, module, paper and weak spots. Questions save answers and hints as you work, award follow-through marks, and offer worked solutions and a scientific calculator.

@@ -1,4 +1,5 @@
 import { requestPersistence } from './browser-storage';
+import { lessonStorage } from './lesson';
 import { practiceDraft } from './practice-schema';
 import { StudyDraftConflict } from './record';
 
@@ -10,21 +11,30 @@ import type { z } from 'zod';
 
 type AttemptInput = z.infer<typeof attemptInput>;
 
+const key = (version: string) => `practice:${version}`;
+
+/** Read the saved practice draft without loading the attempt-write repositories. */
+export async function readPracticeDraft(
+  scope: string,
+  version: string,
+  drafts = lessonStorage,
+) {
+  const row = await drafts.getDraft(scope, key(version));
+  return {
+    text: row?.text,
+    draft: row && practiceDraft.parse(JSON.parse(row.text)),
+  };
+}
+
 /** Keep a resumable draft in backups and commit its result with the attempt and evidence. */
 export function createPracticeStorage(
   db: StudyDatabase,
   drafts: ReturnType<typeof createLessonStorage>,
   addAttempt: (input: AttemptInput) => Promise<number>,
 ) {
-  const key = (version: string) => `practice:${version}`;
   return {
-    async get(scope: string, version: string) {
-      const row = await drafts.getDraft(scope, key(version));
-      return {
-        text: row?.text,
-        draft: row && practiceDraft.parse(JSON.parse(row.text)),
-      };
-    },
+    get: (scope: string, version: string) =>
+      readPracticeDraft(scope, version, drafts),
     async save(
       scope: string,
       version: string,

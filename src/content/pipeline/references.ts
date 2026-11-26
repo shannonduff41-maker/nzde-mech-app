@@ -1,11 +1,12 @@
 import { posix } from 'node:path';
 
 import { paperFolder, pathFor } from './catalogue.ts';
+import { gateGraph, prerequisiteProblem } from '../../engine/mastery/gates.ts';
 import { parseQuantity } from '../../units/index.ts';
 
 import type { Catalogue } from './catalogue.ts';
 import type { LoadedGenerators } from './generators.ts';
-import type { Field, Issue, Located, Source } from './source.ts';
+import type { Field, Issue, Source } from './source.ts';
 
 function matches<T>(a: readonly T[], b: readonly T[]): boolean {
   return (
@@ -13,32 +14,6 @@ function matches<T>(a: readonly T[], b: readonly T[]): boolean {
     new Set(a).size === a.length &&
     a.every((value) => b.includes(value))
   );
-}
-
-function checkGraph<T>(
-  graph: ReadonlyMap<string, Located<T>>,
-  edges: (node: T) => string[],
-  issue: Issue,
-): void {
-  const done = new Set<string>();
-  const stack = new Set<string>();
-  function visit(id: string) {
-    const node = graph.get(id);
-    if (!node || done.has(id)) return;
-    stack.add(id);
-    edges(node.data).forEach((next, i) => {
-      if (stack.has(next))
-        issue(
-          node.source,
-          ['prerequisites', i],
-          `Prerequisite cycle: ${[...stack, next].join(' → ')}.`,
-        );
-      else visit(next);
-    });
-    stack.delete(id);
-    done.add(id);
-  }
-  for (const id of graph.keys()) visit(id);
 }
 
 /** Resolve authored references within one catalogue and collect extra worked-example seeds. */
@@ -184,8 +159,17 @@ export function checkReferences(
       );
     }
   });
-  checkGraph(papers, (paper) => paper.prerequisites, issue);
-  checkGraph(modules, (module) => module.prerequisites, issue);
+  const problem = prerequisiteProblem(
+    gateGraph({
+      papers: [...papers.values()].map(({ data }) => data),
+      modules: [...modules.values()].map(({ data }) => data),
+      creditRequirements: c.programme?.data.papers ?? [],
+    }),
+  );
+  if (problem?.id) {
+    const source = (modules.get(problem.id) ?? papers.get(problem.id))?.source;
+    if (source) issue(source, ['prerequisites'], problem.message);
+  }
 
   const modulePaths = new Map(
     [...modules.values()].map((module) => [

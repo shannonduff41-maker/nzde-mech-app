@@ -14,3 +14,7 @@ declare module 'virtual:content/index' {
 declare module 'virtual:content/DE*' {
   export const paperContent: import('./load.ts').PaperContent;
 }
+
+declare module 'virtual:content/gates' {
+  export const gateContent: import('./load.ts').MasteryContent;
+}
