@@ -56,11 +56,17 @@ test('reviews studied cards offline, saves grades and answers, enforces the dail
   context,
 }, testInfo) => {
   const day = new Date('2026-11-26T20:00:00.000Z');
-  await page.clock.install({ time: day });
   await page.goto('/review');
   await expect(
     page.getByRole('heading', { name: 'No cards to review yet' }),
   ).toBeVisible();
+  await expect
+    .poll(
+      () => page.evaluate(() => navigator.serviceWorker.controller?.state),
+      { timeout: 12_000 },
+    )
+    .toBe('activated');
+  await page.clock.install({ time: day });
   await page.goto(lesson);
   const finish = page.getByRole('button', { name: 'Mark lesson complete' });
   await expect(finish).toBeEnabled();
@@ -77,12 +83,6 @@ test('reviews studied cards offline, saves grades and answers, enforces the dail
   await expect(
     page.getByRole('heading', { name: /What does the area/u }),
   ).toBeVisible();
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-  });
-  await expect
-    .poll(() => page.evaluate(() => !!navigator.serviceWorker.controller))
-    .toBe(true);
   await context.setOffline(true);
 
   const show = page.getByRole('button', { name: 'Show answer' });
