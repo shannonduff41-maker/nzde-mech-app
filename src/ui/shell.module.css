@@ -140,7 +140,7 @@
 }
 
 @media (width < 48rem) {
-  .content:has([data-lesson]) {
+  .content:has(:is([data-lesson], [data-practice])) {
     /* Keep WebKit's rounded clip edge above the phone navigation. */
     margin-block-end: 1px;
   }

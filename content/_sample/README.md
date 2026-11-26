@@ -42,3 +42,15 @@ offset from the reference line.
 The geometry, prose and fixture numbers are original. For further reading on the two
 approaches, see [Engineering Statics §7.5, Centroids using Composite Parts](https://engineeringstatics.org/composite-parts.html)
 and [Engineering Statics §7.7, Centroids using Integration](https://engineeringstatics.org/centroids-by-integration.html).
+
+## Three-step practice trolley run
+
+Resolve the final speed, the mean speed and then the distance. For an independent check,
+use the speed–displacement relation on the distance from the constant-acceleration
+displacement equation. Dividing that distance by time gives the independent mean speed.
+
+| Initial speed | Acceleration | Time | Final speed     | Mean speed          | Distance         |
+| ------------- | ------------ | ---- | --------------- | ------------------- | ---------------- |
+| 2 m/s         | 1 m/s²       | 3 s  | 2 + 3 = 5 m/s   | (2 + 5)/2 = 3.5 m/s | 3.5 × 3 = 10.5 m |
+| 4 m/s         | 1 m/s²       | 5 s  | 4 + 5 = 9 m/s   | (4 + 9)/2 = 6.5 m/s | 6.5 × 5 = 32.5 m |
+| 4 m/s         | 2 m/s²       | 6 s  | 4 + 12 = 16 m/s | (4 + 16)/2 = 10 m/s | 10 × 6 = 60 m    |

@@ -3,6 +3,9 @@ declare module 'virtual:content/index' {
   export function loadExamplePaper(
     code: string,
   ): Promise<import('./load.ts').PaperContent | undefined>;
+  export function loadPracticePaper(
+    code: string,
+  ): Promise<import('./practice.ts').PracticePaper | undefined>;
   export function loadPaper(
     code: string,
   ): Promise<import('./load.ts').PaperContent | undefined>;

@@ -2,6 +2,7 @@ import { requestPersistence } from './browser-storage';
 import { studyDatabase } from './db';
 import { evidenceFromAttempt, rebuildEvidence } from './evidence';
 import { createLessonStorage } from './lesson';
+import { createPracticeStorage } from './practice';
 import { parseRecord } from './record';
 import {
   attemptInput,
@@ -75,6 +76,24 @@ const generatedId = { id: rowId.optional() };
 
 /** Create typed repositories. Attempt and evidence writes share one transaction. */
 export function createRepositories(db: StudyDatabase) {
+  const lesson = createLessonStorage(db);
+  async function addAttempt(input: z.infer<typeof attemptInput>) {
+    const attempt = {
+      ...parseRecord(attemptInput, input),
+      uid: crypto.randomUUID(),
+    };
+    const id = await db.transaction(
+      'rw',
+      [db.attempts, db.evidence],
+      async () => {
+        const id = await db.attempts.add(attempt);
+        await db.evidence.bulkAdd(evidenceFromAttempt(attempt));
+        return id;
+      },
+    );
+    void requestPersistence();
+    return id;
+  }
   return {
     profile: writableRepository(db.profile, profileRow),
     attempts: {
@@ -88,23 +107,7 @@ export function createRepositories(db: StudyDatabase) {
         db.attempts.where('loId').equals(loId).toArray(),
       bySkill: (skillId: string) =>
         db.attempts.where('skillId').equals(skillId).toArray(),
-      async add(input: z.infer<typeof attemptInput>) {
-        const attempt = {
-          ...parseRecord(attemptInput, input),
-          uid: crypto.randomUUID(),
-        };
-        const id = await db.transaction(
-          'rw',
-          [db.attempts, db.evidence],
-          async () => {
-            const id = await db.attempts.add(attempt);
-            await db.evidence.bulkAdd(evidenceFromAttempt(attempt));
-            return id;
-          },
-        );
-        void requestPersistence();
-        return id;
-      },
+      add: addAttempt,
     },
     evidence: {
       ...readRepository(db.evidence),
@@ -129,7 +132,8 @@ export function createRepositories(db: StudyDatabase) {
         db.reviewLog.where('cardId').equals(cardId).toArray(),
     },
     lessonProgress: writableRepository(db.lessonProgress, lessonProgressRow),
-    lesson: createLessonStorage(db),
+    lesson,
+    practice: createPracticeStorage(db, lesson, addAttempt),
     checkpoints: {
       ...identifiedRepository(
         db.checkpoints,

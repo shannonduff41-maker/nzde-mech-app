@@ -1,0 +1,404 @@
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
+import { useOutletContext } from 'react-router';
+
+import { loadPracticeTemplate, practicePresentation } from './loader';
+import { usePracticeSave } from './use-practice-save';
+import { initialPracticeSeed } from '../../content/practice';
+import { Button } from '../../ui/components/button';
+import { Dialog } from '../../ui/components/dialog';
+import { TemplateText } from '../../ui/lesson/template-text';
+import styles from '../../ui/practice/practice.module.css';
+import { StepCard } from '../../ui/practice/step-card';
+
+import type { loader, PracticeQuestion } from './loader';
+import type { PracticePresentation } from '../../content/practice';
+import type { Response } from '../../engine/marking';
+import type { PracticeDraft } from '../../storage/practice-schema';
+import type { ThemeContext } from '../../ui/theme';
+
+const Calculator = lazy(() =>
+  import('../../ui/practice/calculator').then((module) => ({
+    default: module.Calculator,
+  })),
+);
+const Figure = lazy(() =>
+  import('../../ui/lesson/figure-diagram').then((module) => ({
+    default: module.FigureDiagram,
+  })),
+);
+
+type SessionProps = Pick<
+  Awaited<ReturnType<typeof loader>>,
+  'scope' | 'contentVersion' | 'saved' | 'queue'
+> & {
+  initial: PracticeQuestion;
+  view: PracticePresentation;
+};
+
+const start = (question: PracticeQuestion, seed: number): PracticeDraft => ({
+  templateId: question.template.id,
+  seed,
+  units: {},
+  responses: [],
+});
+
+function emptyResponse(stepId: string): Response {
+  return { stepId, raw: null, ms: 0, usedHints: 0, revealed: false };
+}
+
+function interactionTime() {
+  return performance.now();
+}
+
+/** Play, resume and mark one seeded item inside the selected practice scope. */
+export function PracticeSession({
+  scope,
+  contentVersion,
+  saved,
+  queue,
+  initial,
+  view,
+}: SessionProps) {
+  const { theme } = useOutletContext<ThemeContext>();
+  const { save, status } = usePracticeSave(scope, contentVersion, saved.text);
+  const [question, setQuestion] = useState(initial);
+  const [item, setItem] = useState(view);
+  const [draft, setDraft] = useState(() =>
+    saved.draft?.templateId === initial.template.id
+      ? saved.draft
+      : start(initial, initialPracticeSeed),
+  );
+  const current = useRef(draft);
+  const [pending, setPending] = useState(false);
+  const [operationError, setOperationError] = useState('');
+  const busy = useRef(false);
+  const [calculatorOpen, setCalculatorOpen] = useState(false);
+  const [calculatorLoaded, setCalculatorLoaded] = useState(false);
+  const clock = useRef<{ stepId: string; at: number } | null>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  const itemHeading = useRef<HTMLHeadingElement>(null);
+  const focusQuestion = useRef(false);
+  const { template } = question;
+  const { result } = draft;
+  const position = queue.findIndex(
+    (entry) => entry.template.id === template.id,
+  );
+  const next = queue[position + 1];
+
+  useLayoutEffect(() => {
+    if (result) resultHeading.current?.focus();
+  }, [result]);
+  useLayoutEffect(() => {
+    if (focusQuestion.current) {
+      focusQuestion.current = false;
+      itemHeading.current?.focus();
+    }
+  }, [item]);
+
+  function show(value: PracticeDraft) {
+    current.current = value;
+    setDraft(value);
+  }
+
+  function responseFor(stepId: string) {
+    return (
+      current.current.responses.find((entry) => entry.stepId === stepId) ??
+      emptyResponse(stepId)
+    );
+  }
+
+  function patch(
+    stepId: string,
+    update: Partial<Response>,
+    now: number,
+    unit?: string,
+  ) {
+    const active = clock.current;
+    const ms = active?.stepId === stepId ? Math.round(now - active.at) : 0;
+    if (active?.stepId === stepId) active.at = now;
+    const response = responseFor(stepId);
+    const value = current.current;
+    return {
+      ...value,
+      responses: [
+        ...value.responses.filter((entry) => entry.stepId !== stepId),
+        { ...response, ms: response.ms + ms, ...update },
+      ],
+      units:
+        unit === undefined ? value.units : { ...value.units, [stepId]: unit },
+    };
+  }
+
+  function edit(stepId: string, update: Partial<Response>, unit?: string) {
+    if (busy.current || current.current.result) return;
+    const value = patch(stepId, update, interactionTime(), unit);
+    show(value);
+    void save(value);
+  }
+
+  async function commit(operation: () => Promise<void>) {
+    if (busy.current) return;
+    busy.current = true;
+    setPending(true);
+    setOperationError('');
+    try {
+      await operation();
+    } catch {
+      setOperationError('The question could not be processed. Try again.');
+    } finally {
+      busy.current = false;
+      setPending(false);
+    }
+  }
+
+  async function mark() {
+    if (current.current.result) return;
+    await commit(async () => {
+      const active = clock.current;
+      if (active) {
+        show(patch(active.stepId, {}, interactionTime()));
+        clock.current = null;
+      }
+      const [{ instantiate }, { markItem, calculateMasteryCredit }, source] =
+        await Promise.all([
+          import('../../engine/templates/instantiate'),
+          import('../../engine/marking'),
+          loadPracticeTemplate(question),
+        ]);
+      const instance = instantiate(
+        source.template,
+        current.current.seed,
+        'mathml',
+      );
+      const responses = instance.steps.map(
+        ({ id, answerSpec: answer }): Response => {
+          const response = responseFor(id);
+          const unit = current.current.units[id]?.trim();
+          const { raw } = response;
+          return {
+            ...response,
+            raw:
+              (answer.type === 'numeric' || answer.type === 'notation') &&
+              typeof raw === 'string' &&
+              raw.trim() &&
+              unit
+                ? `${raw.trim()} ${unit}`
+                : answer.type === 'order' && Array.isArray(raw)
+                  ? raw.filter(Boolean)
+                  : raw,
+          };
+        },
+      );
+      const result = markItem(instance, responses, {
+        markGridSketch: source.paper.generators.markGridSketch,
+      });
+      const value = { ...current.current, result };
+      const [skillId, ...additionalSkills] = template.skills;
+      if (!skillId) throw new Error('The practice template has no skill.');
+      const policy = source.paper.shared.mastery;
+      const masteryCredit = calculateMasteryCredit(
+        result,
+        responses,
+        policy ? { policy } : undefined,
+      );
+      if (
+        await save(value, {
+          templateId: instance.templateId,
+          seed: instance.seed,
+          contentVersion: instance.contentVersion,
+          difficulty: instance.difficulty,
+          loId: skillId.slice(0, skillId.lastIndexOf('.')),
+          skillId,
+          additionalSkills,
+          responses,
+          mark: result,
+          masteryCredit,
+          timed: false,
+          context: 'practice',
+          at: new Date().toISOString(),
+        })
+      )
+        show(value);
+    });
+  }
+
+  function advance(target: PracticeQuestion) {
+    void commit(async () => {
+      const value = start(target, (draft.seed + 1) >>> 0);
+      const presentation = await practicePresentation(target, value.seed);
+      if (await save(value)) {
+        focusQuestion.current = true;
+        clock.current = null;
+        show(value);
+        setQuestion(target);
+        setItem(presentation);
+      }
+    });
+  }
+
+  return (
+    <>
+      <article className={styles.item} aria-labelledby="practice-question">
+        <header className={styles.itemHeader}>
+          <div>
+            <p className={styles.meta}>
+              {item.steps.length} {item.steps.length === 1 ? 'step' : 'steps'} ·{' '}
+              {template.difficulty}
+            </p>
+            <h2 id="practice-question" tabIndex={-1} ref={itemHeading}>
+              {template.title}
+            </h2>
+          </div>
+          {template.calculator && (
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setCalculatorLoaded(true);
+                setCalculatorOpen(true);
+              }}
+            >
+              Calculator
+            </Button>
+          )}
+        </header>
+        <p className={styles.stem}>
+          <TemplateText html={item.stemHtml} />
+        </p>
+        {item.diagram && (
+          <Suspense fallback={<p role="status">Loading diagram…</p>}>
+            <Figure {...item.diagram} mode={theme} />
+          </Suspense>
+        )}
+        {result && (
+          <section className={styles.results} aria-labelledby="practice-result">
+            <h3 id="practice-result" tabIndex={-1} ref={resultHeading}>
+              Results
+            </h3>
+            <p role="status">
+              <strong>
+                {result.awarded} / {result.max} marks
+              </strong>
+            </p>
+            <p>Review each step for feedback and the worked solution.</p>
+            <div className={styles.tools}>
+              <Button
+                disabled={pending}
+                onClick={() => {
+                  advance(question);
+                }}
+              >
+                Try a similar one
+              </Button>
+              {next && (
+                <Button
+                  variant="secondary"
+                  disabled={pending}
+                  onClick={() => {
+                    advance(next);
+                  }}
+                >
+                  Next question
+                </Button>
+              )}
+            </div>
+          </section>
+        )}
+        <form
+          className={styles.steps}
+          onSubmit={(event) => {
+            event.preventDefault();
+            void mark();
+          }}
+        >
+          {template.steps.map((step, index) => {
+            const presentation = item.steps[index];
+            if (!presentation) return null;
+            return (
+              <StepCard
+                key={`${template.id}:${String(draft.seed)}:${step.id}`}
+                step={{ ...step, promptHtml: presentation.promptHtml }}
+                index={index}
+                diagram={item.diagram}
+                response={
+                  draft.responses.find((entry) => entry.stepId === step.id) ??
+                  emptyResponse(step.id)
+                }
+                unit={draft.units[step.id] ?? ''}
+                hints={presentation.hints}
+                solution={presentation.solutionHtml}
+                modelAnswer={presentation.modelAnswer}
+                mark={result?.steps[index]}
+                busy={pending}
+                theme={theme}
+                onResponse={(update) => {
+                  edit(step.id, update);
+                }}
+                onUnit={(unit) => {
+                  edit(step.id, {}, unit);
+                }}
+                onReveal={() => {
+                  void commit(async () => {
+                    const value = patch(
+                      step.id,
+                      { revealed: true },
+                      interactionTime(),
+                    );
+                    if (await save(value)) show(value);
+                  });
+                }}
+                onFocus={() => {
+                  if (
+                    !current.current.result &&
+                    clock.current?.stepId !== step.id
+                  )
+                    clock.current = { stepId: step.id, at: interactionTime() };
+                }}
+                onBlur={(event) => {
+                  if (
+                    event.currentTarget.contains(event.relatedTarget) ||
+                    clock.current?.stepId !== step.id
+                  )
+                    return;
+                  edit(step.id, {});
+                  clock.current = null;
+                }}
+              />
+            );
+          })}
+          {!result && (
+            <Button className={styles.submit} type="submit" disabled={pending}>
+              Check answers
+            </Button>
+          )}
+          <p className={styles.save} role="status">
+            {operationError || status}
+          </p>
+          {status === 'Could not save on this device. Try again.' &&
+            !result && (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  void save(current.current);
+                }}
+              >
+                Retry autosave
+              </Button>
+            )}
+        </form>
+      </article>
+      <Dialog
+        title="Scientific calculator"
+        open={calculatorOpen}
+        onDismiss={() => {
+          setCalculatorOpen(false);
+        }}
+      >
+        {calculatorLoaded && (
+          <Suspense fallback={<p role="status">Opening calculator…</p>}>
+            <Calculator />
+          </Suspense>
+        )}
+      </Dialog>
+    </>
+  );
+}

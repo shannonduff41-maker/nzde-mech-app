@@ -1,0 +1,68 @@
+import { displayAnswer } from '../../engine/templates/answer-display.ts';
+import { instantiate } from '../../engine/templates/instantiate.ts';
+import { renderTemplateText } from '../../engine/templates/text.ts';
+
+import type {
+  ItemInstance,
+  RuntimeQuestionTemplate,
+} from '../../engine/templates/instantiate.ts';
+import type { PracticePresentation } from '../practice.ts';
+
+function modelAnswer({
+  answerSpec: answer,
+  expected,
+}: ItemInstance['steps'][number]) {
+  switch (answer.type) {
+    case 'numeric':
+    case 'notation':
+      return expected !== null && !Array.isArray(expected)
+        ? displayAnswer(expected, answer)
+        : '';
+    case 'choice':
+      return answer.options
+        .filter(({ id }) => answer.correct.includes(id))
+        .map(({ text }) => text)
+        .join(', ');
+    case 'order':
+      return answer.items.join(' → ');
+    case 'blank':
+      return answer.accept.join(' / ');
+    case 'match':
+      return answer.pairs
+        .map(([left, right]) => `${left} ↔ ${right}`)
+        .join(', ');
+    case 'hotspot':
+      return answer.targets.map(({ label }) => label).join(', ');
+    case 'self-marked':
+      return answer.modelAnswer;
+    case 'grid-sketch':
+      return '';
+  }
+}
+
+/** Render a seeded practice prompt, its authored hints and the worked solution as safe MathML. */
+export function preparePractice(
+  template: RuntimeQuestionTemplate,
+  seed: number,
+): PracticePresentation {
+  const item = instantiate(template, seed, 'mathml');
+  const values = { ...item.constants, ...item.params, ...item.derived };
+  const render = (text: string) => renderTemplateText(text, values, 'mathml');
+  return {
+    stemHtml: item.stemHtml,
+    steps: item.steps.map((step, index) => ({
+      promptHtml: step.promptHtml,
+      hints: (template.steps[index]?.hint ?? []).slice(0, 3).map(render),
+      solutionHtml: render(template.steps[index]?.workedSolution ?? ''),
+      modelAnswer: modelAnswer(step),
+    })),
+    ...(template.diagram && item.diagramProps
+      ? {
+          diagram: {
+            component: template.diagram.component,
+            props: item.diagramProps,
+          },
+        }
+      : {}),
+  };
+}

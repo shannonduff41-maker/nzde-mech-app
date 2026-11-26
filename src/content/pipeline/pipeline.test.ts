@@ -191,7 +191,7 @@ describe('shared validator', () => {
     const { dir, root, fixture } = await workspace();
     const initial = await validateContent(root);
     expect(initial.errors).toEqual([]);
-    expect(initial.templates).toBe(3);
+    expect(initial.templates).toBe(4);
     expect(initial.catalogue.papers.size).toBe(0);
     expect(initial.coverage).toMatchObject([
       {
@@ -204,6 +204,7 @@ describe('shared validator', () => {
               'DE0000.m01.t.acceleration-notation',
               'DE0000.m01.t.speed-and-distance',
               'DE0000.m01.t.speed-concept',
+              'DE0000.m01.t.trolley-run',
             ],
             checkpoints: ['DE0000.m01'],
             examSections: ['motion'],
@@ -213,7 +214,7 @@ describe('shared validator', () => {
       },
     ]);
     await writeCoverage(dir, initial.coverage, true);
-    expect(await read(join(dir, 'coverage.md'))).toContain('✔ 3');
+    expect(await read(join(dir, 'coverage.md'))).toContain('✔ 4');
     expect(JSON.parse(await read(join(dir, 'coverage.json')))).toEqual(
       initial.coverage,
     );
@@ -458,7 +459,7 @@ describe('shared validator', () => {
       const source = await read(join(fixture, templatePath));
       const directory = join(fixture, 'DE0000/modules/m01-motion/templates');
       await Promise.all(
-        Array.from({ length: 197 }, (__, i) => {
+        Array.from({ length: 196 }, (__, i) => {
           const id = `benchmark-${String(i)}`;
           return writeFile(
             join(directory, `${id}.json`),
@@ -590,7 +591,7 @@ describe('command and Vite integration', () => {
       const entry = join(dir, 'main.js');
       await writeFile(
         entry,
-        `export { contentIndex, loadPaper } from 'virtual:content/index';`,
+        `export { contentIndex, loadPaper, loadPracticePaper } from 'virtual:content/index';`,
       );
       const plugin = contentPlugin();
       const server = await createServer({
@@ -609,6 +610,9 @@ describe('command and Vite integration', () => {
               papers: z.array(z.object({ code: z.string() })),
             }),
             loadPaper: z.custom<(code: string) => Promise<unknown>>(
+              (value) => typeof value === 'function',
+            ),
+            loadPracticePaper: z.custom<(code: string) => Promise<unknown>>(
               (value) => typeof value === 'function',
             ),
           })
@@ -681,6 +685,14 @@ describe('command and Vite integration', () => {
           { awarded: 0, misconceptionId: 'omit-start-speed' },
           { awarded: 2, outcome: 'follow-through' },
         ]);
+        expect(await exposed.loadPracticePaper('DE0000')).toMatchObject({
+          paper: { code: 'DE0000' },
+          presentations: {
+            'DE0000.m01.t.trolley-run': {
+              stemHtml: contains('accelerates uniformly'),
+            },
+          },
+        });
         await expect(exposed.loadPaper('absent')).resolves.toBeUndefined();
       } finally {
         await server.close();
@@ -706,7 +718,7 @@ describe('command and Vite integration', () => {
       if (entryChunk?.type !== 'chunk')
         throw new Error('Expected a library entry.');
       expect(entryChunk.imports).toEqual([]);
-      expect(entryChunk.dynamicImports).toHaveLength(3);
+      expect(entryChunk.dynamicImports).toHaveLength(6);
       expect(entryChunk.code).not.toContain('leading trolley');
       expect(entryChunk.code).not.toContain('rect-centroid');
       expect(

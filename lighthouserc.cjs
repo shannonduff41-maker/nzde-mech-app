@@ -11,6 +11,7 @@ module.exports = {
         'http://127.0.0.1:4174/',
         'http://127.0.0.1:4174/p/DE0000/m/m01/l/l01',
         'http://127.0.0.1:4174/practice/weak-spots',
+        'http://127.0.0.1:4174/practice/DE0000.m01.l01',
         'http://127.0.0.1:4174/exam/DE0000/mock-a',
       ],
       numberOfRuns: 3,

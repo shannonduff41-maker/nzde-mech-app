@@ -1,0 +1,180 @@
+import { lazy, Suspense, useId } from 'react';
+
+import { HintLadder } from './hint-ladder';
+import styles from './practice.module.css';
+import { UnitInput } from './unit-input';
+import { WorkedSolution } from './worked-solution';
+import { TemplateText } from '../lesson/template-text';
+
+import type { AnswerSpec } from '../../content/schema';
+import type { Response, StepMark } from '../../engine/marking';
+import type { Theme } from '../theme';
+import type { FocusEvent } from 'react';
+
+const CheckAnswer = lazy(() =>
+  import('../lesson/check-answer').then((module) => ({
+    default: module.CheckAnswer,
+  })),
+);
+
+const SketchAnswer = lazy(() =>
+  import('./sketch-answer').then((module) => ({
+    default: module.SketchAnswer,
+  })),
+);
+
+interface StepCardProps {
+  step: { answer: AnswerSpec; marks: number; promptHtml: string };
+  diagram?: { component: string; props: Record<string, unknown> } | undefined;
+  index: number;
+  response: Response;
+  unit: string;
+  hints: readonly string[];
+  solution: string;
+  modelAnswer: string;
+  mark?: Omit<StepMark, 'misconceptionId'> | undefined;
+  busy: boolean;
+  theme: Theme;
+  onResponse: (patch: Partial<Response>) => void;
+  onUnit: (unit: string) => void;
+  onReveal: () => void;
+  onFocus: () => void;
+  onBlur: (event: FocusEvent<HTMLElement>) => void;
+}
+
+/** Keep the prompt, answer, assistance and step-level marking feedback together. */
+export function StepCard({
+  step,
+  diagram,
+  index,
+  response,
+  unit,
+  hints,
+  solution,
+  modelAnswer,
+  mark,
+  busy,
+  theme,
+  onResponse,
+  onUnit,
+  onReveal,
+  onFocus,
+  onBlur,
+}: StepCardProps) {
+  const id = useId();
+  const { answer } = step;
+  const { raw, usedHints, revealed } = response;
+  const setRaw = (next: Response['raw']) => {
+    onResponse({ raw: next });
+  };
+  const worked = <WorkedSolution answer={modelAnswer} html={solution} />;
+  return (
+    <section
+      className={styles.step}
+      aria-labelledby={id}
+      onFocus={onFocus}
+      onBlur={onBlur}
+    >
+      <header className={styles.stepHeader}>
+        <h3 id={id}>Step {index + 1}</h3>
+        <span>
+          {step.marks} {step.marks === 1 ? 'mark' : 'marks'}
+        </span>
+      </header>
+      <fieldset
+        className={styles.question}
+        disabled={busy || mark !== undefined}
+      >
+        <legend>
+          <TemplateText html={step.promptHtml} />
+        </legend>
+        {answer.type === 'numeric' || answer.type === 'notation' ? (
+          <UnitInput
+            value={typeof raw === 'string' ? raw : ''}
+            unit={unit}
+            units={
+              answer.unit === '1'
+                ? []
+                : [
+                    ...new Set([
+                      answer.unit,
+                      ...(answer.type === 'numeric'
+                        ? (answer.acceptUnits ?? [])
+                        : []),
+                    ]),
+                  ]
+            }
+            onValue={setRaw}
+            onUnit={onUnit}
+          />
+        ) : answer.type === 'hotspot' ? (
+          <div className={styles.entry}>
+            <p>Select the labels that belong on the diagram.</p>
+            {answer.targets.map(({ id, label }) => {
+              const selected = Array.isArray(raw) ? raw : [];
+              return (
+                <label key={id} className={styles.choice}>
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(id)}
+                    onChange={(event) => {
+                      setRaw(
+                        event.currentTarget.checked
+                          ? [...selected, id]
+                          : selected.filter((value) => value !== id),
+                      );
+                    }}
+                  />
+                  {label}
+                </label>
+              );
+            })}
+          </div>
+        ) : answer.type === 'grid-sketch' ? (
+          <Suspense fallback={<p role="status">Loading sketch grid…</p>}>
+            <SketchAnswer
+              raw={raw}
+              onChange={setRaw}
+              component={diagram?.component}
+              props={diagram?.props}
+              theme={theme}
+            />
+          </Suspense>
+        ) : (
+          <Suspense fallback={<p role="status">Loading answer controls…</p>}>
+            <CheckAnswer answer={answer} raw={raw} onChange={setRaw} id={id} />
+          </Suspense>
+        )}
+        {!mark && (
+          <HintLadder
+            hints={hints}
+            used={usedHints}
+            revealed={revealed}
+            solution={worked}
+            onHint={() => {
+              onResponse({ usedHints: usedHints + 1 });
+            }}
+            onReveal={onReveal}
+          />
+        )}
+      </fieldset>
+      {mark && (
+        <div className={styles.mark}>
+          <p>
+            <strong>
+              {mark.awarded} / {mark.max} marks
+            </strong>
+            {mark.outcome === 'misconception' && ' · Misconception'}
+          </p>
+          {mark.feedback.map((message) => (
+            <p key={message}>{message}</p>
+          ))}
+          <details className={styles.disclosure}>
+            <summary>View worked solution</summary>
+            {worked}
+          </details>
+        </div>
+      )}
+    </section>
+  );
+}

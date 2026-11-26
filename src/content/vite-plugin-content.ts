@@ -4,17 +4,22 @@ import { gzipSync } from 'node:zlib';
 
 import { paperFolder, pathFor } from './pipeline/catalogue.ts';
 import { validateContent, writeCoverage } from './pipeline/index.ts';
+import { preparePractice } from './pipeline/practice.ts';
+import { initialPracticeSeed } from './practice.ts';
 import { PaperCode } from './schema/index.ts';
 
 import type { ContentIndex, PaperContent, SharedContent } from './load.ts';
 import type { Catalogue } from './pipeline/catalogue.ts';
 import type { Located, Source } from './pipeline/source.ts';
+import type { PracticePaper } from './practice.ts';
 import type { Plugin } from 'vite';
 
 const prefix = 'virtual:content/';
 const index = `${prefix}index`;
 const shared = `${prefix}shared`;
 const example = `${prefix}example/`;
+const practice = `${prefix}practice/`;
+const examplePractice = `${example}practice/`;
 const budget = 350_000;
 const registryPath = fileURLToPath(
   new URL('../engine/generators/index.ts', import.meta.url),
@@ -99,6 +104,14 @@ export function contentPlugin(): Plugin {
     },
     resolveId(id) {
       if (
+        [practice, examplePractice].some(
+          (base) =>
+            id.startsWith(base) &&
+            PaperCode.safeParse(id.slice(base.length)).success,
+        )
+      )
+        return `\0${id}`;
+      if (
         id === index ||
         id === shared ||
         id === exampleShared ||
@@ -143,31 +156,80 @@ export function contentPlugin(): Plugin {
             .map(({ data }) => data)
             .sort((a, b) => a.order - b.order || a.code.localeCompare(b.code)),
         };
-        const loaders = (codes: Iterable<string>, base: string) =>
+        const loaders = (
+          codes: Iterable<string>,
+          base: string,
+          name = 'paperContent',
+        ) =>
           [...codes]
             .map(
               (code) =>
-                `${JSON.stringify(code)}: () => import(${JSON.stringify(base + code)}).then(module => module.paperContent)`,
+                `${JSON.stringify(code)}: () => import(${JSON.stringify(base + code)}).then(module => module.${name})`,
             )
             .join(', ');
         return `export const contentIndex = ${encode(data)};
 const loaders = new Map(Object.entries({ ${loaders(c.papers.keys(), prefix)} }));
 const examples = new Map(Object.entries({ ${loaders(sample.papers.keys(), example)} }));
+const practicePapers = new Map(Object.entries({ ${[loaders(sample.papers.keys(), examplePractice, 'practicePaper'), loaders(c.papers.keys(), practice, 'practicePaper')].filter(Boolean).join(', ')} }));
+export async function loadPracticePaper(code) { return practicePapers.get(code)?.(); }
 export async function loadPaper(code) { return loaders.get(code)?.(); }
 export async function loadExamplePaper(code) { return examples.get(code)?.(); }`;
       }
 
-      const code = id.slice((isExample ? example : prefix).length + 1);
+      const practiceBase = isExample ? examplePractice : practice;
+      const isPractice = id.startsWith(`\0${practiceBase}`);
+      const code = id.slice(
+        (isPractice ? practiceBase : isExample ? example : prefix).length + 1,
+      );
       const paper = c.papers.get(code)?.data;
       if (!paper) this.error(`Unknown content paper "${code}".`);
+      const modules = paper.modules.flatMap(
+        (id) => c.modules.get(id)?.data ?? [],
+      );
+      const templates = records(c.templates.values(), code);
+      if (isPractice) {
+        const context = {
+          contentVersion,
+          constants: c.constants?.data ?? { values: {}, tables: {} },
+          misconceptions: c.misconceptions?.data ?? {},
+        };
+        const payload: Omit<PracticePaper, 'load'> = {
+          paper: { code, title: paper.title },
+          modules,
+          templates: templates.map(
+            ({ id, title, difficulty, skills, calculator, steps }) => ({
+              id,
+              title,
+              difficulty,
+              skills,
+              calculator,
+              steps: steps.map(({ id, marks, answer }) => ({
+                id,
+                marks,
+                answer,
+              })),
+            }),
+          ),
+          presentations: Object.fromEntries(
+            templates.map((template) => [
+              template.id,
+              preparePractice({ ...template, context }, initialPracticeSeed),
+            ]),
+          ),
+        };
+        return `export const practicePaper = {
+          ...${encode(payload)},
+          load: () => import(${JSON.stringify((isExample ? example : prefix) + code)}).then(module => module.paperContent)
+        };`;
+      }
       const blueprint = c.blueprints.get(code);
       const payload: Omit<
         PaperContent,
         'generators' | 'shared' | 'lessons' | 'loadFormulaSheet'
       > = {
         paper,
-        modules: paper.modules.flatMap((id) => c.modules.get(id)?.data ?? []),
-        templates: records(c.templates.values(), code),
+        modules,
+        templates,
         cards: records(c.cards.values(), code).flat(),
         blueprint: blueprint?.data ?? null,
         formulaSheet: blueprint

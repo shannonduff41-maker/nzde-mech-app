@@ -1,0 +1,84 @@
+{
+  "id": "DE0000.m01.t.trolley-run",
+  "title": "A test trolley’s accelerating run",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "core",
+  "params": {
+    "u": { "kind": "choice", "values": [2, 4], "unit": "m/s" },
+    "a": { "kind": "choice", "values": [1, 2], "unit": "m/s²" },
+    "t": { "kind": "range", "min": 3, "max": 6, "step": 1, "unit": "s" }
+  },
+  "derived": {
+    "distance": "u*t + a*t^2/2",
+    "final_speed": "u + a*t",
+    "mean_speed": "(u + final_speed)/2"
+  },
+  "stem": "A trolley moving forwards at {{u|m/s}} accelerates uniformly at {{a|m/s^2}} for {{t|s}} on a straight, level track. Take forwards as positive.",
+  "steps": [
+    {
+      "id": "final",
+      "prompt": "Calculate the trolley’s final speed.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "u + a*t",
+        "check": "sqrt(u^2 + 2*a*distance)",
+        "unit": "m/s",
+        "acceptUnits": ["km/h"]
+      },
+      "misconceptions": [
+        {
+          "id": "omit-start-speed",
+          "expr": "a*t",
+          "feedback": "Add the starting speed to the speed gained during the run."
+        }
+      ],
+      "hint": [
+        "How much does the speed increase in one second?",
+        "Multiply acceleration by the duration to find the total change in speed.",
+        "Add that change to the speed at the start of the run."
+      ],
+      "workedSolution": "Acceleration is the increase in speed per second. Add the total increase to the initial speed: $v = u + at = {{u|m/s}} + ({{a|m/s^2}})({{t|s}})$."
+    },
+    {
+      "id": "mean",
+      "prompt": "Use your final speed to calculate the trolley’s mean speed.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "(u+$final)/2",
+        "check": "distance/t",
+        "unit": "m/s",
+        "acceptUnits": ["km/h"]
+      },
+      "followThrough": ["final"],
+      "hint": [
+        "Sketch how the speed changes with time.",
+        "A straight speed–time line spends equal time above and below its midpoint.",
+        "Add the initial and final speeds, then divide by two."
+      ],
+      "workedSolution": "Uniform acceleration gives a straight speed–time line. Its mean height lies halfway between the initial and final speeds: $\\bar v = (u + v)/2 = ({{u|m/s}} + {{final_speed|m/s}})/2$."
+    },
+    {
+      "id": "travel",
+      "prompt": "Use your mean speed to calculate the distance travelled.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$mean*t",
+        "check": "distance",
+        "unit": "m"
+      },
+      "followThrough": ["mean"],
+      "hint": [
+        "Which feature of a speed–time graph gives distance?",
+        "A rectangle at the mean speed has the same area as the region below the speed–time line.",
+        "Multiply your mean speed by the time interval."
+      ],
+      "workedSolution": "The area under the speed–time line is the distance travelled. The equivalent rectangle has height $\\bar v$ and width $t$, so $s = \\bar vt = ({{mean_speed|m/s}})({{t|s}})$."
+    }
+  ],
+  "cite": [{ "book": "bird-sme", "chapter": "17–18" }],
+  "goldenCases": "content/_sample/DE0000/fixtures/trolley-run.golden.json"
+}

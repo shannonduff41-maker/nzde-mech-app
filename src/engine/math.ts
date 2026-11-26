@@ -24,6 +24,7 @@ import {
   modDependencies,
   multiplyDependencies,
   notDependencies,
+  nthRootDependencies,
   orDependencies,
   orTransformDependencies,
   parseDependencies,
@@ -45,6 +46,7 @@ import {
 } from 'mathjs';
 
 import { beamReactions } from './beam.ts';
+import { calculatorTrig } from './calculator-trig.ts';
 
 import type { Unit } from 'mathjs';
 
@@ -73,6 +75,7 @@ export const math = create({
   ...modDependencies,
   ...multiplyDependencies,
   ...notDependencies,
+  ...nthRootDependencies,
   ...orDependencies,
   ...orTransformDependencies,
   ...parseDependencies,
@@ -141,7 +144,7 @@ function beamReactionA(length: Unit, at: Unit, force: Unit): Unit {
 }
 
 math.import(
-  { true: true, false: false, beamReactionA, ...disabled },
+  { true: true, false: false, beamReactionA, calculatorTrig, ...disabled },
   { override: true },
 );
 
