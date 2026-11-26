@@ -4,6 +4,7 @@ import { z } from 'zod';
 
 import { readMdx } from './lesson.ts';
 import { readJson } from './source.ts';
+import { GoldenCases } from '../../engine/generators/accuracy.ts';
 import {
   Books,
   Cards,
@@ -37,18 +38,6 @@ const Mock = z.strictObject({
     )
     .min(1),
 });
-const GoldenCases = z
-  .array(
-    z.strictObject({
-      params: z.record(z.string(), z.union([z.number(), z.string()])),
-      expected: z.record(
-        z.string(),
-        z.union([z.number(), z.string(), z.array(z.string())]),
-      ),
-    }),
-  )
-  .min(3, 'Provide at least three hand-verified golden cases.');
-
 const sharedSchemas = {
   'books.json': Books,
   'constants.json': Constants,
@@ -92,7 +81,7 @@ export function readCatalogue(
   const golden = new Map<string, Located<z.infer<typeof GoldenCases>>>();
   const lessons = new Map<string, Mdx & { data: NonNullable<Mdx['data']> }>();
   const mdx = new Map<string, Mdx>();
-  const generators = new Set<string>();
+  const generatorFiles = new Map<Source, string>();
   function collect<T>(
     source: Source,
     schema: z.ZodType<T>,
@@ -120,6 +109,14 @@ export function readCatalogue(
       Object.hasOwn(sharedSchemas, name.slice('_shared/'.length))
     )
       continue;
+    if (sample && /^generators\/[^/]+\.ts$/u.test(name)) {
+      generatorFiles.set(source, '');
+      continue;
+    }
+    if (sample && /^generators\/[^/]+\.golden\.json$/u.test(name)) {
+      collect(source, GoldenCases, golden, () => path);
+      continue;
+    }
     const [paper, ...parts] = name.split('/');
     if (!PaperCode.safeParse(paper).success || !paper) {
       if (/\.(?:json|mdx|tsx?)$/u.test(path))
@@ -146,7 +143,10 @@ export function readCatalogue(
       collect(source, CaseFile, cases, (data) => `${paper}/${data.id}`, ['id']);
     else if (/^fixtures\/(?:[^/]+\/)*[^/]+\.golden\.json$/u.test(file))
       collect(source, GoldenCases, golden, () => path);
-    else if (/^generators\/[^/]+\.tsx?$/u.test(file)) generators.add(path);
+    else if (/^generators\/[^/]+\.golden\.json$/u.test(file))
+      collect(source, GoldenCases, golden, () => path);
+    else if (/^generators\/[^/]+\.ts$/u.test(file))
+      generatorFiles.set(source, paper);
     else if (/\.mdx$/u.test(file) && /^(?:exams|modules)\//u.test(file)) {
       const isLesson = /^modules\/[^/]+\/[^/]+\.mdx$/u.test(file);
       const doc = readMdx(source, issue, isLesson);
@@ -179,7 +179,7 @@ export function readCatalogue(
     golden,
     lessons,
     mdx,
-    generators,
+    generatorFiles,
     books: readShared('books.json', Books),
     constants: readShared('constants.json', Constants),
     glossary: readShared('glossary.json', Glossary),

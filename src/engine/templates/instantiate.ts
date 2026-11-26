@@ -1,7 +1,7 @@
 import { compileTemplateText } from './text.ts';
 import { parseQuantity } from '../../units/index.ts';
 import { compileExpression } from '../expr.ts';
-import { seedFrom } from '../random.ts';
+import { rangeContains, seedFrom } from '../random.ts';
 
 import type {
   AnswerSpec,
@@ -197,83 +197,119 @@ export function prepareTemplate(template: RuntimeQuestionTemplate) {
       parseQuantity(`${String(value)} ${unit}`),
     );
   }
-  const sampleParams = Object.entries(template.params).map(([name, spec]) => {
-    const field = ['params', name];
-    nameAt(name, field);
-    switch (spec.kind) {
-      case 'range': {
-        const quantity = at([...field, 'unit'], () => toQuantity(spec.unit));
-        return (scope: Bindings, rng: Rng) => {
-          scope[name] = at(field, () =>
-            quantity(rng.range(spec.min, spec.max, spec.step)),
-          );
-        };
-      }
-      case 'choice': {
-        const quantity = at([...field, 'unit'], () => toQuantity(spec.unit));
-        const values = spec.values.map((value, index) =>
-          at([...field, 'values', index], () => {
-            if (typeof value === 'number') return quantity(value);
-            if (spec.unit !== undefined)
-              throw new Error('A text choice cannot have a unit.');
-            return value;
-          }),
+  const parameterBindings = Object.entries(template.params).map(
+    ([name, spec]) => {
+      const field = ['params', name];
+      nameAt(name, field);
+      const invalid = () =>
+        new TemplateIssue(
+          field,
+          `Golden parameter "${name}" is missing or outside its authored domain.`,
         );
-        return (scope: Bindings, rng: Rng) => {
-          scope[name] = rng.choice(values);
-        };
-      }
-      case 'table': {
-        const table = Object.hasOwn(constants.tables, spec.table)
-          ? constants.tables[spec.table]
-          : undefined;
-        if (!table)
-          throw new TemplateIssue(
-            [...field, 'table'],
-            `Unknown constant table "${spec.table}".`,
+      switch (spec.kind) {
+        case 'range': {
+          const quantity = at([...field, 'unit'], () => toQuantity(spec.unit));
+          return {
+            name,
+            sample: (scope: Bindings, rng: Rng) => {
+              scope[name] = at(field, () =>
+                quantity(rng.range(spec.min, spec.max, spec.step)),
+              );
+            },
+            golden: (scope: Bindings, input: unknown) => {
+              if (
+                typeof input !== 'number' ||
+                !rangeContains(input, spec.min, spec.max, spec.step)
+              )
+                throw invalid();
+              scope[name] = at(field, () => quantity(input));
+            },
+          };
+        }
+        case 'choice': {
+          const quantity = at([...field, 'unit'], () => toQuantity(spec.unit));
+          const values = spec.values.map((value, index) =>
+            at([...field, 'values', index], () => {
+              if (typeof value === 'number') return quantity(value);
+              if (spec.unit !== undefined)
+                throw new Error('A text choice cannot have a unit.');
+              return value;
+            }),
           );
-        const columns = Object.entries(table.units);
-        for (const [column] of columns)
-          if (column !== spec.keyColumn) nameAt(`${name}_${column}`, field);
-        const keys = new Set<string | number>();
-        const rows = table.rows.map((row) => {
-          const key = Object.hasOwn(row, spec.keyColumn)
-            ? row[spec.keyColumn]
+          return {
+            name,
+            sample: (scope: Bindings, rng: Rng) => {
+              scope[name] = rng.choice(values);
+            },
+            golden: (scope: Bindings, input: unknown) => {
+              const value =
+                values[spec.values.findIndex((choice) => choice === input)];
+              if (value === undefined) throw invalid();
+              scope[name] = value;
+            },
+          };
+        }
+        case 'table': {
+          const table = Object.hasOwn(constants.tables, spec.table)
+            ? constants.tables[spec.table]
             : undefined;
-          if (key === undefined || keys.has(key)) {
+          if (!table)
             throw new TemplateIssue(
-              [...field, 'keyColumn'],
-              `Table "${spec.table}" must have a unique "${spec.keyColumn}" key in each row.`,
+              [...field, 'table'],
+              `Unknown constant table "${spec.table}".`,
             );
-          }
-          keys.add(key);
-          return [
-            [name, key] satisfies [string, Quantity | string],
-            ...columns.flatMap(
-              ([column, unit]): [string, Quantity | string][] => {
-                if (column === spec.keyColumn) return [];
-                const cell = row[column];
-                if (typeof cell !== 'number')
-                  throw new TemplateIssue(
-                    field,
-                    `Table "${spec.table}" needs a numeric "${column}" column.`,
-                  );
-                return [
-                  [
-                    `${name}_${column}`,
-                    at(field, () => parseQuantity(`${String(cell)} ${unit}`)),
-                  ],
-                ];
-              },
-            ),
-          ];
-        });
-        return (scope: Bindings, rng: Rng) => {
-          Object.assign(scope, Object.fromEntries(rng.choice(rows)));
-        };
+          const columns = Object.entries(table.units);
+          for (const [column] of columns)
+            if (column !== spec.keyColumn) nameAt(`${name}_${column}`, field);
+          const lookup = new Map<unknown, [string, Quantity | string][]>();
+          const rows = table.rows.map((row) => {
+            const key = Object.hasOwn(row, spec.keyColumn)
+              ? row[spec.keyColumn]
+              : undefined;
+            if (key === undefined || lookup.has(key)) {
+              throw new TemplateIssue(
+                [...field, 'keyColumn'],
+                `Table "${spec.table}" must have a unique "${spec.keyColumn}" key in each row.`,
+              );
+            }
+            const bindings = [
+              [name, key] satisfies [string, Quantity | string],
+              ...columns.flatMap(
+                ([column, unit]): [string, Quantity | string][] => {
+                  if (column === spec.keyColumn) return [];
+                  const cell = row[column];
+                  if (typeof cell !== 'number')
+                    throw new TemplateIssue(
+                      field,
+                      `Table "${spec.table}" needs a numeric "${column}" column.`,
+                    );
+                  return [
+                    [
+                      `${name}_${column}`,
+                      at(field, () => parseQuantity(`${String(cell)} ${unit}`)),
+                    ],
+                  ];
+                },
+              ),
+            ];
+            lookup.set(key, bindings);
+            return bindings;
+          });
+          return {
+            name,
+            sample: (scope: Bindings, rng: Rng) => {
+              Object.assign(scope, Object.fromEntries(rng.choice(rows)));
+            },
+            golden: (scope: Bindings, input: unknown) => {
+              const bindings = lookup.get(input);
+              if (!bindings) throw invalid();
+              Object.assign(scope, Object.fromEntries(bindings));
+            },
+          };
+        }
       }
-    }
-  });
+    },
+  );
   const derived = Object.entries(template.derived).map(([name, expression]) => {
     const field = ['derived', name];
     nameAt(name, field);
@@ -362,58 +398,50 @@ export function prepareTemplate(template: RuntimeQuestionTemplate) {
       },
     };
   });
-  return (seed: number, observe?: ObserveNumeric): ItemInstance => {
-    const rng = seedFrom(template.id, seed);
-    const rejected = new Set<string>();
-    for (let attempt = 0; attempt < maxTries; attempt++) {
-      const params: Bindings = {};
-      for (const bind of sampleParams) bind(params, rng);
-      const scope: Record<string, ExpressionValue> = { ...fixed, ...params };
-      const derived: ItemInstance['derived'] = {};
-      function derive(entries: typeof sorted) {
-        for (const { name, field, code } of entries) {
-          const value = at(field, () => finiteQuantity(code.evaluate(scope)));
-          derived[name] = value;
-          scope[name] = value;
-        }
+  function create(params: Bindings, observe?: ObserveNumeric) {
+    const scope: Record<string, ExpressionValue> = { ...fixed, ...params };
+    const derived: ItemInstance['derived'] = {};
+    function derive(entries: typeof sorted) {
+      for (const { name, field, code } of entries) {
+        const value = at(field, () => finiteQuantity(code.evaluate(scope)));
+        derived[name] = value;
+        scope[name] = value;
       }
+    }
 
-      const failed = constraints.find(({ field, code, prerequisites }) => {
-        derive(prerequisites);
-        const value = at(field, () => code.evaluate(scope));
-        if (typeof value !== 'boolean')
-          throw new TemplateIssue(
-            field,
-            'Constraint must evaluate to a boolean.',
-          );
-        return !value;
-      });
-      if (failed) {
-        rejected.add(failed.expression);
-        continue;
-      }
-      derive(remaining);
-
-      const textValues = { ...fixed, ...params, ...derived };
-      const stemHtml = at(['stem'], () => stem(textValues));
-      const diagramProps =
-        props &&
-        Object.fromEntries(
-          props.map(({ name, field, code }) => {
-            const value = at(field, () => {
-              const result = code.evaluate(scope);
-              if (typeof result === 'string' || typeof result === 'boolean')
-                return result;
-              const q = finiteQuantity(result);
-              const amount = typeof q === 'number' ? q : q.toNumber();
-              return finiteQuantity(amount);
-            });
-            return [name, value];
-          }),
+    const failed = constraints.find(({ field, code, prerequisites }) => {
+      derive(prerequisites);
+      const value = at(field, () => code.evaluate(scope));
+      if (typeof value !== 'boolean')
+        throw new TemplateIssue(
+          field,
+          'Constraint must evaluate to a boolean.',
         );
-      return {
+      return !value;
+    });
+    if (failed) return { rejected: failed };
+    derive(remaining);
+
+    const textValues = { ...fixed, ...params, ...derived };
+    const stemHtml = at(['stem'], () => stem(textValues));
+    const diagramProps =
+      props &&
+      Object.fromEntries(
+        props.map(({ name, field, code }) => {
+          const value = at(field, () => {
+            const result = code.evaluate(scope);
+            if (typeof result === 'string' || typeof result === 'boolean')
+              return result;
+            const q = finiteQuantity(result);
+            const amount = typeof q === 'number' ? q : q.toNumber();
+            return finiteQuantity(amount);
+          });
+          return [name, value];
+        }),
+      );
+    return {
+      item: {
         templateId: template.id,
-        seed,
         contentVersion,
         difficulty: template.difficulty,
         constants: fixed,
@@ -434,13 +462,54 @@ export function prepareTemplate(template: RuntimeQuestionTemplate) {
             misconceptions: step.misconceptions,
           };
         }),
-      };
+      } satisfies Omit<ItemInstance, 'seed'>,
+    };
+  }
+
+  function sample(seed: number, observe?: ObserveNumeric): ItemInstance {
+    const rng = seedFrom(template.id, seed);
+    const rejected = new Set<string>();
+    for (let attempt = 0; attempt < maxTries; attempt++) {
+      const params: Bindings = {};
+      for (const bind of parameterBindings) bind.sample(params, rng);
+      const result = create(params, observe);
+      if (result.item) return { ...result.item, seed };
+      rejected.add(result.rejected.expression);
     }
     throw new TemplateIssue(
       ['constraints'],
       `Constraints did not accept any sample in ${String(maxTries)} tries. Rejected by ${[...rejected].map((expr) => JSON.stringify(expr)).join(', ')}.`,
     );
-  };
+  }
+
+  function fromFixture(
+    input: Readonly<Record<string, unknown>>,
+    observe?: ObserveNumeric,
+  ) {
+    for (const name of Object.keys(input)) {
+      if (!Object.hasOwn(template.params, name))
+        throw new TemplateIssue(
+          ['params', name],
+          `Unknown golden parameter "${name}".`,
+        );
+    }
+    const params: Bindings = {};
+    for (const binding of parameterBindings) {
+      const { name } = binding;
+      binding.golden(
+        params,
+        Object.hasOwn(input, name) ? input[name] : undefined,
+      );
+    }
+    const result = create(params, observe);
+    if (result.item) return result.item;
+    throw new TemplateIssue(
+      result.rejected.field,
+      `Golden parameters violate constraint "${result.rejected.expression}".`,
+    );
+  }
+
+  return Object.assign(sample, { fromFixture });
 }
 
 /** Instantiate an item using the template’s catalogue context and the supplied seed. */

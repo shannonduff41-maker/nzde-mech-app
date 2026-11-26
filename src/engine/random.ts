@@ -57,6 +57,33 @@ function decimalParts(value: number): {
   };
 }
 
+function decimalGrid(min: number, max: number, step: number) {
+  const low = decimalParts(min);
+  const high = decimalParts(max);
+  const increment = decimalParts(step);
+  const exponent = Math.min(low.exponent, high.exponent, increment.exponent);
+  const scaled = (part: ReturnType<typeof decimalParts>) =>
+    part.coefficient * 10n ** BigInt(part.exponent - exponent);
+  return {
+    start: scaled(low),
+    end: scaled(high),
+    stride: scaled(increment),
+    exponent,
+  };
+}
+
+/** Check membership on the same decimal grid used for seeded range sampling. */
+export function rangeContains(
+  value: number,
+  min: number,
+  max: number,
+  step: number,
+): boolean {
+  if (!Number.isFinite(value) || value < min || value > max) return false;
+  const { start, end, stride } = decimalGrid(min, value, step);
+  return (end - start) % stride === 0n;
+}
+
 function decade(value: number): number {
   const { coefficient, exponent } = decimalParts(value);
   return exponent + coefficient.toString().length - 1;
@@ -118,21 +145,9 @@ function createStream(seed: number): Rng {
           'Range bounds must be finite and ordered, with a positive step.',
         );
       }
-      const low = decimalParts(min);
-      const high = decimalParts(max);
-      const increment = decimalParts(step);
-      const exponent = Math.min(
-        low.exponent,
-        high.exponent,
-        increment.exponent,
-      );
-      const scaled = (part: ReturnType<typeof decimalParts>) =>
-        part.coefficient * 10n ** BigInt(part.exponent - exponent);
-
       // Count the steps in decimal integers so aligned endpoints are included.
-      const start = scaled(low);
-      const stride = scaled(increment);
-      const last = (scaled(high) - start) / stride;
+      const { start, end, stride, exponent } = decimalGrid(min, max, step);
+      const last = (end - start) / stride;
       const index = int(0, Number(last));
       return Number(
         `${String(start + BigInt(index) * stride)}e${String(exponent)}`,

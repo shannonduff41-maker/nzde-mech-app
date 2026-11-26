@@ -1,0 +1,22 @@
+[
+  {
+    "params": { "widthMm": 100, "baseMm": 40, "legMm": 0, "riseMm": 0 },
+    "expected": { "xMm": 50, "yMm": 20, "offsetMm": 10 }
+  },
+  {
+    "params": { "widthMm": 120, "baseMm": 30, "legMm": 30, "riseMm": 90 },
+    "expected": {
+      "xMm": 40.714285714285715,
+      "yMm": 40.714285714285715,
+      "offsetMm": 30.714285714285715
+    }
+  },
+  {
+    "params": { "widthMm": 100, "baseMm": 20, "legMm": 40, "riseMm": 30 },
+    "expected": { "xMm": 38.75, "yMm": 19.375, "offsetMm": 9.375 }
+  },
+  {
+    "params": { "widthMm": 40, "baseMm": 20, "legMm": 0, "riseMm": 0 },
+    "expected": { "xMm": 20, "yMm": 10, "offsetMm": 0 }
+  }
+]
