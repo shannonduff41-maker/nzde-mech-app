@@ -1,0 +1,54 @@
+---
+id: DE0000.m01.l02
+title: Calculating acceleration
+skills:
+  - DE0000.LO1.s01
+minutes: 10
+---
+
+import {
+  Why,
+  KeyPoint,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+} from '@lesson';
+
+<Why>
+
+A test crew can compare two trolley runs by measuring how quickly the velocity changes in each run.
+
+</Why>
+
+## Divide the velocity change by the elapsed time
+
+Take forwards as positive. On a velocity–time graph, divide the change in velocity by the elapsed time to get the average acceleration. A steeper upward slope means a larger positive acceleration. A downward slope means the acceleration points backwards, even if the trolley is still moving forwards.
+
+Whether you read the velocities from a graph or a log, the calculation is the same. The gradient has units of metres per second squared, written as $\text{m}/\text{s}^2$. The [motion lesson](./l01-motion.mdx#from-speed-to-distance) shows how to read the change in velocity from the graph.
+
+## Write the result in engineering notation
+
+For engineering notation, choose a power of ten whose exponent is a multiple of three. For a non-zero value, the coefficient’s magnitude must be at least one and less than a thousand. Write zero with a zero exponent. Enter the exponent explicitly using `e` followed by the exponent, then a space and the unit (for example, `e-3` for a milli-scale value). Keep your working unrounded until the final answer and include the unit.
+
+For example, moving the decimal point three places to the right to change $0.00450$ into $4.50$ requires a factor of $10^{-3}$. The value stays the same. In the answer field, enter `4.50e-3 m/s^2`.
+
+<WorkedExample template="DE0000.m01.t.acceleration-notation" seed={42} />
+
+<Check template="DE0000.m01.t.acceleration-notation" count={2} />
+
+<KeyPoint>
+
+Read the direction of motion from the sign of the velocity and the direction of acceleration from the sign of the slope.
+
+</KeyPoint>
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="18" section="18.2 Velocity/time graph" />
+  <Cite
+    book="bird-sme"
+    chapter="3"
+    section="3.7 Engineering notation"
+    pages="32"
+  />
+</FurtherReading>

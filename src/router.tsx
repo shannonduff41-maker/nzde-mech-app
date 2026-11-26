@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router';
 
 import { App } from './app';
 import { contentIndex, loadPaper } from './content/load';
+import { lessonLoader } from './routes/lesson/loader';
 import { RouteError } from './routes/route-error';
 import { ShellError } from './routes/shell-error';
 
@@ -68,16 +69,14 @@ const routes: RouteObject[] = [
           ],
         },
         [
-          page('l/:lesson', {
-            title: 'Lesson',
-            description: 'Lesson notes and worked examples will appear here.',
-            links: ({ paper, module, lesson }) => [
-              {
-                to: `/practice/${paper ?? samplePaper}.${module ?? sampleModule}.${lesson ?? sampleLesson}`,
-                label: 'Example practice',
-              },
-            ],
-          }),
+          {
+            path: 'l/:lesson',
+            handle: { title: 'Lesson' },
+            loader: lessonLoader,
+            lazy: async () => ({
+              Component: (await import('./routes/lesson/lesson')).default,
+            }),
+          },
         ],
       ),
     ],
@@ -112,11 +111,15 @@ const routes: RouteObject[] = [
       links: [{ to: samplePaper, label: 'Example formula book' }],
     },
     [
-      page(':paper', {
-        title: 'Formula book',
-        description:
-          'Formulas and data sheets for this paper will appear here.',
-      }),
+      {
+        path: ':paper',
+        handle: { title: 'Formula book' },
+        lazy: async () => {
+          const { default: Component, loader } =
+            await import('./routes/formula-book/formula-book');
+          return { Component, loader };
+        },
+      },
     ],
   ),
   page('more', {

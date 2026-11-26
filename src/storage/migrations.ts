@@ -1,7 +1,5 @@
 import Dexie from 'dexie';
 
-import { legacyTables, migrateLegacyTables } from './legacy-storage';
-
 import type { BackupTables } from './schema';
 import type { Transaction } from 'dexie';
 
@@ -33,6 +31,9 @@ const v2Stores = {
 } satisfies Record<keyof BackupTables, string>;
 
 async function upgradeV1(transaction: Transaction) {
+  const { legacyTables, migrateLegacyTables } = await Dexie.waitFor(
+    import('./legacy-storage'),
+  );
   const snapshot = await Promise.all(
     Object.keys(v1Stores).map(async (name): Promise<[string, unknown]> => [
       name,

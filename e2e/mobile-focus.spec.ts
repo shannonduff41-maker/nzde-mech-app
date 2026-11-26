@@ -81,6 +81,12 @@ for (const { path, heading } of routes) {
       'Controls overlapping navigation at initial scroll',
     ).toEqual([]);
 
+    // Resolve lesson diagrams before collecting their controls in tab order.
+    for (const figure of await main.locator('[data-lesson] figure').all()) {
+      await figure.scrollIntoViewIfNeeded();
+      await expect(figure.getByText('Loading diagram…')).toHaveCount(0);
+    }
+
     for (const control of await focusable.all()) {
       await control.focus();
       await control.scrollIntoViewIfNeeded();

@@ -4,8 +4,10 @@ import { loadGenerators } from './generators.ts';
 import { checkConstantUnits, checkReferences } from './references.ts';
 import { readSources } from './source.ts';
 import { checkTemplate } from './templates.ts';
+import { prepareWorkedExample } from './worked-example.ts';
 
 import type { Issue } from './source.ts';
+import type { PreparedWorkedExample } from './worked-example.ts';
 
 export { writeCoverage } from './coverage.ts';
 
@@ -23,6 +25,10 @@ export async function validateContent(root: string) {
     loadGenerators(root, catalogue, contentVersion, issue),
     loadGenerators(root, sample, contentVersion, issue),
   ]);
+  const workedExamples = new Map<
+    string,
+    Record<string, PreparedWorkedExample>
+  >();
   const coverage = [catalogue, sample].flatMap((collection) => {
     const seeds = checkReferences(
       collection,
@@ -47,6 +53,41 @@ export async function validateContent(root: string) {
         );
       }
     }
+    if (!errors.length) {
+      for (const { source, references } of collection.lessons.values()) {
+        const examples: Record<string, PreparedWorkedExample> = {};
+        for (const { kind, value, seed, count, line } of references) {
+          if (kind !== 'template' || seed === undefined || count !== undefined)
+            continue;
+          const authored = collection.templates.get(value);
+          if (!authored) continue;
+          try {
+            examples[`${value}:${String(seed)}`] = prepareWorkedExample(
+              {
+                ...authored.data,
+                context: {
+                  contentVersion,
+                  constants: collection.constants?.data ?? {
+                    values: {},
+                    tables: {},
+                  },
+                  file: authored.source.path,
+                },
+              },
+              seed,
+            );
+          } catch (error) {
+            issue(
+              source,
+              ['WorkedExample', 'template'],
+              error instanceof Error ? error.message : String(error),
+              line,
+            );
+          }
+        }
+        workedExamples.set(source.path, examples);
+      }
+    }
     return measureCoverage(collection, issue);
   });
   const templates = catalogue.templates.size + sample.templates.size;
@@ -56,7 +97,10 @@ export async function validateContent(root: string) {
   ].flatMap((paper) => [...paper.values()]);
   return {
     catalogue,
+    sample,
     generators,
+    sampleGenerators,
+    workedExamples,
     contentVersion,
     coverage,
     errors,

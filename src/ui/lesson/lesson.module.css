@@ -1,0 +1,322 @@
+.lesson {
+  min-inline-size: 0;
+  display: grid;
+  gap: var(--space-6);
+  container-type: inline-size;
+}
+
+.lessonHeader,
+.lessonFooter,
+.lessonBody {
+  min-inline-size: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.lessonHeader h1 {
+  font-size: clamp(2.35rem, 5vw, 3.75rem);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.lessonHeader {
+  max-inline-size: 80ch;
+}
+
+.lessonFooter {
+  inline-size: 100%;
+  max-inline-size: 68ch;
+}
+
+.lessonBody {
+  font: 1.125rem / 1.65 var(--font-serif);
+}
+
+.lessonBody > * {
+  inline-size: 100%;
+  max-inline-size: 68ch;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.lessonBody :is(h2, h3, caption) {
+  color: var(--ink);
+}
+
+.lessonBody > h2 {
+  margin-block-start: var(--space-3);
+}
+
+.meta,
+.figure figcaption,
+.saveStatus,
+.complete {
+  font: 500 var(--text-small) / 1.4 var(--font-ui);
+}
+
+.lesson .meta {
+  color: var(--ink-soft);
+}
+
+.actions,
+.lessonNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.complete {
+  font-weight: 700;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+}
+
+.why,
+.formula,
+.worked,
+.check,
+.mistake,
+.keyPoint,
+.furtherReading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.why,
+.mistake,
+.keyPoint,
+.worked,
+.check,
+.formula {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.why,
+.mistake,
+.keyPoint {
+  border-inline-start: var(--space-1) solid var(--accent);
+  background: var(--surface);
+}
+
+.equation {
+  overflow-x: auto;
+  padding-block: var(--space-2);
+}
+
+.formula table {
+  border-collapse: collapse;
+  text-align: start;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+
+.formula caption {
+  text-align: start;
+  font-weight: 700;
+}
+
+.formula td,
+.formula th {
+  padding: var(--space-2);
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+}
+
+.formula var {
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
+}
+
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  margin: 0;
+  background: var(--surface);
+}
+
+.figure table {
+  font-size: var(--text-small);
+}
+
+.figure figcaption {
+  padding: var(--space-2);
+  border-block-start: 1px solid var(--border);
+}
+
+.diagramLoading {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+}
+
+.steps,
+.furtherReading ul,
+.feedback ul {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.steps li + li,
+.furtherReading li + li {
+  margin-block-start: var(--space-2);
+}
+
+.solution,
+.checkForm {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.solution {
+  margin-block: var(--space-2);
+}
+
+.solution output {
+  font-variant-numeric: tabular-nums;
+}
+
+.worked button,
+.check > button {
+  justify-self: start;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  font: var(--text-body) / 1.5 var(--font-ui);
+}
+
+.field :is(textarea, input, select) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--target-size);
+  padding: var(--space-2);
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.checkForm fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  padding: var(--space-3);
+}
+
+.checkForm legend {
+  max-inline-size: 100%;
+  padding-inline: var(--space-1);
+}
+
+.option {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: var(--target-size);
+  font: var(--text-body) / 1.4 var(--font-ui);
+  cursor: pointer;
+}
+
+.option input {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--accent);
+}
+
+.term {
+  display: inline;
+}
+
+.termButton {
+  display: inline;
+  padding: var(--space-1) var(--space-1);
+  min-block-size: var(--target-size);
+  margin-inline: calc(-1 * var(--space-1));
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.definition:not([hidden]) {
+  display: inline-block;
+  max-inline-size: min(100%, 33ch);
+  margin-inline: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--text-small) / 1.4 var(--font-ui);
+}
+
+.lessonFooter {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: var(--space-5);
+}
+
+.lesson [aria-disabled='true'] {
+  cursor: default;
+}
+
+.lessonFooter a {
+  display: inline-flex;
+  min-block-size: var(--target-size);
+  align-items: center;
+}
+
+.practiceLink {
+  justify-self: start;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@container (min-width: 58rem) {
+  .lessonBody:has(> .figure) {
+    grid-template-columns: minmax(0, 68ch) minmax(16rem, 1fr);
+    column-gap: var(--space-6);
+  }
+
+  .lessonBody:has(> .figure) > * {
+    grid-column: 1;
+  }
+
+  .lessonBody > .figure:first-of-type {
+    position: sticky;
+    inset-block-start: var(--space-5);
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: start;
+    max-block-size: calc(100dvh - 2 * var(--space-5));
+    overflow: auto;
+  }
+}

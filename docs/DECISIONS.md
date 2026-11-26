@@ -125,3 +125,13 @@ cannot supply follow-through. Accept properly rounded answers when precision is 
 **Consequences** Keep persisted marks compatible with existing backups. Calculate mastery
 credit separately per skill from the same responses. P1-09 supplies sketch marking via
 the adapter, and a caller with an objective pass can lift the self-marked evidence cap.
+
+## ADR-0015 — Lazy example lessons — 26 November 2026 — Accepted
+
+**Context** P1-13 needs a complete example in the browser before diploma lessons are authored.
+ADR-0011 kept the fictional catalogue out of the application.
+**Decision** Keep the two catalogues isolated. Make the fictional paper available through a
+separate lazy loader used by the existing example routes. Compile authored maths and resolve
+fixed worked examples at build time with the same seeded engine used for interactive marking.
+**Consequences** The programme index and coverage stay separate. A lesson starts without
+downloading the maths engine. Inline checks load it on demand and all lesson assets are precached.

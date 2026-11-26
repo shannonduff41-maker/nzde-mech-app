@@ -3,7 +3,14 @@ export const routes = [
   { path: '/study', heading: 'Study' },
   { path: '/p/DE0000', heading: 'Paper' },
   { path: '/p/DE0000/m/m01', heading: 'Module' },
-  { path: '/p/DE0000/m/m01/l/l01', heading: 'Lesson' },
+  {
+    path: '/p/DE0000/m/m01/l/l01',
+    heading: 'Speed and distance along a straight track',
+  },
+  {
+    path: '/p/DE0000/m/m01/l/l02',
+    heading: 'Calculating acceleration',
+  },
   { path: '/practice/DE0000.m01.l01', heading: 'Practice' },
   { path: '/practice/DE0000.m01', heading: 'Practice' },
   { path: '/practice/DE0000', heading: 'Practice' },

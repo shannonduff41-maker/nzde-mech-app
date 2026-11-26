@@ -1,10 +1,20 @@
-import { z } from 'zod';
-
 import { evidenceUid } from './evidence';
+import {
+  count,
+  draftRow,
+  identified,
+  lessonProgressRow,
+  markResult,
+  mutable,
+  noteRow,
+  recordUid,
+  rowId,
+  text,
+  timestamp,
+} from './lesson-schema';
 import { Percent } from '../content/schema/fields';
 import {
   CardId,
-  LessonId,
   ModuleId,
   OutcomeId,
   PaperCode,
@@ -12,25 +22,18 @@ import {
   TemplateId,
 } from '../content/schema/identifiers';
 import { Difficulty } from '../content/schema/question';
+import { z } from '../content/schema/zod-browser';
 
-export const timestamp = z.iso
-  .datetime({ precision: 3 })
-  .refine(
-    (value) => Number.isFinite(Date.parse(value)),
-    'Expected a valid UTC timestamp.',
-  );
-const text = z.string().min(1);
+export {
+  draftRow,
+  lessonProgressRow,
+  noteRow,
+  rowId,
+  timestamp,
+} from './lesson-schema';
+
 export const contentVersionId = text;
-const count = z.int().nonnegative();
-export const rowId = z.int().positive();
-export const recordUid = z.union([
-  z.uuidv4(),
-  z.string().regex(/^legacy-[a-f0-9]{64}$/),
-]);
-const identified = { id: rowId, uid: recordUid };
-const nonnegative = z.number().nonnegative();
 const fraction = z.number().min(0).max(1);
-const mutable = { updatedAt: timestamp };
 
 const response = z.strictObject({
   stepId: text,
@@ -44,38 +47,6 @@ const response = z.strictObject({
   revealed: z.boolean(),
   ms: count,
 });
-
-const markResult = z
-  .strictObject({
-    awarded: nonnegative,
-    max: z.number().positive(),
-    steps: z.array(
-      z.strictObject({
-        stepId: text,
-        awarded: nonnegative,
-        max: z.number().positive(),
-        outcome: z.enum([
-          'correct',
-          'follow-through',
-          'partial',
-          'unit-error',
-          'sigfig-error',
-          'misconception',
-          'wrong',
-          'blank',
-          'self-marked',
-        ]),
-        misconceptionId: text.optional(),
-        feedback: z.array(z.string()),
-      }),
-    ),
-    durationMs: count,
-  })
-  .refine(
-    ({ awarded, max, steps }) =>
-      awarded <= max && steps.every((step) => step.awarded <= step.max),
-    'Awarded marks must be within the available marks.',
-  );
 
 export const profileRow = z.strictObject({
   id: z.literal('me'),
@@ -155,15 +126,6 @@ export const reviewLogRow = z.strictObject({
   at: timestamp,
 });
 
-export const lessonProgressRow = z.strictObject({
-  lessonId: LessonId,
-  opened: timestamp,
-  completed: timestamp.optional(),
-  scrollPosition: nonnegative,
-  checkResults: z.array(markResult),
-  ...mutable,
-});
-
 export const checkpointRow = z.strictObject({
   ...identified,
   moduleId: ModuleId,
@@ -182,22 +144,6 @@ export const examRow = z.strictObject({
   remainingMs: count,
   responses: z.record(z.string(), z.array(response)),
   results: z.record(z.string(), markResult).optional(),
-  ...mutable,
-});
-
-export const noteRow = z.strictObject({
-  ...identified,
-  lessonId: LessonId,
-  text: z.string(),
-  bookmarked: z.boolean(),
-  ...mutable,
-});
-
-export const draftRow = z.strictObject({
-  ...identified,
-  caseId: text,
-  artefactId: text,
-  text: z.string(),
   ...mutable,
 });
 

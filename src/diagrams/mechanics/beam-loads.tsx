@@ -2,7 +2,8 @@ import { useState } from 'react';
 
 import { BeamPlots } from './beam-plots';
 import { DiagramData } from './diagram-data';
-import { ForceSet, Line, WorldLabel, valueText } from '../drawing';
+import { Line, WorldLabel, valueText } from '../drawing';
+import { ForceSet } from '../force-set';
 import styles from './mechanics.module.css';
 import { RangeHandle } from './range-handle';
 import {

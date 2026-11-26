@@ -1,3 +1,4 @@
+import type { PreparedWorkedExample } from './pipeline/worked-example.ts';
 import type {
   Books,
   Cards,
@@ -14,6 +15,7 @@ import type {
 } from './schema/index.ts';
 import type { GeneratorRegistry } from '../engine/generators/index.ts';
 import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
+import type { ComponentType, ComponentProps } from 'react';
 
 /** Programme and paper metadata available from the shell without fetching a paper. */
 export interface ContentIndex {
@@ -32,15 +34,31 @@ export interface SharedContent {
   idMigrations: Record<string, string>;
 }
 
+export type MdxModule = {
+  default: ComponentType<{
+    components?: { a?: ComponentType<ComponentProps<'a'>> };
+  }>;
+};
+
+/** A compiled lesson, loaded only when its route is requested. */
+export interface LessonContent {
+  frontmatter: LessonFrontmatter;
+  mdx: string;
+  load: () => Promise<MdxModule>;
+  examples: Record<string, PreparedWorkedExample>;
+  links: Record<string, string>;
+}
+
 /** The authored payload loaded for a single paper. */
 export interface PaperContent {
   paper: Paper;
   modules: Module[];
-  lessons: Record<string, { frontmatter: LessonFrontmatter; mdx: string }>;
+  lessons: Record<string, LessonContent>;
   templates: RuntimeQuestionTemplate[];
   cards: Cards;
   blueprint: ExamBlueprint | null;
   formulaSheet: string | null;
+  loadFormulaSheet: (() => Promise<MdxModule>) | null;
   mocks: Record<
     string,
     { sections: { id: string; items: { template: string; seed: number }[] }[] }
@@ -50,4 +68,8 @@ export interface PaperContent {
   shared: SharedContent;
 }
 
-export { contentIndex, loadPaper } from 'virtual:content/index';
+export {
+  contentIndex,
+  loadExamplePaper,
+  loadPaper,
+} from 'virtual:content/index';

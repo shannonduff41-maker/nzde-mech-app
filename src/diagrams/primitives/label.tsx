@@ -1,5 +1,6 @@
 import katex from 'katex';
 
+import { SvgLabel } from './svg-label';
 import { useDiagram } from '../diagram-context';
 import styles from '../diagram.module.css';
 
@@ -23,19 +24,12 @@ export function labelSize(label: LabelContent, size: number) {
 /** Draw a centred annotation at a viewBox point, using native SVG text for simple labels. */
 export function Label({ at, label }: { at: Point; label: LabelContent }) {
   const { theme } = useDiagram();
-  const italic =
-    label.italic ??
-    (/^\p{L}$/u.test(label.text) ? theme.font.italicVariables : false);
   const fallback = (
-    <text
-      x={at.x}
-      y={at.y}
-      textAnchor="middle"
-      dominantBaseline="central"
-      fontStyle={italic ? 'italic' : 'normal'}
-    >
-      {label.text}
-    </text>
+    <SvgLabel
+      at={at}
+      text={label.text}
+      {...(label.italic === undefined ? {} : { italic: label.italic })}
+    />
   );
   if (!label.tex) return fallback;
 

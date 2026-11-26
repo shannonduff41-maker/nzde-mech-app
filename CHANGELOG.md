@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added offline lessons with accessible maths, interactive diagrams, worked steps and inline checks. Reading position, completion, bookmarks, notes and problem drafts are saved on the device.
+
 - Added seeded TypeScript question generators and verified hand-calculated fixtures for generated and declarative questions during content validation and build.
 
 - Added step-by-step question marking with SI conversions, follow-through credit, misconception feedback and mastery credit that accounts for hints and reveals.

@@ -11,5 +11,18 @@
     "lesson": "DE0000.m01.l01",
     "kind": "template",
     "template": "DE0000.m01.t.speed-and-distance"
+  },
+  {
+    "id": "DE0000.m01.c.acceleration",
+    "lesson": "DE0000.m01.l02",
+    "kind": "concept",
+    "front": "How do you find average acceleration from a velocity–time graph?",
+    "back": "Divide the change in velocity by the elapsed time. The unit is m/s²."
+  },
+  {
+    "id": "DE0000.m01.c.acceleration-notation",
+    "lesson": "DE0000.m01.l02",
+    "kind": "template",
+    "template": "DE0000.m01.t.acceleration-notation"
   }
 ]

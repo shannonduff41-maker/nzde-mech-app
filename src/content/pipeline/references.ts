@@ -560,7 +560,7 @@ export function checkReferences(
     }
     for (const { book: id, line } of citations)
       book(source, ['Cite', 'book'], id, line);
-    for (const { kind, value, line, seed } of references) {
+    for (const { kind, value, line, seed, count } of references) {
       switch (kind) {
         case 'template':
           ref(
@@ -571,10 +571,44 @@ export function checkReferences(
             templates.has(value),
             line,
           );
-          if (seed !== undefined) addSeed(value, seed);
+          if (value.split('.')[0] !== paperFolder(source.path))
+            issue(
+              source,
+              ['template'],
+              'A lesson must use a template from its own paper.',
+              line,
+            );
+          if (
+            count !== undefined &&
+            templates
+              .get(value)
+              ?.data.steps.some(
+                ({ answer }) =>
+                  answer.type === 'hotspot' || answer.type === 'grid-sketch',
+              )
+          )
+            issue(
+              source,
+              ['Check', 'template'],
+              'Use a practice session for hotspot or grid-sketch questions.',
+              line,
+            );
+          if (seed !== undefined)
+            for (let i = 0; i < (count ?? 1); i++)
+              addSeed(value, (seed + i) >>> 0);
           break;
         case 'misconception':
           misconception(source, ['Mistake', 'id'], value, line);
+          break;
+        case 'glossary':
+          ref(
+            source,
+            ['Glossary', 'term'],
+            'glossary term',
+            value,
+            Object.hasOwn(c.glossary?.data ?? {}, value),
+            line,
+          );
           break;
         case 'link':
           checkLink(c, source, value, line, issue);
@@ -609,24 +643,24 @@ function checkLink(
       if (code && c.papers.has(code)) {
         if (!module) return;
         const entry = [...c.modules.values()].find(
-          ({ data, source }) =>
-            data.id.startsWith(`${code}.`) &&
-            (data.id.endsWith(`.${module}`) ||
-              posix.basename(posix.dirname(source.path)) === module),
+          ({ data }) => data.id === `${code}.${module}`,
         );
         if (entry && !lesson) return;
         const match = entry?.data.lessons.find(
-          ({ id, file }) =>
-            id.endsWith(`.${lesson ?? ''}`) ||
-            posix.basename(file, '.mdx') === lesson,
+          ({ id }) => id === `${code}.${module}.${lesson ?? ''}`,
         );
         if (match && entry) path = pathFor(entry.source, match.file);
       }
     }
     const anchor = decodeURIComponent(url.hash.slice(1));
+    const target = c.mdx.get(path);
     if (
-      c.sources.has(path) &&
-      (!anchor || c.mdx.get(path)?.headings.has(anchor))
+      target &&
+      (!anchor || target.headings.has(anchor)) &&
+      (target.data ||
+        [...c.blueprints.values()].some(
+          ({ source, data }) => pathFor(source, data.formulaSheet) === path,
+        ))
     )
       return;
     throw new Error('Target file, lesson or heading does not exist.');

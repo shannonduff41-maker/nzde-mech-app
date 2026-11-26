@@ -1,5 +1,6 @@
 import { Diagram } from '../diagram';
-import { ForceSet, WorldLabel, valueText } from '../drawing';
+import { WorldLabel, valueText } from '../drawing';
+import { ForceSet } from '../force-set';
 import { Beam } from '../primitives/beam';
 import { Dimension } from '../primitives/dimension';
 

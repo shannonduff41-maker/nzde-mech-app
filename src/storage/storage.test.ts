@@ -655,3 +655,53 @@ test('rebuild is repeatable and restores skill evidence using the saved mastery 
   await repo.evidence.rebuild();
   expect(await repo.evidence.list()).toStrictEqual(evidence);
 });
+
+test('lesson updates merge independent fields and preserve stable records for backups', async () => {
+  const db = new StudyDatabase('lesson-progress-test', {
+    indexedDB: new IDBFactory(),
+    IDBKeyRange,
+  });
+  try {
+    const { lesson, notes, drafts } = createRepositories(db);
+    const opened = await lesson.updateProgress(lessonId);
+    await Promise.all([
+      lesson.updateProgress(lessonId, { complete: true }),
+      lesson.updateProgress(lessonId, { scrollPosition: 240.5 }),
+      lesson.updateProgress(lessonId, { checkResult: mark }),
+    ]);
+    const progress = await lesson.updateProgress(lessonId);
+    expect(progress.opened).toBe(opened.opened);
+    expect(progress.completed).toBeDefined();
+    expect(progress.scrollPosition).toBe(240.5);
+    expect(progress.checkResults).toEqual([mark]);
+
+    await Promise.all([
+      lesson.updateNote(lessonId, { text: 'Use SI units.' }),
+      lesson.updateNote(lessonId, { bookmarked: true }),
+    ]);
+    expect(await notes.byLesson(lessonId)).toMatchObject([
+      { text: 'Use SI units.', bookmarked: true },
+    ]);
+    const note = await lesson.getNote(lessonId);
+    await lesson.updateNote(lessonId, { bookmarked: false });
+    expect(await lesson.getNote(lessonId)).toMatchObject({
+      uid: note?.uid,
+      text: 'Use SI units.',
+      bookmarked: false,
+    });
+
+    const draftId = 'lesson-problem-report';
+    await Promise.all([
+      lesson.saveDraft(lessonId, draftId, 'Check this'),
+      lesson.saveDraft(lessonId, draftId, 'Check the units'),
+    ]);
+    expect(await drafts.list()).toHaveLength(1);
+    expect(await lesson.getDraft(lessonId, draftId)).toMatchObject({
+      caseId: lessonId,
+      artefactId: draftId,
+      text: 'Check the units',
+    });
+  } finally {
+    await db.delete();
+  }
+});

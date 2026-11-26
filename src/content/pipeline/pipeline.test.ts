@@ -29,6 +29,7 @@ import {
   QuestionTemplate,
 } from '../schema/index.ts';
 import { contentPlugin } from '../vite-plugin-content.ts';
+import { lessonComponents, lessonMdx } from '../vite-plugin-mdx.ts';
 import { validateContent, writeCoverage } from './index.ts';
 
 const repo = resolve(import.meta.dirname, '../../..');
@@ -133,6 +134,19 @@ describe('shared validator', () => {
         '"plate-location": null, "distance": ',
       ),
     );
+    const lesson = join(fixture, 'DE0000/modules/m01-motion/l01-motion.mdx');
+    expect((await validateContent(root)).errors).toEqual([
+      contains(
+        '[Check.template] Use a practice session for hotspot or grid-sketch questions.',
+      ),
+    ]);
+    await writeFile(
+      lesson,
+      (await read(lesson)).replace(
+        /<Check\s+title="Try the calculation"[\s\S]*?\/>/u,
+        '',
+      ),
+    );
     expect((await validateContent(root)).errors).toEqual([]);
 
     await writeFile(
@@ -185,7 +199,7 @@ describe('shared validator', () => {
         outcomes: [
           {
             id: 'DE0000.LO1',
-            lessons: ['DE0000.m01.l01'],
+            lessons: ['DE0000.m01.l01', 'DE0000.m01.l02'],
             templates: [
               'DE0000.m01.t.acceleration-notation',
               'DE0000.m01.t.speed-and-distance',
@@ -323,15 +337,75 @@ describe('shared validator', () => {
   it('reports a dimensional error in the rendered stem with its field and seed', async () => {
     const { root, fixture } = await workspace();
     const file = join(fixture, templatePath);
-    await writeFile(
-      file,
-      (await read(file)).replace('{{start_speed|m/s}}', '{{start_speed|Pa}}'),
+    const template = QuestionTemplate.parse(JSON.parse(await read(file)));
+    template.stem = template.stem.replace(
+      '{{start_speed|m/s}}',
+      '{{start_speed|Pa}}',
     );
+    await writeFile(file, JSON.stringify(template));
     expect((await validateContent(root)).errors).toEqual([
       expect.stringMatching(
         /\[stem\] DE0000\.m01\.t\.speed-and-distance seed 2026: .*incompatible dimensions for "Pa"/u,
       ),
     ]);
+  });
+
+  it('reports malformed lesson maths, symbol units, diagram props and glossary references', async () => {
+    const { root, fixture } = await workspace();
+    const file = join(fixture, 'DE0000/modules/m01-motion/l01-motion.mdx');
+    const lesson = (await read(file))
+      .replace('tex="v = u + at"', 'tex="v = {u"')
+      .replace("unit: 'm/s²'", "unit: 'invalid-unit'")
+      .replace('velocity: 6', 'velocity: unsupportedValue')
+      .replace('term="displacement"', 'term="unknown-motion-term"');
+    await writeFile(file, lesson);
+    const { errors } = await validateContent(root);
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        contains('[math]'),
+        contains('[Formula.symbols.a] Unknown unit'),
+        contains('[Figure.props] Expected literal data.'),
+        contains('[Glossary.term] Unknown glossary term'),
+      ]),
+    );
+  });
+
+  it('rejects dimensionally inconsistent displayed equations and duplicate JSX props', async () => {
+    const { root, fixture } = await workspace();
+    const file = join(fixture, 'DE0000/modules/m01-motion/l01-motion.mdx');
+    const lesson = (await read(file))
+      .replace('tex="v = u + at"', 'tex="v = u + a"')
+      .replace('count={2}', 'count={2} count={1}')
+      .replace('</Why>', '{globalThis.location}\n\n</Why>');
+    await writeFile(file, lesson);
+    const { errors } = await validateContent(root);
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        contains('[Formula.tex]'),
+        contains('[Check.count] Duplicate attribute.'),
+        contains('[MDX] Use Markdown or a lesson component'),
+      ]),
+    );
+  });
+
+  it('requires the Formula block for equations and checks placement before compiling', async () => {
+    const { root, fixture } = await workspace();
+    const file = join(fixture, 'DE0000/exams/formula-sheet.mdx');
+    const source = (await read(file))
+      .replace('Forwards is positive.', 'Forwards is positive. $a = vt$')
+      .replace('<Formula', 'An inline <Formula')
+      .replace(
+        /<Formula[\s\S]*?\/>/u,
+        '<Formula id="motion" tex="v = u" symbols={{ v: "m/s", u: "m/s" }} />',
+      );
+    await writeFile(file, source);
+    const { errors } = await validateContent(root);
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        contains('[math] Put equations in a Formula'),
+        contains('[Formula] Put this lesson component on its own line.'),
+      ]),
+    );
   });
 
   it('checks the specific seed selected by WorkedExample', async () => {
@@ -471,6 +545,11 @@ describe('command and Vite integration', () => {
     async () => {
       const { dir, root } = await workspace(true);
       await copySample(join(root, '_sample'));
+      await symlink(
+        join(repo, 'node_modules'),
+        join(dir, 'node_modules'),
+        'dir',
+      );
       await addGenerator(root);
       await mkdir(join(root, 'DE0001'));
       const planned = z
@@ -517,7 +596,8 @@ describe('command and Vite integration', () => {
       const server = await createServer({
         root: dir,
         configFile: false,
-        plugins: [plugin],
+        plugins: [lessonMdx(), plugin],
+        resolve: { alias: { '@lesson': lessonComponents } },
         server: { middlewareMode: true, hmr: false },
       });
       try {
@@ -609,9 +689,13 @@ describe('command and Vite integration', () => {
       const result = await build({
         root: dir,
         configFile: false,
-        plugins: [contentPlugin()],
+        plugins: [lessonMdx(), contentPlugin()],
+        resolve: { alias: { '@lesson': lessonComponents } },
         logLevel: 'silent',
-        build: { write: false, lib: { entry, formats: ['es'] } },
+        build: {
+          write: false,
+          lib: { entry, formats: ['es'], cssFileName: 'fixture' },
+        },
       });
       const output = Array.isArray(result) ? result[0] : result;
       if (!output || !('output' in output))
@@ -622,7 +706,7 @@ describe('command and Vite integration', () => {
       if (entryChunk?.type !== 'chunk')
         throw new Error('Expected a library entry.');
       expect(entryChunk.imports).toEqual([]);
-      expect(entryChunk.dynamicImports).toHaveLength(2);
+      expect(entryChunk.dynamicImports).toHaveLength(3);
       expect(entryChunk.code).not.toContain('leading trolley');
       expect(entryChunk.code).not.toContain('rect-centroid');
       expect(

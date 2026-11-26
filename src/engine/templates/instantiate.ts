@@ -14,6 +14,7 @@ import type {
 import type { Quantity } from '../../units/index.ts';
 import type { ExpressionValue } from '../expr.ts';
 import type { Rng } from '../random.ts';
+import type { MathOutput } from './text.ts';
 
 type Field = readonly (string | number)[];
 type Bindings = Record<string, Quantity | string>;
@@ -165,7 +166,10 @@ function toQuantity(unit?: string) {
 }
 
 /** Compile and bind a template once for repeated instantiation with different seeds. */
-export function prepareTemplate(template: RuntimeQuestionTemplate) {
+export function prepareTemplate(
+  template: RuntimeQuestionTemplate,
+  mathOutput?: MathOutput,
+) {
   const { context } = template;
   const constants = context?.constants ?? { values: {}, tables: {} };
   const contentVersion =
@@ -362,10 +366,14 @@ export function prepareTemplate(template: RuntimeQuestionTemplate) {
       field: ['diagram', 'props', name],
       code: compile(expression, ['diagram', 'props', name]),
     }));
-  const stem = at(['stem'], () => compileTemplateText(template.stem));
+  const stem = at(['stem'], () =>
+    compileTemplateText(template.stem, mathOutput),
+  );
   const steps = template.steps.map((step, index) => {
     const promptField = ['steps', index, 'prompt'];
-    const prompt = at(promptField, () => compileTemplateText(step.prompt));
+    const prompt = at(promptField, () =>
+      compileTemplateText(step.prompt, mathOutput),
+    );
     const { answer } = step;
     const field = ['steps', index, 'answer'];
     if (answer.type !== 'numeric' && answer.type !== 'notation') {
@@ -516,9 +524,10 @@ export function prepareTemplate(template: RuntimeQuestionTemplate) {
 export function instantiate(
   template: RuntimeQuestionTemplate,
   seed: number,
+  mathOutput?: MathOutput,
 ): ItemInstance {
   try {
-    return prepareTemplate(template)(seed);
+    return prepareTemplate(template, mathOutput)(seed);
   } catch (error) {
     if (!(error instanceof TemplateIssue)) throw error;
     throw new TemplateIssue(

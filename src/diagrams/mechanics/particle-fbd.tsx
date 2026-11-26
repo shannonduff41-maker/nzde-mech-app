@@ -1,5 +1,6 @@
 import { Diagram } from '../diagram';
-import { Dot, ForceSet, valueText } from '../drawing';
+import { Dot, valueText } from '../drawing';
+import { ForceSet } from '../force-set';
 import { Axes } from '../primitives/axes';
 
 import type { DiagramMode } from '../theme';

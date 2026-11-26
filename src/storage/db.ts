@@ -33,3 +33,5 @@ export class StudyDatabase extends Dexie {
     });
   }
 }
+
+export const studyDatabase = new StudyDatabase();
