@@ -1,5 +1,5 @@
 import type { PaperContent } from './load.ts';
-import type { Module, Paper } from './schema/index.ts';
+import type { Cards, Module, Paper } from './schema/index.ts';
 import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
 
 /** The first draw is rendered at build time. Later draws use the same seeded engine. */
@@ -30,6 +30,7 @@ export type PracticeTemplate = Pick<
 export interface PracticePaper {
   paper: Pick<Paper, 'code' | 'title'>;
   modules: Module[];
+  cards: Cards;
   templates: PracticeTemplate[];
   presentations: Record<string, PracticePresentation>;
   load: () => Promise<PaperContent>;

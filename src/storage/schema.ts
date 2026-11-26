@@ -8,6 +8,7 @@ import {
   mutable,
   noteRow,
   recordUid,
+  response,
   rowId,
   text,
   timestamp,
@@ -34,19 +35,6 @@ export {
 
 export const contentVersionId = text;
 const fraction = z.number().min(0).max(1);
-
-export const response = z.strictObject({
-  stepId: text,
-  raw: z.union([
-    z.string(),
-    z.array(z.string()),
-    z.record(z.string(), z.json()),
-    z.null(),
-  ]),
-  usedHints: count.max(4),
-  revealed: z.boolean(),
-  ms: count,
-});
 
 export const profileRow = z.strictObject({
   id: z.literal('me'),
@@ -113,15 +101,17 @@ export const evidenceRow = z.strictObject({
   at: timestamp,
 });
 
+export const reviewCardId = z.union([CardId, TemplateId]);
+
 export const cardRow = z.strictObject({
-  cardId: CardId,
+  cardId: reviewCardId,
   state: z.record(z.string(), z.json()),
   ...mutable,
 });
 
 export const reviewLogRow = z.strictObject({
   ...identified,
-  cardId: CardId,
+  cardId: reviewCardId,
   log: z.record(z.string(), z.json()),
   at: timestamp,
 });

@@ -1,5 +1,6 @@
 import { requestPersistence } from './browser-storage';
 import { practiceDraft } from './practice-schema';
+import { StudyDraftConflict } from './record';
 
 import type { StudyDatabase } from './db';
 import type { createLessonStorage } from './lesson';
@@ -8,12 +9,6 @@ import type { attemptInput } from './schema';
 import type { z } from 'zod';
 
 type AttemptInput = z.infer<typeof attemptInput>;
-
-export class PracticeConflict extends Error {
-  constructor() {
-    super('This practice session changed in another tab.');
-  }
-}
 
 /** Keep a resumable draft in backups and commit its result with the attempt and evidence. */
 export function createPracticeStorage(
@@ -44,7 +39,7 @@ export function createPracticeStorage(
         [db.drafts, db.attempts, db.evidence],
         async () => {
           const current = await drafts.getDraft(scope, artefact);
-          if (current?.text !== previous) throw new PracticeConflict();
+          if (current?.text !== previous) throw new StudyDraftConflict();
           if (attempt) await addAttempt(attempt);
           await drafts.saveDraft(scope, artefact, text);
         },

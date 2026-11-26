@@ -100,11 +100,14 @@ const routes: RouteObject[] = [
       Component: (await import('./routes/practice/practice')).default,
     }),
   },
-  page('review', {
-    title: 'Review',
-    section: 'review',
-    description: 'Review items will appear here when they’re available.',
-  }),
+  {
+    path: 'review',
+    handle: { title: 'Review', section: 'review' },
+    loader: async () => (await import('./routes/review/loader')).loader(),
+    lazy: async () => ({
+      Component: (await import('./routes/review/review')).default,
+    }),
+  },
   page('checkpoint/:module', {
     title: 'Checkpoint',
     section: 'study',
