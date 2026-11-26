@@ -160,6 +160,14 @@ test('module and lesson gates hold study-ahead evidence until prerequisites are 
     page.getByRole('heading', { name: 'No weak spots to practise yet' }),
   ).toBeVisible();
 
+  await page.goto('/settings');
+  await studyAhead.click();
+  await expect(studyAhead).not.toBeChecked();
+  await expect(page.getByText('Study settings saved.')).toBeVisible();
+  await page.goto(practice);
+  await expect(score).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Results' })).toHaveCount(0);
+
   // A checkpoint runner lands in P1-17. Seed the repository's existing result format.
   await page.evaluate(
     () =>

@@ -1,3 +1,5 @@
+import { gateContent } from 'virtual:content/gates';
+
 import { contentIndex } from '../content/load';
 import { studyAccess, templateModule } from '../engine/mastery/access';
 import { mockAssessment } from '../engine/mastery/assessments';
@@ -17,12 +19,12 @@ export const studyStatusLabels = {
 
 const programme = gateGraph({
   papers: contentIndex.papers,
-  modules: contentIndex.gateModules,
+  modules: gateContent.gateModules,
   creditRequirements: contentIndex.programme?.papers ?? [],
 });
 const examples = gateGraph({
-  papers: contentIndex.examplePapers,
-  modules: contentIndex.exampleGateModules,
+  papers: gateContent.examplePapers,
+  modules: gateContent.exampleGateModules,
 });
 
 type Snapshot = Awaited<ReturnType<typeof readMasterySnapshot>>;
@@ -40,7 +42,7 @@ function assessmentEvidence(snapshot: Snapshot, now: Date) {
       });
   }
   for (const exam of snapshot.exams) {
-    const blueprint = contentIndex.mockGates[exam.paper];
+    const blueprint = gateContent.mockGates[exam.paper];
     if (!blueprint || Date.parse(exam.updatedAt) > +now) continue;
     const mock = mockAssessment(exam, blueprint);
     if (!mock) continue;
@@ -66,8 +68,8 @@ export async function loadStudyGates(now = new Date()) {
     officialPasses,
     assessments: assessmentEvidence(snapshot, now),
   };
-  const live = unlockState(programme, study, now, contentIndex.mastery);
-  const sample = unlockState(examples, study, now, contentIndex.exampleMastery);
+  const live = unlockState(programme, study, now, gateContent.mastery);
+  const sample = unlockState(examples, study, now, gateContent.exampleMastery);
   const ahead = snapshot.profile?.settings.studyAhead === true;
   const access = (id: string) =>
     studyAccess(
@@ -98,6 +100,7 @@ export async function loadStudyGates(now = new Date()) {
     objectiveSkills: new Set(
       evidence.filter(isUnaidedCorrect).map(({ skillId }) => skillId),
     ),
+    masteredPercent: gateContent.mastery.masteredPercent,
     outcomeStatus: live.outcomes,
     officialPasses,
   };

@@ -10,7 +10,12 @@ import { PaperCode } from './schema/index.ts';
 import { masteryConfig } from '../engine/mastery/config.ts';
 import { gateGraph } from '../engine/mastery/gates.ts';
 
-import type { ContentIndex, PaperContent, SharedContent } from './load.ts';
+import type {
+  ContentIndex,
+  MasteryContent,
+  PaperContent,
+  SharedContent,
+} from './load.ts';
 import type { Catalogue } from './pipeline/catalogue.ts';
 import type { Located, Source } from './pipeline/source.ts';
 import type { PracticePaper } from './practice.ts';
@@ -19,6 +24,7 @@ import type { Plugin } from 'vite';
 
 const prefix = 'virtual:content/';
 const index = `${prefix}index`;
+const gates = `${prefix}gates`;
 const shared = `${prefix}shared`;
 const example = `${prefix}example/`;
 const practice = `${prefix}practice/`;
@@ -30,6 +36,7 @@ const registryPath = fileURLToPath(
 const encode = (data: unknown) =>
   `JSON.parse(${JSON.stringify(JSON.stringify(data))})`;
 const resolvedIndex = `\0${index}`;
+const resolvedGates = `\0${gates}`;
 const resolvedShared = `\0${shared}`;
 const exampleShared = `${example}shared`;
 
@@ -116,6 +123,7 @@ export function contentPlugin(): Plugin {
         return `\0${id}`;
       if (
         id === index ||
+        id === gates ||
         id === shared ||
         id === exampleShared ||
         (id.startsWith(example) &&
@@ -152,7 +160,7 @@ export function contentPlugin(): Plugin {
         };
         return `export const shared = ${encode(data)};`;
       }
-      if (id === resolvedIndex) {
+      if (id === resolvedGates) {
         const gateModules = (catalogue: typeof c) => {
           const checkpoints = new Map<string, string[]>();
           for (const paper of coverage) {
@@ -198,6 +206,17 @@ export function contentPlugin(): Plugin {
             ],
           ),
         );
+        const metadata: MasteryContent = {
+          mastery: c.mastery?.data ?? masteryConfig,
+          exampleMastery: sample.mastery?.data ?? masteryConfig,
+          gateModules: gateModules(c),
+          exampleGateModules: gateModules(sample),
+          examplePapers: [...sample.papers.values()].map(({ data }) => data),
+          mockGates: Object.fromEntries(mockGates),
+        };
+        return `export const gateContent = ${encode(metadata)};`;
+      }
+      if (id === resolvedIndex) {
         const gateIndex = (catalogue: typeof c) => [
           ...gateGraph({
             papers: [...catalogue.papers.values()].map(({ data }) => data),
@@ -208,13 +227,7 @@ export function contentPlugin(): Plugin {
         const data: ContentIndex = {
           contentVersion,
           programme: c.programme?.data ?? null,
-          mastery: c.mastery?.data ?? masteryConfig,
-          exampleMastery: sample.mastery?.data ?? masteryConfig,
-          gateModules: gateModules(c),
-          mockGates: Object.fromEntries(mockGates),
           gatedStudyNodes: [...gateIndex(c), ...gateIndex(sample)],
-          exampleGateModules: gateModules(sample),
-          examplePapers: [...sample.papers.values()].map(({ data }) => data),
           papers: [...c.papers.values()]
             .map(({ data }) => data)
             .sort((a, b) => a.order - b.order || a.code.localeCompare(b.code)),

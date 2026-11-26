@@ -126,12 +126,20 @@ export async function loader({ params }: LoaderFunctionArgs) {
       aheadFrom: undefined,
     },
   }));
-  const available = candidates.filter((question) => !question.access.blocked);
-  const reasons = access.reasons.length
-    ? access.reasons
-    : available.length
-      ? []
-      : [...new Set(candidates.flatMap(({ access }) => access.reasons))];
+  const heldDraft = candidates.find(
+    ({ template, access }) =>
+      access.blocked && template.id === saved.draft?.templateId,
+  );
+  const available = heldDraft
+    ? []
+    : candidates.filter(({ access }) => !access.blocked);
+  const reasons =
+    heldDraft?.access.reasons ??
+    (access.reasons.length
+      ? access.reasons
+      : available.length
+        ? []
+        : [...new Set(candidates.flatMap(({ access }) => access.reasons))]);
   const resumed = available.find(
     ({ template }) => template.id === saved.draft?.templateId,
   );
@@ -141,14 +149,14 @@ export async function loader({ params }: LoaderFunctionArgs) {
     ? available
         .filter(
           (question) =>
-            score(question) * 100 < contentIndex.mastery.masteredPercent,
+            score(question) * 100 < (weakGates?.masteredPercent ?? 0),
         )
         .sort((a, b) => score(a) - score(b))
     : available;
   const initial = resumed ?? queue[0];
   return {
     scope,
-    access: { ...access, reasons },
+    access: { ...access, reasons, blocked: access.blocked || !!heldDraft },
     contentVersion,
     queue,
     saved,

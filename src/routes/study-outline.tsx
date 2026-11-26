@@ -29,7 +29,7 @@ export async function outlineLoader({ params }: LoaderFunctionArgs) {
     code,
     id,
     title: module?.title ?? paper.paper.title,
-    example: contentIndex.examplePapers.some((paper) => paper.code === code),
+    example: !contentIndex.papers.some((paper) => paper.code === code),
     summary: module?.summary,
     module: !!module,
     access: gates.access(id),

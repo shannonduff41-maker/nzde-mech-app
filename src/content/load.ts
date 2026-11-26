@@ -31,13 +31,17 @@ export interface ContentIndex {
   contentVersion: string;
   programme: Programme | null;
   papers: Paper[];
+  gatedStudyNodes: string[];
+}
+
+/** Assessment and module metadata loaded when mastery evaluation is needed. */
+export interface MasteryContent {
   mastery: MasteryConfig;
   exampleMastery: MasteryConfig;
   gateModules: GateModule[];
   exampleGateModules: GateModule[];
   examplePapers: Paper[];
   mockGates: Record<string, MockGate>;
-  gatedStudyNodes: string[];
 }
 
 /** Shared reference data used by the lazy paper payloads. */
