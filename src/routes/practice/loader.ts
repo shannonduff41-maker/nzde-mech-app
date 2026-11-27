@@ -1,3 +1,4 @@
+import { allowsContext } from '../../content/contexts';
 import {
   contentIndex,
   loadPracticePaper,
@@ -5,6 +6,7 @@ import {
 } from '../../content/load';
 import { initialPracticeSeed } from '../../content/practice';
 import { openStudyAccess, templateModule } from '../../engine/mastery/access';
+import { seedFrom } from '../../engine/random';
 import { readPracticeStart } from '../../storage/initial-reads';
 
 import type { PracticePaper, PracticeTemplate } from '../../content/practice';
@@ -84,14 +86,19 @@ export async function practicePresentation(
 }
 
 /** Resolve the scoped template list and any in-progress or marked local item. */
-export async function loader({ params }: LoaderFunctionArgs) {
+export async function loader({ params, request }: LoaderFunctionArgs) {
   const scope = params.scope ?? '';
   const { contentVersion } = contentIndex;
   const weak = scope === 'weak-spots';
-  const [{ saved, hasEvidence }, scopedPaper] = await Promise.all([
-    readPracticeStart(scope, contentVersion, weak),
+  const quick =
+    /^DE[0-9]{4}d?\.m[0-9]{2}$/u.test(scope) &&
+    new URL(request.url).searchParams.get('mode') === 'quick';
+  const originalDraftScope = quick ? `${scope}:quick` : scope;
+  const [start, scopedPaper] = await Promise.all([
+    readPracticeStart(originalDraftScope, contentVersion, weak),
     weak ? undefined : loadPracticePaper(scope.split('.')[0] ?? ''),
   ]);
+  const { saved: original, hasEvidence, showRailContext } = start;
   const readGates = () =>
     import('../study-gates').then(({ loadStudyGates }) => loadStudyGates());
   const weakGates = hasEvidence ? await readGates() : undefined;
@@ -100,12 +107,27 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const codes = new Set(
     [...credits.keys()].map((id) => id.split('.')[0] ?? ''),
   );
-  if (saved.draft) codes.add(saved.draft.templateId.split('.')[0] ?? '');
+  if (original.draft) codes.add(original.draft.templateId.split('.')[0] ?? '');
   const papers = weak
     ? await Promise.all([...codes].map(loadPracticePaper))
     : [scopedPaper];
-  const scoped = papers.flatMap((paper) =>
+  const questionsInScope = papers.flatMap((paper) =>
     paper ? questions(paper, scope) : [],
+  );
+  const hidDraft = questionsInScope.some(
+    ({ template }) =>
+      template.id === original.draft?.templateId &&
+      !allowsContext(template, showRailContext),
+  );
+  const draftScope = hidDraft
+    ? `${originalDraftScope}:without-rail`
+    : originalDraftScope;
+  const saved = hidDraft
+    ? (await readPracticeStart(draftScope, contentVersion, weak)).saved
+    : original;
+  const scoped = questionsInScope.filter(
+    ({ template }) =>
+      allowsContext(template, showRailContext) && (!quick || template.quick),
   );
   const gates =
     weakGates ??
@@ -138,9 +160,6 @@ export async function loader({ params }: LoaderFunctionArgs) {
       : available.length
         ? []
         : [...new Set(candidates.flatMap(({ access }) => access.reasons))]);
-  const resumed = available.find(
-    ({ template }) => template.id === saved.draft?.templateId,
-  );
   const score = ({ template }: PracticeQuestion) =>
     Math.min(...template.skills.map((id) => credits.get(id) ?? 1));
   const queue = weak
@@ -150,10 +169,17 @@ export async function loader({ params }: LoaderFunctionArgs) {
             score(question) * 100 < (weakGates?.masteredPercent ?? 0),
         )
         .sort((a, b) => score(a) - score(b))
-    : available;
+    : quick
+      ? seedFrom(draftScope, initialPracticeSeed).shuffle(available).slice(0, 5)
+      : available;
+  const resumed = (quick ? queue : available).find(
+    ({ template }) => template.id === saved.draft?.templateId,
+  );
   const initial = resumed ?? queue[0];
   return {
     scope,
+    draftScope,
+    quick,
     access: { ...access, reasons, blocked: access.blocked || !!heldDraft },
     contentVersion,
     queue,

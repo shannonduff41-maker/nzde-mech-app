@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { calculate, calculatorDisplay, calculatorMemory } from './calculator';
+import {
+  calculate,
+  calculatorDisplay,
+  calculatorMemory,
+  calculatorEntry,
+  calculatorRegisters,
+} from './calculator';
 
-describe('fx-82MS reference calculations', () => {
+describe('fx-991ES PLUS-style reference calculations', () => {
   // Closed-form arithmetic, special angles and powers, independently of the sandbox.
   it.each([
     ['2+3*4', 14, '14'],
@@ -13,6 +19,11 @@ describe('fx-82MS reference calculations', () => {
     ['2^-3', 0.125, '0.125'],
     ['sqrt(81)', 9, '9'],
     ['root(-27,3)', -3, '−3'],
+    ['(-8)^(1/3)', -2, '−2'],
+    ['(-8)^(1 / (3)) + 5', 3, '3'],
+    ['27^(1/3)', 3, '3'],
+    ['(-4)²', 16, '16'],
+    ['(2+3)⁻¹', 0.2, '0.2'],
     ['root(16,4)', 2, '2'],
     ['log(1000)', 3, '3'],
     ['ln(e^2)', 2, '2'],
@@ -113,4 +124,35 @@ describe('fx-82MS reference calculations', () => {
     expect(calculate('tan(-135)', { angle: 'deg', ans: 0, memory: 0 })).toBe(1);
     expect(() => calculatorMemory('add', 9e99, 9e99)).toThrow();
   });
+});
+
+it('stores and recalls each fx-991ES PLUS-style register at internal precision', () => {
+  let state = calculatorRegisters;
+  for (const [index, id] of [
+    'A',
+    'B',
+    'C',
+    'D',
+    'E',
+    'F',
+    'X',
+    'Y',
+    'M',
+  ].entries()) {
+    const result = calculatorEntry(
+      `${String(index + 1)} / 7 STO ${id}`,
+      'deg',
+      state,
+    );
+    state = result;
+    expect(calculatorEntry(`RCL ${id} * 7`, 'deg', state).ans).toBeCloseTo(
+      index + 1,
+      13,
+    );
+  }
+  expect(
+    calculatorEntry('A + B + C + D + E + F + X + Y + M', 'deg', state).ans,
+  ).toBeCloseTo(45 / 7, 13);
+  expect(calculatorEntry('RCL A', 'deg', calculatorRegisters).ans).toBe(0);
+  expect(() => calculatorEntry('2 STO Z', 'deg', state)).toThrow();
 });

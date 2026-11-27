@@ -36,6 +36,15 @@ export async function outlineLoader({ params }: LoaderFunctionArgs) {
     children,
     official: gates.officialPasses.has(code),
     hasPractice: paper.templates.length > 0,
+    hasQuick:
+      !!module &&
+      paper.templates.some(
+        ({ id, quick }) =>
+          quick &&
+          (id.startsWith(`${module.id}.t.`) ||
+            module.lessons.some(({ templates }) => templates.includes(id))),
+      ),
+
     hasCheckpoint: !!module?.checkpoint.items.length,
     mocks:
       !module && paper.blueprint
@@ -58,6 +67,7 @@ export function StudyOutline() {
     children,
     official,
     hasPractice,
+    hasQuick,
     hasCheckpoint,
     mocks,
   } = useLoaderData<typeof outlineLoader>();
@@ -97,6 +107,11 @@ export function StudyOutline() {
           <Link to={`/practice/${id}`}>
             Practise this {module ? 'module' : 'paper'}
           </Link>
+        </p>
+      )}
+      {!access.blocked && hasQuick && (
+        <p>
+          <Link to={`/practice/${id}?mode=quick`}>Quick 5</Link>
         </p>
       )}
       {!access.blocked && hasCheckpoint && (

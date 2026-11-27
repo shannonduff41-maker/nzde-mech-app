@@ -18,6 +18,7 @@ import type {
   Module,
   Paper,
   Programme,
+  Resources,
   LessonFrontmatter,
 } from './schema/index.ts';
 import type { GeneratorRegistry } from '../engine/generators/index.ts';
@@ -75,6 +76,7 @@ export interface LessonContent {
 /** The authored payload loaded for a single paper. */
 export interface PaperContent {
   paper: Paper;
+  resources?: Resources;
   modules: Module[];
   lessons: Record<string, LessonContent>;
   templates: RuntimeQuestionTemplate[];

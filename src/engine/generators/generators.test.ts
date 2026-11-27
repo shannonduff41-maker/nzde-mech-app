@@ -134,6 +134,7 @@ describe('generator verification', () => {
     const source = QuestionTemplate.parse({
       ...template,
       difficulty: 'core',
+      quick: false,
       steps: [
         {
           id: 'centroid',

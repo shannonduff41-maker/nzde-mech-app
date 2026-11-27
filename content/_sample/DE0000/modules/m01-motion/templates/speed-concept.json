@@ -4,6 +4,8 @@
   "outcomes": ["DE0000.LO1"],
   "skills": ["DE0000.LO1.s01"],
   "difficulty": "intro",
+  "contexts": ["rail"],
+  "quick": true,
   "steps": [
     {
       "id": "quantity",

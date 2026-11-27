@@ -59,6 +59,7 @@ test('locks written answers before exposing criteria and weights selected sectio
     ...choiceTemplate,
     id: 'DE0000.m01.t.written',
     title: 'Explain the graph',
+    quick: false,
     steps: [
       {
         id: 'explain',

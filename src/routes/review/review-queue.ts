@@ -1,5 +1,6 @@
 import { State } from 'ts-fsrs';
 
+import { allowsContext } from '../../content/contexts';
 import { contentIndex, loadPracticePaper } from '../../content/load';
 import { reviewCards } from '../../content/review-cards';
 import { buildReviewQueue } from '../../engine/srs/queue';
@@ -22,6 +23,13 @@ export async function loadReviewQueue(now: Date) {
   const candidates = papers.flatMap((paper) =>
     paper
       ? reviewCards(paper, studied).flatMap((card) => {
+          if (card.kind === 'template') {
+            const template = paper.templates.find(
+              ({ id }) => id === card.template,
+            );
+            if (!template || !allowsContext(template, snapshot.showRailContext))
+              return [];
+          }
           const access =
             card.kind === 'template'
               ? gates.questionAccess(card.template, card.lesson)

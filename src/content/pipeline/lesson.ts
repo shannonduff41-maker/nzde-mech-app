@@ -48,6 +48,7 @@ const lessonProps = new Map<string, readonly string[]>([
   ['Mistake', ['id']],
   ['KeyPoint', []],
   ['FurtherReading', []],
+  ['Video', ['id']],
   ['Cite', ['book', 'chapter', 'section', 'pages', 'note']],
   ['Glossary', ['term']],
 ]);
@@ -85,7 +86,7 @@ const formulaSymbols = z
   );
 
 type LessonReference = {
-  kind: 'template' | 'misconception' | 'glossary' | 'link' | 'prose';
+  kind: 'template' | 'misconception' | 'glossary' | 'video' | 'link' | 'prose';
   value: string;
   line: number;
   seed?: number;
@@ -429,6 +430,9 @@ export function readMdx(source: Source, issue: Issue, isLesson: boolean) {
           ...(seed === undefined ? {} : { seed }),
           ...(count === undefined ? {} : { count }),
         });
+    } else if (node.name === 'Video') {
+      const value = literal('id');
+      if (value) references.push({ kind: 'video', value, line });
     } else if (node.name === 'Cite') {
       const attributes: Record<string, string> = {};
       for (const attr of node.attributes) {

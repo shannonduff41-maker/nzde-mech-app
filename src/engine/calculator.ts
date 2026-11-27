@@ -1,9 +1,12 @@
-import { compileExpression } from './expr';
+import { compileExpression } from './expr.ts';
+import { math, parse } from './math.ts';
 import {
   formatNumber,
   fromSuperscript,
   normaliseMinus,
-} from '../units/notation';
+} from '../units/notation.ts';
+
+import type { MathNode } from 'mathjs';
 
 export type AngleMode = 'deg' | 'rad';
 export type CalculatorNotation =
@@ -13,11 +16,68 @@ interface Registers {
   angle: AngleMode;
   ans: number;
   memory: number;
+  variables?: Partial<Record<Register, number>>;
+}
+
+export const calculatorRegisterNames = [
+  'A',
+  'B',
+  'C',
+  'D',
+  'E',
+  'F',
+  'X',
+  'Y',
+  'M',
+] as const;
+export type Register = (typeof calculatorRegisterNames)[number];
+
+interface CalculatorState {
+  ans: number;
+  memory: number;
+  variables: Partial<Record<Register, number>>;
+}
+
+export const calculatorRegisters: CalculatorState = {
+  ans: 0,
+  memory: 0,
+  variables: {},
+};
+
+function realCubeRoots(source: string) {
+  function unwrap(node: MathNode): MathNode {
+    return math.isParenthesisNode(node) ? unwrap(node.content) : node;
+  }
+  function isNumber(node: MathNode | undefined, value: number) {
+    if (!node) return false;
+    const term = unwrap(node);
+    return math.isConstantNode(term) && term.value === value;
+  }
+  if (!source.includes('^') || !source.includes('/')) return source;
+  function transform(node: MathNode): MathNode {
+    if (math.isOperatorNode(node) && node.fn === 'pow') {
+      const [base, power] = node.args;
+      const exponent = power && unwrap(power);
+      if (
+        base &&
+        math.isOperatorNode(exponent) &&
+        exponent.fn === 'divide' &&
+        isNumber(exponent.args[0], 1) &&
+        isNumber(exponent.args[1], 3)
+      )
+        return new math.FunctionNode('nthRoot', [
+          base.transform(transform),
+          new math.ConstantNode(3),
+        ]);
+    }
+    return node;
+  }
+  return parse(source).transform(transform).toString();
 }
 
 const trig = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan'];
 const tokens =
-  /(?:[0-9.+*/^(),\s-]|(?<![a-z])(?:ANS|M|pi|sqrt|root|log|ln|exp|asin|acos|atan|sin|cos|tan)(?![a-z])|[eE])+/u;
+  /(?:[0-9.+*/^(),\s-]|(?<![a-z])(?:ANS|[A-DFMXY]|pi|sqrt|root|log|ln|exp|asin|acos|atan|sin|cos|tan)(?![a-z])|[eE])+/u;
 
 function internal(value: unknown): number {
   if (
@@ -37,7 +97,7 @@ function internal(value: unknown): number {
 /** Evaluate a real scalar formula with the existing restricted expression compiler. */
 export function calculate(
   input: string,
-  { angle, ans, memory }: Registers,
+  { angle, ans, memory, variables }: Registers,
 ): number {
   const expression = normaliseMinus(input.trim())
     .replaceAll('÷', '/')
@@ -48,7 +108,10 @@ export function calculate(
     )
     .replaceAll('×', '*')
     .replaceAll('π', 'pi')
-    .replaceAll('√', 'sqrt');
+    .replaceAll('√', 'sqrt')
+    .replaceAll('²', '^2')
+    .replaceAll('⁻¹', '^(-1)')
+    .replace(/\bRCL\s+([A-FXYM])\b/gu, '$1');
   if (
     !expression ||
     expression.length > 256 ||
@@ -73,12 +136,37 @@ export function calculate(
     .replace(/\bln\s*\(/gu, 'log(')
     .replace(/\broot\s*\(/gu, 'nthRoot(');
   return internal(
-    compileExpression(source, 'Calculator').evaluate({
+    compileExpression(realCubeRoots(source), 'Calculator').evaluate({
+      ...Object.fromEntries(
+        calculatorRegisterNames.map((name) => [name, variables?.[name] ?? 0]),
+      ),
       _angle: angle === 'deg' ? 1 : 0,
       ANS: ans,
       M: memory,
     }),
   );
+}
+
+/** Replay one linear entry, optionally storing its result in a named register. */
+export function calculatorEntry(
+  input: string,
+  angle: AngleMode,
+  state: CalculatorState,
+): CalculatorState {
+  const store = /\s+STO\s+([A-FXYM])\s*$/u.exec(input);
+  const register = calculatorRegisterNames.find((name) => name === store?.[1]);
+  const ans = calculate(store ? input.slice(0, store.index) : input, {
+    ...state,
+    angle,
+  });
+  return {
+    ans,
+    memory: register === 'M' ? ans : state.memory,
+    variables:
+      register && register !== 'M'
+        ? { ...state.variables, [register]: ans }
+        : state.variables,
+  };
 }
 
 export type MemoryKey = 'add' | 'subtract' | 'store' | 'clear';
@@ -101,7 +189,7 @@ export function calculatorMemory(
   }
 }
 
-/** Format a result with the fx-82MS ten-digit display or the selected SCI precision. */
+/** Format a result with the fx-991ES PLUS-style ten-digit display or the selected SCI precision. */
 export function calculatorDisplay(
   value: number,
   mode: CalculatorNotation = 'norm-1',

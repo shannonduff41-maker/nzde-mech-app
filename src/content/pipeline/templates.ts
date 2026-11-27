@@ -1,3 +1,4 @@
+import { prepareCalculatorEntries } from './calculator-entries.ts';
 import { getDiagramSchema } from '../../diagrams/diagram-props.ts';
 import { compileExpression } from '../../engine/expr.ts';
 import { firstDifference } from '../../engine/generators/accuracy.ts';
@@ -16,6 +17,7 @@ import {
   prepareTemplate,
   TemplateIssue,
 } from '../../engine/templates/instantiate.ts';
+import { prepareQuantityMagnitude } from '../../units/index.ts';
 
 import type { Field, Issue, Located } from './source.ts';
 import type { ExpressionValue } from '../../engine/expr.ts';
@@ -71,10 +73,15 @@ export function checkTemplate(
     at(field, () => compileExpression(expression, file));
   let seed: number | undefined;
   try {
-    const instantiate = prepareTemplate({
-      ...template,
-      context: { constants, contentVersion, file },
-    });
+    const instantiate = prepareTemplate(
+      {
+        ...template,
+        context: { constants, contentVersion, file },
+      },
+      undefined,
+      true,
+    );
+    const calculatorEntries = prepareCalculatorEntries(template);
     const graph = new Map(
       Object.entries(template.derived).map(([name, expression]) => [
         name,
@@ -124,6 +131,9 @@ export function checkTemplate(
           const field = ['steps', index, 'misconceptions', i, 'expr'];
           return { id, field, code: compile(expr, field) };
         });
+        const readMagnitude = at([...field, 'unit'], () =>
+          prepareQuantityMagnitude(unit),
+        );
         graph.set(`$${id}`, expr);
         return (expected: Quantity, scope: Readonly<Scope>) => {
           const quantityAt = (code: Compiled, field: Field) =>
@@ -144,11 +154,11 @@ export function checkTemplate(
             );
           }
           const displayed = at([...field, 'expr'], () =>
-            magnitude(expected, unit),
+            readMagnitude(expected),
           );
           for (const misconception of wrong) {
             const q = quantityAt(misconception.code, misconception.field);
-            const value = at(misconception.field, () => magnitude(q, unit));
+            const value = at(misconception.field, () => readMagnitude(q));
             const precision = answer.sigFigs;
             const roundedWrong =
               precision === undefined
@@ -197,15 +207,18 @@ export function checkTemplate(
         checks[index]?.(value, scope),
       );
       verifyDiagram(item.diagramProps);
+      calculatorEntries?.(item, true);
     }
     if (golden) {
       for (const [caseIndex, fixture] of golden.data.entries()) {
         const prefix = `${template.id} golden case ${String(caseIndex + 1)}`;
         try {
-          const { steps, diagramProps } = instantiate.fromFixture(
+          const item = instantiate.fromFixture(
             fixture.params,
             (index, value, scope) => checks[index]?.(value, scope),
           );
+          calculatorEntries?.(item, true);
+          const { steps, diagramProps } = item;
           verifyDiagram(diagramProps);
           const expected = Object.fromEntries(
             steps.map(({ id, expected, answerSpec }) => [

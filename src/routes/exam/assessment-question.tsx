@@ -104,6 +104,7 @@ export function AssessmentQuestion({
               unit={hasUnits ? (draft.session.units[key]?.[step.id] ?? '') : ''}
               hints={[]}
               solution={view.solutionHtml}
+              calc={view.calc}
               modelAnswer={view.modelAnswer}
               mark={mark?.steps[stepIndex]}
               busy={disabled}

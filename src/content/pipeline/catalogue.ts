@@ -19,6 +19,7 @@ import {
   PaperCode,
   Programme,
   QuestionTemplate,
+  Resources,
   TemplateId,
 } from '../schema/index.ts';
 
@@ -72,6 +73,7 @@ export function readCatalogue(
     return source && readJson(source, schema, issue);
   }
   const papers = new Map<string, Located<Paper>>();
+  const resources = new Map<string, Located<Resources>>();
   const modules = new Map<string, Located<Module>>();
   const templates = new Map<string, Located<QuestionTemplate>>();
   const blueprints = new Map<string, Located<ExamBlueprint>>();
@@ -133,6 +135,8 @@ export function readCatalogue(
       collect(source, QuestionTemplate, templates, (data) => data.id, ['id']);
     else if (/^modules\/[^/]+\/cards\.json$/u.test(file))
       collect(source, Cards, cards, () => path);
+    else if (file === 'resources.json')
+      collect(source, Resources, resources, () => paper);
     else if (file === 'exams/blueprint.json')
       collect(source, ExamBlueprint, blueprints, (data) => data.paper, [
         'paper',
@@ -170,6 +174,7 @@ export function readCatalogue(
     sample,
     sources: local,
     papers,
+    resources,
     modules,
     templates,
     blueprints,

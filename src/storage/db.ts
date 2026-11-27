@@ -21,6 +21,7 @@ export class StudyDatabase extends Dexie {
   declare notes: EntityTable<Row<'notes'>, 'id'>;
   declare drafts: EntityTable<Row<'drafts'>, 'id'>;
   declare meta: EntityTable<Row<'meta'>, 'key'>;
+  declare watchLater: EntityTable<Row<'watchLater'>, 'id'>;
 
   constructor(name = studyDatabaseName, options?: DexieOptions) {
     super(name, options);

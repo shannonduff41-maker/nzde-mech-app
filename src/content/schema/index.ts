@@ -13,6 +13,7 @@ export { LessonFrontmatter, Module } from './lesson.ts';
 export { Assessment, LearningOutcome, Paper } from './paper.ts';
 export {
   AnswerSpec,
+  Contexts,
   Difficulty,
   ParamSpec,
   QuestionTemplate,
@@ -31,3 +32,5 @@ export {
   Programme,
 } from './shared.ts';
 export { CaseFile, SelfAssessmentRubric } from './studio.ts';
+export { Resource, Resources } from './resources.ts';
+export { CalculatorEntry } from './calculator.ts';

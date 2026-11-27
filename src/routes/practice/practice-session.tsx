@@ -42,10 +42,12 @@ type SessionProps = {
 } & (
   | {
       queue: PracticeQuestion[];
+      quick?: boolean;
       review?: never;
     }
   | {
       queue?: never;
+      quick?: never;
       review: {
         onNext: () => void;
         feedback: ReactNode;
@@ -88,6 +90,7 @@ export function PracticeSession({
   savedText,
   persist,
   queue,
+  quick = false,
   review,
 }: SessionProps) {
   const { theme } = useOutletContext<ThemeContext>();
@@ -345,14 +348,17 @@ export function PracticeSession({
                 </Button>
               ) : (
                 <>
-                  <Button
-                    disabled={pending}
-                    onClick={() => {
-                      advance(question);
-                    }}
-                  >
-                    Try a similar one
-                  </Button>
+                  {!quick && (
+                    <Button
+                      disabled={pending}
+                      onClick={() => {
+                        advance(question);
+                      }}
+                    >
+                      Try a similar one
+                    </Button>
+                  )}
+                  {quick && !next && <p>Quick 5 complete.</p>}
                   {next && (
                     <Button
                       variant="secondary"
@@ -392,6 +398,8 @@ export function PracticeSession({
                 unit={draft.units[step.id] ?? ''}
                 hints={presentation.hints}
                 solution={presentation.solutionHtml}
+                calc={presentation.calc}
+                showSolution={quick}
                 modelAnswer={presentation.modelAnswer}
                 mark={result?.steps[index]}
                 busy={pending}

@@ -1,3 +1,4 @@
+import { prepareCalculatorEntries } from './calculator-entries.ts';
 import { displayAnswer } from '../../engine/templates/answer-display.ts';
 import { instantiate } from '../../engine/templates/instantiate.ts';
 import { renderTemplateText } from '../../engine/templates/text.ts';
@@ -55,6 +56,7 @@ export function presentPractice(
 ): PracticePresentation {
   const values = { ...item.constants, ...item.params, ...item.derived };
   const render = (text: string) => renderTemplateText(text, values, 'mathml');
+  const calc = prepareCalculatorEntries(template)?.(item);
   return {
     stemHtml: item.stemHtml,
     steps: item.steps.map((step, index) => ({
@@ -62,6 +64,7 @@ export function presentPractice(
       hints: (template.steps[index]?.hint ?? []).slice(0, 3).map(render),
       solutionHtml: render(template.steps[index]?.workedSolution ?? ''),
       modelAnswer: modelAnswer(step),
+      ...(calc?.[index] ? { calc: calc[index] } : {}),
     })),
     ...(template.diagram && item.diagramProps
       ? {

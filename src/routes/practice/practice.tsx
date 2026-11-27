@@ -11,6 +11,8 @@ import type { loader } from './loader';
 export default function Practice() {
   const {
     scope,
+    draftScope,
+    quick,
     access,
     contentVersion,
     saved,
@@ -22,13 +24,14 @@ export default function Practice() {
   return (
     <div className={styles.page} data-practice>
       <header className={styles.intro}>
-        <h1>Practice</h1>
+        <h1>{quick ? 'Quick 5' : 'Practice'}</h1>
         {sourceTitle && <p>{sourceTitle}</p>}
       </header>
       {!initial && <GateNotice access={access} />}
       {access.blocked ? null : initial && presentation ? (
         <PracticeSession
-          key={`${scope}:${contentVersion}`}
+          key={`${draftScope}:${contentVersion}`}
+          quick={quick}
           queue={queue}
           initialDraft={
             saved.draft?.templateId === initial.template.id
@@ -40,7 +43,7 @@ export default function Practice() {
             const { studyRepositories } =
               await import('../../storage/repositories');
             return studyRepositories.practice.save(
-              scope,
+              draftScope,
               contentVersion,
               previous,
               draft,
@@ -55,7 +58,9 @@ export default function Practice() {
           title={
             scope === 'weak-spots'
               ? 'No weak spots to practise yet'
-              : 'No questions available'
+              : quick
+                ? 'No Quick 5 questions available'
+                : 'No questions available'
           }
         >
           <p>

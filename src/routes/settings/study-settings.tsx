@@ -58,6 +58,22 @@ export function StudySettings({ profile }: { profile: Profile }) {
           </small>
         </span>
       </label>
+      <label className={styles.choice}>
+        <input
+          type="checkbox"
+          checked={
+            pending && 'showRailContext' in pending
+              ? pending.showRailContext
+              : profile?.settings.showRailContext !== false
+          }
+          aria-disabled={saving}
+          onChange={(event) => {
+            if (!saving)
+              void save({ showRailContext: event.currentTarget.checked });
+          }}
+        />
+        <span>Show rail-context problems</span>
+      </label>
       <fieldset className={styles.themes}>
         <legend>Official results</legend>
         <p>Tick the papers you have officially passed.</p>

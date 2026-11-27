@@ -1,9 +1,11 @@
+import { prepareCalculatorEntries } from './calculator-entries.ts';
 import { markItem } from '../../engine/marking/index.ts';
 import { displayAnswer } from '../../engine/templates/answer-display.ts';
 import { instantiate } from '../../engine/templates/instantiate.ts';
 import { renderTemplateText } from '../../engine/templates/text.ts';
 
 import type { RuntimeQuestionTemplate } from '../../engine/templates/instantiate.ts';
+import type { CalculatorEntry } from '../schema/calculator.ts';
 
 export interface PreparedWorkedExample {
   stemHtml: string;
@@ -12,6 +14,7 @@ export interface PreparedWorkedExample {
     promptHtml: string;
     solutionHtml: string;
     answer?: string;
+    calc?: CalculatorEntry[] | undefined;
   }[];
   diagram?: { component: string; props: Record<string, unknown> };
 }
@@ -23,10 +26,12 @@ export function prepareWorkedExample(
 ): PreparedWorkedExample {
   const item = instantiate(template, seed, 'mathml');
   const values = { ...item.constants, ...item.params, ...item.derived };
+  const calc = prepareCalculatorEntries(template)?.(item);
   const steps = item.steps.map(
     ({ id, promptHtml, expected, answerSpec }, i) => ({
       id,
       promptHtml,
+      ...(calc?.[i] ? { calc: calc[i] } : {}),
       solutionHtml: renderTemplateText(
         template.steps[i]?.workedSolution ?? '',
         values,

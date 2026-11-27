@@ -1,4 +1,4 @@
-import { compileTemplateText } from './text.ts';
+import { compileTemplateLiteral, compileTemplateText } from './text.ts';
 import { parseQuantity } from '../../units/index.ts';
 import { compileExpression } from '../expr.ts';
 import { rangeContains, seedFrom } from '../random.ts';
@@ -6,6 +6,7 @@ import { rangeContains, seedFrom } from '../random.ts';
 import type {
   AnswerSpec,
   Constants,
+  Contexts,
   Difficulty,
   Misconceptions,
   QuestionTemplate,
@@ -15,6 +16,7 @@ import type { Quantity } from '../../units/index.ts';
 import type { ExpressionValue } from '../expr.ts';
 import type { Rng } from '../random.ts';
 import type { MathOutput } from './text.ts';
+import type { z } from 'zod';
 
 type Field = readonly (string | number)[];
 type Bindings = Record<string, Quantity | string>;
@@ -42,6 +44,7 @@ export interface ItemInstance {
   seed: number;
   contentVersion: string;
   difficulty: Difficulty;
+  contexts?: z.infer<typeof Contexts>;
   constants: Readonly<Record<string, Quantity>>;
   misconceptionCatalogue: Misconceptions;
   params: Bindings;
@@ -169,6 +172,7 @@ function toQuantity(unit?: string) {
 export function prepareTemplate(
   template: RuntimeQuestionTemplate,
   mathOutput?: MathOutput,
+  validateGivens = false,
 ) {
   const { context } = template;
   const constants = context?.constants ?? { values: {}, tables: {} };
@@ -361,11 +365,10 @@ export function prepareTemplate(
   const remaining = [...outstanding];
   const props =
     template.diagram &&
-    Object.entries(template.diagram.props).map(([name, expression]) => ({
-      name,
-      field: ['diagram', 'props', name],
-      code: compile(expression, ['diagram', 'props', name]),
-    }));
+    Object.entries(template.diagram.props).map(([name, expression]) => {
+      const field = ['diagram', 'props', name];
+      return { name, field, code: compile(expression, field) };
+    });
   const stem = at(['stem'], () =>
     compileTemplateText(template.stem, mathOutput),
   );
@@ -431,15 +434,19 @@ export function prepareTemplate(
     derive(remaining);
 
     const textValues = { ...fixed, ...params, ...derived };
-    const stemHtml = at(['stem'], () => stem(textValues));
+    const givens = validateGivens ? params : undefined;
+    const stemHtml = at(['stem'], () => stem(textValues, givens));
     const diagramProps =
       props &&
       Object.fromEntries(
         props.map(({ name, field, code }) => {
           const value = at(field, () => {
             const result = code.evaluate(scope);
-            if (typeof result === 'string' || typeof result === 'boolean')
-              return result;
+            if (typeof result === 'string')
+              return result.includes('{{')
+                ? compileTemplateLiteral(result, 'plain')(textValues, givens)
+                : result;
+            if (typeof result === 'boolean') return result;
             const q = finiteQuantity(result);
             const amount = typeof q === 'number' ? q : q.toNumber();
             return finiteQuantity(amount);
@@ -452,6 +459,9 @@ export function prepareTemplate(
         templateId: template.id,
         contentVersion,
         difficulty: template.difficulty,
+        ...(template.contexts === undefined
+          ? {}
+          : { contexts: template.contexts }),
         constants: fixed,
         misconceptionCatalogue,
         params,
@@ -463,7 +473,7 @@ export function prepareTemplate(
           return {
             id: step.id,
             marks: step.marks,
-            promptHtml: at(promptField, () => prompt(textValues)),
+            promptHtml: at(promptField, () => prompt(textValues, givens)),
             answerSpec: step.answer,
             expected: value,
             followThrough: step.followThrough,

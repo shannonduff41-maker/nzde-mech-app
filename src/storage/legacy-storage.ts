@@ -12,12 +12,16 @@ import {
   reviewLogRow,
   rowId,
   tableRows,
+  v2MetaRow,
 } from './schema';
 
 import type { BackupTables } from './schema';
 import type { z } from 'zod';
 
-export const legacyTables = backupTables.extend({
+export const v2Tables = backupTables.omit({ watchLater: true }).extend({
+  meta: tableRows(v2MetaRow, 'key'),
+});
+export const legacyTables = v2Tables.extend({
   attempts: tableRows(legacyAttemptRow, 'id'),
   evidence: tableRows(
     evidenceRow
@@ -73,10 +77,7 @@ export async function migrateLegacyTables({
     attempts
       .flatMap(evidenceFromAttempt)
       .map((row, index) => ({ ...row, id: index + 1 }));
-  const meta = tables.meta.map<BackupTables['meta'][number]>((row) =>
-    row.key === 'schemaVersion' ? { ...row, value: 2 } : row,
-  );
-  return {
+  return migrateV2Tables({
     ...tables,
     attempts,
     evidence: migratedEvidence,
@@ -85,6 +86,21 @@ export async function migrateLegacyTables({
     exams,
     notes,
     drafts,
-    meta,
+    meta: tables.meta.map((row) =>
+      row.key === 'schemaVersion' ? { ...row, value: 2 } : row,
+    ),
+  });
+}
+
+/** Add the watch-later table when importing a pre-resource backup. */
+export function migrateV2Tables(
+  tables: z.infer<typeof v2Tables>,
+): BackupTables {
+  return {
+    ...tables,
+    meta: tables.meta.map((row) =>
+      row.key === 'schemaVersion' ? { ...row, value: 3 } : row,
+    ),
+    watchLater: [],
   };
 }

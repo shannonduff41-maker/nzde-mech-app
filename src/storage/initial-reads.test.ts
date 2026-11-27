@@ -25,6 +25,7 @@ test('cold reads leave a new browser without a database until its first write', 
   expect(await readPracticeStart(lesson, version, false)).toEqual({
     saved: { text: undefined, draft: undefined },
     hasEvidence: false,
+    showRailContext: true,
   });
   expect(await readPracticeStart('weak-spots', version, true)).toMatchObject({
     hasEvidence: false,
@@ -47,6 +48,9 @@ test('cold reads leave a new browser without a database until its first write', 
 
 test('cold reads see progress, notes and drafts written by the existing repositories', async () => {
   await studyDatabase.open();
+  await studyRepositories.profile.updateStudySettings({
+    showRailContext: false,
+  });
   await studyRepositories.lesson.updateProgress(lesson, {
     complete: true,
     scrollPosition: 120,
@@ -73,9 +77,10 @@ test('cold reads see progress, notes and drafts written by the existing reposito
     note: { text: 'Use a common datum.', bookmarked: true },
     report: { text: 'Check the caption.' },
   });
-  expect(
-    (await readPracticeStart(lesson, version, false)).saved.draft,
-  ).toMatchObject({ seed: 19 });
+  expect(await readPracticeStart(lesson, version, false)).toMatchObject({
+    saved: { draft: { seed: 19 } },
+    showRailContext: false,
+  });
   expect(
     (await readPracticeStart(lesson, 'later-version', false)).saved.draft,
   ).toBeUndefined();

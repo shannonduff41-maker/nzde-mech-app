@@ -546,7 +546,36 @@ export function checkReferences(
     }
   }
 
+  for (const [paper, { source, data }] of c.resources) {
+    ref(source, [], 'paper', paper, papers.has(paper));
+    data.forEach((entry, index) => {
+      if (entry.paper !== paper)
+        issue(
+          source,
+          [index, 'paper'],
+          'Resource paper must match its containing folder.',
+        );
+      const topic = entry.topic;
+      ref(
+        source,
+        [index, 'topic'],
+        'topic in this paper',
+        topic,
+        topic.startsWith(`${paper}.`) &&
+          (skills.has(topic) || outcomes.has(topic)),
+      );
+    });
+  }
+
   for (const { source, data, references, citations } of c.mdx.values()) {
+    const videos = references.filter(({ kind }) => kind === 'video');
+    if (videos.length > 2)
+      issue(
+        source,
+        ['Video'],
+        'Use at most two optional videos per lesson.',
+        videos[2]?.line,
+      );
     if (data) {
       const module = modulePaths.get(posix.dirname(source.path));
       if (!module?.data.lessons.some(({ id }) => id === data.id))
@@ -561,6 +590,25 @@ export function checkReferences(
       book(source, ['Cite', 'book'], id, line);
     for (const { kind, value, line, seed, count } of references) {
       switch (kind) {
+        case 'video': {
+          const entry = c.resources
+            .get(paperFolder(source.path))
+            ?.data.find(({ id }) => id === value);
+          const aligned =
+            entry &&
+            data?.skills.some(
+              (skill) =>
+                skill === entry.topic || skill.startsWith(`${entry.topic}.`),
+            );
+          if (entry?.type !== 'youtube' || !aligned)
+            issue(
+              source,
+              ['Video', 'id'],
+              `Unknown or unrelated YouTube resource "${value}" for this lesson.`,
+              line,
+            );
+          break;
+        }
         case 'template':
           ref(
             source,

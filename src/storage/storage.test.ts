@@ -141,6 +141,17 @@ async function seed() {
   await repo.meta.setContentVersionSeen('sample-content', new Date(at));
 }
 
+function v2Snapshot(tables: BackupTables) {
+  const { watchLater, ...versioned } = tables;
+  expect(watchLater).toHaveLength(0);
+  return {
+    ...versioned,
+    meta: tables.meta.map((row) =>
+      row.key === 'schemaVersion' ? { ...row, value: 2 } : row,
+    ),
+  };
+}
+
 function legacySnapshot(tables: BackupTables) {
   function withoutUid<Row extends { uid: string }>(
     original: Row,
@@ -152,7 +163,7 @@ function legacySnapshot(tables: BackupTables) {
   const { attempts, evidence, reviewLog, checkpoints, exams, notes, drafts } =
     tables;
   return {
-    ...tables,
+    ...v2Snapshot(tables),
     attempts: attempts.map(withoutUid),
     evidence: evidence.map(({ attemptUid, ...row }) => ({
       ...withoutUid(row),
@@ -180,10 +191,10 @@ async function sign(payload: Record<string, unknown>) {
   });
 }
 
-test('registers the v2 tables, indexes and typed repository entry points', async () => {
+test('registers the v3 tables, indexes and typed repository entry points', async () => {
   await seed();
-  expect(db.verno).toBe(2);
-  expect(await repo.meta.get('schemaVersion')).toMatchObject({ value: 2 });
+  expect(db.verno).toBe(3);
+  expect(await repo.meta.get('schemaVersion')).toMatchObject({ value: 3 });
   expect(db.evidence.schema.indexes.map(({ name }) => name)).toEqual([
     'uid',
     'skillId',
@@ -248,7 +259,7 @@ test('upgrades an existing v1 database in place and identifies its v1 backup row
     expect(await upgraded.evidence.toArray()).toStrictEqual(imported.evidence);
     expect(await upgraded.notes.toArray()).toStrictEqual(imported.notes);
     expect(await upgraded.meta.get('schemaVersion')).toMatchObject({
-      value: 2,
+      value: 3,
     });
     const preview = await prepareImport(legacyFile, upgraded);
     expect(preview.mergeCounts).toMatchObject({ added: 0, updated: 0 });
@@ -260,8 +271,19 @@ test('upgrades an existing v1 database in place and identifies its v1 backup row
   }
 });
 
-test('export → wipe → preview → replace reproduces all eleven tables exactly', async () => {
+test('export → wipe → preview → replace reproduces all tables, including Watch later', async () => {
   await seed();
+  await repo.watchLater.save({
+    id: 'DE0000/kinematic-graphs',
+    videoId: 'ClCSbLcKDyE',
+    title: 'Kinematic quantities',
+    startSeconds: 5,
+    updatedAt: at,
+  });
+  await repo.profile.updateStudySettings(
+    { showRailContext: false },
+    new Date(at),
+  );
   const file = await backup();
   expect(file.fileName).toBe('diploma-mech-backup-2026-11-22.json');
   const original = await snapshot();
@@ -270,7 +292,7 @@ test('export → wipe → preview → replace reproduces all eleven tables exact
   });
   const preview = await prepareImport(file.json, db);
   expect(preview).toMatchObject({
-    version: 2,
+    version: 3,
     exportedAt: at,
     contentVersion: 'sample-content',
   });
@@ -278,7 +300,11 @@ test('export → wipe → preview → replace reproduces all eleven tables exact
     label: 'Notes and bookmarks',
     count: 1,
   });
-  expect(preview.counts).toHaveLength(11);
+  expect(preview.counts).toContainEqual({
+    label: 'Watch later videos',
+    count: 1,
+  });
+  expect(preview.counts).toHaveLength(12);
   expect((await snapshot()).notes).toEqual([]);
   await repo.notes.save({ ...note, text: 'Unsaved in the backup' });
   await preview.apply('replace');
@@ -311,7 +337,7 @@ describe('backup file verification', () => {
     ],
     [
       'unsupported version',
-      (json: string) => json.replace('"version": 2', '"version": 3'),
+      (json: string) => json.replace('"version": 3', '"version": 4'),
       'This backup version isn’t supported.',
     ],
     [
@@ -354,7 +380,7 @@ describe('backup file verification', () => {
       const { tables } = await readBackup((await backup()).json);
       const signed = await sign({
         format: backupFormat,
-        version: 2,
+        version: 3,
         exportedAt: at,
         contentVersion: 'sample-content',
         tables: corrupt(tables),
@@ -809,4 +835,30 @@ test('backup evidence rebuilding preserves ahead scope and skill-specific credit
   ]);
   await repo.evidence.rebuild();
   expect(await repo.evidence.list()).toStrictEqual(saved);
+});
+
+test('upgrades a v2 backup and keeps local watch-later entries on merge', async () => {
+  await seed();
+  const original = await snapshot();
+  const file = await sign({
+    format: backupFormat,
+    version: 2,
+    exportedAt: at,
+    contentVersion: 'sample-content',
+    tables: v2Snapshot(original),
+  });
+  expect((await readBackup(file)).tables.watchLater).toEqual([]);
+  expect((await readBackup(file)).tables.attempts).toEqual(original.attempts);
+  const saved = {
+    id: 'DE0000/kinematic-graphs',
+    videoId: 'ClCSbLcKDyE',
+    title: 'Kinematic quantities',
+    updatedAt: at,
+  };
+  await repo.watchLater.save(saved);
+  const preview = await prepareImport(file, db);
+  await preview.apply('merge');
+  expect(await repo.watchLater.list()).toEqual([saved]);
+  await preview.apply('replace');
+  expect(await repo.watchLater.list()).toEqual([]);
 });

@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 import styles from './practice.module.css';
 import {
-  calculate,
+  calculatorEntry,
+  calculatorRegisterNames,
   calculatorDisplay,
   calculatorMemory,
 } from '../../engine/calculator';
@@ -12,6 +13,7 @@ import type {
   AngleMode,
   CalculatorNotation,
   MemoryKey,
+  Register,
 } from '../../engine/calculator';
 
 const keys: [label: string, insert: string, description?: string][] = [
@@ -34,7 +36,8 @@ const keys: [label: string, insert: string, description?: string][] = [
   ['8', '8'],
   ['9', '9'],
   ['÷', '/'],
-  ['x²', '^2', 'Square'],
+  ['x²', '²', 'Square'],
+  ['x⁻¹', '⁻¹', 'Reciprocal'],
   ['4', '4'],
   ['5', '5'],
   ['6', '6'],
@@ -68,6 +71,10 @@ export function Calculator() {
   const [figures, setFigures] = useState(10);
   const [ans, setAns] = useState<number>();
   const [memory, setMemory] = useState(0);
+  const [variables, setVariables] = useState<Partial<Record<Register, number>>>(
+    {},
+  );
+  const [register, setRegister] = useState<Register>('A');
   const [history, setHistory] = useState<Calculation[]>([]);
   const [error, setError] = useState('');
   const [calculated, setCalculated] = useState(false);
@@ -88,7 +95,7 @@ export function Calculator() {
     const field = expressionField.current;
     if (!field) return;
     if (calculated) {
-      const next = /^[+*/^-]/u.test(text) ? `ANS${text}` : text;
+      const next = /^[+*/^²⁻-]/u.test(text) ? `ANS${text}` : text;
       caret.current = next.length;
       change(next);
       return;
@@ -107,13 +114,16 @@ export function Calculator() {
     setHistory([{ formula, angle, value }, ...history.slice(0, 11)]);
   }
 
-  function evaluate() {
-    return calculate(formula, { angle, ans: ans ?? 0, memory });
+  function evaluate(input: string) {
+    return calculatorEntry(input, angle, { ans: ans ?? 0, memory, variables });
   }
 
-  function equals() {
+  function equals(input: string) {
     try {
-      record(evaluate());
+      const next = evaluate(input);
+      record(next.ans);
+      setVariables(next.variables);
+      setMemory(next.memory);
       setError('');
     } catch {
       setError(
@@ -127,7 +137,7 @@ export function Calculator() {
     const enter = key !== 'clear' && !calculated && formula.trim() !== '';
     if (enter) {
       try {
-        value = evaluate();
+        value = evaluate(formula).ans;
       } catch {
         setError(
           'Check the expression and angle mode. The result must be a real number in range.',
@@ -149,7 +159,7 @@ export function Calculator() {
       className={styles.calculator}
       onSubmit={(event) => {
         event.preventDefault();
-        equals();
+        equals(formula);
       }}
     >
       <div className={styles.tools}>
@@ -183,7 +193,7 @@ export function Calculator() {
             <option value="norm-1">Norm 1</option>
             <option value="norm-2">Norm 2</option>
             <option value="scientific">Scientific</option>
-            <option value="engineering">Engineering</option>
+            <option value="engineering">Engineering (ENG)</option>
           </select>
         </label>
         {notation === 'scientific' && (
@@ -312,6 +322,45 @@ export function Calculator() {
         <p className={styles.register} role="status">
           M = {calculatorDisplay(memory)}
         </p>
+      </div>
+      <div
+        className={styles.tools}
+        aria-label="Calculator registers"
+        role="group"
+      >
+        <label className={styles.setting}>
+          Register
+          <select
+            value={register}
+            onChange={(event) => {
+              const value = calculatorRegisterNames.find(
+                (name) => name === event.currentTarget.value,
+              );
+              if (value) setRegister(value);
+            }}
+          >
+            {calculatorRegisterNames.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            const value = calculated || !formula.trim() ? 'ANS' : formula;
+            equals(`${value} STO ${register}`);
+          }}
+        >
+          STO
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            insert(`RCL ${register}`);
+          }}
+        >
+          RCL
+        </Button>
       </div>
       {history.length > 0 && (
         <details className={styles.disclosure}>

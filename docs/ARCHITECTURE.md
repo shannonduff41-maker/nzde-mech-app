@@ -370,6 +370,11 @@ The dimension check supports arithmetic equations, grouped exponents, fractions,
 and named symbols supplied in the table. Inline checks use templates from their lesson’s
 own paper. Diagram-selection and sketch questions use the practice player.
 
+Each paper can publish a `resources.json` array of YouTube and MIT OpenCourseWare records
+keyed by stable, paper-local IDs and aligned with a skill or outcome. Lessons may reference
+their aligned videos through `<Video id="…"/>`. Further reading includes aligned OCW links
+and licence attribution. See [CONTENT-RULES](CONTENT-RULES.md) for selection and verification.
+
 ### 3.5 Exam blueprint
 
 ```ts
@@ -652,6 +657,20 @@ A grid-sketch step references a registered ID from its own paper. IDs are lowerc
 and unique within a paper. Use the exported ID, which can differ from the filename. Standalone
 examples in `content/_sample/generators/` are validated with the sample catalogue.
 
+During seeded validation, the same renderer used by the app checks that a displayed param
+retains its magnitude in the requested unit. This applies to the stem, step prompts, and
+interpolations inside quoted diagram label expressions. Authored `quick: true` items have
+one short numeric, notation, choice or match step. Quick 5 uses a separate draft and draws
+up to five distinct eligible templates from a module. The profile setting
+`showRailContext` defaults to true and filters tagged practice and review templates.
+
+A numeric worked step may include `calc` entries with `mode.angle` and an optional
+`norm`, `sci` or `eng` display, linear `keys`, and a numeric `result` in the answer unit.
+Interpolation into these fields supplies bare magnitudes. For each seed the validator
+replays from empty registers, carrying state between entries and steps. Each result must
+agree with the replay and the model answer at the display’s ten significant digits.
+Use `expression STO A`, `RCL A` and bare register names for A–F, X, Y and M.
+
 ### 6.4 Independent verification policy
 
 For each numeric step, the `check` expression (or the `independentCheck` function) must
@@ -918,6 +937,7 @@ Dexie database `diploma-mech`, versioned:
 | `notes` | `++id`, unique `uid`, idx `lessonId` | notes, bookmarks |
 | `drafts` | `++id`, unique `uid` | writing-practice drafts (DE4103 studio) |
 | `meta` | key | schema version, last backup date, content version seen |
+| `watchLater` | paper and resource ID | YouTube ID, title, optional start time and saved timestamp |
 
 - Every write goes through a small repository layer with typed functions, and nothing in UI
   code touches Dexie directly.
@@ -942,7 +962,7 @@ ahead scope and identifies objective unaided success from the saved marks and re
 Older attempts and backups remain readable. Settings updates official results and the
 study-ahead preference with transactional profile patches.
 
-The IndexedDB and backup format versions are tracked independently. Settings writes v2
+The IndexedDB and backup format versions are tracked independently. Settings writes v3
 backups with the Pacific/Auckland date in the filename. It checks the original file with
 Zod and SHA-256 before upgrading older backups (ADR-0012). Database upgrades run in
 `migrations.ts`.
@@ -999,6 +1019,11 @@ locks answers and starts marking when the sitting next runs. Self-marked answers
 prose and collect rubric selections on the review screen before the transaction completes
 (ADR-0018). Retakes of fixed mocks keep their authored question seeds.
 
+Version 3 adds a Watch later table keyed by paper and resource ID. V0–v2 backups are
+verified in their original formats and upgraded with an empty list. Export, preview,
+merge and replace include the list. Saved entries store the video ID, title, and optional
+start time so they remain usable if the authored catalogue changes.
+
 ## 11. PWA
 
 - `vite-plugin-pwa` with `injectManifest` and a custom `sw.ts`: precache the app shell, the
@@ -1027,6 +1052,13 @@ prose and collect rubric selections on the review screen before the transaction 
   practice and exam paths to that list as they land. A separate test switches
   between two builds on the same origin to exercise the guarded update.
 
+The YouTube facade uses local text and creates an iframe only after activation while
+online. Offline, it offers the direct Watch later link and a local save action. Runtime
+navigation fallback is same-origin. OCW links and video media stay on their own origins,
+outside the service-worker precache. Production permits only the privacy-enhanced YouTube
+origin in `frame-src`. The network-dependent `pnpm resources:verify` command runs separately
+from the build and CI.
+
 ## 12. Routing and UI
 
 Routes: `/` dashboard · `/p/:paper` · `/p/:paper/m/:module` · `/p/:paper/m/:module/l/:lesson` ·
@@ -1050,7 +1082,7 @@ checks. Lighthouse CI audits the dashboard, example lesson and mock exam, the we
 entry and a loaded three-step practice question.
 
 Core UI components: `UnitInput` (a numeric field + unit field with a unit picker and a
-superscript keyboard on mobile), `Calculator` (fx-82-class functions, history, deg/rad),
+superscript keyboard on mobile), `Calculator` (fx-991ES PLUS-style functions, history, deg/rad),
 `StepCard`, `HintLadder`, `WorkedSolution`, `Timer` (exam phases), `FormulaSheetPanel`,
 `MasteryRing`, `CreditTracker`, `Heatmap`. Each has unit tests and an axe test.
 
@@ -1071,7 +1103,7 @@ is prepared with the seeded engine during the build. Marking and later draws loa
 on demand. The calculator also loads on demand,
 accepts scalar expressions through the shared sandbox and keeps 15 internal digits separate
 from its ten-digit, scientific or engineering display. The normal display follows the Casio
-fx-82MS Norm 1 and Norm 2 ranges.
+fx-991ES PLUS-style Norm 1 and Norm 2 ranges.
 
 On cold study routes, a read-only IndexedDB adapter checks the current schema without
 creating a database. Older schemas go through the normal Dexie migration. A saved

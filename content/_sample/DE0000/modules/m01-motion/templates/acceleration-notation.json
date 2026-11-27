@@ -4,6 +4,7 @@
   "outcomes": ["DE0000.LO1"],
   "skills": ["DE0000.LO1.s01"],
   "difficulty": "core",
+  "quick": true,
   "steps": [
     {
       "id": "acceleration",

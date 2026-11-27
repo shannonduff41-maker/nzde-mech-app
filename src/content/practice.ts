@@ -1,4 +1,5 @@
 import type { PaperContent } from './load.ts';
+import type { CalculatorEntry } from './schema/calculator.ts';
 import type { Cards, Module, Paper } from './schema/index.ts';
 import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
 
@@ -12,13 +13,14 @@ export interface PracticePresentation {
     hints: string[];
     solutionHtml: string;
     modelAnswer: string;
+    calc?: CalculatorEntry[] | undefined;
   }[];
   diagram?: { component: string; props: Record<string, unknown> };
 }
 
 export type PracticeTemplate = Pick<
   RuntimeQuestionTemplate,
-  'id' | 'title' | 'difficulty' | 'skills' | 'calculator'
+  'id' | 'title' | 'difficulty' | 'skills' | 'calculator' | 'contexts' | 'quick'
 > & {
   steps: Pick<
     RuntimeQuestionTemplate['steps'][number],

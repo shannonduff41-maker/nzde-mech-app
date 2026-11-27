@@ -274,12 +274,23 @@ export async function loadExamplePaper(code) { return examples.get(code)?.(); }`
           modules,
           cards: records(c.cards.values(), code).flat(),
           templates: templates.map(
-            ({ id, title, difficulty, skills, calculator, steps }) => ({
+            ({
               id,
               title,
               difficulty,
               skills,
               calculator,
+              contexts,
+              quick,
+              steps,
+            }) => ({
+              id,
+              title,
+              difficulty,
+              skills,
+              calculator,
+              contexts,
+              quick,
               steps: steps.map(({ id, marks, answer }) => ({
                 id,
                 marks,
@@ -305,6 +316,7 @@ export async function loadExamplePaper(code) { return examples.get(code)?.(); }`
         'generators' | 'shared' | 'lessons' | 'loadFormulaSheet'
       > = {
         paper,
+        resources: c.resources.get(code)?.data ?? [],
         modules,
         templates,
         cards: records(c.cards.values(), code).flat(),
