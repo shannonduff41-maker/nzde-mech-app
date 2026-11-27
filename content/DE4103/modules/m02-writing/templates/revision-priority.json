@@ -1,0 +1,56 @@
+{
+  "id": "DE4103.m02.t.revision-priority",
+  "title": "Revise before polishing",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s10"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The proofread draft has accurate punctuation, but its evidence compares only two of the three options mentioned in the recommendation.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What should the writer do first?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Adjust the margins"
+          },
+          {
+            "id": "b",
+            "text": "Check the comparison and revise the recommendation or supply the missing evidence"
+          },
+          {
+            "id": "c",
+            "text": "Check spelling again"
+          },
+          {
+            "id": "d",
+            "text": "Add a longer caption to an unrelated photo"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "Repair the argument before correcting surface details. Make the recommendation traceable to the evaluation.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "16",
+      "pages": "199–209"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/revision-priority.golden.json",
+  "calculator": false,
+  "quick": true
+}

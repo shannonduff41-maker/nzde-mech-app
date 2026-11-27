@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "ieee": ["[2]"],
+      "apa": ["(Te Rito, 2022)"]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "ieee": ["[2]"],
+      "apa": ["(Te Rito, 2022)"]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "ieee": ["[2]"],
+      "apa": ["(Te Rito, 2022)"]
+    }
+  }
+]

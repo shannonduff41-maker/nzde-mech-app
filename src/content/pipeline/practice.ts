@@ -64,6 +64,9 @@ export function presentPractice(
       hints: (template.steps[index]?.hint ?? []).slice(0, 3).map(render),
       solutionHtml: render(template.steps[index]?.workedSolution ?? ''),
       modelAnswer: modelAnswer(step),
+      ...(step.answerSpec.type === 'hotspot' && step.answerSpec.regions
+        ? { regions: step.answerSpec.regions }
+        : {}),
       ...(calc?.[index] ? { calc: calc[index] } : {}),
     })),
     ...(template.diagram && item.diagramProps

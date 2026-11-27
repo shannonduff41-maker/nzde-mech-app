@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": ["(trolley OR cart)", "AND", "(wheel wear OR castor wear)"]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": ["(trolley OR cart)", "AND", "(wheel wear OR castor wear)"]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": ["(trolley OR cart)", "AND", "(wheel wear OR castor wear)"]
+    }
+  }
+]

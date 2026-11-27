@@ -1,0 +1,37 @@
+{
+  "id": "DE4103.m02.t.figure-ref",
+  "title": "Refer to a numbered figure",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s07"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The fourth figure shows a fall in median retrieval time after the label trial.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Complete the formal cross-reference: “As shown in ___, median retrieval time fell.”",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["Figure 4"],
+        "normalise": ["whitespace"]
+      },
+      "workedSolution": "Use the figure’s number so the reference still works if the layout changes.",
+      "hint": ["Check which convention is named in the prompt."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "2",
+      "pages": "14–63"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/figure-ref.golden.json",
+  "calculator": false
+}

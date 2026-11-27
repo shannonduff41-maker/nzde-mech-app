@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        "Check purpose, structure and reasoning",
+        "Edit paragraphs and sentences for clarity",
+        "Verify numbers, links and layout in the final copy"
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        "Check purpose, structure and reasoning",
+        "Edit paragraphs and sentences for clarity",
+        "Verify numbers, links and layout in the final copy"
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        "Check purpose, structure and reasoning",
+        "Edit paragraphs and sentences for clarity",
+        "Verify numbers, links and layout in the final copy"
+      ]
+    }
+  }
+]

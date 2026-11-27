@@ -1,0 +1,44 @@
+{
+  "id": "DE4103.m02.t.proofing-passes",
+  "title": "Put review passes in a useful order",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s10"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The report draft now has all its sections and evidence tables.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Order the review passes from the largest changes to the final checks.",
+      "marks": 3,
+      "answer": {
+        "type": "order",
+        "items": [
+          "Check purpose, structure and reasoning",
+          "Edit paragraphs and sentences for clarity",
+          "Verify numbers, links and layout in the final copy"
+        ],
+        "scoring": "lcs"
+      },
+      "workedSolution": "Check the argument first, clarify expression, then check the polished document and the exact values.",
+      "hint": [
+        "Identify the first field.",
+        "Pair the remaining fields with their jobs before placing them."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "16",
+      "pages": "199–209"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/proofing-passes.golden.json",
+  "calculator": false
+}

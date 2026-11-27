@@ -1,0 +1,49 @@
+{
+  "id": "DE4103.m01.t.in-text-cite",
+  "title": "Reuse an IEEE citation number",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s08"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "Two fictional books support your claims. The first time you cite Keane’s book in IEEE, it is the second source. In a separate APA 7 report, you use Te Rito’s 2022 book.",
+  "steps": [
+    {
+      "id": "ieee",
+      "prompt": "Type the IEEE citation for the later mention.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["[2]"],
+        "normalise": ["whitespace"]
+      },
+      "workedSolution": "IEEE reuses the original source number. New numbers identify newly cited works.",
+      "hint": ["Check which convention is named in the prompt."]
+    },
+    {
+      "id": "apa",
+      "prompt": "Type the parenthetical APA 7 citation for a paraphrase from Te Rito’s book.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["(Te Rito, 2022)"],
+        "normalise": ["whitespace"]
+      },
+      "hint": ["Put the surname before the year inside parentheses."],
+      "workedSolution": "Write (Te Rito, 2022) beside the paraphrase. The surname and year lead the reader to the matching reference entry."
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "14",
+      "pages": "167–188"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/in-text-cite.golden.json",
+  "calculator": false
+}

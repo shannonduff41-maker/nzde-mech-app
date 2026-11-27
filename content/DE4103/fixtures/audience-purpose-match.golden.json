@@ -1,0 +1,65 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        [
+          "Manager wants to approve a trial",
+          "Brief request with resources and purpose"
+        ],
+        [
+          "Operator wants to repeat a measurement",
+          "Technical method with conditions and units"
+        ],
+        [
+          "Colleague wants the meeting outcomes",
+          "Action memo with owners and next steps"
+        ]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        [
+          "Manager wants to approve a trial",
+          "Brief request with resources and purpose"
+        ],
+        [
+          "Operator wants to repeat a measurement",
+          "Technical method with conditions and units"
+        ],
+        [
+          "Colleague wants the meeting outcomes",
+          "Action memo with owners and next steps"
+        ]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        [
+          "Manager wants to approve a trial",
+          "Brief request with resources and purpose"
+        ],
+        [
+          "Operator wants to repeat a measurement",
+          "Technical method with conditions and units"
+        ],
+        [
+          "Colleague wants the meeting outcomes",
+          "Action memo with owners and next steps"
+        ]
+      ]
+    }
+  }
+]

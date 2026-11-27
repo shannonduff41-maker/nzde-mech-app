@@ -1,0 +1,60 @@
+{
+  "id": "DE4103.m01.t.source-type-contact",
+  "title": "Find an unpublished detail",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s01"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A supplier’s sheet lists deck width and mass but no lead time for replacement wheels.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Where would you first verify current lead time?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "The journal article that explains rolling resistance"
+          },
+          {
+            "id": "b",
+            "text": "A superseded catalogue"
+          },
+          {
+            "id": "c",
+            "text": "The supplier’s parts contact for this exact model"
+          },
+          {
+            "id": "d",
+            "text": "The standard for measuring wheel diameter"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "The supplier can confirm stock and current lead time for the model. Note the date because availability can change.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "4",
+      "pages": "78–91"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/source-type-contact.golden.json",
+  "calculator": false,
+  "quick": true
+}

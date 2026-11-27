@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        ["Stock keeper", "Cannot tell which returns were recorded"],
+        ["Technician", "Has to wait for clear bench space"],
+        ["Shift supervisor", "Cannot schedule the handover confidently"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        ["Stock keeper", "Cannot tell which returns were recorded"],
+        ["Technician", "Has to wait for clear bench space"],
+        ["Shift supervisor", "Cannot schedule the handover confidently"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        ["Stock keeper", "Cannot tell which returns were recorded"],
+        ["Technician", "Has to wait for clear bench space"],
+        ["Shift supervisor", "Cannot schedule the handover confidently"]
+      ]
+    }
+  }
+]

@@ -106,6 +106,7 @@ export function AssessmentQuestion({
               solution={view.solutionHtml}
               calc={view.calc}
               modelAnswer={view.modelAnswer}
+              regions={view.regions}
               mark={mark?.steps[stepIndex]}
               busy={disabled}
               theme={theme}

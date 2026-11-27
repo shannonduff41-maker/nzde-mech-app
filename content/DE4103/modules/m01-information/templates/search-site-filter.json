@@ -1,0 +1,36 @@
+{
+  "id": "DE4103.m01.t.search-site-filter",
+  "title": "Limit a web search by domain",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s02"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A brief asks for New Zealand government documents about maintenance records. The search engine supports site restrictions.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Enter the operator and domain that restrict results to govt.nz.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["site:govt.nz"],
+        "normalise": ["whitespace"]
+      },
+      "workedSolution": "Place site: next to the domain, then enter your topic words separately. Inspect the publisher, date and scope of the results.",
+      "hint": ["Check which convention is named in the prompt."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/search-site-filter.golden.json",
+  "calculator": false
+}

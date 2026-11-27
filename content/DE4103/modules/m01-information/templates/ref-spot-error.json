@@ -1,0 +1,57 @@
+{
+  "id": "DE4103.m01.t.ref-spot-error",
+  "title": "Spot missing in-text attribution",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s08"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A draft puts every consulted source in the list but does not cite the borrowed results in the text.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which change fixes the traceability problem?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave the list as the only attribution",
+            "misconception": "reference-list-without-attribution"
+          },
+          {
+            "id": "b",
+            "text": "Add a relevant in-text citation where each result is used"
+          },
+          {
+            "id": "c",
+            "text": "Move the list to the front of the document"
+          },
+          {
+            "id": "d",
+            "text": "Cite only direct quotations"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "Connect claims to their sources as you use them. List complete details at the end.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "14",
+      "pages": "167–188"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/ref-spot-error.golden.json",
+  "calculator": false,
+  "quick": true
+}

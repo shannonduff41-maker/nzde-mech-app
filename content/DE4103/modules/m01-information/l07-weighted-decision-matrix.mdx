@@ -1,0 +1,57 @@
+---
+id: DE4103.m01.l07
+title: 'Weighted decision matrix'
+skills:
+  - DE4103.LO1.s07
+minutes: 6
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Mistake,
+} from '@lesson';
+
+<Why>
+
+At a workshop review, the team should be able to see why one option led the comparison and whether that lead is robust.
+
+</Why>
+
+## Compare options on one scale
+
+Screen mandatory conditions first. Put all retained options on the same rating scale, with higher ratings always better. Divide each positive weight by the sum of weights to get shares that add to one. Multiply each rating by its criterion share and add across the row. Compare unrounded totals. When the lead is narrow, vary plausible weights and see whether the ranking changes. Explain which trade-offs and assumptions drive the decision.
+
+<WorkedExample template="DE4103.m01.t.decision-matrix" seed={2026} />
+
+<Check
+  title="Score cost in a common direction"
+  template="DE4103.m01.t.matrix-cost-scale"
+/>
+
+<Check
+  title="Interpret a fragile ranking"
+  template="DE4103.m01.t.matrix-sensitive-choice"
+/>
+
+<Check title="Try a complete matrix" template="DE4103.m01.t.decision-matrix" />
+
+<Mistake id="matrix-rewards-higher-cost">
+
+Convert cost to a rating with lower cost earning the higher rating when cost is the only consideration.
+
+</Mistake>
+
+<KeyPoint>
+
+Divide each weight by their sum. Multiply each rating by its share and add the products. Compare unrounded totals among eligible options.
+
+</KeyPoint>
+
+<FurtherReading>
+  <Cite book="moaveni-6e" chapter="3" />
+</FurtherReading>

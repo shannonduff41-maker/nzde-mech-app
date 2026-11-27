@@ -1,0 +1,210 @@
+{
+  "id": "DE4103.m02",
+  "title": "Writing technical documents",
+  "summary": "Write for a particular reader, compare options in a report and revise your work in practical passes.",
+  "outcomes": ["DE4103.LO3"],
+  "skills": [
+    "DE4103.LO3.s01",
+    "DE4103.LO3.s02",
+    "DE4103.LO3.s03",
+    "DE4103.LO3.s04",
+    "DE4103.LO3.s05",
+    "DE4103.LO3.s06",
+    "DE4103.LO3.s07",
+    "DE4103.LO3.s08",
+    "DE4103.LO3.s09",
+    "DE4103.LO3.s10"
+  ],
+  "prerequisites": ["DE4103.m01"],
+  "estimatedHours": 12,
+  "lessons": [
+    {
+      "id": "DE4103.m02.l01",
+      "file": "l01-audience-and-purpose.mdx",
+      "title": "Audience and purpose",
+      "minutes": 6,
+      "skills": ["DE4103.LO3.s01"],
+      "templates": [
+        "DE4103.m02.t.audience-pick",
+        "DE4103.m02.t.audience-technical-detail",
+        "DE4103.m02.t.rail-audience-technical-detail",
+        "DE4103.m02.t.audience-purpose-match"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l02",
+      "file": "l02-professional-emails.mdx",
+      "title": "Professional emails",
+      "minutes": 7,
+      "skills": ["DE4103.LO3.s02"],
+      "templates": [
+        "DE4103.m02.t.email-order-parts",
+        "DE4103.m02.t.email-fix-tone",
+        "DE4103.m02.t.rail-email-fix-tone",
+        "DE4103.m02.t.email-manager"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l03",
+      "file": "l03-plain-language.mdx",
+      "title": "Writing for non-technical readers",
+      "minutes": 6,
+      "skills": ["DE4103.LO3.s03"],
+      "templates": [
+        "DE4103.m02.t.jargon-swap",
+        "DE4103.m02.t.plain-rewrite",
+        "DE4103.m02.t.plain-language-qualification"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l04",
+      "file": "l04-letters-and-memos.mdx",
+      "title": "Letters and memos",
+      "minutes": 6,
+      "skills": ["DE4103.LO3.s04"],
+      "templates": [
+        "DE4103.m02.t.letter-parts",
+        "DE4103.m02.t.memo-fields",
+        "DE4103.m02.t.letter-or-memo"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l05",
+      "file": "l05-recommendation-report.mdx",
+      "title": "Anatomy of a recommendation report",
+      "minutes": 6,
+      "skills": ["DE4103.LO3.s05"],
+      "templates": [
+        "DE4103.m02.t.report-section-order",
+        "DE4103.m02.t.which-section",
+        "DE4103.m02.t.report-criteria-consistency"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l06",
+      "file": "l06-report-section-jobs.mdx",
+      "title": "Summary, introduction, conclusion and recommendation",
+      "minutes": 7,
+      "skills": ["DE4103.LO3.s06"],
+      "templates": [
+        "DE4103.m02.t.section-classify",
+        "DE4103.m02.t.summary-checklist",
+        "DE4103.m02.t.conclusion-evidence-check"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l07",
+      "file": "l07-figures-and-tables.mdx",
+      "title": "Figures, tables and captions",
+      "minutes": 6,
+      "skills": ["DE4103.LO3.s07"],
+      "templates": [
+        "DE4103.m02.t.caption-fix",
+        "DE4103.m02.t.figure-ref",
+        "DE4103.m02.t.table-heading-unit",
+        "DE4103.m02.t.rail-table-heading-unit"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l08",
+      "file": "l08-editorial-conventions.mdx",
+      "title": "Editorial conventions: numbers, units and SI",
+      "minutes": 6,
+      "skills": ["DE4103.LO3.s08"],
+      "templates": [
+        "DE4103.m02.t.si-in-text",
+        "DE4103.m02.t.number-style",
+        "DE4103.m02.t.editorial-parallel-list"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l09",
+      "file": "l09-clear-style.mdx",
+      "title": "Clear, concise style",
+      "minutes": 6,
+      "skills": ["DE4103.LO3.s09"],
+      "templates": [
+        "DE4103.m02.t.wordiness-cut",
+        "DE4103.m02.t.active-passive",
+        "DE4103.m02.t.ambiguity-spot"
+      ]
+    },
+    {
+      "id": "DE4103.m02.l10",
+      "file": "l10-revising-and-proofreading.mdx",
+      "title": "Revising and proofreading",
+      "minutes": 6,
+      "skills": ["DE4103.LO3.s10"],
+      "templates": [
+        "DE4103.m02.t.proof-hunt",
+        "DE4103.m02.t.revision-priority",
+        "DE4103.m02.t.proofing-passes"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 20,
+    "items": [
+      {
+        "template": "DE4103.m02.t.audience-pick",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m02.t.email-order-parts",
+        "difficulty": "exam",
+        "marks": 5
+      },
+      {
+        "template": "DE4103.m02.t.jargon-swap",
+        "difficulty": "exam",
+        "marks": 3
+      },
+      {
+        "template": "DE4103.m02.t.letter-parts",
+        "difficulty": "exam",
+        "marks": 3
+      },
+      {
+        "template": "DE4103.m02.t.report-section-order",
+        "difficulty": "exam",
+        "marks": 4
+      },
+      {
+        "template": "DE4103.m02.t.report-criteria-consistency",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m02.t.section-classify",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m02.t.caption-fix",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m02.t.si-in-text",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m02.t.editorial-parallel-list",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m02.t.wordiness-cut",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m02.t.proof-hunt",
+        "difficulty": "exam",
+        "marks": 5
+      }
+    ]
+  }
+}

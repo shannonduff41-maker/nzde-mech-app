@@ -1,0 +1,44 @@
+[
+  {
+    "params": {
+      "load": 800,
+      "power": 450,
+      "mass": 3.2,
+      "ip": "IP54"
+    },
+    "expected": {
+      "load": 0.8,
+      "power": 0.45,
+      "mass": 3.2,
+      "ip": ["IP54", "IP 54"]
+    }
+  },
+  {
+    "params": {
+      "load": 1200,
+      "power": 600,
+      "mass": 4.6,
+      "ip": "IP54"
+    },
+    "expected": {
+      "load": 1.2,
+      "power": 0.6,
+      "mass": 4.6,
+      "ip": ["IP54", "IP 54"]
+    }
+  },
+  {
+    "params": {
+      "load": 1600,
+      "power": 750,
+      "mass": 5.8,
+      "ip": "IP54"
+    },
+    "expected": {
+      "load": 1.6,
+      "power": 0.75,
+      "mass": 5.8,
+      "ip": ["IP54", "IP 54"]
+    }
+  }
+]

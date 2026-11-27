@@ -89,7 +89,7 @@ export interface PaperContent {
     { sections: { id: string; items: { template: string; seed: number }[] }[] }
   >;
   cases: CaseFile[];
-  generators: GeneratorRegistry;
+  loadGenerators: () => Promise<GeneratorRegistry>;
   shared: SharedContent;
 }
 

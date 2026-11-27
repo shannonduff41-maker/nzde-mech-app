@@ -1,0 +1,40 @@
+{
+  "id": "DE4103.m01.t.stakeholder-impact-sort",
+  "title": "Match people to impacts",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s05"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A shared bench is frequently occupied by returns.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Match each person to the impact they report.",
+      "marks": 3,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Stock keeper", "Cannot tell which returns were recorded"],
+          ["Technician", "Has to wait for clear bench space"],
+          ["Shift supervisor", "Cannot schedule the handover confidently"]
+        ]
+      },
+      "workedSolution": "Separate direct users, the people who manage records and those who schedule work. Each may experience a different consequence.",
+      "hint": ["Start with the role that has the most specific clue."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/stakeholder-impact-sort.golden.json",
+  "calculator": false,
+  "quick": true
+}

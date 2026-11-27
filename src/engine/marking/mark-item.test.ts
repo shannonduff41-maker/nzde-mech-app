@@ -102,6 +102,7 @@ describe('objective answer formats', () => {
   };
   const order = { type: 'order', items: ['a', 'b', 'c', 'd'] };
   const exact = { ...order, scoring: 'exact' };
+  const positions = { ...order, scoring: 'position' };
   const match = {
     type: 'match',
     pairs: [
@@ -118,6 +119,10 @@ describe('objective answer formats', () => {
       { id: 'a', label: 'Peak' },
       { id: 'b', label: 'Yield' },
     ],
+  };
+  const textHotspot = {
+    ...hotspot,
+    regions: [...hotspot.targets, { id: 'c', label: 'Unchanged line' }],
   };
   const self = {
     type: 'self-marked',
@@ -218,6 +223,13 @@ describe('objective answer formats', () => {
       'wrong',
       0,
     ],
+    ['order fields full', positions, ['a', 'b', 'c', 'd'], 'correct', 2],
+    ['order fields mixed', positions, ['a', '', 'd', 'c'], 'partial', 0.5],
+    ['order fields with gaps', positions, ['', '', '', 'd'], 'partial', 0.5],
+    ['order fields missing', positions, ['b', 'a', 'd', 'c'], 'wrong', 0],
+    ['order fields repeated', positions, ['a', 'a'], 'wrong', 0],
+    ['order fields unknown', positions, ['other', '', ''], 'wrong', 0],
+    ['order fields scalar', positions, 'a', 'wrong', 0],
     ['order exact', exact, ['a', 'b', 'c', 'd'], 'correct', 2],
     ['order exact wrong', exact, ['a', 'b', 'd', 'c'], 'wrong', 0],
     ['order exact missing', exact, ['a', 'b', 'c'], 'wrong', 0],
@@ -281,11 +293,34 @@ describe('objective answer formats', () => {
     ['match array', match, ['newton', 'joule'], 'wrong', 0],
     ['match empty', match, {}, 'blank', 0],
     ['hotspot all', hotspot, ['a', 'b'], 'correct', 2],
+    ['text hotspot full', textHotspot, ['a', 'b'], 'correct', 2],
+    ['text hotspot wrong excerpt', textHotspot, ['c'], 'wrong', 0],
     ['hotspot unordered', hotspot, ['b', 'a'], 'correct', 2],
     ['hotspot missing', hotspot, 'a', 'wrong', 0],
     ['hotspot repeated', hotspot, ['a', 'b', 'a'], 'wrong', 0],
     ['hotspot click everything', hotspot, ['a', 'b', 'c'], 'wrong', 0],
     ['hotspot empty', hotspot, [], 'blank', 0],
+    [
+      'writing draft rubric',
+      { ...self, writing: {} },
+      { draft: 'A draft', comparing: true, ticks: ['1'] },
+      'self-marked',
+      1.5,
+    ],
+    [
+      'writing draft superseded',
+      { ...self, writing: {} },
+      { draft: 'A draft', comparing: false, ticks: ['1'] },
+      'wrong',
+      0,
+    ],
+    [
+      'writing draft empty',
+      { ...self, writing: {} },
+      { draft: '', comparing: true, ticks: ['1'] },
+      'wrong',
+      0,
+    ],
     ['self mark all', self, ['0', '1'], 'self-marked', 2],
     ['self mark first', self, ['0'], 'self-marked', 0.5],
     ['self mark second', self, ['1'], 'self-marked', 1.5],

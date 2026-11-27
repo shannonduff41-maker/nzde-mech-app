@@ -1,0 +1,81 @@
+{
+  "id": "DE4103.m02.t.letter-parts",
+  "title": "Identify routing and response details",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s04"],
+  "difficulty": "exam",
+  "params": {
+    "recipient": {
+      "kind": "choice",
+      "values": ["M. Hemi", "T. Kingi", "R. Paki"]
+    }
+  },
+  "stem": "Formal letter excerpt to a fictional supplier. Read the lines in letter order.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Select THREE lines: the recipient address, the greeting and the sentence that requests action.",
+      "marks": 3,
+      "answer": {
+        "type": "hotspot",
+        "diagram": "Text excerpt",
+        "regions": [
+          {
+            "id": "date",
+            "label": "18 April 2026"
+          },
+          {
+            "id": "address",
+            "label": "{{recipient}}, Parts Desk, Puriri Tools"
+          },
+          {
+            "id": "greeting",
+            "label": "Dear {{recipient}},"
+          },
+          {
+            "id": "context",
+            "label": "Our parts list shows a latch for the earlier cover."
+          },
+          {
+            "id": "request",
+            "label": "Please confirm which latch fits the revision C cover."
+          },
+          {
+            "id": "signature",
+            "label": "Yours sincerely, Jo Hale"
+          }
+        ],
+        "targets": [
+          {
+            "id": "address",
+            "label": "Recipient address"
+          },
+          {
+            "id": "greeting",
+            "label": "Greeting"
+          },
+          {
+            "id": "request",
+            "label": "Request for action"
+          }
+        ]
+      },
+      "workedSolution": "The recipient line routes the letter. The greeting addresses the person, and the request says exactly what the supplier should verify.",
+      "hint": ["Read each region aloud, then read the related rule again."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "10",
+      "pages": "123–133"
+    },
+    {
+      "book": "silyn-roberts",
+      "chapter": "11",
+      "pages": "134–140"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/letter-parts.golden.json",
+  "calculator": false
+}

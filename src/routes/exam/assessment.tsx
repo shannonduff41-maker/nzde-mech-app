@@ -52,12 +52,13 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
         setEntry({ saved });
         if (saved && saved.contentVersion === source.contentVersion) {
           const { prepareAssessment } = await import('./assessment-data');
+          const prepared = await prepareAssessment(source, saved.seed);
           if (stillMounted())
             setEntry({
               saved,
               run: {
                 draft: saved,
-                prepared: prepareAssessment(source, saved.seed),
+                prepared,
               },
             });
         }
@@ -133,11 +134,15 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
       {!source.access.blocked && (
         <>
           <p>
-            {source.closedBook ? 'Closed book.' : 'Open book.'} A scientific
-            calculator is available
-            {source.paper.loadFormulaSheet && !source.checkpoint
-              ? ' alongside the formula and data sheet.'
-              : '.'}{' '}
+            {source.closedBook ? 'Closed book.' : 'Open book.'}{' '}
+            {source.calculator && (
+              <>
+                A scientific calculator is available
+                {source.paper.loadFormulaSheet && !source.checkpoint
+                  ? ' alongside the formula and data sheet.'
+                  : '.'}{' '}
+              </>
+            )}
             The timer keeps running if you leave.
           </p>
           {source.chooseN > 0 && (

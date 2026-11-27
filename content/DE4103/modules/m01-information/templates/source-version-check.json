@@ -1,0 +1,56 @@
+{
+  "id": "DE4103.m01.t.source-version-check",
+  "title": "Check the scope and edition",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s03"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The manufacturer lists two revisions of a shelving clip. The team has revision B.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which evidence should support a claim about revision B?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "A recent retailer page showing revision A"
+          },
+          {
+            "id": "b",
+            "text": "A general booklet on shelving"
+          },
+          {
+            "id": "c",
+            "text": "The maker’s revision B sheet with a matching dated test record"
+          },
+          {
+            "id": "d",
+            "text": "A photo without a label"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "The correct revision ties the claim to the equipment. The test record gives you a way to assess the method.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "4",
+      "pages": "78–91"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/source-version-check.golden.json",
+  "calculator": false,
+  "quick": true
+}

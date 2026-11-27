@@ -6,6 +6,7 @@ import {
 } from '../../engine/exams/assembly';
 import { assessmentClock } from '../../engine/exams/clock';
 import { assessmentReport } from '../../engine/exams/report';
+import { bindGenerator } from '../../engine/generators';
 import { calculateMasteryCredit, markItem } from '../../engine/marking';
 import { masteryConfig } from '../../engine/mastery/config';
 import { instantiate } from '../../engine/templates/instantiate';
@@ -22,8 +23,12 @@ import type {
 export const assessmentStorage = studyRepositories.assessment;
 
 /** Recreate an ordered assessment and its exact questions from the saved seed. */
-export function prepareAssessment(source: AssessmentSource, seed: number) {
+export async function prepareAssessment(
+  source: AssessmentSource,
+  seed: number,
+) {
   const { checkpoint, exam, paper, fixed } = source;
+  const generators = await paper.loadGenerators();
   const plan = checkpoint
     ? checkpointPlan(checkpoint, seed)
     : exam
@@ -37,7 +42,14 @@ export function prepareAssessment(source: AssessmentSource, seed: number) {
       const template = templates.get(id);
       if (!template)
         throw new Error(`Assessment template “${id}” is unavailable.`);
-      const item = instantiate(template, seed, 'mathml');
+      const item = instantiate(
+        bindGenerator(
+          difficulty ? { ...template, difficulty } : template,
+          generators,
+        ),
+        seed,
+        'mathml',
+      );
       return {
         key: `q${String(plan.indexOf(section) + 1)}-${String(part + 1)}`,
         section,
@@ -49,21 +61,21 @@ export function prepareAssessment(source: AssessmentSource, seed: number) {
           ) ??
           template.outcomes[0] ??
           '',
-        item: { ...item, difficulty: difficulty ?? item.difficulty },
+        item,
         presentation: presentPractice(template, item),
       };
     }),
   );
   if (!questions.length) throw new Error('This assessment has no questions.');
-  return { plan, questions };
+  return { plan, questions, generators };
 }
 
-export type PreparedAssessment = ReturnType<typeof prepareAssessment>;
+export type PreparedAssessment = Awaited<ReturnType<typeof prepareAssessment>>;
 export type AssessmentQuestion = PreparedAssessment['questions'][number];
 
 /** Start only after the paper is ready to display. */
 export async function startAssessment(source: AssessmentSource, seed: number) {
-  const prepared = prepareAssessment(source, seed);
+  const prepared = await prepareAssessment(source, seed);
   const startedAt = Date.now();
   const readingEndsAt = startedAt + Math.round(source.readingMinutes * 60_000);
   const writingEndsAt =
@@ -177,7 +189,9 @@ export function markAssessment(
                     raw.trim() &&
                     unit
                   ? `${raw.trim()} ${unit}`
-                  : answer.type === 'order' && Array.isArray(raw)
+                  : answer.type === 'order' &&
+                      answer.scoring !== 'position' &&
+                      Array.isArray(raw)
                     ? raw.filter(Boolean)
                     : raw,
           };
@@ -185,7 +199,7 @@ export function markAssessment(
       );
       const mark = {
         ...markItem(item, responses, {
-          markGridSketch: source.paper.generators.markGridSketch,
+          markGridSketch: prepared.generators.markGridSketch,
         }),
         durationMs,
       };

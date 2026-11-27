@@ -1,0 +1,56 @@
+{
+  "id": "DE4103.m01.t.rating-condition",
+  "title": "Read the conditions of a rating",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s04"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A fictional shelf is rated for a uniformly distributed load. You plan a heavy item on a small footprint.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What must you verify?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "The published load automatically applies to every distribution",
+            "misconception": "catalogue-rating-without-conditions"
+          },
+          {
+            "id": "b",
+            "text": "Only the paint finish"
+          },
+          {
+            "id": "c",
+            "text": "A verified local load limit or approval for the proposed use"
+          },
+          {
+            "id": "d",
+            "text": "The height of a different shelf"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "Compare the actual loading with the rating conditions. Seek a verified limit for a concentrated load before relying on the shelf.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/rating-condition.golden.json",
+  "calculator": false,
+  "quick": true
+}

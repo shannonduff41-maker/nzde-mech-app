@@ -1,0 +1,55 @@
+{
+  "id": "DE4103.m01.t.constraint-or-preference",
+  "title": "Identify the binding constraint",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s05"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The team may use a storage alcove. The brief requires the existing access width to remain clear. It also prefers green equipment.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What is a mandatory constraint?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "The choice of green finish"
+          },
+          {
+            "id": "b",
+            "text": "The order in which quotes arrived"
+          },
+          {
+            "id": "c",
+            "text": "Keeping the existing access width clear"
+          },
+          {
+            "id": "d",
+            "text": "Selecting a familiar supplier"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "An acceptable option must retain the access width. Colour is a preference unless the brief makes it mandatory.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/constraint-or-preference.golden.json",
+  "calculator": false,
+  "quick": true
+}

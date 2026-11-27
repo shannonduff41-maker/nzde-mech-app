@@ -1,0 +1,44 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        "Subject: Bench trial approval",
+        "Kia ora Moana,",
+        "Could you approve use of the test bench for a label trial?",
+        "The crew will record retrieval times for both layouts.",
+        "Ngā mihi, Ari"
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        "Subject: Bench trial approval",
+        "Kia ora Moana,",
+        "Could you approve use of the test bench for a label trial?",
+        "The crew will record retrieval times for both layouts.",
+        "Ngā mihi, Ari"
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        "Subject: Bench trial approval",
+        "Kia ora Moana,",
+        "Could you approve use of the test bench for a label trial?",
+        "The crew will record retrieval times for both layouts.",
+        "Ngā mihi, Ari"
+      ]
+    }
+  }
+]

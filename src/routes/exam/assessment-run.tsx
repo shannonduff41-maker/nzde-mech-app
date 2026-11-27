@@ -176,16 +176,18 @@ export function AssessmentRun({
                 Formula and data sheet
               </Button>
             )}
-            <Button
-              variant="secondary"
-              disabled={locked}
-              onClick={() => {
-                setCalculatorLoaded(true);
-                setTool('calculator');
-              }}
-            >
-              Calculator
-            </Button>
+            {source.calculator && (
+              <Button
+                variant="secondary"
+                disabled={locked}
+                onClick={() => {
+                  setCalculatorLoaded(true);
+                  setTool('calculator');
+                }}
+              >
+                Calculator
+              </Button>
+            )}
           </div>
           {activeSheet && !sheet && (
             <p role="status">Opening formula and data sheet…</p>

@@ -13,6 +13,7 @@ export interface PracticePresentation {
     hints: string[];
     solutionHtml: string;
     modelAnswer: string;
+    regions?: { id: string; label: string }[];
     calc?: CalculatorEntry[] | undefined;
   }[];
   diagram?: { component: string; props: Record<string, unknown> };

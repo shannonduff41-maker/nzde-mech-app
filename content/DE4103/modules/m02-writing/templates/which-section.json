@@ -1,0 +1,61 @@
+{
+  "id": "DE4103.m02.t.which-section",
+  "title": "Place a comparative finding",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s05"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A line reads: “Under identical trial conditions, the shallow tray took less time to check than the deep one.”",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Where should this evidence first appear?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Recommendation"
+          },
+          {
+            "id": "b",
+            "text": "Declaration page"
+          },
+          {
+            "id": "c",
+            "text": "Evaluation of options"
+          },
+          {
+            "id": "d",
+            "text": "Title"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "Present the measured comparison in evaluation, then draw on it in the conclusion and recommendation.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "8",
+      "pages": "113–117"
+    },
+    {
+      "book": "silyn-roberts",
+      "chapter": "2",
+      "pages": "14–63"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/which-section.golden.json",
+  "calculator": false,
+  "quick": true
+}

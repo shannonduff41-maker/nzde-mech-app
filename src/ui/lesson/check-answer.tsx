@@ -49,9 +49,18 @@ export function CheckAnswer({
     case 'blank':
       return (
         <label className={styles.field}>
-          <span>{answer.type === 'blank' ? 'Answer' : 'Answer with unit'}</span>
+          <span>
+            {answer.type === 'blank' || answer.unit === '1'
+              ? 'Answer'
+              : 'Answer with unit'}
+          </span>
           <input
             type="text"
+            inputMode={
+              answer.type !== 'blank' && answer.unit === '1'
+                ? 'decimal'
+                : undefined
+            }
             autoComplete="off"
             value={typeof raw === 'string' ? raw : ''}
             onChange={(event) => {
@@ -114,7 +123,9 @@ export function CheckAnswer({
       );
       return answer.items.map((item, i) => (
         <label className={styles.field} key={item}>
-          <span>Position {i + 1}</span>
+          <span>
+            {answer.scoring === 'position' ? 'Field' : 'Position'} {i + 1}
+          </span>
           <select
             value={selected[i] ?? ''}
             onChange={(event) => {

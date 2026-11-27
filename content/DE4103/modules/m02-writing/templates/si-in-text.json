@@ -1,0 +1,61 @@
+{
+  "id": "DE4103.m02.t.si-in-text",
+  "title": "Edit an SI measurement",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s08"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A result is twenty-five kilonewtons.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which form follows the document’s SI conventions?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "25kn"
+          },
+          {
+            "id": "b",
+            "text": "25 kNs"
+          },
+          {
+            "id": "c",
+            "text": "25 kN"
+          },
+          {
+            "id": "d",
+            "text": "25 KN"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "The prefix k is lower case and the newton symbol N is upper case. Put a space between the value and unit symbol.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "15",
+      "pages": "189–198"
+    },
+    {
+      "book": "silyn-roberts",
+      "section": "Appendix 1, SI units",
+      "pages": "268–270"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/si-in-text.golden.json",
+  "calculator": false,
+  "quick": true
+}

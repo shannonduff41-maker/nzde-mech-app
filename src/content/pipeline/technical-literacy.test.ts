@@ -1,0 +1,115 @@
+// @vitest-environment node
+
+import { resolve } from 'node:path';
+
+import { beforeAll, describe, expect, it } from 'vitest';
+
+import { validateContent } from './index';
+import { markItem } from '../../engine/marking';
+import { displayAnswer } from '../../engine/templates/answer-display';
+import { instantiate } from '../../engine/templates/instantiate';
+
+import type { Response } from '../../engine/marking';
+import type { ItemInstance } from '../../engine/templates/instantiate';
+
+function perfect({
+  answerSpec: answer,
+  expected,
+}: ItemInstance['steps'][number]): Response['raw'] {
+  switch (answer.type) {
+    case 'numeric':
+    case 'notation':
+      if (expected === null || Array.isArray(expected))
+        throw new Error('Missing numerical model.');
+      return displayAnswer(expected, answer);
+    case 'choice':
+      return answer.multiple ? answer.correct : (answer.correct[0] ?? null);
+    case 'blank':
+      return answer.accept[0] ?? null;
+    case 'order':
+      return answer.items;
+    case 'match':
+      return Object.fromEntries(answer.pairs);
+    case 'hotspot':
+      return answer.targets.map(({ id }) => id);
+    case 'self-marked': {
+      const ticks = answer.keyPoints.map((_, i) => String(i));
+      return answer.writing
+        ? { draft: answer.modelAnswer, comparing: true, ticks }
+        : ticks;
+    }
+    case 'grid-sketch':
+      throw new Error('These modules assess technical reading and writing.');
+  }
+}
+
+describe('Technical Literacy information and writing modules', () => {
+  let content: Awaited<ReturnType<typeof validateContent>>;
+
+  beforeAll(async () => {
+    content = await validateContent(resolve('content'));
+    expect(content.errors).toEqual([]);
+  });
+
+  it('teaches and objectively checks every LO1 and LO3 skill', () => {
+    const coverage = content.coverage.find(({ code }) => code === 'DE4103');
+    for (const [outcome, count, minutes] of [
+      [1, 9, 15],
+      [3, 10, 20],
+    ]) {
+      const row = coverage?.outcomes.find(
+        ({ id }) => id === `DE4103.LO${String(outcome)}`,
+      );
+      expect(row?.gaps).toEqual([]);
+      expect(row?.skills).toHaveLength(count ?? 0);
+      for (const skill of row?.skills ?? []) {
+        expect(skill.lessons).toHaveLength(1);
+        expect(skill.templates.length).toBeGreaterThanOrEqual(3);
+        expect(skill.checkpoints).toHaveLength(1);
+      }
+      const checkpoint = content.catalogue.modules.get(
+        row?.checkpoints[0] ?? '',
+      )?.data.checkpoint;
+      expect(checkpoint?.minutes).toBe(minutes);
+      expect(checkpoint?.items).toHaveLength(outcome === 1 ? 10 : 12);
+      expect(
+        checkpoint?.items.every(({ difficulty }) => difficulty === 'exam'),
+      ).toBe(true);
+    }
+  });
+
+  it('marks all authored model responses and leaves empty responses at zero', () => {
+    const templates = [...content.catalogue.templates.values()].filter(
+      ({ data }) => data.id.startsWith('DE4103.'),
+    );
+    expect(templates.length).toBeGreaterThan(57);
+    for (const { data } of templates) {
+      const item = instantiate(
+        {
+          ...data,
+          context: {
+            contentVersion: content.contentVersion,
+            constants: content.catalogue.constants?.data ?? {
+              values: {},
+              tables: {},
+            },
+            generator: content.generators
+              .get('DE4103')
+              ?.get(data.generator ?? '')?.data,
+          },
+        },
+        2026,
+      );
+      const responses = item.steps.map((step) => ({
+        stepId: step.id,
+        raw: perfect(step),
+        usedHints: 0,
+        revealed: false,
+        ms: 0,
+      }));
+      const grade = markItem(item, responses);
+      expect(grade.awarded, data.id).toBe(grade.max);
+      expect(markItem(item, []).awarded, data.id).toBe(0);
+    }
+  });
+});

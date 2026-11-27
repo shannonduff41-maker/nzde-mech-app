@@ -1,0 +1,110 @@
+{
+  "id": "DE4103.m01.t.spec-sheet-extract",
+  "title": "Extract data from a specification",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s04"],
+  "difficulty": "exam",
+  "params": {
+    "load": {
+      "kind": "choice",
+      "values": [800, 1200, 1600],
+      "unit": "N"
+    },
+    "power": {
+      "kind": "choice",
+      "values": [450, 600, 750],
+      "unit": "W"
+    },
+    "mass": {
+      "kind": "choice",
+      "values": [3.2, 4.6, 5.8],
+      "unit": "kg"
+    },
+    "ip": {
+      "kind": "choice",
+      "values": ["IP54"]
+    }
+  },
+  "stem": "Fictional bench module, revision B. Assumed values are {{load|N}} static load on a level bench, {{power|W}} input power, {{mass|g}} mass and enclosure code {{ip}}.",
+  "steps": [
+    {
+      "id": "load",
+      "prompt": "Give the rated static load in kN.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "load to kN",
+        "check": "(load / (1000 N)) * (1 kN)",
+        "unit": "kN",
+        "tolerance": {
+          "abs": 1e-9,
+          "rel": 0
+        }
+      },
+      "workedSolution": "Use the static-load row. Divide the numerical value in newtons by 1000 to report it in kilonewtons.",
+      "hint": [
+        "Find the value or share used in this step.",
+        "Check the unit or scale before entering the answer."
+      ]
+    },
+    {
+      "id": "power",
+      "prompt": "Give the input power in kW.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "power to kW",
+        "check": "(power / (1000 W)) * (1 kW)",
+        "unit": "kW",
+        "tolerance": {
+          "abs": 1e-9,
+          "rel": 0
+        }
+      },
+      "workedSolution": "Use the input-power row and divide its watt value by 1000.",
+      "hint": [
+        "Find the value or share used in this step.",
+        "Check the unit or scale before entering the answer."
+      ]
+    },
+    {
+      "id": "mass",
+      "prompt": "Give the module mass in kg.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass to kg",
+        "check": "(mass / (1 kg)) * (1 kg)",
+        "unit": "kg",
+        "tolerance": {
+          "abs": 1e-9,
+          "rel": 0
+        }
+      },
+      "workedSolution": "Use the mass row. One kilogram is 1000 g.",
+      "hint": [
+        "Find the value or share used in this step.",
+        "Check the unit or scale before entering the answer."
+      ]
+    },
+    {
+      "id": "ip",
+      "prompt": "Copy the enclosure code including its letters.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["IP54", "IP 54"],
+        "normalise": ["case", "whitespace"]
+      },
+      "workedSolution": "IP54 is the declared enclosure code."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/spec-sheet-extract.golden.json",
+  "calculator": false
+}

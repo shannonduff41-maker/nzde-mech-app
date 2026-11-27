@@ -18,6 +18,12 @@ const CheckAnswer = lazy(() =>
   })),
 );
 
+const WritingAnswer = lazy(() =>
+  import('../lesson/writing-answer').then((module) => ({
+    default: module.WritingAnswer,
+  })),
+);
+
 const SketchAnswer = lazy(() =>
   import('./sketch-answer').then((module) => ({
     default: module.SketchAnswer,
@@ -27,6 +33,7 @@ const SketchAnswer = lazy(() =>
 interface StepCardProps {
   step: { answer: AnswerSpec; marks: number; promptHtml: string };
   diagram?: { component: string; props: Record<string, unknown> } | undefined;
+  regions?: { id: string; label: string }[] | undefined;
   index: number;
   response: Response;
   unit: string;
@@ -51,6 +58,7 @@ interface StepCardProps {
 export function StepCard({
   step,
   diagram,
+  regions,
   index,
   response,
   unit,
@@ -130,28 +138,36 @@ export function StepCard({
               }}
             />
           </label>
+        ) : answer.type === 'self-marked' && answer.writing ? (
+          <Suspense fallback={<p role="status">Loading writing drill…</p>}>
+            <WritingAnswer answer={answer} raw={raw} onChange={setRaw} />
+          </Suspense>
         ) : answer.type === 'hotspot' ? (
           <div className={styles.entry}>
-            <p>Select the labels that belong on the diagram.</p>
-            {answer.targets.map(({ id, label }) => {
-              const selected = Array.isArray(raw) ? raw : [];
-              return (
-                <label key={id} className={styles.choice}>
-                  <input
-                    type="checkbox"
-                    checked={selected.includes(id)}
-                    onChange={(event) => {
-                      setRaw(
-                        event.currentTarget.checked
-                          ? [...selected, id]
-                          : selected.filter((value) => value !== id),
-                      );
-                    }}
-                  />
-                  {label}
-                </label>
-              );
-            })}
+            {!answer.regions && (
+              <p>Select the labels that belong on the diagram.</p>
+            )}
+            {(regions ?? answer.regions ?? answer.targets).map(
+              ({ id, label }) => {
+                const selected = Array.isArray(raw) ? raw : [];
+                return (
+                  <label key={id} className={styles.choice}>
+                    <input
+                      type="checkbox"
+                      checked={selected.includes(id)}
+                      onChange={(event) => {
+                        setRaw(
+                          event.currentTarget.checked
+                            ? [...selected, id]
+                            : selected.filter((value) => value !== id),
+                        );
+                      }}
+                    />
+                    {label}
+                  </label>
+                );
+              },
+            )}
           </div>
         ) : answer.type === 'grid-sketch' ? (
           <Suspense fallback={<p role="status">Loading sketch grid…</p>}>

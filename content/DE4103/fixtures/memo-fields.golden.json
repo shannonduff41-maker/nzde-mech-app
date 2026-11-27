@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        ["To", "People who should receive the action or information"],
+        ["From", "The person responsible for issuing the memo"],
+        ["Date", "When the memo was issued"],
+        ["Subject", "The specific decision or topic"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        ["To", "People who should receive the action or information"],
+        ["From", "The person responsible for issuing the memo"],
+        ["Date", "When the memo was issued"],
+        ["Subject", "The specific decision or topic"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        ["To", "People who should receive the action or information"],
+        ["From", "The person responsible for issuing the memo"],
+        ["Date", "When the memo was issued"],
+        ["Subject", "The specific decision or topic"]
+      ]
+    }
+  }
+]

@@ -73,3 +73,16 @@ learner completes any real assessment in her own words and outside the app.
   material on its original site and a video player behind the learner’s click.
 - Record the verification date, title and YouTube channel where applicable. Run
   `pnpm resources:verify` online before submitting and include its output in the PR.
+
+## Local wording checks
+
+`pnpm lint:nz-english` checks authored content against the shared spelling list, including
+question and card text. Official bibliography, channel and resource titles retain their
+published spelling.
+
+`pnpm content:originality` checks DE4103 prose against consecutive 15-word sequences in
+`pdftotext` output from the local Silyn-Roberts PDF. It folds case, normalises punctuation
+and rejoins words split across lines. It reports filenames and counts without publishing
+matched text. The command uses the local study-library path by default and prints a skip
+message where the PDF is absent. Set `SILYN_ROBERTS_PDF` to use another local copy.
+Both checks run in `pnpm verify`. Include the full local originality result in the PR.

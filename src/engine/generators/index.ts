@@ -8,7 +8,10 @@ import type {
   ItemStep,
 } from '../marking/types.ts';
 import type { Rng } from '../random.ts';
-import type { ItemInstance } from '../templates/instantiate.ts';
+import type {
+  ItemInstance,
+  RuntimeQuestionTemplate,
+} from '../templates/instantiate.ts';
 import type { ZodType } from 'zod';
 
 /** Component and serialisable props accompanying a generated stem. */
@@ -32,6 +35,7 @@ export interface Generator<P, A> {
   equal(a: A, b: A): boolean;
   render(params: P): GeneratorRender;
   mark(params: P, response: unknown): MarkResult;
+  bindings?: (params: P) => Record<string, number | string>;
 }
 
 /** One generated or fixture question with its parameters bound. */
@@ -39,6 +43,7 @@ export interface GeneratedQuestion {
   answers(): { primary: unknown; independent: unknown; equal: boolean };
   render(): GeneratorRender;
   mark(response: unknown): MarkResult;
+  bindings?: () => Record<string, number | string>;
 }
 
 /** Type-safe entry points shared by the loader, runtime and verification. */
@@ -53,7 +58,7 @@ export function defineGenerator<P, A>(
   generator: Generator<P, A>,
   params: ZodType<P>,
 ): RegisteredGenerator {
-  const { id } = generator;
+  const { id, bindings } = generator;
   function bind(p: P): GeneratedQuestion {
     return {
       answers() {
@@ -67,6 +72,7 @@ export function defineGenerator<P, A>(
       },
       render: () => generator.render(p),
       mark: (response) => generator.mark(p, response),
+      ...(bindings && { bindings: () => bindings(p) }),
     };
   }
   return {
@@ -117,3 +123,16 @@ export function createGeneratorRegistry(
 }
 
 export type GeneratorRegistry = ReturnType<typeof createGeneratorRegistry>;
+
+/** Bind a template to its paper's generator after loading the registry. */
+export function bindGenerator(
+  template: RuntimeQuestionTemplate,
+  registry: GeneratorRegistry,
+): RuntimeQuestionTemplate {
+  const { generator, context } = template;
+  if (!generator || !context) return template;
+  return {
+    ...template,
+    context: { ...context, generator: registry.get(generator) },
+  };
+}

@@ -1,0 +1,61 @@
+{
+  "id": "DE4103.m02.t.number-style",
+  "title": "Edit a decimal measurement",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s08"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The measured gap is eight tenths of a millimetre.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which spelling makes the decimal point easy to see and the unit clear?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "0,8 mm"
+          },
+          {
+            "id": "b",
+            "text": ".8mm"
+          },
+          {
+            "id": "c",
+            "text": "0.8 mm"
+          },
+          {
+            "id": "d",
+            "text": ".8 millimetres (mm)"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "Use a leading zero and decimal point, then separate number and unit symbol with a space.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "15",
+      "pages": "189–198"
+    },
+    {
+      "book": "silyn-roberts",
+      "section": "Appendix 1, SI units",
+      "pages": "268–270"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/number-style.golden.json",
+  "calculator": false,
+  "quick": true
+}

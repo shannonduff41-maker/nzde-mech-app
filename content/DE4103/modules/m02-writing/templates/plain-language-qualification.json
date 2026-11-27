@@ -1,0 +1,57 @@
+{
+  "id": "DE4103.m02.t.plain-language-qualification",
+  "title": "Keep the limit in plain language",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s03"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A short trial found a bench mat reduced the number of dropped parts on a clean surface. No other surfaces were tested.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which sentence suits a general reader without overstating the finding?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "The mat stops every dropped part."
+          },
+          {
+            "id": "b",
+            "text": "The mat reduced dropped parts in the clean bench trial. Other surfaces still need testing."
+          },
+          {
+            "id": "c",
+            "text": "The mat demonstrated component loss amelioration across surface conditions.",
+            "misconception": "audience-knows-abbreviations"
+          },
+          {
+            "id": "d",
+            "text": "The team validated the mat for all benches."
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "State what changed and under which conditions. Keep uncertainty explicit.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "17",
+      "pages": "210–234"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/plain-language-qualification.golden.json",
+  "calculator": false,
+  "quick": true
+}
