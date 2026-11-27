@@ -34,6 +34,18 @@ async function outline() {
   return { Component, loader };
 }
 
+function timedAssessment(path: string, title: string): RouteObject {
+  return {
+    path,
+    handle: { title, section: 'study' },
+    loader: async (args) =>
+      (await import('./routes/exam/loader')).assessmentLoader(args),
+    lazy: async () => ({
+      Component: (await import('./routes/exam/assessment')).default,
+    }),
+  };
+}
+
 const routes: RouteObject[] = [
   {
     index: true,
@@ -90,17 +102,8 @@ const routes: RouteObject[] = [
       Component: (await import('./routes/review/review')).default,
     }),
   },
-  page('checkpoint/:module', {
-    title: 'Checkpoint',
-    section: 'study',
-    description:
-      'Checkpoint questions will appear here when they’re available.',
-  }),
-  page('exam/:paper/:mock', {
-    title: 'Mock exam',
-    section: 'study',
-    description: 'Mock exam questions will appear here when they’re available.',
-  }),
+  timedAssessment('checkpoint/:module', 'Checkpoint'),
+  timedAssessment('exam/:paper/:mock', 'Mock exam'),
   page(
     'formulas',
     {

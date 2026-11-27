@@ -1,3 +1,4 @@
+import { assessmentSession } from './assessment-schema';
 import { evidenceUid } from './evidence';
 import {
   count,
@@ -145,6 +146,7 @@ export const checkpointRow = z.strictObject({
   moduleId: ModuleId,
   percent: Percent,
   passed: z.boolean(),
+  ahead: z.boolean().optional(),
   at: timestamp,
 });
 
@@ -158,6 +160,7 @@ export const examRow = z.strictObject({
   remainingMs: count,
   responses: z.record(z.string(), z.array(response)),
   results: z.record(z.string(), markResult).optional(),
+  session: assessmentSession.optional(),
   ...mutable,
 });
 

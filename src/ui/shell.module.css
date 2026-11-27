@@ -253,3 +253,18 @@
     overflow: visible;
   }
 }
+
+/* A closed-book sitting keeps the shared main landmark and its skip link. */
+.shell:has([data-closed-assessment]) {
+  grid-template: 'panel' minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.shell:has([data-closed-assessment]) .header,
+.shell:has([data-closed-assessment]) .primary,
+.shell:has([data-closed-assessment]) .breadcrumbs {
+  display: none;
+}
+
+.content:has([data-closed-assessment]) {
+  scroll-padding-block-start: 5rem;
+}

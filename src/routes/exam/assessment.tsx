@@ -1,0 +1,205 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link, useLoaderData } from 'react-router';
+
+import styles from './exam.module.css';
+import { useUpdateGuard } from '../../pwa/update-guard';
+import { Button } from '../../ui/components/button';
+import { GateNotice } from '../../ui/components/gate-notice';
+
+import type { PreparedAssessment } from './assessment-data';
+import type { assessmentLoader, AssessmentSource } from './loader';
+import type { AssessmentDraft } from '../../storage/assessment';
+
+const AssessmentRun = lazy(() =>
+  import('./assessment-run').then((module) => ({
+    default: module.AssessmentRun,
+  })),
+);
+
+type OpenRun = { draft: AssessmentDraft; prepared: PreparedAssessment };
+type Entry = {
+  saved?: AssessmentDraft | undefined;
+  run?: OpenRun;
+  error?: string;
+};
+
+function AssessmentEntry({ source }: { source: AssessmentSource }) {
+  const [entry, setEntry] = useState<Entry>();
+  const [busy, setBusy] = useState(false);
+  const { saved, run, error } = entry ?? {};
+  const hasActive = saved && saved.phase !== 'submitted';
+  const incompatible = saved && saved.contentVersion !== source.contentVersion;
+  useUpdateGuard(busy || (!!hasActive && !run && !incompatible && !error));
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    const stillMounted = () => !signal.aborted;
+    void import('../../storage/repositories')
+      .then(async ({ studyRepositories }) => {
+        const saved = await studyRepositories.assessment.load(
+          source.paper.paper.code,
+          source.mockId,
+          source.checkpoint?.id,
+          source.contentVersion,
+        );
+        if (!stillMounted()) return;
+        setEntry({ saved });
+        if (saved && saved.contentVersion === source.contentVersion) {
+          const { prepareAssessment } = await import('./assessment-data');
+          if (stillMounted())
+            setEntry({
+              saved,
+              run: {
+                draft: saved,
+                prepared: prepareAssessment(source, saved.seed),
+              },
+            });
+        }
+      })
+      .catch(() => {
+        if (stillMounted())
+          setEntry((previous) => ({
+            ...previous,
+            error:
+              'The saved assessment could not be opened. Reload to try again.',
+          }));
+      });
+    return () => {
+      controller.abort();
+    };
+  }, [source]);
+
+  async function start() {
+    setBusy(true);
+    try {
+      const { startAssessment } = await import('./assessment-data');
+      const seed = source.fixed
+        ? 0
+        : saved
+          ? (saved.seed + 1) >>> 0
+          : Date.now() >>> 0;
+      const run = await startAssessment(source, seed);
+      setEntry({ saved: run.draft, run });
+    } catch {
+      setEntry((previous) => ({
+        ...previous,
+        error:
+          'The assessment could not start. Reload to check for a saved sitting, then try again.',
+      }));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (run) {
+    return (
+      <Suspense fallback={<p role="status">Opening assessment…</p>}>
+        <AssessmentRun
+          key={run.draft.uid}
+          source={source}
+          {...run}
+          onRetake={() => {
+            void start();
+          }}
+          starting={busy}
+          startError={error}
+        />
+      </Suspense>
+    );
+  }
+  return (
+    <section className={styles.entry} aria-labelledby="assessment-title">
+      <p className={styles.label}>{source.title}</p>
+      <h1 id="assessment-title">{source.pageTitle}</h1>
+      <GateNotice access={source.access} />
+      <p>
+        {source.readingMinutes > 0 && (
+          <>{source.readingMinutes} min reading · </>
+        )}
+        {source.writingMinutes} min writing ·{' '}
+        {source.exam?.totalMarks ??
+          source.checkpoint?.checkpoint.items.reduce(
+            (total, { marks }) => total + marks,
+            0,
+          )}{' '}
+        marks
+      </p>
+      {!source.access.blocked && (
+        <>
+          <p>
+            {source.closedBook ? 'Closed book.' : 'Open book.'} A scientific
+            calculator is available
+            {source.paper.loadFormulaSheet && !source.checkpoint
+              ? ' alongside the formula and data sheet.'
+              : '.'}{' '}
+            The timer keeps running if you leave.
+          </p>
+          {source.chooseN > 0 && (
+            <p>
+              Answer all compulsory sections and choose {source.chooseN}{' '}
+              optional sections.
+            </p>
+          )}
+          {incompatible && (
+            <p role="status">
+              This sitting was saved with an earlier version of the assessment.
+              Its record is still on this device.
+            </p>
+          )}
+          {error && <p role="alert">{error}</p>}
+          {saved?.session.report && incompatible && (
+            <p>
+              Saved result: {saved.session.report.total.awarded} /{' '}
+              {saved.session.report.total.max} marks
+            </p>
+          )}
+          {!entry || (hasActive && !incompatible && !error) ? (
+            <p role="status">
+              {entry
+                ? 'Resuming saved assessment…'
+                : 'Checking for a saved assessment…'}
+            </p>
+          ) : (
+            (!hasActive || incompatible) && (
+              <Button
+                disabled={busy}
+                onClick={() => {
+                  void start();
+                }}
+              >
+                {busy
+                  ? 'Preparing questions…'
+                  : `Start ${source.checkpoint ? 'checkpoint' : 'mock exam'}`}
+              </Button>
+            )
+          )}
+        </>
+      )}
+      <p>
+        <Link to={source.returnTo}>
+          Return to {source.checkpoint ? 'module' : 'paper'}
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+export default function Assessment() {
+  const source = useLoaderData<typeof assessmentLoader>();
+  if (!source.available || source.access.blocked) {
+    return (
+      <>
+        <h1>{source.pageTitle}</h1>
+        <GateNotice access={source.access} />
+        {!source.available && <p>This assessment is unavailable.</p>}
+        <Link to="/study">Browse study material</Link>
+      </>
+    );
+  }
+  return (
+    <AssessmentEntry
+      key={`${source.paper.paper.code}/${source.checkpoint?.id ?? source.mockId}`}
+      source={source}
+    />
+  );
+}

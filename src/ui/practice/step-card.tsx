@@ -34,6 +34,8 @@ interface StepCardProps {
   modelAnswer: string;
   mark?: Omit<StepMark, 'misconceptionId'> | undefined;
   busy: boolean;
+  assessment?: boolean | undefined;
+  formatMarks?: (marks: number) => string;
   theme: Theme;
   onResponse: (patch: Partial<Response>) => void;
   onUnit: (unit: string) => void;
@@ -54,6 +56,8 @@ export function StepCard({
   modelAnswer,
   mark,
   busy,
+  assessment,
+  formatMarks = String,
   theme,
   onResponse,
   onUnit,
@@ -67,6 +71,7 @@ export function StepCard({
   const setRaw = (next: Response['raw']) => {
     onResponse({ raw: next });
   };
+  const stepMarks = formatMarks(step.marks);
   const worked = <WorkedSolution answer={modelAnswer} html={solution} />;
   return (
     <section
@@ -78,7 +83,7 @@ export function StepCard({
       <header className={styles.stepHeader}>
         <h3 id={id}>Step {index + 1}</h3>
         <span>
-          {step.marks} {step.marks === 1 ? 'mark' : 'marks'}
+          {stepMarks} {stepMarks === '1' ? 'mark' : 'marks'}
         </span>
       </header>
       <fieldset
@@ -107,6 +112,17 @@ export function StepCard({
             onValue={setRaw}
             onUnit={onUnit}
           />
+        ) : answer.type === 'self-marked' && assessment ? (
+          <label className={styles.entry}>
+            Written answer
+            <textarea
+              rows={4}
+              value={typeof raw === 'string' ? raw : ''}
+              onChange={(event) => {
+                setRaw(event.currentTarget.value);
+              }}
+            />
+          </label>
         ) : answer.type === 'hotspot' ? (
           <div className={styles.entry}>
             <p>Select the labels that belong on the diagram.</p>
@@ -145,7 +161,7 @@ export function StepCard({
             <CheckAnswer answer={answer} raw={raw} onChange={setRaw} id={id} />
           </Suspense>
         )}
-        {!mark && (
+        {!mark && !assessment && (
           <HintLadder
             hints={hints}
             used={usedHints}
@@ -162,7 +178,7 @@ export function StepCard({
         <div className={styles.mark}>
           <p>
             <strong>
-              {mark.awarded} / {mark.max} marks
+              {formatMarks(mark.awarded)} / {formatMarks(mark.max)} marks
             </strong>
             {mark.outcome === 'misconception' && ' · Misconception'}
           </p>

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useLayoutEffect, useId, useRef } from 'react';
 
 import { Button } from './button';
 import styles from './primitives.module.css';
@@ -11,16 +11,18 @@ export function Dialog({
   open,
   onDismiss,
   children,
+  className,
 }: {
   title: string;
   open: boolean;
   onDismiss: () => void;
   children: ReactNode;
+  className?: string | undefined;
 }) {
   const id = useId();
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current;
     if (open && dialog && !dialog.open) dialog.showModal();
     if (!open && dialog?.open) dialog.close();
@@ -29,7 +31,7 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      className={styles.dialog}
+      className={[styles.dialog, className].filter(Boolean).join(' ')}
       aria-labelledby={id}
       onCancel={(event) => {
         event.preventDefault();

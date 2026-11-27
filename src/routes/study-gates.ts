@@ -42,6 +42,7 @@ function assessmentEvidence(snapshot: Snapshot, now: Date) {
       });
   }
   for (const exam of snapshot.exams) {
+    if (exam.session?.moduleId) continue;
     const blueprint = gateContent.mockGates[exam.paper];
     if (!blueprint || Date.parse(exam.updatedAt) > +now) continue;
     const mock = mockAssessment(exam, blueprint);
