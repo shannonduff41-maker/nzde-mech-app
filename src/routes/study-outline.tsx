@@ -36,6 +36,11 @@ export async function outlineLoader({ params }: LoaderFunctionArgs) {
     children,
     official: gates.officialPasses.has(code),
     hasPractice: paper.templates.length > 0,
+    hasCheckpoint: !!module?.checkpoint.items.length,
+    mocks:
+      !module && paper.blueprint
+        ? [...Object.keys(paper.mocks), 'generated']
+        : [],
     pageTitle: module?.title ?? paper.paper.title,
   };
 }
@@ -53,6 +58,8 @@ export function StudyOutline() {
     children,
     official,
     hasPractice,
+    hasCheckpoint,
+    mocks,
   } = useLoaderData<typeof outlineLoader>();
   return (
     <>
@@ -92,12 +99,28 @@ export function StudyOutline() {
           </Link>
         </p>
       )}
-      {!access.blocked && module && (
+      {!access.blocked && hasCheckpoint && (
         <p>
           <Link to={`/checkpoint/${id}`}>
             {example ? 'Example checkpoint' : 'Checkpoint'}
           </Link>
         </p>
+      )}
+      {!access.blocked && mocks.length > 0 && (
+        <section aria-labelledby="paper-mocks">
+          <h2 id="paper-mocks">Mock exams</h2>
+          <ul>
+            {mocks.map((mock) => (
+              <li key={mock}>
+                <Link to={`/exam/${code}/${mock}`}>
+                  {mock === 'generated'
+                    ? 'Generated mock'
+                    : `Mock ${mock.slice(5).toUpperCase()}`}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </>
   );

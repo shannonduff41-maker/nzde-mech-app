@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added timed checkpoints and mock exams with offline resume, a calculator, and a formula and data sheet for mocks. Results show marks and writing time by section and learning outcome.
+
 - Added mastery scores and prerequisite explanations for papers, modules and lessons. Settings remembers official passes and lets you study ahead. Study-ahead attempts count once you meet the prerequisites.
 
 - Added daily offline review for completed lessons. Recall concepts or practise with fresh question parameters, then see when each card is next due.

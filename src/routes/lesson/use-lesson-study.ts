@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { holdUpdate } from '../../pwa/update-guard';
+import { readLessonStart } from '../../storage/initial-reads';
 
 import type { ProgressPatch } from '../../storage/lesson';
 import type { RefObject } from 'react';
@@ -36,6 +37,7 @@ export function useLessonStudy(
     let active = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let pending: number | undefined;
+    let loadTimer: ReturnType<typeof setTimeout> | undefined;
 
     function flushScroll() {
       clearTimeout(timer);
@@ -48,43 +50,63 @@ export function useLessonStudy(
           if (active) setError(true);
         });
     }
-    function onScroll() {
-      pending = Math.max(
+    const scrollPosition = () =>
+      Math.max(
         0,
         'scrollY' in scroller ? scroller.scrollY : scroller.scrollTop,
       );
+
+    function onScroll() {
+      pending = scrollPosition();
       clearTimeout(timer);
       timer = setTimeout(flushScroll, 120);
     }
 
-    const frame = requestAnimationFrame(() => {
-      if (!active) return;
-      void getStorage()
-        .then((storage) =>
-          Promise.all([
-            storage.updateProgress(id),
-            storage.getNote(id),
-            storage.getDraft(id, problemDraftId),
-          ]),
+    function loadStudy() {
+      void readLessonStart(id, problemDraftId)
+        .then(
+          ({
+            opened,
+            completed,
+            note,
+            report,
+            scrollPosition: savedPosition,
+          }) => {
+            if (!active) return;
+            setStudy({
+              completed,
+              bookmarked: note?.bookmarked ?? false,
+              note: note?.text ?? '',
+              report: report?.text ?? '',
+            });
+            const position = scrollPosition();
+            if (!hash && position === 0 && savedPosition > 0)
+              scroller.scrollTo(0, savedPosition);
+            scroller.addEventListener('scroll', onScroll, { passive: true });
+            if (!hash && position > 0 && position !== savedPosition) onScroll();
+            window.addEventListener('pagehide', flushScroll);
+            if (!opened) {
+              const release = holdUpdate();
+              void import('../../storage/open-lesson')
+                .then(({ recordLessonOpened }) => recordLessonOpened(id))
+                .catch(() => {
+                  if (active) setError(true);
+                })
+                .finally(release);
+            }
+          },
         )
-        .then(([progress, note, report]) => {
-          if (!active) return;
-          setStudy({
-            completed: !!progress.completed,
-            bookmarked: note?.bookmarked ?? false,
-            note: note?.text ?? '',
-            report: report?.text ?? '',
-          });
-          if (!hash) scroller.scrollTo(0, progress.scrollPosition);
-          scroller.addEventListener('scroll', onScroll, { passive: true });
-          window.addEventListener('pagehide', flushScroll);
-        })
         .catch(() => {
           if (active) setError(true);
         });
+    }
+
+    const frame = requestAnimationFrame(() => {
+      loadTimer = setTimeout(loadStudy, 0);
     });
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(loadTimer);
       active = false;
       scroller.removeEventListener('scroll', onScroll);
       window.removeEventListener('pagehide', flushScroll);

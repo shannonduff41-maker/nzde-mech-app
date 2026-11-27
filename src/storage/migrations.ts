@@ -1,9 +1,11 @@
 import Dexie from 'dexie';
 
+import { databaseVersion } from './database-info';
+
 import type { BackupTables } from './schema';
 import type { Transaction } from 'dexie';
 
-export const databaseVersion = 2;
+export { databaseVersion } from './database-info';
 
 const v1Stores = {
   profile: 'id',

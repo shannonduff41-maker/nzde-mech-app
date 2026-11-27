@@ -154,3 +154,10 @@ the steps the learner retrieved. Shared practice templates keep one implicit FSR
 **Decision** Evaluate a module's working threshold on the skills it teaches, and evaluate paper outcomes across their full skill lists. Keep achieved working thresholds and checkpoint passes through later decay. Reconstruct past attainment from timestamped events.
 **Decision** Keep ahead tags on saved attempts and hold their credit until both the template's module and the scope where the learner practised are available. Count qualifying credits as a pool of distinct paper awards.
 **Consequences** A learner can review earlier material after skill scores fall. Imported attempts and rebuilt evidence use the same gates, and a withdrawn official pass can affect dependent gates.
+
+## ADR-0018 — Timed assessment submissions and mark attribution — 27 November 2026 — Accepted
+
+**Context** The exam blueprint defines optional sections and mark weights. A sitting also needs a consistent time budget after leaving the page.
+**Decision** Persist the end of reading and writing as UTC epoch milliseconds. Attribute elapsed writing time to the question open during that interval. Count the learner's choices and fill unused optional slots in paper order with blank answers at timeout.
+**Decision** Scale native question marks to the authored part weight. Attribute marks and time to the first template outcome mapped to the section. Evidence still credits all assessed skills. Lock written work before exposing self-marking criteria.
+**Consequences** The report can sum by section or outcome without double-counting a question. Time spent on excluded sections is shown separately. Completed checkpoint evidence and mock section results follow the existing mastery policy.

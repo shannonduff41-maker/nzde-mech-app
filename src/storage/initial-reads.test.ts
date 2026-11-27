@@ -1,0 +1,82 @@
+// @vitest-environment node
+import 'fake-indexeddb/auto';
+
+import { afterEach, expect, test } from 'vitest';
+
+import { studyDatabaseName } from './database-info';
+import { studyDatabase } from './db';
+import {
+  hasStoredAssessment,
+  readLessonStart,
+  readPracticeStart,
+} from './initial-reads';
+import { recordLessonOpened } from './open-lesson';
+import { studyRepositories } from './repositories';
+
+const lesson = 'DE0000.m01.l01';
+const reportId = 'lesson-problem-report';
+const version = 'initial-reads-test';
+
+afterEach(async () => {
+  await studyDatabase.delete();
+});
+
+test('cold reads leave a new browser without a database until its first write', async () => {
+  expect(await readPracticeStart(lesson, version, false)).toEqual({
+    saved: { text: undefined, draft: undefined },
+    hasEvidence: false,
+  });
+  expect(await readPracticeStart('weak-spots', version, true)).toMatchObject({
+    hasEvidence: false,
+  });
+  expect(await readLessonStart(lesson, reportId)).toMatchObject({
+    opened: false,
+    completed: false,
+    scrollPosition: 0,
+  });
+  expect(await hasStoredAssessment('DE0000')).toBe(false);
+  expect((await indexedDB.databases()).map(({ name }) => name)).not.toContain(
+    studyDatabaseName,
+  );
+  await recordLessonOpened(lesson);
+  expect(await readLessonStart(lesson, reportId)).toMatchObject({
+    opened: true,
+    completed: false,
+  });
+});
+
+test('cold reads see progress, notes and drafts written by the existing repositories', async () => {
+  await studyDatabase.open();
+  await studyRepositories.lesson.updateProgress(lesson, {
+    complete: true,
+    scrollPosition: 120,
+  });
+  await studyRepositories.lesson.updateNote(lesson, {
+    text: 'Use a common datum.',
+    bookmarked: true,
+  });
+  await studyRepositories.lesson.saveDraft(
+    lesson,
+    reportId,
+    'Check the caption.',
+  );
+  await studyRepositories.practice.save(lesson, version, undefined, {
+    templateId: 'DE0000.m01.t.speed-and-distance',
+    seed: 19,
+    units: {},
+    responses: [],
+  });
+  expect(await readLessonStart(lesson, reportId)).toMatchObject({
+    opened: true,
+    completed: true,
+    scrollPosition: 120,
+    note: { text: 'Use a common datum.', bookmarked: true },
+    report: { text: 'Check the caption.' },
+  });
+  expect(
+    (await readPracticeStart(lesson, version, false)).saved.draft,
+  ).toMatchObject({ seed: 19 });
+  expect(
+    (await readPracticeStart(lesson, 'later-version', false)).saved.draft,
+  ).toBeUndefined();
+});

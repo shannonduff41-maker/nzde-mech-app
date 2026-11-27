@@ -5,6 +5,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -19,6 +20,8 @@ import {
   parseUnit,
 } from '../../engine/templates/instantiate';
 import { appRoutes } from '../../router';
+import * as initialReads from '../../storage/initial-reads';
+import { lessonStorage } from '../../storage/lesson';
 import { formatQuantity } from '../../units';
 
 const id = 'DE0000.m01.t.speed-and-distance';
@@ -57,6 +60,49 @@ test('compiled lesson maths retains the math role and the authored equation has 
   if (typeof sum !== 'object' || velocity === undefined)
     throw new Error('The equation must evaluate to a velocity quantity.');
   expect(equalDimensions(sum, velocity)).toBe(true);
+});
+
+test('keeps the learner’s scroll when saved progress arrives after reading begins', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  const scrollTo = vi
+    .spyOn(window, 'scrollTo')
+    .mockImplementation(() => undefined);
+  let position = 0;
+  vi.spyOn(window, 'scrollY', 'get').mockImplementation(() => position);
+  let resume: (() => void) | undefined;
+  const loading = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  const lessonId = 'DE0000.m01.l01';
+  const load = vi
+    .spyOn(initialReads, 'readLessonStart')
+    .mockImplementationOnce(async () => {
+      await loading;
+      return {
+        opened: true,
+        completed: false,
+        scrollPosition: 250,
+        note: undefined,
+        report: undefined,
+      };
+    });
+  const save = vi.spyOn(lessonStorage, 'updateProgress');
+  const router = createMemoryRouter(appRoutes, {
+    initialEntries: ['/p/DE0000/m/m01/l/l01'],
+  });
+  render(<RouterProvider router={router} />);
+  await waitFor(() => {
+    expect(load).toHaveBeenCalledWith(lessonId, 'lesson-problem-report');
+  });
+  position = 420;
+  resume?.();
+  await screen.findByText('Saved on this device.', {
+    selector: 'p[role="status"]',
+  });
+  expect(scrollTo).not.toHaveBeenCalledWith(0, 250);
+  await waitFor(() => {
+    expect(save).toHaveBeenCalledWith(lessonId, { scrollPosition: 420 });
+  });
 });
 
 test('worked example reveals each seeded answer at the template’s display precision', async () => {

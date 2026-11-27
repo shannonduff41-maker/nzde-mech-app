@@ -1,3 +1,4 @@
+import { createAssessmentStorage } from './assessment';
 import { requestPersistence } from './browser-storage';
 import { studyDatabase } from './db';
 import { evidenceFromAttempt, rebuildEvidence } from './evidence';
@@ -195,6 +196,7 @@ export function createRepositories(db: StudyDatabase) {
       },
     },
     practice: createPracticeStorage(db, lesson, addAttempt),
+    assessment: createAssessmentStorage(db, addAttempt),
     checkpoints: {
       ...identifiedRepository(
         db.checkpoints,

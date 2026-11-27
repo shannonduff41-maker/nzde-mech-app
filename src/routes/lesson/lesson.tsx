@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, memo, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Link,
   useLoaderData,
@@ -8,7 +8,6 @@ import {
 
 import { useLessonStudy } from './use-lesson-study';
 import { Button } from '../../ui/components/button';
-import { Dialog } from '../../ui/components/dialog';
 import { Disclosure } from '../../ui/components/disclosure';
 import { LessonContext } from '../../ui/lesson/lesson-context';
 import { LessonLink } from '../../ui/lesson/lesson-link';
@@ -16,6 +15,12 @@ import styles from '../../ui/lesson/lesson.module.css';
 
 import type { lessonLoader } from './loader';
 import type { ThemeContext } from '../../ui/theme';
+
+const Dialog = lazy(() =>
+  import('../../ui/components/dialog').then(({ Dialog }) => ({
+    default: Dialog,
+  })),
+);
 
 const GateNotice = lazy(() =>
   import('../../ui/components/gate-notice').then(({ GateNotice }) => ({
@@ -28,6 +33,26 @@ function canonicalLesson(id: string) {
   return `/p/${paper ?? ''}/m/${module ?? ''}/l/${lesson ?? ''}`;
 }
 
+type LoadedLesson = Awaited<ReturnType<typeof lessonLoader>> & {
+  Body: NonNullable<Awaited<ReturnType<typeof lessonLoader>>['Body']>;
+};
+
+const LessonBody = memo(function LessonBody({
+  Body,
+  paper,
+  lesson,
+  theme,
+}: Pick<LoadedLesson, 'Body' | 'paper' | 'lesson'> &
+  Pick<ThemeContext, 'theme'>) {
+  return (
+    <div className={styles.lessonBody}>
+      <LessonContext value={{ paper, lesson, theme }}>
+        <Body components={{ a: LessonLink }} />
+      </LessonContext>
+    </div>
+  );
+});
+
 function LessonContent({
   paper,
   lesson,
@@ -35,9 +60,7 @@ function LessonContent({
   previous,
   next,
   access,
-}: Awaited<ReturnType<typeof lessonLoader>> & {
-  Body: NonNullable<Awaited<ReturnType<typeof lessonLoader>>['Body']>;
-}) {
+}: LoadedLesson) {
   const { theme } = useOutletContext<ThemeContext>();
   const { hash } = useLocation();
   const { frontmatter } = lesson;
@@ -45,6 +68,7 @@ function LessonContent({
   const { study, error, saving, saveProgress, toggleBookmark, updateText } =
     useLessonStudy(frontmatter.id, ref, hash);
   const [reportOpen, setReportOpen] = useState(false);
+  const [reportLoaded, setReportLoaded] = useState(false);
 
   useEffect(() => {
     if (!hash) return;
@@ -83,11 +107,7 @@ function LessonContent({
           <GateNotice access={access} />
         </Suspense>
       )}
-      <div className={styles.lessonBody}>
-        <LessonContext value={{ paper, lesson, theme }}>
-          <Body components={{ a: LessonLink }} />
-        </LessonContext>
-      </div>
+      <LessonBody Body={Body} paper={paper} lesson={lesson} theme={theme} />
       <footer className={styles.lessonFooter}>
         <Disclosure label="Your notes">
           <label className={styles.field}>
@@ -117,6 +137,7 @@ function LessonContent({
           <Button
             variant="secondary"
             onClick={() => {
+              setReportLoaded(true);
               setReportOpen(true);
             }}
           >
@@ -153,35 +174,39 @@ function LessonContent({
           Practice this lesson
         </Link>
       </footer>
-      <Dialog
-        title="Report a problem"
-        open={reportOpen}
-        onDismiss={() => {
-          setReportOpen(false);
-        }}
-      >
-        <p>Draft for {frontmatter.id}. This draft stays on this device.</p>
-        <label className={styles.field}>
-          <span>What needs correcting?</span>
-          <textarea
-            rows={5}
-            disabled={!study}
-            value={study?.report ?? ''}
-            onChange={(event) => {
-              void updateText('report', event.currentTarget.value);
+      {reportLoaded && (
+        <Suspense fallback={<p role="status">Opening problem report…</p>}>
+          <Dialog
+            title="Report a problem"
+            open={reportOpen}
+            onDismiss={() => {
+              setReportOpen(false);
             }}
-          />
-        </label>
-        <p role="status" className={styles.saveStatus}>
-          {error
-            ? 'The draft could not be saved. Edit it again to retry.'
-            : saving
-              ? 'Saving…'
-              : study
-                ? 'Draft saved on this device.'
-                : 'Opening draft…'}
-        </p>
-      </Dialog>
+          >
+            <p>Draft for {frontmatter.id}. This draft stays on this device.</p>
+            <label className={styles.field}>
+              <span>What needs correcting?</span>
+              <textarea
+                rows={5}
+                disabled={!study}
+                value={study?.report ?? ''}
+                onChange={(event) => {
+                  void updateText('report', event.currentTarget.value);
+                }}
+              />
+            </label>
+            <p role="status" className={styles.saveStatus}>
+              {error
+                ? 'The draft could not be saved. Edit it again to retry.'
+                : saving
+                  ? 'Saving…'
+                  : study
+                    ? 'Draft saved on this device.'
+                    : 'Opening draft…'}
+            </p>
+          </Dialog>
+        </Suspense>
+      )}
     </article>
   );
 }

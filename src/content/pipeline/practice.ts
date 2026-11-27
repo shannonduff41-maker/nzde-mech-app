@@ -45,7 +45,14 @@ export function preparePractice(
   template: RuntimeQuestionTemplate,
   seed: number,
 ): PracticePresentation {
-  const item = instantiate(template, seed, 'mathml');
+  return presentPractice(template, instantiate(template, seed, 'mathml'));
+}
+
+/** Render shared question feedback from an already instantiated item. */
+export function presentPractice(
+  template: RuntimeQuestionTemplate,
+  item: ItemInstance,
+): PracticePresentation {
   const values = { ...item.constants, ...item.params, ...item.derived };
   const render = (text: string) => renderTemplateText(text, values, 'mathml');
   return {

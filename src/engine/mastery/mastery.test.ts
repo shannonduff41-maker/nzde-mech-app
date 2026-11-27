@@ -372,6 +372,31 @@ describe('programme gates', () => {
     expect(unlocked.state('P.m02').status).toBe('in-progress');
     expect(unlocked.evidence).toHaveLength(2);
   });
+  test('releases a study-ahead checkpoint after its module opens', () => {
+    const graph = gateGraph({
+      papers: [
+        paper('P', { modules: ['P.m01', 'P.m02', 'P.m03'], outcomes: [lo] }),
+      ],
+      modules: [module('P.m01'), module('P.m02', ['P.m01']), module('P.m03')],
+    });
+    const evidence = [result(1)];
+    const ahead = { ...check(90, 0, 'P.m02'), ahead: true };
+    const study = { evidence, officialPasses: new Set<string>(), progress: [] };
+    expect(
+      unlockState(graph, { ...study, checkpoints: [ahead] }, now, cfg).state(
+        'P.m03',
+      ).status,
+    ).toBe('locked');
+    expect(
+      unlockState(
+        graph,
+        { ...study, checkpoints: [check(), ahead] },
+        now,
+        cfg,
+      ).state('P.m03').status,
+    ).toBe('available');
+  });
+
   test('withholds ahead evidence after an official pass is withdrawn', () => {
     const evidence = [result(1, 0, { templateId: 'Q.m01.t.practice' })].map(
       (event) => ({ ...event, ahead: true }),

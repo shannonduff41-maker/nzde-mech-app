@@ -5,8 +5,7 @@ import {
 } from '../../content/load';
 import { initialPracticeSeed } from '../../content/practice';
 import { openStudyAccess, templateModule } from '../../engine/mastery/access';
-import { hasMasteryEvidence } from '../../storage/mastery-snapshot';
-import { readPracticeDraft } from '../../storage/practice';
+import { readPracticeStart } from '../../storage/initial-reads';
 
 import type { PracticePaper, PracticeTemplate } from '../../content/practice';
 import type { Evidence } from '../../storage/schema';
@@ -89,9 +88,8 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const scope = params.scope ?? '';
   const { contentVersion } = contentIndex;
   const weak = scope === 'weak-spots';
-  const [saved, hasEvidence, scopedPaper] = await Promise.all([
-    readPracticeDraft(scope, contentVersion),
-    weak && hasMasteryEvidence(),
+  const [{ saved, hasEvidence }, scopedPaper] = await Promise.all([
+    readPracticeStart(scope, contentVersion, weak),
     weak ? undefined : loadPracticePaper(scope.split('.')[0] ?? ''),
   ]);
   const readGates = () =>

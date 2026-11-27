@@ -24,6 +24,7 @@ export interface Checkpoint {
   moduleId: string;
   percent: number;
   at: string;
+  ahead?: boolean | undefined;
 }
 
 const millisecondsPerDay = 24 * 60 * 60 * 1000;

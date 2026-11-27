@@ -1,6 +1,7 @@
 import { posix } from 'node:path';
 
 import { paperFolder, pathFor } from './catalogue.ts';
+import { assembleExam } from '../../engine/exams/assembly.ts';
 import { gateGraph, prerequisiteProblem } from '../../engine/mastery/gates.ts';
 import { parseQuantity } from '../../units/index.ts';
 
@@ -381,6 +382,12 @@ export function checkReferences(
   }
 
   for (const { source, data } of blueprints.values()) {
+    try {
+      assembleExam(data, 0);
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      issue(source, ['sections'], error.message);
+    }
     owned(source, ['paper'], data.paper);
     ref(source, ['paper'], 'paper', data.paper, papers.has(data.paper));
     const sheet = c.mdx.get(pathFor(source, data.formulaSheet));
@@ -429,6 +436,14 @@ export function checkReferences(
   };
   for (const { source, data } of c.mocks.values()) {
     const blueprint = blueprints.get(paperFolder(source.path));
+    if (blueprint) {
+      try {
+        assembleExam(blueprint.data, 0, data);
+      } catch (error) {
+        if (!(error instanceof Error)) throw error;
+        issue(source, ['sections'], error.message);
+      }
+    }
     data.sections.forEach(({ id, items }, i) => {
       const section = blueprint?.data.sections.find(
         (section) => section.id === id,

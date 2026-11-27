@@ -56,7 +56,10 @@ export interface SharedContent {
 
 export type MdxModule = {
   default: ComponentType<{
-    components?: { a?: ComponentType<ComponentProps<'a'>> };
+    components?: {
+      a?: ComponentType<ComponentProps<'a'>>;
+      h2?: ComponentType<ComponentProps<'h2'>>;
+    };
   }>;
 };
 

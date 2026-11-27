@@ -412,6 +412,19 @@ each (70 total), DE5301 in 2024 as 70 compulsory plus 2 of 3 at 15 marks each (1
 DE6302 as 20 compulsory plus 5 of 6 at 10 marks each (70 total).
 `readingMinutes` cannot exceed `durationMinutes`.
 
+Generated papers use a seeded matching of templates to parts across every section, including
+optional ones. A fixed mock names one template and seed per part in blueprint order within
+each section. Validation checks that every blueprint admits a distinct assignment and that
+each fixed mock fills the blueprint using the correct pools without repeats.
+
+The exam runner treats `durationMinutes` as writing time and adds `readingMinutes` before it.
+The checkpoint runner uses the module's timed item list and difficulty overrides, with the
+pass threshold from the catalogue's mastery configuration. The marker grades each question
+on its authored step scale. The report weights that grade to the blueprint or checkpoint
+part marks. Each counted question contributes to the first outcome it lists that the
+section maps, or its first template outcome for a zero-weight part. Evidence still uses all
+the template's skills. Time per mark divides elapsed writing time by available marks.
+
 ### 3.6 Shared catalogues and cards
 
 - `programme.json` holds `code`, `title`, `provider`, total `credits`, and a `papers` list.
@@ -901,7 +914,7 @@ Dexie database `diploma-mech`, versioned:
 | `reviewLog` | `++id`, unique `uid`, idx `cardId` | FSRS logs |
 | `lessonProgress` | `lessonId` | opened, completed, scroll position, check results |
 | `checkpoints` | `++id`, unique `uid`, idx `moduleId` | results |
-| `exams` | `++id`, unique `uid`, idx `paper` | session state (in-progress resumable: phase, timer remaining, responses), results |
+| `exams` | `++id`, unique `uid`, idx `paper` | timed exam and checkpoint sittings, deadlines, responses and reports |
 | `notes` | `++id`, unique `uid`, idx `lessonId` | notes, bookmarks |
 | `drafts` | `++id`, unique `uid` | writing-practice drafts (DE4103 studio) |
 | `meta` | key | schema version, last backup date, content version seen |
@@ -970,6 +983,21 @@ state (with the last seed for a template), its review log, the marked draft, and
 templates the usual attempt and evidence with context `review`. Review state and
 log details use the existing JSON fields. The backup format accepts authored card
 IDs and template IDs and continues to read older card and log records.
+
+Timed assessments extend exam rows with an optional session object, so existing IndexedDB
+rows and version 2 backups remain readable. The session includes a revision, reading and
+writing deadlines, current question, accumulated writing time, flags, units and optional
+section choices. Both runners use the same transactional repository. A successful final
+submission writes its section scores, individual grades, report, attempts and evidence
+together, and also writes the checkpoint result when applicable. A stale revision cannot
+replace a newer sitting or submit the same attempt twice. Study-ahead checkpoint results
+become eligible once the checkpoint's module opens.
+
+Reload and offline resume reconstruct the paper from its content version and seed. The
+absolute deadline counts down while the learner is away. When a deadline expires, the app
+locks answers and starts marking when the sitting next runs. Self-marked answers keep their
+prose and collect rubric selections on the review screen before the transaction completes
+(ADR-0018). Retakes of fixed mocks keep their authored question seeds.
 
 ## 11. PWA
 
@@ -1045,6 +1073,24 @@ accepts scalar expressions through the shared sandbox and keeps 15 internal digi
 from its ten-digit, scientific or engineering display. The normal display follows the Casio
 fx-82MS Norm 1 and Norm 2 ranges.
 
+On cold study routes, a read-only IndexedDB adapter checks the current schema without
+creating a database. Older schemas go through the normal Dexie migration. A saved
+practice draft loads its validator when its stored payload is present. Weak-spots
+practice loads mastery calculation only when local evidence exists. Mock entry loads the
+full sitting reader only when the paper has saved sittings. The lesson restores progress,
+notes and bookmarks after the first paint. A first visit uses a short-lived module worker
+to record progress through the same validated repository. The lesson body stays in place
+when progress arrives, and restoration preserves scrolling that has already happened.
+Lesson text uses normal document flow on narrow screens. The two-column grid is applied
+when there is room for a side-by-side figure. The lesson problem report opens on demand.
+Module outlines link to the timed checkpoint. Paper outlines link to fixed mocks and to
+`/exam/:paper/generated` for a new seeded paper. Both runners reuse StepCard, UnitInput,
+and Calculator. During closed-book writing and reading, the shell and lesson links are
+hidden. The formula and data sheet remains available for mocks and uses an inline desktop
+panel or a native modal bottom sheet on phones. The timer updates visually and announces
+phase transitions and the 30-, 10- and 5-minute warning thresholds through a polite live
+region. The question grid identifies answered, flagged and reviewed questions in text.
+
 Performance: route-level code splitting and self-hosted fonts with `font-display: swap`.
 Lessons render native MathML without a KaTeX font download. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks
 that each entry and its static imports total at most 200 000 bytes of gzip JavaScript and
@@ -1063,6 +1109,10 @@ that none of those chunks contain mathjs (ADR-0010).
 | A11y | axe + manual checklist in REVIEW | Every route in all three themes, plus 320 px reflow |
 | Perf | Lighthouse CI | Budgets per AGENTS §6 |
 
+The 200-template timing benchmark runs the production Node validator in a child
+process, including when Vitest is collecting coverage. It checks all 500 seeds per
+template and retains the 20-second limit.
+
 CI (`.github/workflows/ci.yml`) runs on PRs into `main` and pushes to `main`. Superseded
 runs in the same PR or branch are cancelled. The `Verify` job configures pnpm and Node 22,
 restores the pnpm and Playwright caches, then runs `pnpm verify`. That command installs
@@ -1070,8 +1120,12 @@ packages once and runs typecheck, lint, formatting, unit tests and coverage, con
 validation and reporting, build, Playwright (Chromium and WebKit) and Lighthouse CI in order.
 CI provisions the cached browsers and their system dependencies just before Playwright.
 Playwright's HTML report and screenshots, unit and content coverage, and Lighthouse reports
-are uploaded as artefacts. See [branch protection settings](BRANCH-PROTECTION.md) for the
+are uploaded as artefacts. Reruns include the attempt number in each artefact name
+so both attempts retain their own reports. See [branch protection settings](BRANCH-PROTECTION.md) for the
 required `main` check.
+
+Vercel serves fingerprinted files under `/assets/` with an immutable one-year cache.
+Missing asset paths return a 404. App routes still use the navigation shell rewrite.
 
 The deploy workflow builds and publishes to Vercel after CI passes on a push to `main`, when all three
 Vercel secrets are configured. `vercel.json` defines the production HTTP security headers,

@@ -261,19 +261,21 @@ export function unlockState<Event extends StudyAttemptEvidence>(
   cfg: MasteryConfig,
 ) {
   const events = study.evidence.filter(({ at }) => Date.parse(at) <= +now);
-  const checkpoints = study.checkpoints.filter(
+  const datedCheckpoints = study.checkpoints.filter(
     ({ at }) => Date.parse(at) <= +now,
   );
   const progress = new Map(study.progress.map((row) => [row.lessonId, row]));
   const papers = new Map(graph.papers.map((paper) => [paper.code, paper]));
   let evidence = events.filter(({ ahead }) => !ahead);
+  let checkpoints = datedCheckpoints.filter(({ ahead }) => !ahead);
+  const releasedCheckpoints = new Set<Checkpoint>();
   const states = new Map<string, UnlockState>();
   const outcomes = new Map<string, UnlockStatus>();
   const passed = new Set(study.officialPasses);
   const workedScopes = new Set<string>();
   const released = new Set<Event>();
   // A pooled award or newly eligible ahead attempt can unlock another part of the DAG.
-  // Each pass adds at least one award or one evidence event before trying again.
+  // Each pass adds an award, an evidence event or an eligible checkpoint.
   for (;;) {
     const previousAwards = passed.size;
     const byOutcome = new Map<string, StudyAttemptEvidence[]>();
@@ -447,9 +449,22 @@ export function unlockState<Event extends StudyAttemptEvidence>(
       }
     }
     const next = events.filter((event) => !event.ahead || released.has(event));
-    if (next.length === evidence.length && passed.size === previousAwards)
+    for (const checkpoint of datedCheckpoints) {
+      const state = states.get(checkpoint.moduleId);
+      if (checkpoint.ahead && state && state.status !== 'locked')
+        releasedCheckpoints.add(checkpoint);
+    }
+    const nextCheckpoints = datedCheckpoints.filter(
+      (row) => !row.ahead || releasedCheckpoints.has(row),
+    );
+    if (
+      next.length === evidence.length &&
+      nextCheckpoints.length === checkpoints.length &&
+      passed.size === previousAwards
+    )
       break;
     evidence = next;
+    checkpoints = nextCheckpoints;
   }
 
   return {

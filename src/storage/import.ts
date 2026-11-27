@@ -45,7 +45,16 @@ type Exam = BackupTables['exams'][number];
 
 function examChanges(incoming: Exam, local: Exam) {
   if (local.phase === 'submitted') return false;
-  return incoming.phase === 'submitted' || newer(incoming, local);
+  if (incoming.phase === 'submitted') return true;
+  if (
+    local.session?.lockedAt !== undefined ||
+    incoming.session?.lockedAt !== undefined
+  ) {
+    const localLocked = local.session?.lockedAt !== undefined;
+    const incomingLocked = incoming.session?.lockedAt !== undefined;
+    if (localLocked !== incomingLocked) return incomingLocked;
+  }
+  return newer(incoming, local);
 }
 
 const countLabels: Record<keyof BackupTables, string> & Record<string, string> =
@@ -57,7 +66,7 @@ const countLabels: Record<keyof BackupTables, string> & Record<string, string> =
     reviewLog: 'Review logs',
     lessonProgress: 'Lesson progress',
     checkpoints: 'Checkpoints',
-    exams: 'Mock exams',
+    exams: 'Timed assessments',
     notes: 'Notes and bookmarks',
     drafts: 'Writing drafts',
     meta: 'App records',
