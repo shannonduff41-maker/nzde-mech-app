@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, memo, Suspense, useEffect, useRef, useState } from 'react';
 import {
   Link,
   useLoaderData,
@@ -33,6 +33,26 @@ function canonicalLesson(id: string) {
   return `/p/${paper ?? ''}/m/${module ?? ''}/l/${lesson ?? ''}`;
 }
 
+type LoadedLesson = Awaited<ReturnType<typeof lessonLoader>> & {
+  Body: NonNullable<Awaited<ReturnType<typeof lessonLoader>>['Body']>;
+};
+
+const LessonBody = memo(function LessonBody({
+  Body,
+  paper,
+  lesson,
+  theme,
+}: Pick<LoadedLesson, 'Body' | 'paper' | 'lesson'> &
+  Pick<ThemeContext, 'theme'>) {
+  return (
+    <div className={styles.lessonBody}>
+      <LessonContext value={{ paper, lesson, theme }}>
+        <Body components={{ a: LessonLink }} />
+      </LessonContext>
+    </div>
+  );
+});
+
 function LessonContent({
   paper,
   lesson,
@@ -40,9 +60,7 @@ function LessonContent({
   previous,
   next,
   access,
-}: Awaited<ReturnType<typeof lessonLoader>> & {
-  Body: NonNullable<Awaited<ReturnType<typeof lessonLoader>>['Body']>;
-}) {
+}: LoadedLesson) {
   const { theme } = useOutletContext<ThemeContext>();
   const { hash } = useLocation();
   const { frontmatter } = lesson;
@@ -89,11 +107,7 @@ function LessonContent({
           <GateNotice access={access} />
         </Suspense>
       )}
-      <div className={styles.lessonBody}>
-        <LessonContext value={{ paper, lesson, theme }}>
-          <Body components={{ a: LessonLink }} />
-        </LessonContext>
-      </div>
+      <LessonBody Body={Body} paper={paper} lesson={lesson} theme={theme} />
       <footer className={styles.lessonFooter}>
         <Disclosure label="Your notes">
           <label className={styles.field}>

@@ -1075,7 +1075,9 @@ fx-82MS Norm 1 and Norm 2 ranges.
 
 The assessment entry screen reads the last sitting without loading the marking and
 write repositories. The lesson problem report dialog loads on demand, and only the
-weak-spots practice entry loads the evidence query.
+weak-spots practice entry loads the evidence query. Lesson progress updates leave the
+rendered MDX in place. Scroll restoration preserves scrolling that happened while local
+progress was loading.
 Module outlines link to the timed checkpoint. Paper outlines link to fixed mocks and to
 `/exam/:paper/generated` for a new seeded paper. Both runners reuse StepCard, UnitInput,
 and Calculator. During closed-book writing and reading, the shell and lesson links are

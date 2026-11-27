@@ -48,11 +48,14 @@ export function useLessonStudy(
           if (active) setError(true);
         });
     }
-    function onScroll() {
-      pending = Math.max(
+    const scrollPosition = () =>
+      Math.max(
         0,
         'scrollY' in scroller ? scroller.scrollY : scroller.scrollTop,
       );
+
+    function onScroll() {
+      pending = scrollPosition();
       clearTimeout(timer);
       timer = setTimeout(flushScroll, 120);
     }
@@ -75,8 +78,12 @@ export function useLessonStudy(
             note: note?.text ?? '',
             report: report?.text ?? '',
           });
-          if (!hash) scroller.scrollTo(0, progress.scrollPosition);
+          const position = scrollPosition();
+          if (!hash && position === 0 && progress.scrollPosition > 0)
+            scroller.scrollTo(0, progress.scrollPosition);
           scroller.addEventListener('scroll', onScroll, { passive: true });
+          if (!hash && position > 0 && position !== progress.scrollPosition)
+            onScroll();
           window.addEventListener('pagehide', flushScroll);
         })
         .catch(() => {
