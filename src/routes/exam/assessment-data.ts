@@ -37,7 +37,11 @@ export function prepareAssessment(source: AssessmentSource, seed: number) {
       const template = templates.get(id);
       if (!template)
         throw new Error(`Assessment template “${id}” is unavailable.`);
-      const item = instantiate(template, seed, 'mathml');
+      const item = instantiate(
+        difficulty ? { ...template, difficulty } : template,
+        seed,
+        'mathml',
+      );
       return {
         key: `q${String(plan.indexOf(section) + 1)}-${String(part + 1)}`,
         section,
@@ -49,7 +53,7 @@ export function prepareAssessment(source: AssessmentSource, seed: number) {
           ) ??
           template.outcomes[0] ??
           '',
-        item: { ...item, difficulty: difficulty ?? item.difficulty },
+        item,
         presentation: presentPractice(template, item),
       };
     }),
@@ -177,7 +181,9 @@ export function markAssessment(
                     raw.trim() &&
                     unit
                   ? `${raw.trim()} ${unit}`
-                  : answer.type === 'order' && Array.isArray(raw)
+                  : answer.type === 'order' &&
+                      answer.scoring !== 'position' &&
+                      Array.isArray(raw)
                     ? raw.filter(Boolean)
                     : raw,
           };

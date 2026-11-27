@@ -1,0 +1,56 @@
+{
+  "id": "DE4103.m01.t.source-claim-audit",
+  "title": "Trace a reported result",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s03"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. Three blogs say a drawer insert cuts search time. All link to the same experiment.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What is the best next step?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Count the blogs as three replications"
+          },
+          {
+            "id": "b",
+            "text": "Treat popularity as proof"
+          },
+          {
+            "id": "c",
+            "text": "Use the newest post as the primary experiment"
+          },
+          {
+            "id": "d",
+            "text": "Read the original experiment and look for an independent comparable test"
+          }
+        ],
+        "correct": ["d"],
+        "multiple": false
+      },
+      "workedSolution": "Find the primary experiment to check method and sample. Repeated reports of one study do not increase the amount of original evidence.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "4",
+      "pages": "78–91"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/source-claim-audit.golden.json",
+  "calculator": false,
+  "quick": true
+}

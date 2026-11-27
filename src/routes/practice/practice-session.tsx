@@ -217,7 +217,9 @@ export function PracticeSession({
               raw.trim() &&
               unit
                 ? `${raw.trim()} ${unit}`
-                : answer.type === 'order' && Array.isArray(raw)
+                : answer.type === 'order' &&
+                    answer.scoring !== 'position' &&
+                    Array.isArray(raw)
                   ? raw.filter(Boolean)
                   : raw,
           };
@@ -401,6 +403,7 @@ export function PracticeSession({
                 calc={presentation.calc}
                 showSolution={quick}
                 modelAnswer={presentation.modelAnswer}
+                regions={presentation.regions}
                 mark={result?.steps[index]}
                 busy={pending}
                 theme={theme}

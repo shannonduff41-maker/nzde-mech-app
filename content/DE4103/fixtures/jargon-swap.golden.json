@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        ["Ingress", "Water or dust getting in"],
+        ["Downtime", "Time when the equipment cannot be used"],
+        ["Verification", "A check against a stated requirement"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        ["Ingress", "Water or dust getting in"],
+        ["Downtime", "Time when the equipment cannot be used"],
+        ["Verification", "A check against a stated requirement"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        ["Ingress", "Water or dust getting in"],
+        ["Downtime", "Time when the equipment cannot be used"],
+        ["Verification", "A check against a stated requirement"]
+      ]
+    }
+  }
+]

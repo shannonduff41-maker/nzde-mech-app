@@ -112,12 +112,29 @@ export function markObjective(
         : wrong('Check the term or wording.');
     }
     case 'order': {
+      if (!Array.isArray(raw))
+        return wrong('Use each listed item at most once.');
+      const supplied =
+        answer.scoring === 'position' ? raw.filter(Boolean) : raw;
       if (
-        !Array.isArray(raw) ||
-        !unique(raw) ||
-        !raw.every((item) => answer.items.includes(item))
+        !unique(supplied) ||
+        !supplied.every((item) => answer.items.includes(item))
       )
         return wrong('Use each listed item at most once.');
+      if (answer.scoring === 'position') {
+        let count = 0;
+        const feedback = answer.items.map((item, index) => {
+          const correct = raw[index] === item;
+          if (correct) count++;
+          const result = correct
+            ? 'correct'
+            : raw[index]
+              ? 'check placement'
+              : 'unanswered';
+          return `Field ${String(index + 1)} · ${result}.`;
+        });
+        return scored(max * (count / answer.items.length), max, feedback);
+      }
       const correct =
         raw.length === answer.items.length &&
         answer.items.every((item, i) => raw[i] === item);
@@ -166,27 +183,43 @@ export function markObjective(
         picked.length === targets.size &&
         picked.every((id) => targets.has(id))
         ? scored(max, max, ['Correct regions selected.'])
-        : wrong('Check the selected diagram regions.');
+        : wrong(
+            answer.regions
+              ? 'Check the selected text.'
+              : 'Check the selected diagram regions.',
+          );
     }
     case 'self-marked': {
       const points = new Map(
         answer.keyPoints.map(({ marks }, i) => [String(i), marks]),
       );
+      const ticks =
+        answer.writing && typeof raw === 'object' && !Array.isArray(raw)
+          ? raw.comparing === true &&
+            typeof raw.draft === 'string' &&
+            raw.draft.trim()
+            ? raw.ticks
+            : null
+          : raw;
       if (
-        !Array.isArray(raw) ||
-        !unique(raw) ||
-        raw.some((id) => !points.has(id))
+        !Array.isArray(ticks) ||
+        !unique(ticks) ||
+        ticks.some((id) => typeof id !== 'string' || !points.has(id))
       )
         return wrong('Tick each key point that your answer covers.');
       const awarded =
-        raw.length === points.size
+        ticks.length === points.size
           ? max
-          : raw.reduce<number>((total, id) => total + (points.get(id) ?? 0), 0);
+          : ticks.reduce<number>(
+              (total, id) =>
+                total + (typeof id === 'string' ? (points.get(id) ?? 0) : 0),
+              0,
+            );
       return {
         awarded,
         outcome: 'self-marked',
         feedback: [
-          `${String(raw.length)} of ${String(points.size)} key points ticked.`,
+          `${String(ticks.length)} of ${String(points.size)} key points ticked.`,
         ],
       };
     }

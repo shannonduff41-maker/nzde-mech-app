@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m02.t.conclusion-evidence-check",
+  "title": "Keep the conclusion grounded",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s06"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The conclusion of a cart report introduces a wet-floor test never described in the evaluation.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What should the author do?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use the test only in the conclusion",
+            "misconception": "conclusion-introduces-new-results"
+          },
+          {
+            "id": "b",
+            "text": "Present and evaluate the test in the body first, then draw on it if relevant"
+          },
+          {
+            "id": "c",
+            "text": "Remove the conditions and state the result as fact"
+          },
+          {
+            "id": "d",
+            "text": "Move all test data into the recommendation"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "Give readers the result and method before asking them to accept a conclusion based on it.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "3",
+      "pages": "64–77"
+    },
+    {
+      "book": "silyn-roberts",
+      "chapter": "8",
+      "pages": "113–117"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/conclusion-evidence-check.golden.json",
+  "calculator": false,
+  "quick": true
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": ["c"]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": ["c"]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": ["c"]
+    }
+  }
+]

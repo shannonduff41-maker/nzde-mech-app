@@ -5,10 +5,12 @@ const commands = [
   'pnpm install --frozen-lockfile',
   'pnpm typecheck',
   'pnpm lint',
+  'pnpm lint:nz-english',
   'pnpm format:check',
   'pnpm test',
   'pnpm test:coverage',
   'pnpm content:validate',
+  'pnpm content:originality',
   'pnpm content:report',
   'pnpm build',
 ];

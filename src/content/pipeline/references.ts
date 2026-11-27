@@ -295,6 +295,14 @@ export function checkReferences(
       data.goldenCases,
       c.golden.has(pathFor(source, data.goldenCases)),
     );
+    if (data.generator)
+      ref(
+        source,
+        ['generator'],
+        'generator',
+        data.generator,
+        generators.get(paperFolder(source.path))?.has(data.generator) ?? false,
+      );
     if (data.examStyle) {
       const blueprint = blueprints.get(paperFolder(source.path));
       if (
@@ -640,6 +648,20 @@ export function checkReferences(
               'Use a practice session for hotspot or grid-sketch questions.',
               line,
             );
+          if (
+            count !== undefined &&
+            templates
+              .get(value)
+              ?.data.steps.some(
+                ({ answer }) => answer.type === 'self-marked' && answer.writing,
+              )
+          )
+            issue(
+              source,
+              ['Check', 'template'],
+              'Open writing drills in a practice session.',
+              line,
+            );
           if (seed !== undefined)
             for (let i = 0; i < (count ?? 1); i++)
               addSeed(value, (seed + i) >>> 0);
@@ -684,6 +706,21 @@ function checkLink(
       throw new Error('Unsupported link protocol.');
     let path = decodeURIComponent(url.pathname.slice(1));
     if (path.startsWith('content/')) path = path.slice('content/'.length);
+    if (href.startsWith('/practice/')) {
+      const scope = path.slice('practice/'.length);
+      const template = url.searchParams.get('template');
+      const lesson = c.lessons.get(scope);
+      const belongs = [...c.modules.values()].some(({ data }) =>
+        data.lessons.some(
+          ({ id, templates }) =>
+            id === scope && (!template || templates.includes(template)),
+        ),
+      );
+      if (lesson && belongs && !url.hash) return;
+      throw new Error(
+        'Practice link needs a lesson and an optional template from that lesson.',
+      );
+    }
     if (href.startsWith('/p/')) {
       const [, code, module, lesson] =
         /^p\/([^/]+)(?:\/m\/([^/]+)(?:\/l\/([^/]+))?)?\/?$/u.exec(path) ?? [];

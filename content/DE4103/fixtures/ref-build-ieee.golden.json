@@ -1,0 +1,50 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        "[2]",
+        "A. Keane,",
+        "Cart Trials for Small Workshops,",
+        "2nd ed.",
+        "Dunedin, New Zealand:",
+        "Kōwhai Press,",
+        "2021."
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        "[2]",
+        "A. Keane,",
+        "Cart Trials for Small Workshops,",
+        "2nd ed.",
+        "Dunedin, New Zealand:",
+        "Kōwhai Press,",
+        "2021."
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        "[2]",
+        "A. Keane,",
+        "Cart Trials for Small Workshops,",
+        "2nd ed.",
+        "Dunedin, New Zealand:",
+        "Kōwhai Press,",
+        "2021."
+      ]
+    }
+  }
+]

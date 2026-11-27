@@ -219,6 +219,10 @@
     "description": "Giving higher raw costs higher scores in a weighted matrix whose larger total denotes the better option.",
     "fixLesson": "DE4103.m01.l07"
   },
+  "matrix-omits-normalisation": {
+    "description": "Using raw weights directly and reporting an unscaled total as a rating out of five.",
+    "fixLesson": "DE4103.m01.l07"
+  },
   "reference-list-without-attribution": {
     "description": "Assuming a reference list alone tells the reader which borrowed claim came from which source.",
     "fixLesson": "DE4103.m01.l08"

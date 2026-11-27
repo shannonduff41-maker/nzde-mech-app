@@ -1,0 +1,56 @@
+{
+  "id": "DE4103.m01.t.summary-keep-scope",
+  "title": "Summarise evidence without overstating",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s09"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. In a fictional study of morning shifts, two crews found labelled drawers faster to search.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which summary preserves the key limit?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Labelled drawers made the two observed morning crews faster in this trial (Wai, 2020)."
+          },
+          {
+            "id": "b",
+            "text": "Labels speed up all crews at all times (Wai, 2020)."
+          },
+          {
+            "id": "c",
+            "text": "The study found no effect on the morning crews (Wai, 2020)."
+          },
+          {
+            "id": "d",
+            "text": "Labels should be installed everywhere immediately."
+          }
+        ],
+        "correct": ["a"],
+        "multiple": false
+      },
+      "workedSolution": "A compact summary keeps the tested group, time and finding. It leaves future generalisation to further evidence.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "14",
+      "pages": "167–188"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/summary-keep-scope.golden.json",
+  "calculator": false,
+  "quick": true
+}

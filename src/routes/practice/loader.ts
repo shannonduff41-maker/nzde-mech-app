@@ -90,10 +90,22 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
   const scope = params.scope ?? '';
   const { contentVersion } = contentIndex;
   const weak = scope === 'weak-spots';
+  const query = new URL(request.url).searchParams;
   const quick =
-    /^DE[0-9]{4}d?\.m[0-9]{2}$/u.test(scope) &&
-    new URL(request.url).searchParams.get('mode') === 'quick';
-  const originalDraftScope = quick ? `${scope}:quick` : scope;
+    /^DE[0-9]{4}d?\.m[0-9]{2}$/u.test(scope) && query.get('mode') === 'quick';
+  const requested = query.get('template');
+  const focused =
+    !quick &&
+    /^DE[0-9]{4}d?\.m[0-9]{2}\.l[0-9]{2}$/u.test(scope) &&
+    requested &&
+    /^DE[0-9]{4}d?\.m[0-9]{2}\.t\.[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(requested)
+      ? requested
+      : null;
+  const originalDraftScope = quick
+    ? `${scope}:quick`
+    : focused
+      ? `${scope}:${focused}`
+      : scope;
   const [start, scopedPaper] = await Promise.all([
     readPracticeStart(originalDraftScope, contentVersion, weak),
     weak ? undefined : loadPracticePaper(scope.split('.')[0] ?? ''),
@@ -127,7 +139,9 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
     : original;
   const scoped = questionsInScope.filter(
     ({ template }) =>
-      allowsContext(template, showRailContext) && (!quick || template.quick),
+      allowsContext(template, showRailContext) &&
+      (!quick || template.quick) &&
+      (!focused || template.id === focused),
   );
   const gates =
     weakGates ??

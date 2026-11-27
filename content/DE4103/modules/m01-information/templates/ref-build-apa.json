@@ -1,0 +1,46 @@
+{
+  "id": "DE4103.m01.t.ref-build-apa",
+  "title": "Build an APA 7 book reference",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s08"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "The {{team}} is checking a reference to a fictional print book. Hana Te Rito, 2022, Workshop Storage Trials, 2nd edition, Fern Press, Nelson, New Zealand. The title fragment would be italic in the reference.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Place one reference fragment per field in APA 7 order.",
+      "marks": 5,
+      "answer": {
+        "type": "order",
+        "items": [
+          "Te Rito, H.",
+          "(2022).",
+          "Workshop storage trials",
+          "(2nd ed.).",
+          "Fern Press."
+        ],
+        "scoring": "position"
+      },
+      "workedSolution": "Use Te Rito, H. (2022). Then italicise Workshop storage trials in sentence case, put the edition in non-italic parentheses and finish with Fern Press. Omit Nelson, New Zealand.",
+      "hint": [
+        "Identify the first field.",
+        "Pair the remaining fields with their jobs before placing them."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "14",
+      "pages": "167–188"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/ref-build-apa.golden.json",
+  "calculator": false
+}

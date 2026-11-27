@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        ["List of models in a range", "Catalogue"],
+        ["Test method used across products", "Standard"],
+        ["Load limit for a model", "Specification sheet"],
+        ["Method and data from a research trial", "Journal article"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        ["List of models in a range", "Catalogue"],
+        ["Test method used across products", "Standard"],
+        ["Load limit for a model", "Specification sheet"],
+        ["Method and data from a research trial", "Journal article"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        ["List of models in a range", "Catalogue"],
+        ["Test method used across products", "Standard"],
+        ["Load limit for a model", "Specification sheet"],
+        ["Method and data from a research trial", "Journal article"]
+      ]
+    }
+  }
+]

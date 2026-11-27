@@ -1,0 +1,50 @@
+{
+  "id": "DE4103.m02.t.report-section-order",
+  "title": "Order a recommendation report",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s05"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The draft has the usual front matter and separates its main discussion into four sections.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Order the four main sections after the summary.",
+      "marks": 4,
+      "answer": {
+        "type": "order",
+        "items": [
+          "Introduction",
+          "Evaluation of options",
+          "Conclusion",
+          "Recommendation"
+        ],
+        "scoring": "lcs"
+      },
+      "workedSolution": "Set up the question and method, compare the options, interpret the evidence and then state the action it supports.",
+      "hint": [
+        "Identify the first field.",
+        "Pair the remaining fields with their jobs before placing them."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "8",
+      "pages": "113–117"
+    },
+    {
+      "book": "silyn-roberts",
+      "chapter": "2",
+      "pages": "14–63"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/report-section-order.golden.json",
+  "calculator": false
+}

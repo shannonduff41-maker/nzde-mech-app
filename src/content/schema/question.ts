@@ -143,7 +143,7 @@ export const AnswerSpec = z.discriminatedUnion(
           uniqueItems: true,
           description: 'Items to order must be unique.',
         }),
-        scoring: z.enum(['exact', 'lcs']).default('lcs'),
+        scoring: z.enum(['exact', 'lcs', 'position']).default('lcs'),
       })
       .superRefine(({ items }, ctx) => {
         reportDuplicates(
@@ -205,12 +205,37 @@ export const AnswerSpec = z.discriminatedUnion(
       .strictObject({
         type: z.literal('hotspot'),
         diagram: Text,
+        regions: z
+          .array(z.strictObject({ id: Text, label: Text }))
+          .min(2)
+          .optional(),
         targets: z
           .array(z.strictObject({ id: Text, label: Text }))
           .min(1, 'A hotspot answer needs at least one target.')
           .describe('Target IDs must be unique.'),
       })
-      .superRefine(({ targets }, ctx) => {
+      .superRefine(({ targets, regions }, ctx) => {
+        if (regions) {
+          reportDuplicates(
+            regions,
+            ({ id }) => id,
+            ({ id }, index) => {
+              ctx.addIssue({
+                code: 'custom',
+                path: ['regions', index, 'id'],
+                message: `Hotspot region ID "${id}" is already used.`,
+              });
+            },
+          );
+          targets.forEach(({ id }, index) => {
+            if (!regions.some((region) => region.id === id))
+              ctx.addIssue({
+                code: 'custom',
+                path: ['targets', index, 'id'],
+                message: `Text hotspot target "${id}" needs a region.`,
+              });
+          });
+        }
         reportDuplicates(
           targets,
           ({ id }) => id,
@@ -227,6 +252,17 @@ export const AnswerSpec = z.discriminatedUnion(
     z.strictObject({
       type: z.literal('self-marked'),
       modelAnswer: Text,
+      writing: z
+        .strictObject({
+          email: z
+            .strictObject({ min: z.int().positive(), max: z.int().positive() })
+            .refine(({ min, max }) => min <= max, {
+              path: ['max'],
+              error: 'Maximum word count must be at least the minimum.',
+            })
+            .optional(),
+        })
+        .optional(),
       keyPoints: z
         .array(z.strictObject({ text: Text, marks: z.number().positive() }))
         .min(1)
@@ -301,6 +337,7 @@ export const QuestionTemplate = z
       .strictObject({ section: Text, typicalMarks: z.number().positive() })
       .optional(),
     params: z.record(z.string(), ParamSpec),
+    generator: Slug.optional(),
     derived: z.record(z.string(), Text).default({}),
     constraints: z.array(Text).default([]),
     stem: Text,

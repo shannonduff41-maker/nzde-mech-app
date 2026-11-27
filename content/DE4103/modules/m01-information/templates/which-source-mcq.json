@@ -1,0 +1,60 @@
+{
+  "id": "DE4103.m01.t.which-source-mcq",
+  "title": "Choose a source for the test method",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s01"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. Two product brochures both call their castors “durable”. You need a common test method.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which source can define a repeatable test method?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "A list of castor prices"
+          },
+          {
+            "id": "b",
+            "text": "The standard for the relevant test"
+          },
+          {
+            "id": "c",
+            "text": "A customer testimonial"
+          },
+          {
+            "id": "d",
+            "text": "The product range index"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "A standard can specify how to run and report a test. Check that its scope includes the products and conditions you are comparing.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "4",
+      "pages": "78–91"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/which-source-mcq.golden.json",
+  "calculator": false,
+  "quick": true
+}

@@ -30,11 +30,8 @@ export async function validateContent(root: string) {
     Record<string, PreparedWorkedExample>
   >();
   const coverage = [catalogue, sample].flatMap((collection) => {
-    const seeds = checkReferences(
-      collection,
-      collection.sample ? sampleGenerators : generators,
-      issue,
-    );
+    const registry = collection.sample ? sampleGenerators : generators;
+    const seeds = checkReferences(collection, registry, issue);
     if (checkConstantUnits(collection, issue)) {
       const constants = collection.constants?.data ?? {
         values: {},
@@ -50,6 +47,9 @@ export async function validateContent(root: string) {
           collection.golden.get(
             pathFor(template.source, template.data.goldenCases),
           ),
+          registry
+            .get(id.split('.')[0] ?? '')
+            ?.get(template.data.generator ?? '')?.data,
         );
       }
     }
@@ -72,6 +72,9 @@ export async function validateContent(root: string) {
                     tables: {},
                   },
                   file: authored.source.path,
+                  generator: registry
+                    .get(value.split('.')[0] ?? '')
+                    ?.get(authored.data.generator ?? '')?.data,
                 },
               },
               seed,

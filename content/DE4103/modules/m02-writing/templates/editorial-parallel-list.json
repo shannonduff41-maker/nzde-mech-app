@@ -1,0 +1,61 @@
+{
+  "id": "DE4103.m02.t.editorial-parallel-list",
+  "title": "Keep a technical list parallel",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s08"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A procedure summary lists three steps.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Select the list in which each entry starts with an action verb.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Measurements / Record the times / The results were checked"
+          },
+          {
+            "id": "b",
+            "text": "Measure the width / Record the times / Check the results"
+          },
+          {
+            "id": "c",
+            "text": "Measuring widths / A record of times / Check the results"
+          },
+          {
+            "id": "d",
+            "text": "The width / The times were recorded / Checks"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "Parallel wording helps the reader recognise that each item is an action.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "15",
+      "pages": "189–198"
+    },
+    {
+      "book": "silyn-roberts",
+      "section": "Appendix 1, SI units",
+      "pages": "268–270"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/editorial-parallel-list.golden.json",
+  "calculator": false,
+  "quick": true
+}

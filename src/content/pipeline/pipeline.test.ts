@@ -105,7 +105,11 @@ describe('shared validator', () => {
     const result = await validateContent(join(repo, 'content'));
     expect(result.errors).toEqual([]);
     expect(result.files).toContain('_sample/generators/rect-centroid.ts');
-    expect(result.generators.size).toBe(0);
+    expect(
+      [...result.generators.values()].some((registry) =>
+        registry.has('rect-centroid'),
+      ),
+    ).toBe(false);
   });
 
   it('requires valid modules and resolves a grid-sketch reference by exported ID in its paper', async () => {

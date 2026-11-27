@@ -22,6 +22,7 @@ import { prepareQuantityMagnitude } from '../../units/index.ts';
 import type { Field, Issue, Located } from './source.ts';
 import type { ExpressionValue } from '../../engine/expr.ts';
 import type { GoldenCases } from '../../engine/generators/accuracy.ts';
+import type { RegisteredGenerator } from '../../engine/generators/index.ts';
 import type { Quantity } from '../../units/index.ts';
 import type { Constants, QuestionTemplate } from '../schema/index.ts';
 import type { z } from 'zod';
@@ -67,6 +68,7 @@ export function checkTemplate(
   issue: Issue,
   additionalSeeds: Iterable<number> = [],
   golden?: Located<z.infer<typeof GoldenCases>>,
+  generator?: RegisteredGenerator,
 ): void {
   const file = `content/${source.path}`;
   const compile = (expression: string, field: Field) =>
@@ -76,7 +78,7 @@ export function checkTemplate(
     const instantiate = prepareTemplate(
       {
         ...template,
-        context: { constants, contentVersion, file },
+        context: { constants, contentVersion, file, generator },
       },
       undefined,
       true,

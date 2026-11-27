@@ -1,0 +1,57 @@
+{
+  "id": "DE4103.m01.t.paraphrase-judge",
+  "title": "Judge a paraphrase",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s09"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. Fictional source: “The lid resisted spray from the front during the bench trial, but the rear seam was outside the test area.”",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which paraphrase keeps the qualification and uses an independent structure?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "The cover resisted mist from the front during the test, but the back seam was outside the testing area (Rangi, 2021).",
+            "misconception": "patchwriting-as-paraphrase"
+          },
+          {
+            "id": "b",
+            "text": "Rangi’s trial (2021) supports resistance to spray at the front only. The rear seam was outside the test area."
+          },
+          {
+            "id": "c",
+            "text": "The lid protects every seam from spray (Rangi, 2021)."
+          },
+          {
+            "id": "d",
+            "text": "The front held up, and no citation is needed."
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "The second version states the finding and the gap in evidence in a new structure, then identifies the source.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "14",
+      "pages": "167–188"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/paraphrase-judge.golden.json",
+  "calculator": false,
+  "quick": true
+}

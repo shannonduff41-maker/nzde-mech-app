@@ -32,6 +32,7 @@ export interface Generator<P, A> {
   equal(a: A, b: A): boolean;
   render(params: P): GeneratorRender;
   mark(params: P, response: unknown): MarkResult;
+  bindings?: (params: P) => Record<string, number | string>;
 }
 
 /** One generated or fixture question with its parameters bound. */
@@ -39,6 +40,7 @@ export interface GeneratedQuestion {
   answers(): { primary: unknown; independent: unknown; equal: boolean };
   render(): GeneratorRender;
   mark(response: unknown): MarkResult;
+  bindings?: () => Record<string, number | string>;
 }
 
 /** Type-safe entry points shared by the loader, runtime and verification. */
@@ -53,7 +55,7 @@ export function defineGenerator<P, A>(
   generator: Generator<P, A>,
   params: ZodType<P>,
 ): RegisteredGenerator {
-  const { id } = generator;
+  const { id, bindings } = generator;
   function bind(p: P): GeneratedQuestion {
     return {
       answers() {
@@ -67,6 +69,7 @@ export function defineGenerator<P, A>(
       },
       render: () => generator.render(p),
       mark: (response) => generator.mark(p, response),
+      ...(bindings && { bindings: () => bindings(p) }),
     };
   }
   return {

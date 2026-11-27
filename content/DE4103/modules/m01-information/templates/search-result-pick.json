@@ -1,0 +1,55 @@
+{
+  "id": "DE4103.m01.t.search-result-pick",
+  "title": "Select the result that fits",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s02"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A bench trial compares removable markers on powder-coated steel.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which result is the best starting point for the actual surface and question?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "A test of marker removal on painted steel with a methods section"
+          },
+          {
+            "id": "b",
+            "text": "An advert for permanent marker ink"
+          },
+          {
+            "id": "c",
+            "text": "A forum thread on stripping hardwood"
+          },
+          {
+            "id": "d",
+            "text": "A catalogue listing marker packaging"
+          }
+        ],
+        "correct": ["a"],
+        "multiple": false
+      },
+      "workedSolution": "Prioritise an article with a relevant surface and a method you can inspect. Check how closely its coating matches yours.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/search-result-pick.golden.json",
+  "calculator": false,
+  "quick": true
+}

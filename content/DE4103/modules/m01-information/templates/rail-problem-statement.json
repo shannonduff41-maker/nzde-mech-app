@@ -1,0 +1,57 @@
+{
+  "id": "DE4103.m01.t.rail-problem-statement",
+  "title": "Describe a depot storage problem",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s05"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. At a fictional rail depot returned work lights occupy the shared packing bench, delaying the next shift. The usable floor area is fixed.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which statement frames the problem?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Buy a shelving unit right away.",
+            "misconception": "problem-statement-prescribes-solution"
+          },
+          {
+            "id": "b",
+            "text": "The packing bench becomes unavailable at handover. Keep it available within the existing area."
+          },
+          {
+            "id": "c",
+            "text": "The next shift needs a different supervisor."
+          },
+          {
+            "id": "d",
+            "text": "Ask a supplier what to do."
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "Identify the affected work and the fixed boundary while keeping multiple solutions open.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/rail-problem-statement.golden.json",
+  "calculator": false,
+  "quick": true,
+  "contexts": ["rail"]
+}

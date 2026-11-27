@@ -1,0 +1,60 @@
+{
+  "id": "DE4103.m02.t.audience-pick",
+  "title": "Lead with what the reader needs",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s01"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A facilities manager must decide whether to reserve a bench for a trial. A technician will plan the trial separately.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which information belongs first in the manager’s note?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Raw measurements from every sample"
+          },
+          {
+            "id": "b",
+            "text": "The decision sought, the bench time and the expected benefit"
+          },
+          {
+            "id": "c",
+            "text": "A derivation of the measurement method"
+          },
+          {
+            "id": "d",
+            "text": "A history of every supplier quote"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "Put the requested decision and relevant consequence up front. Supporting trial detail can follow.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "section": "Introduction"
+    },
+    {
+      "book": "silyn-roberts",
+      "chapter": "1",
+      "pages": "1–13"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/audience-pick.golden.json",
+  "calculator": false,
+  "quick": true
+}

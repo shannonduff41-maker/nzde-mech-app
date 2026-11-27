@@ -14,6 +14,7 @@ import type {
 } from '../../content/schema/index.ts';
 import type { Quantity } from '../../units/index.ts';
 import type { ExpressionValue } from '../expr.ts';
+import type { RegisteredGenerator } from '../generators/index.ts';
 import type { Rng } from '../random.ts';
 import type { MathOutput } from './text.ts';
 import type { z } from 'zod';
@@ -28,6 +29,7 @@ export interface TemplateContext {
   constants: Constants;
   misconceptions?: Misconceptions;
   file?: string;
+  generator?: RegisteredGenerator | undefined;
 }
 
 /** A validated template, optionally associated with the catalogue that supplied it. */
@@ -379,11 +381,19 @@ export function prepareTemplate(
     );
     const { answer } = step;
     const field = ['steps', index, 'answer'];
+    const regions =
+      answer.type === 'hotspot' &&
+      answer.regions?.map(({ label }, i) =>
+        at([...field, 'regions', i, 'label'], () =>
+          compileTemplateLiteral(label, 'plain'),
+        ),
+      );
     if (answer.type !== 'numeric' && answer.type !== 'notation') {
       return {
         step,
         prompt,
         promptField,
+        regions,
         expected: () => expectedAnswer(answer),
       };
     }
@@ -394,6 +404,7 @@ export function prepareTemplate(
       step,
       prompt,
       promptField,
+      regions: undefined,
       expected: (
         scope: Record<string, ExpressionValue>,
         observe?: ObserveNumeric,
@@ -468,13 +479,27 @@ export function prepareTemplate(
         derived,
         stemHtml,
         ...(diagramProps === undefined ? {} : { diagramProps }),
-        steps: steps.map(({ step, prompt, promptField, expected }) => {
+        steps: steps.map(({ step, prompt, promptField, regions, expected }) => {
           const value = expected(scope, observe);
+          const answer = step.answer;
+          const answerSpec =
+            regions && answer.type === 'hotspot' && answer.regions
+              ? {
+                  ...answer,
+                  regions: answer.regions.map(({ id, label }, i) => ({
+                    id,
+                    label: at(
+                      ['steps', step.id, 'answer', 'regions', i, 'label'],
+                      () => regions[i]?.(textValues, givens) ?? label,
+                    ),
+                  })),
+                }
+              : answer;
           return {
             id: step.id,
             marks: step.marks,
             promptHtml: at(promptField, () => prompt(textValues, givens)),
-            answerSpec: step.answer,
+            answerSpec,
             expected: value,
             followThrough: step.followThrough,
             misconceptions: step.misconceptions,
@@ -485,6 +510,17 @@ export function prepareTemplate(
   }
 
   function sample(seed: number, observe?: ObserveNumeric): ItemInstance {
+    if (template.generator) {
+      const generated = at(['generator'], () =>
+        context?.generator?.sample(seed, template.difficulty).bindings?.(),
+      );
+      if (!generated || context?.generator?.id !== template.generator)
+        throw new TemplateIssue(
+          ['generator'],
+          'Expected a registered generator with template bindings.',
+        );
+      return { ...fromFixture(generated, observe), seed };
+    }
     const rng = seedFrom(template.id, seed);
     const rejected = new Set<string>();
     for (let attempt = 0; attempt < maxTries; attempt++) {

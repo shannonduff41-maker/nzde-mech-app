@@ -53,6 +53,13 @@ export async function assessmentLoader({ params }: LoaderFunctionArgs) {
     writingMinutes:
       checkpoint?.checkpoint.minutes ?? exam?.durationMinutes ?? 0,
     closedBook: exam?.rules.closedBook ?? true,
+    calculator: exam
+      ? true
+      : (checkpoint?.checkpoint.items.some(({ template }) =>
+          paper.templates.some(
+            ({ id, calculator }) => id === template && calculator,
+          ),
+        ) ?? false),
     chooseN: exam?.rules.chooseN ?? 0,
     returnTo: checkpoint
       ? `/p/${code}/m/${checkpoint.id.split('.').at(-1) ?? ''}`

@@ -1,0 +1,61 @@
+{
+  "id": "DE4103.m01.t.rail-source-type-contact",
+  "title": "Find an unpublished depot detail",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s01"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A fictional rail depot’s cart sheet lists deck width and mass but no lead time for replacement handles.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Where would you first verify current lead time?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "The drawing standard"
+          },
+          {
+            "id": "b",
+            "text": "An older price list"
+          },
+          {
+            "id": "c",
+            "text": "A general article on handling loads"
+          },
+          {
+            "id": "d",
+            "text": "The supplier’s parts contact for this exact model"
+          }
+        ],
+        "correct": ["d"],
+        "multiple": false
+      },
+      "workedSolution": "Ask the supplier about the specific model and record when the estimate was provided.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "4",
+      "pages": "78–91"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/rail-source-type-contact.golden.json",
+  "calculator": false,
+  "quick": true,
+  "contexts": ["rail"]
+}

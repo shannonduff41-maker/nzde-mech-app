@@ -1,0 +1,39 @@
+{
+  "id": "DE4103.m01.t.boolean-query-build",
+  "title": "Build a Boolean query",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s02"],
+  "difficulty": "intro",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. The catalogue accepts AND, OR and parentheses. Start with the equipment group and finish with the problem group.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Assemble the query so either equipment term is accepted and the problem must also be present.",
+      "marks": 3,
+      "answer": {
+        "type": "order",
+        "items": ["(trolley OR cart)", "AND", "(wheel wear OR castor wear)"],
+        "scoring": "lcs"
+      },
+      "workedSolution": "OR broadens a concept group. AND requires both the equipment and problem concepts.",
+      "hint": [
+        "Identify the first field.",
+        "Pair the remaining fields with their jobs before placing them."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/boolean-query-build.golden.json",
+  "calculator": false
+}

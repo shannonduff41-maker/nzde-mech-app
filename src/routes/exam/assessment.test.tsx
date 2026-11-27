@@ -136,6 +136,7 @@ test('locks written answers before exposing criteria and weights selected sectio
     readingMinutes: 0,
     writingMinutes: 8,
     closedBook: true,
+    calculator: true,
     chooseN: 1,
     returnTo: '/study',
   };

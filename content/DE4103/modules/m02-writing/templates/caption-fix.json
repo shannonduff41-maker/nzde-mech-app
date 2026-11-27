@@ -1,0 +1,56 @@
+{
+  "id": "DE4103.m02.t.caption-fix",
+  "title": "Choose an informative figure caption",
+  "outcomes": ["DE4103.LO3"],
+  "skills": ["DE4103.LO3.s07"],
+  "difficulty": "exam",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A chart shows median retrieval time for three tool layouts tested with the same returned kit. Both axes already have names and applicable units.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which caption helps a reader interpret it on its own?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Figure 2. Trial results."
+          },
+          {
+            "id": "b",
+            "text": "Figure 2. Median retrieval time by tool layout in the matched-kit trial."
+          },
+          {
+            "id": "c",
+            "text": "The chart above."
+          },
+          {
+            "id": "d",
+            "text": "Figure 2. Layouts, etc."
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "A caption identifies what varies and the condition necessary for a fair comparison.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "2",
+      "pages": "14–63"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/caption-fix.golden.json",
+  "calculator": false,
+  "quick": true
+}

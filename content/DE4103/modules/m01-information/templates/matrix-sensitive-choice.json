@@ -1,0 +1,55 @@
+{
+  "id": "DE4103.m01.t.matrix-sensitive-choice",
+  "title": "Interpret a fragile ranking",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s07"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. Option A wins at the agreed weights. A small, plausible shift in the access weight puts B first.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What is the most defensible write-up?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "State that A remains preferable under any weights"
+          },
+          {
+            "id": "b",
+            "text": "Hide the alternate result"
+          },
+          {
+            "id": "c",
+            "text": "Explain that the preference depends on the weight and say what to verify next"
+          },
+          {
+            "id": "d",
+            "text": "Round both totals early and take the higher rounded result"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "Report the sensitivity and identify whose judgement or what evidence would help settle the choice.",
+      "hint": ["Read the task in the scenario before inspecting the options."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/matrix-sensitive-choice.golden.json",
+  "calculator": false,
+  "quick": true
+}

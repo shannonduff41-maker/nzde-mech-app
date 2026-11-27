@@ -653,6 +653,13 @@ module under Node and the browser loads it with its paper. The optional diagram 
 name and JSON props, and the stem is plain text. The supplied RNG is seeded by generator ID and
 unsigned seed. Replaying the seed and difficulty recreates the same question.
 
+A declarative template can take its printed inputs from a registered generator. Set
+`generator` to the paper-local ID and provide `bindings(params)` in the generator. Return
+the scalar or string values named in the template's `params`. Seeded values and fixtures
+use the same declared domains and constraints. Use standard steps for numeric input,
+unit validation and follow-through. The test harness still checks the generator's own
+marking and independent solution.
+
 A grid-sketch step references a registered ID from its own paper. IDs are lowercase slugs
 and unique within a paper. Use the exported ID, which can differ from the filename. Standalone
 examples in `content/_sample/generators/` are validated with the sample catalogue.
@@ -756,7 +763,10 @@ Rules:
   Choice distractors use their catalogue descriptions. Only catalogue IDs can be emitted.
 - Choice and hotspot use option or target ID strings, or arrays of those IDs. They require
   the exact set. Ordering uses an array of distinct item IDs with exact scoring or a fraction
-  based on the longest correct subsequence. Matching takes an object keyed by the left labels
+  based on the longest correct subsequence. Use `scoring: position` for ordered fields that
+  each earn their own share of the step marks. The response preserves empty positions for
+  field feedback. Text hotspots supply `regions` with plain, interpolated labels and use
+  the same exact target-set marker as diagram hotspots. Matching takes an object keyed by the left labels
   with right labels as values and gives equal credit per correct pair. Blank answers use the
   configured normalisers. List irregular plurals and synonyms as accepted answers.
 - Sketch responses are JSON objects supplied to `options.markGridSketch(generatorId, item,
@@ -764,7 +774,10 @@ Rules:
   the item seed and difficulty, calls the generator marker and scales its mark fraction to the
   owning step’s marks. The marker awards zero with feedback if marking is unavailable.
 - Self-marked responses list ticked key points by zero-based index as strings. The marks are the
-  sum of those key points. For evidence on a skill, pass the mark and the same responses to
+  sum of those key points. A self-marked practice step with `writing` stores its draft and
+  selected key points together. Editing clears the selections. The optional `email` bounds
+  enable formative checks for common wording and layout, with content assessed by the
+  learner's checklist. For evidence on a skill, pass the mark and the same responses to
   `calculateMasteryCredit`. The self-marked credit is capped at 0.6 of the step's available
   marks until the caller supplies `objectivePass: true` for that skill. Each hint then
   multiplies credit for that step by 0.8, and a reveal gives zero credit. Divide the total
@@ -1096,7 +1109,8 @@ the gates to their scoped lesson or module and the template's owning module. The
 identifies routes with potential locks so unconditional lesson and practice links can open
 without loading the evaluator and its assessment catalogue. Practice reads resumable drafts before
 loading repositories for writes and keeps a suspended question if its study gate closes.
-Practice URLs use the full lesson, module or paper ID as the scope. Weak spots use the
+Practice URLs use the full lesson, module or paper ID as the scope. Lesson links may append
+`?template=<template-id>` to open one mapped drill with its own resumable draft. Weak spots use the
 latest eligible evidence for each skill and the configured mastery threshold. In-progress
 and marked questions remain resumable as the queue changes. The first draw's presentation
 is prepared with the seeded engine during the build. Marking and later draws load the engine
@@ -1115,7 +1129,8 @@ to record progress through the same validated repository. The lesson body stays 
 when progress arrives, and restoration preserves scrolling that has already happened.
 Lesson text uses normal document flow on narrow screens. The two-column grid is applied
 when there is room for a side-by-side figure. The lesson problem report opens on demand.
-Module outlines link to the timed checkpoint. Paper outlines link to fixed mocks and to
+Module outlines link to the timed checkpoint. A checkpoint offers the calculator when at
+least one included template enables it. Paper outlines link to fixed mocks and to
 `/exam/:paper/generated` for a new seeded paper. Both runners reuse StepCard, UnitInput,
 and Calculator. During closed-book writing and reading, the shell and lesson links are
 hidden. The formula and data sheet remains available for mocks and uses an inline desktop

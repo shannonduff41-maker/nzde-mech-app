@@ -1,0 +1,53 @@
+{
+  "id": "DE4103.m01.t.criteria-rewrite",
+  "title": "Rewrite a vague criterion",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s06"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. A fictional stores team wants a “quick” layout for checking returned tools.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Write a criterion the team can measure consistently.",
+      "marks": 3,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "Prefer shorter median check-in time in seconds over the same set of returned tools. Start when the tray reaches the desk and stop when its contents are recorded.",
+        "keyPoints": [
+          {
+            "text": "Names a timing measure and unit",
+            "marks": 1
+          },
+          {
+            "text": "Uses a common start, stop or load",
+            "marks": 1
+          },
+          {
+            "text": "States which direction earns the better rating",
+            "marks": 1
+          }
+        ],
+        "writing": {}
+      },
+      "workedSolution": "Choose a repeatable observation and a direction. Agree on the same task and conditions before scoring.",
+      "hint": [
+        "Underline the facts your reader needs before you start.",
+        "Draft the smallest complete response and then reread it for the decision or action."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/criteria-rewrite.golden.json",
+  "calculator": false
+}

@@ -114,7 +114,9 @@ export function CheckAnswer({
       );
       return answer.items.map((item, i) => (
         <label className={styles.field} key={item}>
-          <span>Position {i + 1}</span>
+          <span>
+            {answer.scoring === 'position' ? 'Field' : 'Position'} {i + 1}
+          </span>
           <select
             value={selected[i] ?? ''}
             onChange={(event) => {

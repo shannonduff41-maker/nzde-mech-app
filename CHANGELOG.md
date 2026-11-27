@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Study DE4103 information and technical writing through 19 lessons, recall cards and
+  two timed checkpoints. Practise APA 7 and IEEE fields, compare options with a seeded
+  decision matrix and review drafts against fictional writing briefs.
+
 - Open optional lesson videos on demand, save them to Watch later offline, and find
   related MIT OpenCourseWare links in Further reading.
 - Choose whether rail scenarios appear in practice, review and Quick 5.

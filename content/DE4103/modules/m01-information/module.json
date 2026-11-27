@@ -1,0 +1,187 @@
+{
+  "id": "DE4103.m01",
+  "title": "Finding and using technical information",
+  "summary": "Find credible evidence, define a need, compare options and make your sources traceable.",
+  "outcomes": ["DE4103.LO1"],
+  "skills": [
+    "DE4103.LO1.s01",
+    "DE4103.LO1.s02",
+    "DE4103.LO1.s03",
+    "DE4103.LO1.s04",
+    "DE4103.LO1.s05",
+    "DE4103.LO1.s06",
+    "DE4103.LO1.s07",
+    "DE4103.LO1.s08",
+    "DE4103.LO1.s09"
+  ],
+  "prerequisites": [],
+  "estimatedHours": 8,
+  "lessons": [
+    {
+      "id": "DE4103.m01.l01",
+      "file": "l01-where-engineers-get-information.mdx",
+      "title": "Where engineers get information",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s01"],
+      "templates": [
+        "DE4103.m01.t.source-type-match",
+        "DE4103.m01.t.which-source-mcq",
+        "DE4103.m01.t.source-type-contact",
+        "DE4103.m01.t.rail-source-type-contact"
+      ]
+    },
+    {
+      "id": "DE4103.m01.l02",
+      "file": "l02-searching.mdx",
+      "title": "Searching like a pro",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s02"],
+      "templates": [
+        "DE4103.m01.t.boolean-query-build",
+        "DE4103.m01.t.search-result-pick",
+        "DE4103.m01.t.search-site-filter"
+      ]
+    },
+    {
+      "id": "DE4103.m01.l03",
+      "file": "l03-source-credibility.mdx",
+      "title": "Is this source any good?",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s03"],
+      "templates": [
+        "DE4103.m01.t.source-credibility-rate",
+        "DE4103.m01.t.source-version-check",
+        "DE4103.m01.t.source-claim-audit"
+      ]
+    },
+    {
+      "id": "DE4103.m01.l04",
+      "file": "l04-reading-specifications.mdx",
+      "title": "Reading spec sheets and catalogues",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s04"],
+      "templates": [
+        "DE4103.m01.t.spec-sheet-extract",
+        "DE4103.m01.t.rating-condition",
+        "DE4103.m01.t.tolerance-upper-limit"
+      ]
+    },
+    {
+      "id": "DE4103.m01.l05",
+      "file": "l05-defining-the-problem.mdx",
+      "title": "Defining the problem",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s05"],
+      "templates": [
+        "DE4103.m01.t.problem-statement-critique",
+        "DE4103.m01.t.stakeholder-impact-sort",
+        "DE4103.m01.t.constraint-or-preference",
+        "DE4103.m01.t.rail-problem-statement"
+      ]
+    },
+    {
+      "id": "DE4103.m01.l06",
+      "file": "l06-evaluation-criteria.mdx",
+      "title": "Evaluation criteria and weighting",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s06"],
+      "templates": [
+        "DE4103.m01.t.criteria-measurable",
+        "DE4103.m01.t.criteria-rewrite",
+        "DE4103.m01.t.criteria-weight-reason"
+      ]
+    },
+    {
+      "id": "DE4103.m01.l07",
+      "file": "l07-weighted-decision-matrix.mdx",
+      "title": "Weighted decision matrix",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s07"],
+      "templates": [
+        "DE4103.m01.t.decision-matrix",
+        "DE4103.m01.t.matrix-cost-scale",
+        "DE4103.m01.t.matrix-sensitive-choice"
+      ]
+    },
+    {
+      "id": "DE4103.m01.l08",
+      "file": "l08-referencing.mdx",
+      "title": "Referencing APA 7 and IEEE",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s08"],
+      "templates": [
+        "DE4103.m01.t.ref-build-apa",
+        "DE4103.m01.t.ref-build-ieee",
+        "DE4103.m01.t.ref-spot-error",
+        "DE4103.m01.t.in-text-cite"
+      ]
+    },
+    {
+      "id": "DE4103.m01.l09",
+      "file": "l09-paraphrasing.mdx",
+      "title": "Paraphrasing and academic integrity",
+      "minutes": 6,
+      "skills": ["DE4103.LO1.s09"],
+      "templates": [
+        "DE4103.m01.t.paraphrase-judge",
+        "DE4103.m01.t.quote-or-paraphrase",
+        "DE4103.m01.t.summary-keep-scope"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 15,
+    "items": [
+      {
+        "template": "DE4103.m01.t.which-source-mcq",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m01.t.search-result-pick",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m01.t.source-credibility-rate",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m01.t.spec-sheet-extract",
+        "difficulty": "exam",
+        "marks": 4
+      },
+      {
+        "template": "DE4103.m01.t.problem-statement-critique",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m01.t.criteria-measurable",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4103.m01.t.decision-matrix",
+        "difficulty": "exam",
+        "marks": 7
+      },
+      {
+        "template": "DE4103.m01.t.ref-build-apa",
+        "difficulty": "exam",
+        "marks": 5
+      },
+      {
+        "template": "DE4103.m01.t.ref-build-ieee",
+        "difficulty": "exam",
+        "marks": 7
+      },
+      {
+        "template": "DE4103.m01.t.paraphrase-judge",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  }
+}

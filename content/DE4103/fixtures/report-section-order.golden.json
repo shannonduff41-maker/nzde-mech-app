@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        "Introduction",
+        "Evaluation of options",
+        "Conclusion",
+        "Recommendation"
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        "Introduction",
+        "Evaluation of options",
+        "Conclusion",
+        "Recommendation"
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        "Introduction",
+        "Evaluation of options",
+        "Conclusion",
+        "Recommendation"
+      ]
+    }
+  }
+]

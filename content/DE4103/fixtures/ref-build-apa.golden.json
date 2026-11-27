@@ -1,0 +1,44 @@
+[
+  {
+    "params": {
+      "team": "Harbour team"
+    },
+    "expected": {
+      "response": [
+        "Te Rito, H.",
+        "(2022).",
+        "Workshop storage trials",
+        "(2nd ed.).",
+        "Fern Press."
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Valley team"
+    },
+    "expected": {
+      "response": [
+        "Te Rito, H.",
+        "(2022).",
+        "Workshop storage trials",
+        "(2nd ed.).",
+        "Fern Press."
+      ]
+    }
+  },
+  {
+    "params": {
+      "team": "Ridge team"
+    },
+    "expected": {
+      "response": [
+        "Te Rito, H.",
+        "(2022).",
+        "Workshop storage trials",
+        "(2nd ed.).",
+        "Fern Press."
+      ]
+    }
+  }
+]

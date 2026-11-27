@@ -125,7 +125,9 @@ export function CheckSession({
           return {
             stepId,
             raw:
-              answerSpec.type === 'order' && Array.isArray(raw)
+              answerSpec.type === 'order' &&
+              answerSpec.scoring !== 'position' &&
+              Array.isArray(raw)
                 ? raw.filter(Boolean)
                 : raw,
             usedHints: current.hints[stepId] ?? 0,

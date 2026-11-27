@@ -1,0 +1,46 @@
+{
+  "id": "DE4103.m01.t.source-type-match",
+  "title": "Match the evidence to its source",
+  "outcomes": ["DE4103.LO1"],
+  "skills": ["DE4103.LO1.s01"],
+  "difficulty": "core",
+  "params": {
+    "team": {
+      "kind": "choice",
+      "values": ["Harbour team", "Valley team", "Ridge team"]
+    }
+  },
+  "stem": "{{team}}. You are comparing portable parts carts.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Where would you first look for each type of evidence?",
+      "marks": 4,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["List of models in a range", "Catalogue"],
+          ["Test method used across products", "Standard"],
+          ["Load limit for a model", "Specification sheet"],
+          ["Method and data from a research trial", "Journal article"]
+        ]
+      },
+      "workedSolution": "Start with the information needed. A catalogue identifies options, a standard defines a method, a spec states a rating and a paper documents research.",
+      "hint": ["Start with the role that has the most specific clue."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "4",
+      "pages": "78–91"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4103/fixtures/source-type-match.golden.json",
+  "calculator": false,
+  "quick": true
+}
