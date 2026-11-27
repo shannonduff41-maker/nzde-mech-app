@@ -139,7 +139,7 @@
 }
 
 @media (width < 48rem) {
-  .content:has(:is([data-lesson], [data-practice])) {
+  .content:has(:is([data-lesson], [data-practice], [data-settings])) {
     /* Keep WebKit's rounded clip edge above the phone navigation. */
     margin-block-end: 1px;
   }

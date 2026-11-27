@@ -29,7 +29,7 @@ export default function Settings() {
 
   return (
     <>
-      <h1>Settings</h1>
+      <h1 data-settings>Settings</h1>
       <fieldset className={styles.themes}>
         <legend>Appearance</legend>
         {themes.map(({ value, label, description }) => (
