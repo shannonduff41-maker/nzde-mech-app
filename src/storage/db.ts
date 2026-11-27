@@ -1,6 +1,7 @@
 import Dexie from 'dexie';
 
-import { databaseVersion, registerMigrations } from './migrations';
+import { databaseVersion, studyDatabaseName } from './database-info';
+import { registerMigrations } from './migrations';
 
 import type { BackupTables } from './schema';
 import type { DexieOptions, EntityTable } from 'dexie';
@@ -21,7 +22,7 @@ export class StudyDatabase extends Dexie {
   declare drafts: EntityTable<Row<'drafts'>, 'id'>;
   declare meta: EntityTable<Row<'meta'>, 'key'>;
 
-  constructor(name = 'diploma-mech', options?: DexieOptions) {
+  constructor(name = studyDatabaseName, options?: DexieOptions) {
     super(name, options);
     registerMigrations(this);
     this.on('populate', async () => {

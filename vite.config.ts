@@ -22,7 +22,7 @@ const cspHeader = vercel.headers
   .flatMap(({ headers }) => headers)
   .find(({ key }) => key === 'Content-Security-Policy');
 
-if (!cspHeader)
+if (!cspHeader?.value)
   throw new Error('vercel.json must define a Content-Security-Policy header.');
 
 // Browsers only enforce frame-ancestors when it is delivered as an HTTP header.
@@ -55,6 +55,7 @@ export default defineConfig({
     assetsInlineLimit: (file) =>
       /\.(?:woff2?|ttf)$/u.test(file) ? false : undefined,
   },
+  worker: { format: 'es' },
   resolve: { alias: { '@lesson': lessonComponents } },
   plugins: [
     lessonMdx(),

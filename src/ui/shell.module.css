@@ -116,8 +116,7 @@
 
 .navIcon {
   font:
-    1.25rem / 1 'Source Sans 3',
-    system-ui,
+    1.25rem / 1 system-ui,
     sans-serif;
 }
 

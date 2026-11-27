@@ -34,14 +34,20 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
     const controller = new AbortController();
     const { signal } = controller;
     const stillMounted = () => !signal.aborted;
-    void import('../../storage/assessment-read')
-      .then(async ({ readAssessment }) => {
-        const saved = await readAssessment(
-          source.paper.paper.code,
-          source.mockId,
-          source.checkpoint?.id,
-          source.contentVersion,
-        );
+    const code = source.paper.paper.code;
+    void import('../../storage/initial-reads')
+      .then(async ({ hasStoredAssessment }) => {
+        const saved = (await hasStoredAssessment(code))
+          ? await import('../../storage/assessment-read').then(
+              ({ readAssessment }) =>
+                readAssessment(
+                  code,
+                  source.mockId,
+                  source.checkpoint?.id,
+                  source.contentVersion,
+                ),
+            )
+          : undefined;
         if (!stillMounted()) return;
         setEntry({ saved });
         if (saved && saved.contentVersion === source.contentVersion) {

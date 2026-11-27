@@ -20,6 +20,7 @@ import {
   parseUnit,
 } from '../../engine/templates/instantiate';
 import { appRoutes } from '../../router';
+import * as initialReads from '../../storage/initial-reads';
 import { lessonStorage } from '../../storage/lesson';
 import { formatQuantity } from '../../units';
 
@@ -73,25 +74,25 @@ test('keeps the learner’s scroll when saved progress arrives after reading beg
     resume = resolve;
   });
   const lessonId = 'DE0000.m01.l01';
-  const opened = '2026-11-27T00:00:00.000Z';
   const load = vi
-    .spyOn(lessonStorage, 'updateProgress')
+    .spyOn(initialReads, 'readLessonStart')
     .mockImplementationOnce(async () => {
       await loading;
       return {
-        lessonId,
-        opened,
-        updatedAt: opened,
+        opened: true,
+        completed: false,
         scrollPosition: 250,
-        checkResults: [],
+        note: undefined,
+        report: undefined,
       };
     });
+  const save = vi.spyOn(lessonStorage, 'updateProgress');
   const router = createMemoryRouter(appRoutes, {
     initialEntries: ['/p/DE0000/m/m01/l/l01'],
   });
   render(<RouterProvider router={router} />);
   await waitFor(() => {
-    expect(load).toHaveBeenCalledWith(lessonId);
+    expect(load).toHaveBeenCalledWith(lessonId, 'lesson-problem-report');
   });
   position = 420;
   resume?.();
@@ -100,7 +101,7 @@ test('keeps the learner’s scroll when saved progress arrives after reading beg
   });
   expect(scrollTo).not.toHaveBeenCalledWith(0, 250);
   await waitFor(() => {
-    expect(load).toHaveBeenCalledWith(lessonId, { scrollPosition: 420 });
+    expect(save).toHaveBeenCalledWith(lessonId, { scrollPosition: 420 });
   });
 });
 

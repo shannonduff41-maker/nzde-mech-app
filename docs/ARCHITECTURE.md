@@ -1073,12 +1073,16 @@ accepts scalar expressions through the shared sandbox and keeps 15 internal digi
 from its ten-digit, scientific or engineering display. The normal display follows the Casio
 fx-82MS Norm 1 and Norm 2 ranges.
 
-The assessment entry screen reads the last sitting without loading the marking and
-write repositories. The lesson problem report dialog loads on demand, and only the
-weak-spots practice entry loads the evidence query. Lesson progress updates leave the
-rendered MDX in place. Scroll restoration preserves scrolling that happened while local
-progress was loading. Lesson text uses normal document flow on narrow screens. The
-two-column grid is applied when there is room for a side-by-side figure.
+On cold study routes, a read-only IndexedDB adapter checks the current schema without
+creating a database. Older schemas go through the normal Dexie migration. A saved
+practice draft loads its validator when its stored payload is present. Weak-spots
+practice loads mastery calculation only when local evidence exists. Mock entry loads the
+full sitting reader only when the paper has saved sittings. The lesson restores progress,
+notes and bookmarks after the first paint. A first visit uses a short-lived module worker
+to record progress through the same validated repository. The lesson body stays in place
+when progress arrives, and restoration preserves scrolling that has already happened.
+Lesson text uses normal document flow on narrow screens. The two-column grid is applied
+when there is room for a side-by-side figure. The lesson problem report opens on demand.
 Module outlines link to the timed checkpoint. Paper outlines link to fixed mocks and to
 `/exam/:paper/generated` for a new seeded paper. Both runners reuse StepCard, UnitInput,
 and Calculator. During closed-book writing and reading, the shell and lesson links are
@@ -1118,6 +1122,9 @@ CI provisions the cached browsers and their system dependencies just before Play
 Playwright's HTML report and screenshots, unit and content coverage, and Lighthouse reports
 are uploaded as artefacts. See [branch protection settings](BRANCH-PROTECTION.md) for the
 required `main` check.
+
+Vercel serves fingerprinted files under `/assets/` with an immutable one-year cache.
+Missing asset paths return a 404. App routes still use the navigation shell rewrite.
 
 The deploy workflow builds and publishes to Vercel after CI passes on a push to `main`, when all three
 Vercel secrets are configured. `vercel.json` defines the production HTTP security headers,
