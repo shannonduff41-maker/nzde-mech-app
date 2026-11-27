@@ -9,6 +9,22 @@ function unique(values: string[]): string[] {
   return [...new Set(values)].sort();
 }
 
+function railShare(
+  templates: readonly { contexts?: readonly string[] | undefined }[],
+) {
+  const rail = templates.filter(({ contexts }) =>
+    contexts?.includes('rail'),
+  ).length;
+  const total = templates.length;
+  return { rail, total, percent: total ? (100 * rail) / total : null };
+}
+
+function renderRail(share: ReturnType<typeof railShare>) {
+  return share.percent === null
+    ? '—'
+    : `${String(share.rail)}/${String(share.total)} (${share.percent.toFixed(1)}%)`;
+}
+
 /** Trace each outcome to actual lesson and assessment records. */
 export function measureCoverage(c: Catalogue, issue: Issue) {
   return [...c.papers.values()]
@@ -128,6 +144,19 @@ export function measureCoverage(c: Catalogue, issue: Issue) {
         sample: c.sample,
         examRequired,
         outcomes,
+        railShare: railShare(templates),
+        modules: modules.map(({ id, lessons }) => ({
+          id,
+          railShare: railShare(
+            templates.filter(
+              (template) =>
+                template.id.startsWith(`${id}.t.`) ||
+                lessons.some((lesson) =>
+                  lesson.templates.includes(template.id),
+                ),
+            ),
+          ),
+        })),
       };
     });
 }
@@ -181,6 +210,13 @@ export async function writeCoverage(
         `## ${paper.code} — ${paper.title}${paper.sample ? ' (sample)' : ''}`,
         '',
         `${paper.status} · ${String(covered)}/${String(paper.outcomes.length)} outcomes covered`,
+        '',
+        '| Paper / module | Rail-context templates |',
+        '| --- | --- |',
+        `| \`${paper.code}\` | ${renderRail(paper.railShare)} |`,
+        ...paper.modules.map(
+          ({ id, railShare }) => `| \`${id}\` | ${renderRail(railShare)} |`,
+        ),
         '',
         '| Outcome / skill | Lessons | Practice templates | Checkpoints | Exam sections |',
         '| --- | --- | --- | --- | --- |',

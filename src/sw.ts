@@ -2,7 +2,7 @@
 
 import { clientsClaim } from 'workbox-core';
 import { createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
-import { NavigationRoute, registerRoute } from 'workbox-routing';
+import { registerRoute } from 'workbox-routing';
 
 import { applyUpdate, updateDeferred } from './pwa/update-messages';
 
@@ -11,7 +11,10 @@ declare const self: ServiceWorkerGlobalScope & {
 };
 
 precacheAndRoute(self.__WB_MANIFEST);
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')));
+registerRoute(
+  ({ request, sameOrigin }) => sameOrigin && request.mode === 'navigate',
+  createHandlerBoundToURL('/index.html'),
+);
 clientsClaim();
 
 self.addEventListener('message', (event) => {

@@ -9,7 +9,7 @@ run as parallel Codex tasks. Suggested waves are given at the end of Phase 1.
 
 ---
 
-## Phase 1 — Foundation + DE4103 + DE4101 (31 tasks)
+## Phase 1 — Foundation + DE4103 + DE4101 (32 tasks)
 
 ### P1-01 Repository scaffold and toolchain
 Deps: none
@@ -176,7 +176,7 @@ Deps: P1-08, P1-10, P1-11
 - Practice route for scopes lesson/module/paper/weak-spots. StepCard, `UnitInput` (unit
   picker, superscript helper, mobile-friendly keyboard), HintLadder (4 levels), WorkedSolution,
   results summary, misconception feedback, "try a similar one" (new seed).
-- `Calculator` component (fx-82-class: trig deg/rad, powers, roots, logs, EXP/×10ˣ, ANS,
+- `Calculator` component (fx-991ES PLUS-style: trig deg/rad, powers, roots, logs, EXP/×10ˣ, ANS,
   memory, history), keyboard accessible.
 - Every attempt is stored, and evidence is emitted.
 **AC:** e2e: complete a 3-step item with a deliberate early error and see follow-through
@@ -269,8 +269,20 @@ Deps: P1-12
 overlaps (property test on bounding boxes) · `OrthoViews` hidden lines are dashed per AS 1100
 · grid input is fully keyboard operable (e2e).
 
+### P1-22b Shared content infrastructure
+Deps: P1-13, P1-14, P1-15, P1-19
+- Validate per-paper YouTube and MIT OCW resources, open videos on demand, and save Watch
+  later records in local backups. Verify external references with an offline-CI-independent CLI.
+- Apply the persisted rail filter across practice, review and Quick 5. Report the rail share by
+  paper and module. Validate worked calculator keystrokes and lossless printed givens.
+- Publish the shared [content rules](CONTENT-RULES.md).
+**AC:** schema and validation tests for all changes · both Playwright projects cover the
+video facade (zero YouTube requests until activation, privacy-enhanced iframe, offline
+Watch later) and rail toggle · exact CSP addition · PWA/offline suite green · a deliberately
+wrong calculator result and a 3 s.f. given are both rejected.
+
 ### P1-23 DE4103 content: M1 Information and M2 Writing
-Deps: P1-13, P1-14, P1-20
+Deps: P1-13, P1-14, P1-20, P1-22b
 - Lessons, cards, templates, checkpoints for DE4103 M1 and M2 exactly as CURRICULUM C.3.
   Referencing builders for APA 7 and IEEE (field-level marking). Decision-matrix template with
   independent check.
@@ -303,7 +315,7 @@ backups · `paper.json` status → `complete` · full DE4103 e2e: lesson → pra
 studio artefact → self-assessment.
 
 ### P1-26 DE4101 content: M1 Units, M2 Kinematics, M3 Dynamics
-Deps: P1-13, P1-14, P1-20, P1-21
+Deps: P1-13, P1-14, P1-20, P1-21, P1-22b
 - Per CURRICULUM D.3 incl. `vt-sketch` grid generator, collisions with direction, pile driver
   and energy templates. Golden fixtures for each template, hand-verified.
 **AC:** each template has ≥ 3 golden cases and ≥ 1 modelled misconception · self-check
@@ -361,8 +373,8 @@ reviewers sign off on the release checklist.
 
 **Suggested parallel waves** (one Codex task per item):
 1. P1-01 → 2. P1-02, P1-03, P1-05, P1-10 → 3. P1-04, P1-11, P1-12 → 4. P1-06, P1-21,
-P1-22 → 5. P1-07, P1-19, P1-20 → 6. P1-08, P1-09, P1-13 → 7. P1-14 → 8. P1-15, P1-16,
-P1-23, P1-26 → 9. P1-17, P1-18, P1-24, P1-27 → 10. P1-25, P1-28, P1-29 → 11. P1-30 → 12. P1-31.
+P1-22 → 5. P1-07, P1-19, P1-20 → 6. P1-08, P1-09, P1-13 → 7. P1-14 → 8. P1-15, P1-16 → 9. P1-17, P1-18, P1-22b →
+10. P1-23, P1-26 → 11. P1-24, P1-27 → 12. P1-25, P1-28, P1-29 → 13. P1-30 → 14. P1-31.
 
 ---
 

@@ -257,6 +257,7 @@ export function formatQuantity(
 export function formatQuantityParts(
   q: Quantity,
   options: FormatQuantityOptions = {},
+  numberFormat = formatNumber,
 ): { magnitude: string; unit: string } {
   const notation = options.notation ?? 'fixed';
   let display = q;
@@ -265,7 +266,7 @@ export function formatQuantityParts(
   } else if (typeof q !== 'number' && notation !== 'fixed') {
     display = coherentQuantity(q);
   }
-  return formatParts(display, options.sigFigs, notation);
+  return formatParts(display, options.sigFigs, notation, numberFormat);
 }
 
 function unitSuffix(display: Quantity): string {
@@ -277,19 +278,23 @@ function formatParts(
   display: Quantity,
   sigFigs: number | undefined,
   notation: Notation,
+  numberFormat: typeof formatNumber,
 ) {
   return {
-    magnitude: formatNumber(amount(display), sigFigs, notation),
+    magnitude: numberFormat(amount(display), sigFigs, notation),
     unit: unitSuffix(display),
   };
 }
 
 /** Prepare a formatter that reuses the validated target unit across quantities. */
-export function prepareQuantityFormatter(options: FormatQuantityOptions) {
+export function prepareQuantityFormatter(
+  options: FormatQuantityOptions,
+  numberFormat = formatNumber,
+) {
   const { unit, sigFigs, notation = 'fixed' } = options;
   const symbol = unit === undefined ? '' : normaliseUnit(unit);
   if (unit === undefined || symbol === '' || symbol === '1')
-    return (q: Quantity) => formatQuantityParts(q, options);
+    return (q: Quantity) => formatQuantityParts(q, options, numberFormat);
 
   const target = unitQuantity(1, symbol);
   const suffix = unitSuffix(target);
@@ -314,7 +319,7 @@ export function prepareQuantityFormatter(options: FormatQuantityOptions) {
       : amount(convertToUnit(q, target, symbol, unit));
     let text = formatted.get(magnitude);
     if (text === undefined) {
-      text = formatNumber(magnitude, sigFigs, notation);
+      text = numberFormat(magnitude, sigFigs, notation);
       // A compiled placeholder often sees the same few values across seeds.
       if (formatted.size < 128) formatted.set(magnitude, text);
     }

@@ -12,4 +12,4 @@ powers and power-of-ten entry (for example `2.5EXP3`). Type an expression and pr
 or use its keypad. History can reuse a result at internal precision.
 
 Reference display settings and numerical limits follow the
-[Casio fx-82MS user guide](https://support.casio.com/global/en/calc/manual/fx-82MS_85MS_220PLUS_300MS_350MS_en/).
+[Casio fx-991ES PLUS user guide](https://support.casio.com/storage/en/manual/pdf/EN/004/fx-570_991ES_PLUS_EN.pdf).

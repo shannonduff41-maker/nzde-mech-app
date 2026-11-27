@@ -15,6 +15,7 @@ import {
   metaRow,
   noteRow,
   profileRow,
+  watchLaterRow,
   reviewLogRow,
   rowId,
 } from './schema';
@@ -97,10 +98,14 @@ export function createRepositories(db: StudyDatabase) {
     return id;
   }
   return {
+    watchLater: writableRepository(db.watchLater, watchLaterRow),
     profile: {
       ...writableRepository(db.profile, profileRow),
       async updateStudySettings(
-        change: { studyAhead: boolean } | { paper: string; passed: boolean },
+        change:
+          | { studyAhead: boolean }
+          | { showRailContext: boolean }
+          | { paper: string; passed: boolean },
         now = new Date(),
       ) {
         const next = await db.transaction('rw', db.profile, async () => {
@@ -116,9 +121,9 @@ export function createRepositories(db: StudyDatabase) {
             ...draft,
             updatedAt: now.toISOString(),
             settings:
-              'studyAhead' in change
-                ? { ...draft.settings, studyAhead: change.studyAhead }
-                : draft.settings,
+              'paper' in change
+                ? draft.settings
+                : { ...draft.settings, ...change },
             officialResults:
               'paper' in change
                 ? {

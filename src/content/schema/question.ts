@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { CalculatorEntry } from './calculator.ts';
 import { Cite } from './cite.ts';
 import { hasTotal, reportDuplicates, Text } from './fields.ts';
 import {
@@ -235,6 +236,8 @@ export const AnswerSpec = z.discriminatedUnion(
   { error: 'Expected a supported answer type.' },
 );
 
+export const Contexts = z.array(z.literal('rail')).max(1);
+
 export const Step = z
   .strictObject({
     id: Text,
@@ -247,8 +250,15 @@ export const Step = z
       .array(z.strictObject({ id: Slug, expr: Text, feedback: Text }))
       .default([]),
     workedSolution: Text,
+    calc: z.array(CalculatorEntry).min(1).optional(),
   })
-  .superRefine(({ id, marks, answer, misconceptions }, ctx) => {
+  .superRefine(({ id, marks, answer, misconceptions, calc }, ctx) => {
+    if (calc && answer.type !== 'numeric' && answer.type !== 'notation')
+      ctx.addIssue({
+        code: 'custom',
+        path: ['calc'],
+        message: 'Calculator entries require a numeric or notation answer.',
+      });
     reportDuplicates(
       misconceptions,
       (misconception) => misconception.id,
@@ -305,9 +315,24 @@ export const QuestionTemplate = z
       .min(1, 'Cite at least one source for the question template.'),
     goldenCases: Text,
     calculator: z.boolean().default(true),
+    contexts: Contexts.optional(),
+    quick: z.boolean().optional(),
   })
   .superRefine((template, ctx) => {
     checkSkillOutcomes(template, `template "${template.id}"`, ctx);
+    const quickType = template.steps[0]?.answer.type;
+    if (
+      template.quick &&
+      (template.steps.length !== 1 ||
+        !['numeric', 'notation', 'choice', 'match'].some(
+          (type) => type === quickType,
+        ))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['quick'],
+        message: 'Quick 5 requires one numeric-entry, choice or match step.',
+      });
     const earlierSteps = new Set<string>();
     template.steps.forEach(({ id, followThrough }, index) => {
       if (earlierSteps.has(id)) {

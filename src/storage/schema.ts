@@ -166,7 +166,7 @@ export const examRow = z.strictObject({
 
 const schemaMetaRow = z.strictObject({
   key: z.literal('schemaVersion'),
-  value: z.literal(2),
+  value: z.literal(3),
   ...mutable,
 });
 const commonMetaRows = [
@@ -183,6 +183,10 @@ const commonMetaRows = [
 ];
 export const metaRow = z.discriminatedUnion('key', [
   schemaMetaRow,
+  ...commonMetaRows,
+]);
+export const v2MetaRow = z.discriminatedUnion('key', [
+  schemaMetaRow.extend({ value: z.literal(2) }),
   ...commonMetaRows,
 ]);
 export const legacyMetaRow = z.discriminatedUnion('key', [
@@ -212,6 +216,13 @@ function identifiedRows<Row extends { id: number; uid: string }>(
     'Every record must have a unique identity.',
   );
 }
+export const watchLaterRow = z.strictObject({
+  id: z.string().regex(/^DE[0-9]{4}d?\/[a-z0-9]+(?:-[a-z0-9]+)*$/u),
+  videoId: z.string().regex(/^[\w-]{11}$/u),
+  title: text,
+  startSeconds: count.optional(),
+  ...mutable,
+});
 export const backupTables = z.strictObject({
   profile: tableRows(profileRow, 'id'),
   attempts: identifiedRows(attemptRow),
@@ -224,6 +235,7 @@ export const backupTables = z.strictObject({
   notes: identifiedRows(noteRow),
   drafts: identifiedRows(draftRow),
   meta: tableRows(metaRow, 'key'),
+  watchLater: tableRows(watchLaterRow, 'id'),
 });
 
 export type BackupTables = z.infer<typeof backupTables>;

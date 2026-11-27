@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Open optional lesson videos on demand, save them to Watch later offline, and find
+  related MIT OpenCourseWare links in Further reading.
+- Choose whether rail scenarios appear in practice, review and Quick 5.
+- Follow checked fx-991ES PLUS keystrokes alongside a worked solution. The content
+  checks now catch given values rounded in the question.
+
 - Added timed checkpoints and mock exams with offline resume, a calculator, and a formula and data sheet for mocks. Results show marks and writing time by section and learning outcome.
 
 - Added mastery scores and prerequisite explanations for papers, modules and lessons. Settings remembers official passes and lets you study ahead. Study-ahead attempts count once you meet the prerequisites.

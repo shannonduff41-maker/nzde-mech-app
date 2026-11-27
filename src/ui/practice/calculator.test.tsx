@@ -56,3 +56,28 @@ test('uses the keypad, edits at the cursor and retains precise ANS after changin
   press('Use result of 1/7');
   expect(input.value).toBe('0.142857142857143');
 });
+
+test('stores and recalls a named variable and uses reciprocal, square and ENG', () => {
+  render(<Calculator />);
+  const input = screen.getByRole('textbox', { name: 'Expression' });
+  const display = screen.getByLabelText('Calculator result');
+  const press = (name: string | RegExp) =>
+    fireEvent.click(screen.getByRole('button', { name }));
+  fireEvent.change(input, { target: { value: '(-8)^(1/3)' } });
+  fireEvent.change(screen.getByLabelText('Register'), {
+    target: { value: 'Y' },
+  });
+  press('STO');
+  expect(display.textContent).toBe('−2');
+  press(/Clear expression/u);
+  press('RCL');
+  press(/Reciprocal/u);
+  press(/Calculate$/u);
+  expect(display.textContent).toBe('−0.5');
+  press(/^x² Square$/u);
+  press(/Calculate$/u);
+  fireEvent.change(screen.getByLabelText('Display'), {
+    target: { value: 'engineering' },
+  });
+  expect(display.textContent).toBe('250 × 10⁻³');
+});

@@ -89,28 +89,45 @@ export async function readPracticeStart(
   weak: boolean,
 ) {
   const lookup = await readExisting(
-    weak ? ['drafts', 'evidence'] : ['drafts'],
+    weak ? ['drafts', 'profile', 'evidence'] : ['drafts', 'profile'],
     async (tx) => {
-      const [drafts, count] = await Promise.all([
+      const [drafts, profile, count] = await Promise.all([
         result<unknown[]>(tx.objectStore('drafts').getAll()),
+        result<unknown>(tx.objectStore('profile').get('me')),
         weak ? result(tx.objectStore('evidence').count()) : 0,
       ]);
       return {
         text: recent(drafts, scope, `practice:${version}`)?.text,
         hasEvidence: count > 0,
+        showRailContext: !(
+          profile &&
+          typeof profile === 'object' &&
+          'settings' in profile &&
+          profile.settings &&
+          typeof profile.settings === 'object' &&
+          'showRailContext' in profile.settings &&
+          profile.settings.showRailContext === false
+        ),
       };
     },
   );
   if (lookup.status === 'upgrade') {
     const { readPracticeDraft } = await import('./practice');
-    const [saved, hasEvidence] = await Promise.all([
+    const [saved, hasEvidence, profile] = await Promise.all([
       readPracticeDraft(scope, version),
       weak &&
         import('./mastery-snapshot').then(({ hasMasteryEvidence }) =>
           hasMasteryEvidence(),
         ),
+      import('./repositories').then(({ studyRepositories }) =>
+        studyRepositories.profile.get('me'),
+      ),
     ]);
-    return { saved, hasEvidence };
+    return {
+      saved,
+      hasEvidence,
+      showRailContext: profile?.settings.showRailContext !== false,
+    };
   }
   const text = lookup.value?.text;
   const draft =
@@ -122,6 +139,7 @@ export async function readPracticeStart(
   return {
     saved: { text, draft },
     hasEvidence: lookup.value?.hasEvidence ?? false,
+    showRailContext: lookup.value?.showRailContext ?? true,
   };
 }
 

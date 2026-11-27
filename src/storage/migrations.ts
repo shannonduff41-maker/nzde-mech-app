@@ -19,7 +19,7 @@ const v1Stores = {
   notes: '++id,lessonId',
   drafts: '++id',
   meta: 'key',
-} satisfies Record<keyof BackupTables, string>;
+} satisfies Record<Exclude<keyof BackupTables, 'watchLater'>, string>;
 
 const v2Stores = {
   ...v1Stores,
@@ -30,7 +30,7 @@ const v2Stores = {
   exams: '++id,&uid,paper',
   notes: '++id,&uid,lessonId',
   drafts: '++id,&uid',
-} satisfies Record<keyof BackupTables, string>;
+} satisfies Record<Exclude<keyof BackupTables, 'watchLater'>, string>;
 
 async function upgradeV1(transaction: Transaction) {
   const { legacyTables, migrateLegacyTables } = await Dexie.waitFor(
@@ -45,13 +45,17 @@ async function upgradeV1(transaction: Transaction) {
   const old = legacyTables.parse(Object.fromEntries(snapshot));
   const upgraded = await Dexie.waitFor(migrateLegacyTables(old));
   await Promise.all(
-    Object.entries(upgraded).map(([name, rows]) =>
-      transaction.table(name).bulkPut(rows),
-    ),
+    Object.entries(upgraded)
+      .filter(([name]) => name !== 'meta' && name !== 'watchLater')
+      .map(([name, rows]) => transaction.table(name).bulkPut(rows)),
   );
+  await updateSchemaVersion(transaction, 2);
+}
+
+async function updateSchemaVersion(transaction: Transaction, version: number) {
   await transaction.table('meta').put({
     key: 'schemaVersion',
-    value: databaseVersion,
+    value: version,
     updatedAt: new Date().toISOString(),
   });
 }
@@ -62,7 +66,15 @@ const migrations: readonly {
   upgrade?: (transaction: Transaction) => Promise<void>;
 }[] = [
   { version: 1, stores: v1Stores },
-  { version: databaseVersion, stores: v2Stores, upgrade: upgradeV1 },
+  { version: 2, stores: v2Stores, upgrade: upgradeV1 },
+  {
+    version: databaseVersion,
+    stores: { ...v2Stores, watchLater: 'id' } satisfies Record<
+      keyof BackupTables,
+      string
+    >,
+    upgrade: (transaction) => updateSchemaVersion(transaction, databaseVersion),
+  },
 ];
 
 /** Register every database version in order so existing databases can be upgraded in place. */

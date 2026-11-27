@@ -55,6 +55,7 @@ export function createReviewStorage(
     const today = reviewDay(now);
     return {
       limits: reviewLimits(profile?.settings),
+      showRailContext: profile?.settings.showRailContext !== false,
       reviewedIds: logs
         .filter(({ at }) => reviewDay(new Date(at)) === today)
         .sort((a, b) => a.at.localeCompare(b.at) || a.id - b.id)

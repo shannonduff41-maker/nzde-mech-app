@@ -37,6 +37,8 @@ const fixtureRoot = join(repo, 'test/fixtures/content-bad');
 const read = (path: string) => readFile(path, 'utf8');
 const run = promisify(execFile);
 const contains = (text: string): unknown => expect.stringContaining(text);
+const arrayContaining = (entries: unknown[]): unknown =>
+  expect.arrayContaining(entries);
 const temp: string[] = [];
 const overrides = z
   .array(
@@ -117,6 +119,7 @@ describe('shared validator', () => {
     // Keep the numeric fixture intact and append the generator-backed answer.
     template.steps.push({
       ...step,
+      calc: undefined,
       id: 'plate-location',
       answer: { type: 'grid-sketch', generator: 'rect-centroid' },
       misconceptions: [],
@@ -195,6 +198,11 @@ describe('shared validator', () => {
     expect(initial.coverage).toMatchObject([
       {
         sample: true,
+        railShare: { rail: 1, total: 4, percent: 25 },
+        modules: [
+          { id: 'DE0000.m01', railShare: { rail: 1, total: 4, percent: 25 } },
+          { id: 'DE0000.m02', railShare: { rail: 0, total: 1, percent: 0 } },
+        ],
         outcomes: [
           {
             id: 'DE0000.LO1',
@@ -213,7 +221,9 @@ describe('shared validator', () => {
       },
     ]);
     await writeCoverage(dir, initial.coverage, true);
-    expect(await read(join(dir, 'coverage.md'))).toContain('✔ 4');
+    const report = await read(join(dir, 'coverage.md'));
+    expect(report).toContain('✔ 4');
+    expect(report).toContain('| `DE0000.m01` | 1/4 (25.0%) |');
     expect(JSON.parse(await read(join(dir, 'coverage.json')))).toEqual(
       initial.coverage,
     );
@@ -322,6 +332,12 @@ describe('shared validator', () => {
       file,
       text
         .replace('"expr": "v"', '"expr": "start_speed - start_speed"')
+        .replace('{{start_speed}} + {{a}} × {{t}} STO A', '0 STO A')
+        .replace('"result": "{{v}}"', '"result": "0"')
+        .replace(
+          '({{start_speed}} + RCL A) × {{t}} ÷ 2',
+          '({{start_speed}} + RCL A + {{v}}) × {{t}} ÷ 2',
+        )
         .replace('sqrt(start_speed^2 + 2*a*s)', '0*a*t')
         .replace('"nonZero": true', '"nonZero": false')
         .replace('start_speed + $speed', 'start_speed + $speed + v'),
@@ -781,4 +797,108 @@ describe('command and Vite integration', () => {
       );
     },
   );
+});
+
+describe('shared authoring infrastructure', () => {
+  it('rejects a wrong calculator result and a calculation that agrees with it but misses the model', async () => {
+    const { root, fixture } = await workspace();
+    const path = join(fixture, templatePath);
+    const original = await read(path);
+    await writeFile(
+      path,
+      original.replace('"result": "{{v}}"', '"result": "99"'),
+    );
+    await expect(validateContent(root)).resolves.toMatchObject({
+      errors: arrayContaining([
+        contains('[steps.0.calc.0.result]'),
+        contains('Calculator result "99" must match replay'),
+      ]),
+    });
+    await writeFile(
+      path,
+      original
+        .replace('{{start_speed}} + {{a}} × {{t}} STO A', '99 STO A')
+        .replace('"result": "{{v}}"', '"result": "99"'),
+    );
+    await expect(validateContent(root)).resolves.toMatchObject({
+      errors: arrayContaining([
+        contains('must match replay "99" and the model answer'),
+      ]),
+    });
+  });
+
+  it('rejects 1725 mm printed as 1.73 m in a stem or diagram label and accepts 1.725 m', async () => {
+    const { root, fixture } = await workspace();
+    const path = join(fixture, templatePath);
+    const template = QuestionTemplate.parse(JSON.parse(await read(path)));
+    template.params.L = { kind: 'choice', values: [1725], unit: 'mm' };
+    const golden = join(fixture, motionGolden);
+    const original = await read(golden);
+    await writeFile(
+      golden,
+      original.replaceAll('"params": {', '"params": { "L": 1725,'),
+    );
+    const stem = template.stem;
+    template.stem += ' The trolley is ${{L|m|3sf}}$ long.';
+    await writeFile(path, JSON.stringify(template));
+    await expect(validateContent(root)).resolves.toMatchObject({
+      errors: arrayContaining([
+        contains('[stem]'),
+        contains('Given "L" rounds 1.725 to "1.73"'),
+      ]),
+    });
+    template.stem = stem;
+    // The label is checked before the component validates its remaining props.
+    template.diagram = {
+      component: 'mechanics/VTGraph',
+      props: { label: '"Length {{L|m|3sf}}"' },
+    };
+    await writeFile(path, JSON.stringify(template));
+    await expect(validateContent(root)).resolves.toMatchObject({
+      errors: arrayContaining([
+        contains('[diagram.props.label]'),
+        contains('Given "L" rounds 1.725 to "1.73"'),
+      ]),
+    });
+    delete template.diagram;
+    template.stem += ' The trolley is ${{L|m|4sf}}$ long.';
+    await writeFile(path, JSON.stringify(template));
+    await expect(validateContent(root)).resolves.toMatchObject({ errors: [] });
+  });
+
+  it('checks resource ownership, topic and ID references and rejects unknown contexts', async () => {
+    const { root, fixture } = await workspace();
+    const lesson = join(fixture, 'DE0000/modules/m01-motion/l01-motion.mdx');
+    await writeFile(
+      lesson,
+      (await read(lesson)).replace(
+        'id="kinematic-graphs"',
+        'id="one-dimensional-kinematics"',
+      ),
+    );
+    const resources = join(fixture, 'DE0000/resources.json');
+    await writeFile(
+      resources,
+      (await read(resources))
+        .replace('DE0000.LO1.s01', 'DE0000.LO99')
+        .replace('"paper": "DE0000"', '"paper": "DE4101"'),
+    );
+    const template = join(fixture, templatePath);
+    await writeFile(
+      template,
+      (await read(template)).replace(
+        '"difficulty":',
+        '"contexts": ["industrial"], "difficulty":',
+      ),
+    );
+    const { errors } = await validateContent(root);
+    expect(errors).toEqual(
+      expect.arrayContaining([
+        contains('[Video.id] Unknown or unrelated YouTube resource'),
+        contains('[0.paper] Resource paper must match its containing folder'),
+        contains('[0.topic] Unknown topic in this paper'),
+        contains('[contexts.0]'),
+      ]),
+    );
+  });
 });

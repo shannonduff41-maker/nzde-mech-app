@@ -331,3 +331,43 @@
     overflow: auto;
   }
 }
+
+.video {
+  margin-block: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.video h2 {
+  margin-block-start: 0;
+}
+
+.videoFrame {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  margin-block: var(--space-3);
+}
+
+.videoActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.videoActions p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.resources {
+  margin-block-start: var(--space-4);
+}
+
+.resourceCredit {
+  display: block;
+  overflow-wrap: anywhere;
+}

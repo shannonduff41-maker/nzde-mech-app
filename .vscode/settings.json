@@ -1,6 +1,13 @@
 {
   "json.schemas": [
     {
+      "fileMatch": [
+        "/content/DE*/resources.json",
+        "/content/_sample/DE*/resources.json"
+      ],
+      "url": "./reports/schema/resources.json"
+    },
+    {
       "fileMatch": ["/content/DE*/paper.json"],
       "url": "./reports/schema/paper.json"
     },

@@ -5,6 +5,7 @@ import { useLesson } from './lesson-context';
 import styles from './lesson.module.css';
 import { TemplateText } from './template-text';
 import { Button } from '../components/button';
+import { CalculatorSteps } from '../practice/calculator-steps';
 
 /** Reveal the verified worked solution one step at a time. */
 export function WorkedExample({
@@ -27,27 +28,30 @@ export function WorkedExample({
       </p>
       {example.diagram && <Figure {...example.diagram} />}
       <ol className={styles.steps}>
-        {example.steps.map(({ id, promptHtml, solutionHtml, answer }, i) => (
-          <li key={id}>
-            <p>
-              <strong>
-                <TemplateText html={promptHtml} />
-              </strong>
-            </p>
-            {i < revealed && (
-              <div className={styles.solution}>
-                <p>
-                  <TemplateText html={solutionHtml} />
-                </p>
-                {answer && (
+        {example.steps.map(
+          ({ id, promptHtml, solutionHtml, answer, calc }, i) => (
+            <li key={id}>
+              <p>
+                <strong>
+                  <TemplateText html={promptHtml} />
+                </strong>
+              </p>
+              {i < revealed && (
+                <div className={styles.solution}>
                   <p>
-                    <strong>Answer</strong> <output>{answer}</output>
+                    <TemplateText html={solutionHtml} />
                   </p>
-                )}
-              </div>
-            )}
-          </li>
-        ))}
+                  {calc && <CalculatorSteps entries={calc} />}
+                  {answer && (
+                    <p>
+                      <strong>Answer</strong> <output>{answer}</output>
+                    </p>
+                  )}
+                </div>
+              )}
+            </li>
+          ),
+        )}
       </ol>
       <p className={styles.srOnly} role="status">
         {revealed > 0 &&

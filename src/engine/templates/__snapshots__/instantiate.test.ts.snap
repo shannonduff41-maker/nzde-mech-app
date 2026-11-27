@@ -86,6 +86,9 @@ exports[`instantiate > snapshots twenty instances from all three sample template
       },
     },
     "contentVersion": "sample-fixture",
+    "contexts": [
+      "rail",
+    ],
     "derived": {},
     "difficulty": "intro",
     "misconceptionCatalogue": {},
@@ -255,6 +258,9 @@ exports[`instantiate > snapshots twenty instances from all three sample template
       },
     },
     "contentVersion": "sample-fixture",
+    "contexts": [
+      "rail",
+    ],
     "derived": {},
     "difficulty": "intro",
     "misconceptionCatalogue": {},
@@ -424,6 +430,9 @@ exports[`instantiate > snapshots twenty instances from all three sample template
       },
     },
     "contentVersion": "sample-fixture",
+    "contexts": [
+      "rail",
+    ],
     "derived": {},
     "difficulty": "intro",
     "misconceptionCatalogue": {},
@@ -593,6 +602,9 @@ exports[`instantiate > snapshots twenty instances from all three sample template
       },
     },
     "contentVersion": "sample-fixture",
+    "contexts": [
+      "rail",
+    ],
     "derived": {},
     "difficulty": "intro",
     "misconceptionCatalogue": {},
@@ -762,6 +774,9 @@ exports[`instantiate > snapshots twenty instances from all three sample template
       },
     },
     "contentVersion": "sample-fixture",
+    "contexts": [
+      "rail",
+    ],
     "derived": {},
     "difficulty": "intro",
     "misconceptionCatalogue": {},
@@ -931,6 +946,9 @@ exports[`instantiate > snapshots twenty instances from all three sample template
       },
     },
     "contentVersion": "sample-fixture",
+    "contexts": [
+      "rail",
+    ],
     "derived": {},
     "difficulty": "intro",
     "misconceptionCatalogue": {},
@@ -1100,6 +1118,9 @@ exports[`instantiate > snapshots twenty instances from all three sample template
       },
     },
     "contentVersion": "sample-fixture",
+    "contexts": [
+      "rail",
+    ],
     "derived": {},
     "difficulty": "intro",
     "misconceptionCatalogue": {},

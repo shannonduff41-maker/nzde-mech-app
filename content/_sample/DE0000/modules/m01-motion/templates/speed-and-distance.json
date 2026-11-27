@@ -7,6 +7,13 @@
   "steps": [
     {
       "id": "speed",
+      "calc": [
+        {
+          "mode": { "angle": "deg" },
+          "keys": "{{start_speed}} + {{a}} × {{t}} STO A",
+          "result": "{{v}}"
+        }
+      ],
       "prompt": "Determine the final speed in metres per second.",
       "marks": 1,
       "answer": {
@@ -34,6 +41,13 @@
     },
     {
       "id": "distance",
+      "calc": [
+        {
+          "mode": { "angle": "deg" },
+          "keys": "({{start_speed}} + RCL A) × {{t}} ÷ 2",
+          "result": "{{s}}"
+        }
+      ],
       "prompt": "Determine the distance travelled.",
       "marks": 2,
       "followThrough": ["speed"],

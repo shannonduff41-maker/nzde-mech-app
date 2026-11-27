@@ -234,3 +234,24 @@
 .history li button {
   margin-inline-start: var(--space-2);
 }
+
+.calculatorSteps {
+  margin-block-start: var(--space-3);
+}
+
+.calculatorSteps summary {
+  min-block-size: var(--target-size);
+  align-content: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calculatorSteps li {
+  margin-block: var(--space-2);
+}
+
+.calculatorSteps code,
+.calculatorSteps li > span {
+  display: block;
+  overflow-wrap: anywhere;
+}

@@ -1,7 +1,12 @@
 import { z } from 'zod';
 
 import { checksum } from './checksum';
-import { migrateLegacyTables, legacyTables } from './legacy-storage';
+import {
+  migrateLegacyTables,
+  legacyTables,
+  migrateV2Tables,
+  v2Tables,
+} from './legacy-storage';
 import {
   backupTables,
   contentVersionId,
@@ -9,7 +14,7 @@ import {
   timestamp,
 } from './schema';
 
-export const backupVersion = 2;
+export const backupVersion = 3;
 export const backupFormat = 'diploma-mech-backup';
 
 const fields = {
@@ -30,6 +35,7 @@ const formats = z.discriminatedUnion('version', [
     version: z.literal(1),
     tables: legacyTables,
   }),
+  z.strictObject({ ...fields, version: z.literal(2), tables: v2Tables }),
   z.strictObject({
     ...fields,
     version: z.literal(backupVersion),
@@ -60,7 +66,12 @@ export async function readBackup(json: string) {
     );
   }
   const { version } = identification.data;
-  if (version !== 0 && version !== 1 && version !== backupVersion) {
+  if (
+    version !== 0 &&
+    version !== 1 &&
+    version !== 2 &&
+    version !== backupVersion
+  ) {
     throw new BackupFileError(
       'This backup version isn’t supported. Try the version of Diploma Mech that created it.',
     );
@@ -89,7 +100,9 @@ export async function readBackup(json: string) {
   const tables =
     payload.version === backupVersion
       ? payload.tables
-      : await migrateLegacyTables(payload.tables);
+      : payload.version === 2
+        ? migrateV2Tables(payload.tables)
+        : await migrateLegacyTables(payload.tables);
   if (!backupTables.refine(hasEvidenceReferences).safeParse(tables).success) {
     throw new BackupFileError(
       'This backup has missing or invalid data. Try another backup file.',

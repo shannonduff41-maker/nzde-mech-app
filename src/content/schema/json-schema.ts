@@ -22,6 +22,7 @@ import {
   ParamSpec,
   Programme,
   QuestionTemplate,
+  Resources,
   SelfAssessmentRubric,
   Step,
 } from './index.ts';
@@ -50,6 +51,7 @@ const schemas = {
   'question-template': QuestionTemplate,
   'self-assessment-rubric': SelfAssessmentRubric,
   step: Step,
+  resources: Resources,
 };
 
 /** Export the authoring inputs, so fields filled by Zod defaults remain optional in editors. */

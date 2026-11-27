@@ -33,7 +33,11 @@ afterEach(() => {
 });
 
 test('compiled lesson maths retains the math role and the authored equation has consistent SI units', async () => {
-  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  vi.stubGlobal('matchMedia', () => ({
+    matches: true,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
   vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
   const router = createMemoryRouter(appRoutes, {
     initialEntries: ['/p/DE0000/m/m01/l/l01'],
@@ -63,7 +67,11 @@ test('compiled lesson maths retains the math role and the authored equation has 
 });
 
 test('keeps the learner’s scroll when saved progress arrives after reading begins', async () => {
-  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  vi.stubGlobal('matchMedia', () => ({
+    matches: true,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
   const scrollTo = vi
     .spyOn(window, 'scrollTo')
     .mockImplementation(() => undefined);
@@ -106,7 +114,11 @@ test('keeps the learner’s scroll when saved progress arrives after reading beg
 });
 
 test('worked example reveals each seeded answer at the template’s display precision', async () => {
-  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+  vi.stubGlobal('matchMedia', () => ({
+    matches: true,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
   vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
   const paper = await loadExamplePaper('DE0000');
   const template = paper?.templates.find((entry) => entry.id === id);

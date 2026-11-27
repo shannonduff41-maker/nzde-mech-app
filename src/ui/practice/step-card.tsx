@@ -7,6 +7,7 @@ import { WorkedSolution } from './worked-solution';
 import { TemplateText } from '../lesson/template-text';
 
 import type { AnswerSpec } from '../../content/schema';
+import type { CalculatorEntry } from '../../content/schema/calculator';
 import type { Response, StepMark } from '../../engine/marking';
 import type { Theme } from '../theme';
 import type { FocusEvent } from 'react';
@@ -31,10 +32,12 @@ interface StepCardProps {
   unit: string;
   hints: readonly string[];
   solution: string;
+  calc?: CalculatorEntry[] | undefined;
   modelAnswer: string;
   mark?: Omit<StepMark, 'misconceptionId'> | undefined;
   busy: boolean;
   assessment?: boolean | undefined;
+  showSolution?: boolean;
   formatMarks?: (marks: number) => string;
   theme: Theme;
   onResponse: (patch: Partial<Response>) => void;
@@ -53,10 +56,12 @@ export function StepCard({
   unit,
   hints,
   solution,
+  calc,
   modelAnswer,
   mark,
   busy,
   assessment,
+  showSolution,
   formatMarks = String,
   theme,
   onResponse,
@@ -72,7 +77,9 @@ export function StepCard({
     onResponse({ raw: next });
   };
   const stepMarks = formatMarks(step.marks);
-  const worked = <WorkedSolution answer={modelAnswer} html={solution} />;
+  const worked = (
+    <WorkedSolution answer={modelAnswer} html={solution} calc={calc} />
+  );
   return (
     <section
       className={styles.step}
@@ -185,7 +192,7 @@ export function StepCard({
           {mark.feedback.map((message) => (
             <p key={message}>{message}</p>
           ))}
-          <details className={styles.disclosure}>
+          <details className={styles.disclosure} open={showSolution}>
             <summary>View worked solution</summary>
             {worked}
           </details>

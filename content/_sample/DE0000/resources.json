@@ -1,0 +1,36 @@
+[
+  {
+    "id": "kinematic-graphs",
+    "type": "youtube",
+    "videoId": "ClCSbLcKDyE",
+    "title": "Kinematic quantities: Accumulations of change | AP Physics | Khan Academy",
+    "channel": "Khan Academy",
+    "topic": "DE0000.LO1.s01",
+    "paper": "DE0000",
+    "whyWatch": "See how the area under a velocity–time graph gives displacement.",
+    "verifiedAt": "2026-11-27",
+    "verifiedTitle": "Kinematic quantities: Accumulations of change | AP Physics | Khan Academy",
+    "verifiedChannel": "Khan Academy"
+  },
+  {
+    "id": "one-dimensional-kinematics",
+    "type": "ocw",
+    "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/online-textbook/",
+    "courseNumber": "8.01SC",
+    "courseTitle": "Classical Mechanics",
+    "section": "Chapter 4 · One Dimensional Kinematics",
+    "resourceKind": "notes",
+    "level": "extension",
+    "topic": "DE0000.LO1.s01",
+    "paper": "DE0000",
+    "verifiedAt": "2026-11-27",
+    "verifiedTitle": "Online Textbook | Classical Mechanics | Physics | MIT OpenCourseWare",
+    "attribution": {
+      "publisher": "MIT OpenCourseWare",
+      "source": "https://ocw.mit.edu",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "term": "Fall 2016"
+    }
+  }
+]

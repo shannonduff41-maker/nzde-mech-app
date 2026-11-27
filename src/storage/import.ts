@@ -70,6 +70,7 @@ const countLabels: Record<keyof BackupTables, string> & Record<string, string> =
     notes: 'Notes and bookmarks',
     drafts: 'Writing drafts',
     meta: 'App records',
+    watchLater: 'Watch later videos',
   } satisfies Record<keyof BackupTables, string>;
 
 type Identified = { id: number; uid: string };
@@ -193,6 +194,7 @@ function processBackup(
         byUid(db.notes, tables.notes, newer),
         byUid(db.drafts, tables.drafts, newer),
         byKey(db.meta, tables.meta, (row) => row.key),
+        byKey(db.watchLater, tables.watchLater, (row) => row.id),
       ]);
       await process<EvidenceEvent, Evidence, EvidenceEvent>(
         db.evidence,

@@ -1,3 +1,4 @@
+import { prepareCalculatorEntries } from './calculator-entries.ts';
 import { getDiagramSchema } from '../../diagrams/diagram-props.ts';
 import { compileExpression } from '../../engine/expr.ts';
 import { firstDifference } from '../../engine/generators/accuracy.ts';
@@ -71,10 +72,15 @@ export function checkTemplate(
     at(field, () => compileExpression(expression, file));
   let seed: number | undefined;
   try {
-    const instantiate = prepareTemplate({
-      ...template,
-      context: { constants, contentVersion, file },
-    });
+    const instantiate = prepareTemplate(
+      {
+        ...template,
+        context: { constants, contentVersion, file },
+      },
+      undefined,
+      true,
+    );
+    const calculatorEntries = prepareCalculatorEntries(template);
     const graph = new Map(
       Object.entries(template.derived).map(([name, expression]) => [
         name,
@@ -197,15 +203,18 @@ export function checkTemplate(
         checks[index]?.(value, scope),
       );
       verifyDiagram(item.diagramProps);
+      calculatorEntries?.(item, true);
     }
     if (golden) {
       for (const [caseIndex, fixture] of golden.data.entries()) {
         const prefix = `${template.id} golden case ${String(caseIndex + 1)}`;
         try {
-          const { steps, diagramProps } = instantiate.fromFixture(
+          const item = instantiate.fromFixture(
             fixture.params,
             (index, value, scope) => checks[index]?.(value, scope),
           );
+          calculatorEntries?.(item, true);
+          const { steps, diagramProps } = item;
           verifyDiagram(diagramProps);
           const expected = Object.fromEntries(
             steps.map(({ id, expected, answerSpec }) => [
