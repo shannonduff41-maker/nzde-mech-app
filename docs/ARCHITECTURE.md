@@ -1095,8 +1095,8 @@ Theme tokens live in `src/ui/tokens.css`. Settings applies `light`, `high-contra
 to the document and remembers the preference locally. Startup applies the stored theme
 while the router loads the first page. The base components live in
 `src/ui/components/`. `/dev/components` exercises their interactive states for axe and keyboard
-checks. Lighthouse CI audits the dashboard, example lesson and mock exam, the weak-spots
-entry and a loaded three-step practice question.
+checks. Lighthouse CI audits the dashboard, example lesson and mock exam, the DE4103
+referencing lesson, the weak-spots entry and a loaded three-step practice question.
 
 Core UI components: `UnitInput` (a numeric field + unit field with a unit picker and a
 superscript keyboard on mobile), `Calculator` (fx-991ES PLUS-style functions, history, deg/rad),
