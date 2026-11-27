@@ -111,7 +111,10 @@ test('keeps the rail preference across reloads and filters practice, review and 
     const preference = page.getByRole('checkbox', {
       name: 'Show rail-context problems',
     });
-    await preference.setChecked(checked);
+    await expect(preference).toBeChecked({ checked: !checked });
+    if (testInfo.project.use.hasTouch) await preference.tap();
+    else await preference.click();
+    await expect(preference).toBeChecked({ checked });
     await expect(page.getByText('Study settings saved.')).toBeVisible();
     await page.reload();
     await expect(preference).toBeChecked({ checked });
