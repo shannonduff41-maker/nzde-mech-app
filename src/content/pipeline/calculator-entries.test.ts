@@ -31,6 +31,7 @@ it('checks the model value again when identical calculator entries accompany a d
   const replay = prepareCalculatorEntries(template);
   const step = template.steps[0];
   if (!replay || !step) throw new Error('Expected a worked calculator step.');
+  const { id, prompt, marks, answer } = step;
   function item(
     length: string,
   ): Pick<ItemInstance, 'constants' | 'params' | 'derived' | 'steps'> {
@@ -40,10 +41,10 @@ it('checks the model value again when identical calculator entries accompany a d
       derived: {},
       steps: [
         {
-          id: step.id,
-          promptHtml: step.prompt,
-          marks: step.marks,
-          answerSpec: step.answer,
+          id,
+          promptHtml: prompt,
+          marks,
+          answerSpec: answer,
           expected: parseQuantity(length),
           followThrough: [],
           misconceptions: [],
