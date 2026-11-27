@@ -8,7 +8,6 @@ import {
 
 import { useLessonStudy } from './use-lesson-study';
 import { Button } from '../../ui/components/button';
-import { Dialog } from '../../ui/components/dialog';
 import { Disclosure } from '../../ui/components/disclosure';
 import { LessonContext } from '../../ui/lesson/lesson-context';
 import { LessonLink } from '../../ui/lesson/lesson-link';
@@ -16,6 +15,12 @@ import styles from '../../ui/lesson/lesson.module.css';
 
 import type { lessonLoader } from './loader';
 import type { ThemeContext } from '../../ui/theme';
+
+const Dialog = lazy(() =>
+  import('../../ui/components/dialog').then(({ Dialog }) => ({
+    default: Dialog,
+  })),
+);
 
 const GateNotice = lazy(() =>
   import('../../ui/components/gate-notice').then(({ GateNotice }) => ({
@@ -45,6 +50,7 @@ function LessonContent({
   const { study, error, saving, saveProgress, toggleBookmark, updateText } =
     useLessonStudy(frontmatter.id, ref, hash);
   const [reportOpen, setReportOpen] = useState(false);
+  const [reportLoaded, setReportLoaded] = useState(false);
 
   useEffect(() => {
     if (!hash) return;
@@ -117,6 +123,7 @@ function LessonContent({
           <Button
             variant="secondary"
             onClick={() => {
+              setReportLoaded(true);
               setReportOpen(true);
             }}
           >
@@ -153,35 +160,39 @@ function LessonContent({
           Practice this lesson
         </Link>
       </footer>
-      <Dialog
-        title="Report a problem"
-        open={reportOpen}
-        onDismiss={() => {
-          setReportOpen(false);
-        }}
-      >
-        <p>Draft for {frontmatter.id}. This draft stays on this device.</p>
-        <label className={styles.field}>
-          <span>What needs correcting?</span>
-          <textarea
-            rows={5}
-            disabled={!study}
-            value={study?.report ?? ''}
-            onChange={(event) => {
-              void updateText('report', event.currentTarget.value);
+      {reportLoaded && (
+        <Suspense fallback={<p role="status">Opening problem report…</p>}>
+          <Dialog
+            title="Report a problem"
+            open={reportOpen}
+            onDismiss={() => {
+              setReportOpen(false);
             }}
-          />
-        </label>
-        <p role="status" className={styles.saveStatus}>
-          {error
-            ? 'The draft could not be saved. Edit it again to retry.'
-            : saving
-              ? 'Saving…'
-              : study
-                ? 'Draft saved on this device.'
-                : 'Opening draft…'}
-        </p>
-      </Dialog>
+          >
+            <p>Draft for {frontmatter.id}. This draft stays on this device.</p>
+            <label className={styles.field}>
+              <span>What needs correcting?</span>
+              <textarea
+                rows={5}
+                disabled={!study}
+                value={study?.report ?? ''}
+                onChange={(event) => {
+                  void updateText('report', event.currentTarget.value);
+                }}
+              />
+            </label>
+            <p role="status" className={styles.saveStatus}>
+              {error
+                ? 'The draft could not be saved. Edit it again to retry.'
+                : saving
+                  ? 'Saving…'
+                  : study
+                    ? 'Draft saved on this device.'
+                    : 'Opening draft…'}
+            </p>
+          </Dialog>
+        </Suspense>
+      )}
     </article>
   );
 }
