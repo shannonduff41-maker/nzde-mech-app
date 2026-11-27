@@ -1077,7 +1077,8 @@ The assessment entry screen reads the last sitting without loading the marking a
 write repositories. The lesson problem report dialog loads on demand, and only the
 weak-spots practice entry loads the evidence query. Lesson progress updates leave the
 rendered MDX in place. Scroll restoration preserves scrolling that happened while local
-progress was loading.
+progress was loading. Lesson text uses normal document flow on narrow screens. The
+two-column grid is applied when there is room for a side-by-side figure.
 Module outlines link to the timed checkpoint. Paper outlines link to fixed mocks and to
 `/exam/:paper/generated` for a new seeded paper. Both runners reuse StepCard, UnitInput,
 and Calculator. During closed-book writing and reading, the shell and lesson links are
