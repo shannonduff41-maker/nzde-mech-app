@@ -9,7 +9,6 @@ import { compileTemplateLiteral } from '../../engine/templates/text.ts';
 import { readNumber, readValue } from '../../units/notation.ts';
 
 import type { ItemInstance } from '../../engine/templates/instantiate.ts';
-import type { CalculatorEntry } from '../schema/calculator.ts';
 import type { QuestionTemplate } from '../schema/question.ts';
 
 const notation = {
@@ -32,26 +31,35 @@ export function prepareCalculatorEntries(template: QuestionTemplate) {
   if (!template.steps.some(({ calc }) => calc)) return undefined;
   const entries = template.steps.map(({ calc }, index) =>
     calc?.map(({ keys, result, mode }, line) => {
-      const field = ['steps', index, 'calc', line];
+      const keysField = ['steps', index, 'calc', line, 'keys'];
+      const resultField = ['steps', index, 'calc', line, 'result'];
       return {
         mode,
-        field,
-        keys: at([...field, 'keys'], () =>
-          compileTemplateLiteral(keys, 'calculator'),
-        ),
-        result: at([...field, 'result'], () =>
+        keysField,
+        resultField,
+        keys: at(keysField, () => compileTemplateLiteral(keys, 'calculator')),
+        result: at(resultField, () =>
           compileTemplateLiteral(result, 'calculator'),
         ),
       };
     }),
   );
+  const verifiedDraws = new Set<string>();
   return (
     item: Pick<ItemInstance, 'constants' | 'params' | 'derived' | 'steps'>,
     verify = false,
   ) => {
     const values = { ...item.constants, ...item.params, ...item.derived };
-    let registers = calculatorRegisters;
-    return entries.map((step, index): CalculatorEntry[] | undefined => {
+    const rendered = entries.map((step) =>
+      step?.map((entry) => ({
+        mode: entry.mode,
+        keys: at(entry.keysField, () => entry.keys(values)),
+        result: at(entry.resultField, () => entry.result(values)),
+      })),
+    );
+    if (!verify) return rendered;
+
+    const expected = entries.map((step, index) => {
       if (!step) return undefined;
       const answer = item.steps[index];
       if (
@@ -62,32 +70,37 @@ export function prepareCalculatorEntries(template: QuestionTemplate) {
         Array.isArray(answer.expected)
       )
         throw new Error('Calculator entries require a numeric model answer.');
-      const expected = magnitude(answer.expected, answer.answerSpec.unit);
-      return step.map((entry) => {
-        const keys = at([...entry.field, 'keys'], () => entry.keys(values));
-        const result = at([...entry.field, 'result'], () =>
-          entry.result(values),
+      return magnitude(answer.expected, answer.answerSpec.unit);
+    });
+
+    // Replay starts with empty registers, so identical programs and model
+    // answers have the same outcome across seeds. Cache only successful checks.
+    const signature = JSON.stringify([rendered, expected]);
+    if (verifiedDraws.has(signature)) return rendered;
+
+    let registers = calculatorRegisters;
+    rendered.forEach((step, index) => {
+      const modelValue = expected[index];
+      if (modelValue === undefined) return;
+      step?.forEach(({ mode, keys, result }, line) => {
+        const entry = entries[index]?.[line];
+        if (!entry) throw new Error('Missing calculator entry.');
+        registers = at(entry.keysField, () =>
+          calculatorEntry(keys, mode.angle, registers),
         );
-        if (verify) {
-          registers = at([...entry.field, 'keys'], () =>
-            calculatorEntry(keys, entry.mode.angle, registers),
-          );
-          at([...entry.field, 'result'], () => {
-            const display = notation[entry.mode.display ?? 'norm'];
-            const replayed = calculatorDisplay(registers.ans, display);
-            const model = calculatorDisplay(expected, display);
-            const shown = displayValue(result);
-            if (
-              shown !== displayValue(replayed) ||
-              shown !== displayValue(model)
-            )
-              throw new Error(
-                `Calculator result "${result}" must match replay "${replayed}" and the model answer "${model}".`,
-              );
-          });
-        }
-        return { mode: entry.mode, keys, result };
+        at(entry.resultField, () => {
+          const display = notation[mode.display ?? 'norm'];
+          const replayed = calculatorDisplay(registers.ans, display);
+          const model = calculatorDisplay(modelValue, display);
+          const shown = displayValue(result);
+          if (shown !== displayValue(replayed) || shown !== displayValue(model))
+            throw new Error(
+              `Calculator result "${result}" must match replay "${replayed}" and the model answer "${model}".`,
+            );
+        });
       });
     });
+    if (verifiedDraws.size < 512) verifiedDraws.add(signature);
+    return rendered;
   };
 }
