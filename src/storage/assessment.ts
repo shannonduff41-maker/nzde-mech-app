@@ -1,14 +1,15 @@
+import { readAssessment } from './assessment-read';
 import { requestPersistence } from './browser-storage';
 import { parseRecord, StudyDraftConflict } from './record';
 import { checkpointRow, examRow } from './schema';
 
+import type { AssessmentDraft } from './assessment-read';
 import type { StudyDatabase } from './db';
 import type { attemptInput, BackupTables } from './schema';
 import type { z } from 'zod';
 
-type Exam = BackupTables['exams'][number];
+export type { AssessmentDraft } from './assessment-read';
 type Attempt = z.infer<typeof attemptInput>;
-export type AssessmentDraft = Exam & { session: NonNullable<Exam['session']> };
 export type AssessmentStart = Omit<AssessmentDraft, 'id' | 'uid'>;
 export type AssessmentCompletion = {
   attempts: Attempt[];
@@ -17,33 +18,6 @@ export type AssessmentCompletion = {
 
 const newAssessment = examRow.omit({ id: true });
 const newCheckpoint = checkpointRow.omit({ id: true });
-
-/** Read the most recent relevant assessment, prioritising unfinished work. */
-export function latestAssessment(
-  rows: Exam[],
-  mockId: string,
-  moduleId?: string,
-  preferredVersion?: string,
-) {
-  const relevant = rows
-    .filter(
-      (row): row is AssessmentDraft =>
-        row.session !== undefined &&
-        row.mockId === mockId &&
-        row.session.moduleId === moduleId,
-    )
-    .sort((a, b) => b.session.startedAt - a.session.startedAt || b.id - a.id);
-  const compatible = preferredVersion
-    ? relevant.filter(
-        ({ contentVersion }) => contentVersion === preferredVersion,
-      )
-    : relevant;
-  return (
-    compatible.find(({ phase }) => phase !== 'submitted') ??
-    compatible[0] ??
-    relevant[0]
-  );
-}
 
 /** Use the row identity and revision to prevent stale tabs from replacing a session. */
 export function assessmentRevision({ uid, session }: AssessmentDraft) {
@@ -61,13 +35,7 @@ export function createAssessmentStorage(
     moduleId?: string,
     preferredVersion?: string,
   ) {
-    return db.exams
-      .where('paper')
-      .equals(paper)
-      .toArray()
-      .then((rows) =>
-        latestAssessment(rows, mockId, moduleId, preferredVersion),
-      );
+    return readAssessment(paper, mockId, moduleId, preferredVersion, db);
   }
   async function save(
     previous: string | undefined,

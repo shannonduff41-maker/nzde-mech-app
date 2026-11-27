@@ -235,10 +235,13 @@ export function useAssessment(
       if (running && hasRubrics) {
         if (await save(locked)) show(locked);
       } else {
-        const { marked, completion } = await markAssessment(
+        const { loadStudyGates } = await import('../study-gates');
+        const gates = await loadStudyGates();
+        const { marked, completion } = markAssessment(
           source,
           locked,
           prepared,
+          gates,
         );
         if (await save(marked, completion)) show(marked);
       }

@@ -34,9 +34,9 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
     const controller = new AbortController();
     const { signal } = controller;
     const stillMounted = () => !signal.aborted;
-    void import('../../storage/repositories')
-      .then(async ({ studyRepositories }) => {
-        const saved = await studyRepositories.assessment.load(
+    void import('../../storage/assessment-read')
+      .then(async ({ readAssessment }) => {
+        const saved = await readAssessment(
           source.paper.paper.code,
           source.mockId,
           source.checkpoint?.id,

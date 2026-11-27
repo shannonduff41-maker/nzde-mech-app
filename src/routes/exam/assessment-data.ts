@@ -10,8 +10,8 @@ import { calculateMasteryCredit, markItem } from '../../engine/marking';
 import { masteryConfig } from '../../engine/mastery/config';
 import { instantiate } from '../../engine/templates/instantiate';
 import { studyRepositories } from '../../storage/repositories';
-import { loadStudyGates } from '../study-gates';
 
+import type { loadStudyGates } from '../study-gates';
 import type { AssessmentSource } from './loader';
 import type { MarkResult, Response } from '../../engine/marking';
 import type {
@@ -137,15 +137,15 @@ export function pendingRubrics(
 }
 
 /** Mark the frozen answers and prepare the timed evidence in one completion bundle. */
-export async function markAssessment(
+export function markAssessment(
   source: AssessmentSource,
   draft: AssessmentDraft,
   prepared: PreparedAssessment,
+  gates: Awaited<ReturnType<typeof loadStudyGates>>,
 ) {
   const lockedAt = draft.session.lockedAt;
   if (lockedAt === undefined)
     throw new Error('Lock the assessment before marking.');
-  const gates = await loadStudyGates();
   const counted = new Set(
     countedSections(prepared.plan, draft.session.selected, source.chooseN),
   );

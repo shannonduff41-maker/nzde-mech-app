@@ -1073,6 +1073,8 @@ accepts scalar expressions through the shared sandbox and keeps 15 internal digi
 from its ten-digit, scientific or engineering display. The normal display follows the Casio
 fx-82MS Norm 1 and Norm 2 ranges.
 
+The assessment entry screen reads the last sitting without loading the marking and
+write repositories.
 Module outlines link to the timed checkpoint. Paper outlines link to fixed mocks and to
 `/exam/:paper/generated` for a new seeded paper. Both runners reuse StepCard, UnitInput,
 and Calculator. During closed-book writing and reading, the shell and lesson links are
