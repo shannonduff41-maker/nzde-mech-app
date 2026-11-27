@@ -1,0 +1,61 @@
+---
+id: DE4103.m03.l05
+title: 'Choosing and drawing views'
+skills:
+  - DE4103.LO4.s05
+  - DE4103.LO4.s10
+minutes: 8
+---
+
+import { Why, Figure, Check, FurtherReading, Cite, Video } from '@lesson';
+
+<Why>
+
+Extra views cost reading time. A missing view can leave a step, hole or relief ambiguous.
+
+</Why>
+
+## Start with the most informative view
+
+Pick a front view that shows the working profile and makes important features visible. Add the fewest views and notes that fully describe the part. Front gives width and height, Top gives width and depth, and Right gives depth and height. Trace the silhouette first. Add a continuous edge where the surface changes depth in view. Use short dashes for a concealed edge when needed. If a visible and hidden edge project onto the same line, draw the visible line.
+
+## Worked example
+
+This small riser is two cubes deep and three wide. A second tier covers the two left positions in the back row. In Front you can see that the riser stops one cube short of the full width. Top locates it at the back, and Right confirms the two heights.
+
+<Figure
+  component="drawing/OrthoViews"
+  props={{
+    voxels: [
+      { x: 0, y: 0, z: 0 },
+      { x: 0, y: 1, z: 0 },
+      { x: 1, y: 0, z: 0 },
+      { x: 1, y: 1, z: 0 },
+      { x: 2, y: 0, z: 0 },
+      { x: 2, y: 1, z: 0 },
+      { x: 0, y: 1, z: 1 },
+      { x: 1, y: 1, z: 1 },
+    ],
+    showHidden: true,
+  }}
+  caption="The front and top share width. The front and right share height."
+  alt="Third angle. Top is directly above Front, and Right is directly beside Front. The upper tier is two cubes wide and sits at the back."
+/>
+
+## Practise
+
+<Check
+  template="DE4103.m03.t.select-minimum-views"
+  title="Choose the smallest useful set of views"
+/>
+
+[Sketch visible edges with guidance](/practice/DE4103.m03.l05?template=DE4103.m03.t.iso-visible-views)
+
+[Draw three views including hidden edges](/practice/DE4103.m03.l05?template=DE4103.m03.t.iso-to-ortho)
+
+<Video id="orthographic-by-hand" />
+
+<FurtherReading>
+  <Cite book="as1100" section="Part 101, Section 6 and Part 201" />
+
+</FurtherReading>

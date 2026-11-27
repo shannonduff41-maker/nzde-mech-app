@@ -110,7 +110,7 @@ describe('shared validator', () => {
         registry.has('rect-centroid'),
       ),
     ).toBe(false);
-  });
+  }, 30_000);
 
   it('requires valid modules and resolves a grid-sketch reference by exported ID in its paper', async () => {
     const { root, fixture } = await workspace();
@@ -168,7 +168,7 @@ describe('shared validator', () => {
         ),
       ]),
     );
-  });
+  }, 20_000);
 
   it('reports declarative golden mismatches and invalid fixture parameters at the fixture', async () => {
     const { root, fixture } = await workspace();

@@ -1,7 +1,7 @@
-import { segmentKey } from './voxel-projection';
+import { segmentKey } from './voxel-projection.ts';
 
 import type { Point } from '../geometry';
-import type { Segment } from './voxel-projection';
+import type { Segment } from './voxel-projection.ts';
 
 export interface SketchPoint {
   column: number;

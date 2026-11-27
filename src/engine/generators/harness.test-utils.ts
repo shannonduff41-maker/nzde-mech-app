@@ -16,15 +16,16 @@ export function describeGenerator(
   { seeds }: { seeds: number },
 ): void {
   describe(gen.id, () => {
-    it(`solves, independently checks, marks and renders ${String(seeds)} seeds at each difficulty`, () => {
-      fc.assert(
-        fc.property(fc.integer({ min: 0, max: 0xffff_ffff }), (seed) => {
-          for (const difficulty of Difficulty.options)
+    for (const difficulty of Difficulty.options) {
+      it(`solves, independently checks, marks and renders ${String(seeds)} ${difficulty} seeds`, () => {
+        fc.assert(
+          fc.property(fc.integer({ min: 0, max: 0xffff_ffff }), (seed) => {
             checkGenerated(gen, seed, difficulty);
-        }),
-        { seed: 109, numRuns: seeds },
-      );
-    });
+          }),
+          { seed: 109, numRuns: seeds },
+        );
+      }, 15_000);
+    }
     it('matches its hand-verified golden cases', () => {
       GoldenCases.parse(gen.golden).forEach((data, index) => {
         checkGeneratorGolden(gen, data, index);

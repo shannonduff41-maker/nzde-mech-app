@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "actual": 30,
+      "multiplier": 2
+    },
+    "expected": {
+      "response": 15
+    }
+  },
+  {
+    "params": {
+      "actual": 50,
+      "multiplier": 5
+    },
+    "expected": {
+      "response": 10
+    }
+  },
+  {
+    "params": {
+      "actual": 40,
+      "multiplier": 0.5
+    },
+    "expected": {
+      "response": 80
+    }
+  }
+]

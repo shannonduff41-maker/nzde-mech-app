@@ -151,6 +151,8 @@ export function readCatalogue(
       collect(source, GoldenCases, golden, () => path);
     else if (/^generators\/[^/]+\.ts$/u.test(file))
       generatorFiles.set(source, paper);
+    else if (/^generators\/[^/]+\/[^/]+\.ts$/u.test(file))
+      continue; // An imported generator helper is hashed but does not register a question.
     else if (/\.mdx$/u.test(file) && /^(?:exams|modules)\//u.test(file)) {
       const isLesson = /^modules\/[^/]+\/[^/]+\.mdx$/u.test(file);
       const doc = readMdx(source, issue, isLesson);

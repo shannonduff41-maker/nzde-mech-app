@@ -1,0 +1,70 @@
+{
+  "id": "DE4103.m03.t.rail-concept-label-audit",
+  "title": "Label a fold-down shelf for rail workshop staff",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s11"],
+  "difficulty": "core",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional rail staff breakroom. The supervisor needs to know where to grip a fold-down shelf and which part pivots at the wall.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which pair of labels gives the supervisor that information?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Component 1 and component 2"
+          },
+          {
+            "id": "b",
+            "text": "Hinge at the wall and lift here at the outer edge"
+          },
+          {
+            "id": "c",
+            "text": "Bracket assembly and end elevation"
+          },
+          {
+            "id": "d",
+            "text": "20 and 30, without units or leaders"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "Tie short, plain labels to their actual features. One names the pivot and the other makes the intended action clear.",
+      "hint": [
+        "List the two questions the sketch has to answer.",
+        "Put the action at the edge the person will touch."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "13",
+      "pages": "151–166"
+    }
+  ],
+  "calculator": false,
+  "diagram": {
+    "component": "drawing/DrawingStudy",
+    "props": {
+      "variant": "\"concept-sketch\""
+    }
+  },
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/rail-concept-label-audit.golden.json",
+  "contexts": ["rail"]
+}

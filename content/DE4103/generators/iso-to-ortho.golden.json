@@ -1,0 +1,899 @@
+[
+  {
+    "params": {
+      "voxels": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "showHidden": false
+    },
+    "expected": {
+      "front": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ],
+      "top": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ],
+      "right": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ]
+    }
+  },
+  {
+    "params": {
+      "voxels": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "showHidden": false
+    },
+    "expected": {
+      "front": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 2,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ],
+      "top": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 2,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ],
+      "right": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ]
+    }
+  },
+  {
+    "params": {
+      "voxels": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      ],
+      "showHidden": false
+    },
+    "expected": {
+      "front": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 0,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 2
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 2,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ],
+      "top": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 2,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ],
+      "right": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 0,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 2
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        }
+      ]
+    }
+  },
+  {
+    "params": {
+      "voxels": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      ],
+      "showHidden": true
+    },
+    "expected": {
+      "front": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 0,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "hidden"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 2
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        }
+      ],
+      "top": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 0,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 2
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        }
+      ],
+      "right": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 0,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 1,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 1
+          },
+          "to": {
+            "column": 0,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 0,
+            "row": 2
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 0
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 1,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 1,
+            "row": 1
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 2,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 1
+          },
+          "line": "visible"
+        }
+      ]
+    }
+  }
+]

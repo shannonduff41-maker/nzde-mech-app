@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "site": "small repair workshop"
+    },
+    "expected": {
+      "response": [
+        ["Complete circular hole", "⌀ (diameter)"],
+        ["Rounded outer corner", "R (radius)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "community tool library"
+    },
+    "expected": {
+      "response": [
+        ["Complete circular hole", "⌀ (diameter)"],
+        ["Rounded outer corner", "R (radius)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "training workshop"
+    },
+    "expected": {
+      "response": [
+        ["Complete circular hole", "⌀ (diameter)"],
+        ["Rounded outer corner", "R (radius)"]
+      ]
+    }
+  }
+]

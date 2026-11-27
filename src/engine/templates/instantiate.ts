@@ -14,7 +14,10 @@ import type {
 } from '../../content/schema/index.ts';
 import type { Quantity } from '../../units/index.ts';
 import type { ExpressionValue } from '../expr.ts';
-import type { RegisteredGenerator } from '../generators/index.ts';
+import type {
+  GeneratorRender,
+  RegisteredGenerator,
+} from '../generators/index.ts';
 import type { Rng } from '../random.ts';
 import type { MathOutput } from './text.ts';
 import type { z } from 'zod';
@@ -53,6 +56,7 @@ export interface ItemInstance {
   derived: Record<string, Quantity>;
   stemHtml: string;
   diagramProps?: Record<string, unknown>;
+  generated?: GeneratorRender;
   steps: {
     id: string;
     promptHtml: string;
@@ -511,15 +515,20 @@ export function prepareTemplate(
 
   function sample(seed: number, observe?: ObserveNumeric): ItemInstance {
     if (template.generator) {
-      const generated = at(['generator'], () =>
-        context?.generator?.sample(seed, template.difficulty).bindings?.(),
-      );
-      if (!generated || context?.generator?.id !== template.generator)
+      const generator = context?.generator;
+      if (!generator || generator.id !== template.generator)
         throw new TemplateIssue(
           ['generator'],
-          'Expected a registered generator with template bindings.',
+          'Expected a registered generator with template bindings or rendering.',
         );
-      return { ...fromFixture(generated, observe), seed };
+      const question = at(['generator'], () =>
+        generator.sample(seed, template.difficulty),
+      );
+      return {
+        ...fromFixture(question.bindings?.() ?? {}, observe),
+        seed,
+        generated: question.render(),
+      };
     }
     const rng = seedFrom(template.id, seed);
     const rejected = new Set<string>();

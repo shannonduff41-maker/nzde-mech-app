@@ -24,6 +24,9 @@ export interface DiagramSpec {
 export interface GeneratorRender {
   stem: string;
   diagram?: DiagramSpec;
+  answerControl?: DiagramSpec;
+  solutionDiagram?: DiagramSpec;
+  modelAnswer?: string;
 }
 
 /** Author contract for a seeded question with an independently computed answer. */

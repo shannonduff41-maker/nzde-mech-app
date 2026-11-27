@@ -1,0 +1,46 @@
+{
+  "id": "DE4103.m03.t.diameter-radius-symbol",
+  "title": "Specify holes and rounded corners",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s07"],
+  "difficulty": "core",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. A cover plate has a full circular hole and a rounded outer corner.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Match each feature to the appropriate dimension prefix.",
+      "marks": 2,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Complete circular hole", "⌀ (diameter)"],
+          ["Rounded outer corner", "R (radius)"]
+        ]
+      },
+      "workedSolution": "Use diameter for the span across the centre of a complete hole. Use radius for the distance from the centre of the corner arc to the outline.",
+      "hint": [
+        "Which feature is a complete circle?",
+        "A radius gives the size of an arc."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/diameter-radius-symbol.golden.json"
+}

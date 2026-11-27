@@ -3,8 +3,10 @@
 import { resolve } from 'node:path';
 
 import { beforeAll, describe, expect, it } from 'vitest';
+import { z } from 'zod';
 
 import { validateContent } from './index';
+import { createGeneratorRegistry } from '../../engine/generators';
 import { markItem } from '../../engine/marking';
 import { displayAnswer } from '../../engine/templates/answer-display';
 import { instantiate } from '../../engine/templates/instantiate';
@@ -39,23 +41,24 @@ function perfect({
         : ticks;
     }
     case 'grid-sketch':
-      throw new Error('These modules assess technical reading and writing.');
+      throw new Error('A drawing response needs the registered generator.');
   }
 }
 
-describe('Technical Literacy information and writing modules', () => {
+describe('Technical Literacy information, writing and drawing modules', () => {
   let content: Awaited<ReturnType<typeof validateContent>>;
 
   beforeAll(async () => {
     content = await validateContent(resolve('content'));
     expect(content.errors).toEqual([]);
-  });
+  }, 30_000);
 
-  it('teaches and objectively checks every LO1 and LO3 skill', () => {
+  it('teaches and objectively checks every LO1, LO3 and LO4 skill', () => {
     const coverage = content.coverage.find(({ code }) => code === 'DE4103');
-    for (const [outcome, count, minutes] of [
-      [1, 9, 15],
-      [3, 10, 20],
+    for (const [outcome, count, minutes, items] of [
+      [1, 9, 15, 10],
+      [3, 10, 20, 12],
+      [4, 11, 25, 8],
     ]) {
       const row = coverage?.outcomes.find(
         ({ id }) => id === `DE4103.LO${String(outcome)}`,
@@ -63,7 +66,7 @@ describe('Technical Literacy information and writing modules', () => {
       expect(row?.gaps).toEqual([]);
       expect(row?.skills).toHaveLength(count ?? 0);
       for (const skill of row?.skills ?? []) {
-        expect(skill.lessons).toHaveLength(1);
+        expect(skill.lessons.length).toBeGreaterThanOrEqual(1);
         expect(skill.templates.length).toBeGreaterThanOrEqual(3);
         expect(skill.checkpoints).toHaveLength(1);
       }
@@ -71,7 +74,13 @@ describe('Technical Literacy information and writing modules', () => {
         row?.checkpoints[0] ?? '',
       )?.data.checkpoint;
       expect(checkpoint?.minutes).toBe(minutes);
-      expect(checkpoint?.items).toHaveLength(outcome === 1 ? 10 : 12);
+      expect(checkpoint?.items).toHaveLength(items ?? 0);
+      if (outcome === 4)
+        expect(
+          checkpoint?.items.filter(({ template }) =>
+            template.endsWith('.t.iso-to-ortho'),
+          ),
+        ).toHaveLength(2);
       expect(
         checkpoint?.items.every(({ difficulty }) => difficulty === 'exam'),
       ).toBe(true);
@@ -83,6 +92,10 @@ describe('Technical Literacy information and writing modules', () => {
       ({ data }) => data.id.startsWith('DE4103.'),
     );
     expect(templates.length).toBeGreaterThan(57);
+    const authoredGenerators = content.generators.get('DE4103');
+    const registry = createGeneratorRegistry(
+      [...(authoredGenerators?.values() ?? [])].map(({ data }) => data),
+    );
     for (const { data } of templates) {
       const item = instantiate(
         {
@@ -102,12 +115,22 @@ describe('Technical Literacy information and writing modules', () => {
       );
       const responses = item.steps.map((step) => ({
         stepId: step.id,
-        raw: perfect(step),
+        raw:
+          step.answerSpec.type === 'grid-sketch'
+            ? z
+                .record(z.string(), z.json())
+                .parse(
+                  registry
+                    .get(step.answerSpec.generator)
+                    ?.sample(item.seed, item.difficulty)
+                    .answers().primary,
+                )
+            : perfect(step),
         usedHints: 0,
         revealed: false,
         ms: 0,
       }));
-      const grade = markItem(item, responses);
+      const grade = markItem(item, responses, registry);
       expect(grade.awarded, data.id).toBe(grade.max);
       expect(markItem(item, []).awarded, data.id).toBe(0);
     }

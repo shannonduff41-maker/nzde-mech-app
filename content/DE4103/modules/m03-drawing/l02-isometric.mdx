@@ -1,0 +1,49 @@
+---
+id: DE4103.m03.l02
+title: 'Isometric sketching and drawing'
+skills:
+  - DE4103.LO4.s02
+  - DE4103.LO4.s10
+minutes: 8
+---
+
+import { Why, Figure, Check, FurtherReading, Cite, Video } from '@lesson';
+
+<Why>
+
+A technician can use an isometric drawing to recognise a replacement spacer before checking its dimensions on the engineering sheet.
+
+</Why>
+
+## Use three axes at one scale
+
+Start with a vertical axis and two receding axes at thirty degrees to the horizontal. In an isometric drawing, use the same scale along all three axes and lay off actual lengths along those axes at that scale. Locate off-axis edges by plotting their endpoints. A true isometric projection applies equal foreshortening to all three axes. A circular face tilts away from you in the drawing, so its outline becomes an ellipse.
+
+## Worked example
+
+For a round recess on a horizontal face, enclose the circle in a square in plan. Draw that square as an isometric rhombus. Find all four side midpoints, then blend a light ellipse through them.
+
+<Figure
+  component="drawing/DrawingStudy"
+  props={{ variant: 'isometric-circle' }}
+  caption="The four tangency points transfer from the square to the rhombus."
+  alt="A horizontal isometric ellipse touching the midpoints of the four rhombus sides."
+/>
+
+## Practise
+
+<Check template="DE4103.m03.t.iso-axis-angles" title="Set the receding angle" />
+
+<Check
+  template="DE4103.m03.t.iso-ellipse-pick"
+  title="Select the right curve"
+/>
+
+[Reconstruct a solid from three views](/practice/DE4103.m03.l02?template=DE4103.m03.t.ortho-to-iso)
+
+<Video id="freehand-isometric-circle" />
+
+<FurtherReading>
+  <Cite book="boundy-ed" section="Pictorial drawing and isometric views" />
+
+</FurtherReading>

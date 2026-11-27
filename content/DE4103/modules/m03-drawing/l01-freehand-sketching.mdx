@@ -1,0 +1,92 @@
+---
+id: DE4103.m03.l01
+title: 'Freehand sketching technique'
+skills:
+  - DE4103.LO4.s01
+minutes: 6
+---
+
+import { Why, Figure, Check, FurtherReading, Cite, Video } from '@lesson';
+
+<Why>
+
+A quick sketch at a workshop bench lets two people check they mean the same shape before anyone prepares a drawing.
+
+</Why>
+
+## Build the shape lightly
+
+Block in the overall width, height and depth using light lines. Compare the proportions by eye and mark the positions of the main features inside the box. For a straight freehand line, mark both ends, look towards the far point and trace the motion lightly before committing. To sketch a circle on a flat face, draw a faint square and place four arcs through the side midpoints. Check the outline against the guides, then darken the edges you want the reader to see.
+
+## Worked example
+
+A tray divider looks about twice as wide as it is tall. Sketch the front face as a light box two intervals wide and one high. Start the top depth edges from the upper corners, give them the same direction and length, then close the top. Check the proportions before tracing over the visible front and top edges.
+
+<Figure
+  component="drawing/IsoGrid"
+  props={{
+    columns: 4,
+    rows: 4,
+    title: 'Tray divider sketch grid',
+    reference: [
+      {
+        from: { column: 0, row: 2 },
+        to: { column: 2, row: 1 },
+        line: 'visible',
+      },
+      {
+        from: { column: 2, row: 1 },
+        to: { column: 2, row: 2 },
+        line: 'visible',
+      },
+      {
+        from: { column: 2, row: 2 },
+        to: { column: 0, row: 3 },
+        line: 'visible',
+      },
+      {
+        from: { column: 0, row: 3 },
+        to: { column: 0, row: 2 },
+        line: 'visible',
+      },
+      {
+        from: { column: 0, row: 3 },
+        to: { column: 1, row: 3 },
+        line: 'visible',
+      },
+      {
+        from: { column: 1, row: 3 },
+        to: { column: 3, row: 2 },
+        line: 'visible',
+      },
+      {
+        from: { column: 3, row: 2 },
+        to: { column: 2, row: 2 },
+        line: 'visible',
+      },
+    ],
+  }}
+  caption="Sketch the front and top faces. Turn on Show reference after your attempt to compare."
+  alt="The example has a parallelogram for the front face and a shallower parallelogram for the top face."
+/>
+
+## Practise
+
+<Check
+  template="DE4103.m03.t.sketch-steps-order"
+  title="Order the sketching passes"
+/>
+
+<Check
+  template="DE4103.m03.t.circle-construction"
+  title="Lay out a freehand circle"
+/>
+
+<Check template="DE4103.m03.t.sketch-audit" title="Audit a stepped sketch" />
+
+<Video id="freehand-lines" />
+
+<FurtherReading>
+  <Cite book="boundy-ed" section="Freehand sketching" />
+
+</FurtherReading>

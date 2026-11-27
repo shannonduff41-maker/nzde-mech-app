@@ -72,7 +72,7 @@ export function AssessmentQuestion({
       <p>
         <TemplateText html={presentation.stemHtml} />
       </p>
-      {presentation.diagram && (
+      {presentation.diagram && !presentation.diagramInAnswer && (
         <Suspense fallback={<p role="status">Loading diagram…</p>}>
           <Figure {...presentation.diagram} mode={theme} />
         </Suspense>
@@ -97,6 +97,8 @@ export function AssessmentQuestion({
               step={{ ...step, promptHtml: view.promptHtml }}
               index={stepIndex}
               diagram={presentation.diagram}
+              answerControl={presentation.answerControl}
+              solutionDiagram={presentation.solutionDiagram}
               response={
                 responses.find(({ stepId }) => stepId === step.id) ??
                 emptyResponse(step.id)

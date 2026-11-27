@@ -645,16 +645,21 @@ export interface Generator<P, A> {
   solve(params: P): A;
   independentCheck(params: P): A;
   equal(a: A, b: A): boolean;
-  render(params: P): { stem: string; diagram?: DiagramSpec };
+  render(params: P): GeneratorRender;
   mark(params: P, response: unknown): MarkResult;
 }
 ```
+
+A generator helper can live one directory below `generators/`. The content hash includes
+it and only files directly in `generators/` register generators.
 
 Each `content/<paper>/generators/<name>.ts` exports `generator`, created by calling
 `defineGenerator(definition, parameterSchema)`. Use a Zod schema for the authored parameter
 domain and explicit `.ts` extensions for local imports. The pipeline loads the committed
 module under Node and the browser loads it with its paper. The optional diagram has a component
-name and JSON props, and the stem is plain text. The supplied RNG is seeded by generator ID and
+name and JSON props, and the stem is plain text. A generator can also supply JSON props for
+an answer control, a solution diagram and short model-answer text. The template drives the
+prompt and provides hints and worked reasoning. The supplied RNG is seeded by generator ID and
 unsigned seed. Replaying the seed and difficulty recreates the same question.
 
 A declarative template can take its printed inputs from a registered generator. Set
@@ -918,6 +923,12 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   unit segments in local view coordinates with visibility flags for marking. `IsoGrid`
   and `OrthoGrid` emit snapped endpoints and line types through `onChange`. Supply
   `segments` to control the sketch from the calling lesson or practice player.
+- Drawing generators return serialisable prompt and solution diagrams plus optional answer
+  control props. The shared practice, review and checkpoint players use the same seeded
+  presentation and sketch marker. Orthographic responses store snapped segments
+  by view. The marker splits long strokes into unit segments and gives independent
+  marks for Front, Top and Right. Technical drawing hotspot buttons sit in an HTML
+  layer over the drawing and have accessible feature labels.
 - Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
   generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
   load 2 m from A…"). Interactive diagrams expose a data table toggle.

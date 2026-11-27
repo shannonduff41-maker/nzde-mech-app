@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "site": "small repair workshop"
+    },
+    "expected": {
+      "response": [
+        ["Parallel depth edges, full depth", "Cavalier oblique"],
+        ["Parallel depth edges, half depth", "Cabinet oblique"],
+        ["Depth edges converge at a vanishing point", "One-point perspective"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "community tool library"
+    },
+    "expected": {
+      "response": [
+        ["Parallel depth edges, full depth", "Cavalier oblique"],
+        ["Parallel depth edges, half depth", "Cabinet oblique"],
+        ["Depth edges converge at a vanishing point", "One-point perspective"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "training workshop"
+    },
+    "expected": {
+      "response": [
+        ["Parallel depth edges, full depth", "Cavalier oblique"],
+        ["Parallel depth edges, half depth", "Cabinet oblique"],
+        ["Depth edges converge at a vanishing point", "One-point perspective"]
+      ]
+    }
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "site": "small repair workshop"
+    },
+    "expected": {
+      "response": [
+        ["A. Heavy continuous boundary", "Visible outline"],
+        ["B. Short dashes", "Hidden bore wall"],
+        ["C. Long dash–dot pattern", "Centre line"],
+        ["D. Thin line with arrows", "Dimension line"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "community tool library"
+    },
+    "expected": {
+      "response": [
+        ["A. Heavy continuous boundary", "Visible outline"],
+        ["B. Short dashes", "Hidden bore wall"],
+        ["C. Long dash–dot pattern", "Centre line"],
+        ["D. Thin line with arrows", "Dimension line"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "training workshop"
+    },
+    "expected": {
+      "response": [
+        ["A. Heavy continuous boundary", "Visible outline"],
+        ["B. Short dashes", "Hidden bore wall"],
+        ["C. Long dash–dot pattern", "Centre line"],
+        ["D. Thin line with arrows", "Dimension line"]
+      ]
+    }
+  }
+]

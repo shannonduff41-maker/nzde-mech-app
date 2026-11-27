@@ -1,0 +1,69 @@
+{
+  "id": "DE4103.m03.t.projection-symbol-id",
+  "title": "Recognise the third-angle projection symbol",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s04"],
+  "difficulty": "core",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. The title block has space for one projection symbol.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which letter identifies the third-angle symbol?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "misconception": "third-angle-view-reversed"
+          },
+          {
+            "id": "b",
+            "text": "B"
+          },
+          {
+            "id": "c",
+            "text": "Either symbol"
+          },
+          {
+            "id": "d",
+            "text": "Neither symbol"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "In B the circles show the view from the small end of the frustum. They sit on that same side of the profile, as third angle requires.",
+      "hint": [
+        "Identify the smaller end of the frustum.",
+        "Third angle places the end view on the side it was seen from."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "diagram": {
+    "component": "drawing/DrawingStudy",
+    "props": {
+      "variant": "\"projection-symbols\""
+    }
+  },
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/projection-symbol-id.golden.json"
+}

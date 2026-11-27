@@ -326,7 +326,7 @@ export function PracticeSession({
         <p className={styles.stem}>
           <TemplateText html={item.stemHtml} />
         </p>
-        {item.diagram && (
+        {item.diagram && !item.diagramInAnswer && (
           <Suspense fallback={<p role="status">Loading diagram…</p>}>
             <Figure {...item.diagram} mode={theme} />
           </Suspense>
@@ -393,6 +393,8 @@ export function PracticeSession({
                 step={{ ...step, promptHtml: presentation.promptHtml }}
                 index={index}
                 diagram={item.diagram}
+                answerControl={item.answerControl}
+                solutionDiagram={item.solutionDiagram}
                 response={
                   draft.responses.find((entry) => entry.stepId === step.id) ??
                   emptyResponse(step.id)

@@ -1,0 +1,35 @@
+{
+  "id": "DE4103.m03.t.iso-to-ortho",
+  "title": "Draw the front, top and right views",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s05", "DE4103.LO4.s10"],
+  "difficulty": "exam",
+  "params": {},
+  "stem": "The stepped training block sits flat on its base. Use the isometric picture and cube heights to trace the surfaces from the three directions.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Complete all three views using the grid selectors.",
+      "marks": 3,
+      "answer": {
+        "type": "grid-sketch",
+        "generator": "iso-to-ortho"
+      },
+      "workedSolution": "Trace the silhouette from each viewing direction, then locate changes in depth inside it. Transfer widths between Front and Top and heights between Front and Right. Compare each view with the worked drawing.",
+      "hint": [
+        "Start with the boundary of the lowest tier.",
+        "Front looks along depth, Top looks down height and Right looks along width.",
+        "Trace the outer contour first. Then check where a tier begins or ends inside the view."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "generator": "iso-to-ortho",
+  "goldenCases": "content/DE4103/fixtures/iso-to-ortho.golden.json"
+}

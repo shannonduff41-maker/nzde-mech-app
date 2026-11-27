@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Study DE4103 sketching and engineering drawing through ten lessons and a timed checkpoint.
+  Draw and compare seeded third-angle views, identify the matching isometric solid, and
+  practise reading linework, dimensions, scales and sections.
+
 - Study DE4103 information and technical writing through 19 lessons, recall cards and
   two timed checkpoints. Practise APA 7 and IEEE fields, compare options with a seeded
   decision matrix and review drafts against fictional writing briefs.

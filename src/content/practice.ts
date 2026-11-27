@@ -1,6 +1,7 @@
 import type { PaperContent } from './load.ts';
 import type { CalculatorEntry } from './schema/calculator.ts';
 import type { Cards, Module, Paper } from './schema/index.ts';
+import type { DiagramSpec } from '../engine/generators/index.ts';
 import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
 
 /** The first draw is rendered at build time. Later draws use the same seeded engine. */
@@ -17,6 +18,9 @@ export interface PracticePresentation {
     calc?: CalculatorEntry[] | undefined;
   }[];
   diagram?: { component: string; props: Record<string, unknown> };
+  diagramInAnswer?: boolean;
+  answerControl?: DiagramSpec;
+  solutionDiagram?: DiagramSpec;
 }
 
 export type PracticeTemplate = Pick<

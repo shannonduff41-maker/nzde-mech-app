@@ -1,0 +1,50 @@
+[
+  {
+    "params": {
+      "site": "small repair workshop"
+    },
+    "expected": {
+      "response": [
+        [
+          "Thin diagonal strokes inside each band",
+          "Solid material cut by the plane"
+        ],
+        ["Unhatched channel between the bands", "Empty bore"],
+        ["Long dash–dot line through the channel", "Axis of the hole"],
+        ["Heavy continuous line at the channel wall", "Visible boundary"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "community tool library"
+    },
+    "expected": {
+      "response": [
+        [
+          "Thin diagonal strokes inside each band",
+          "Solid material cut by the plane"
+        ],
+        ["Unhatched channel between the bands", "Empty bore"],
+        ["Long dash–dot line through the channel", "Axis of the hole"],
+        ["Heavy continuous line at the channel wall", "Visible boundary"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "training workshop"
+    },
+    "expected": {
+      "response": [
+        [
+          "Thin diagonal strokes inside each band",
+          "Solid material cut by the plane"
+        ],
+        ["Unhatched channel between the bands", "Empty bore"],
+        ["Long dash–dot line through the channel", "Axis of the hole"],
+        ["Heavy continuous line at the channel wall", "Visible boundary"]
+      ]
+    }
+  }
+]
