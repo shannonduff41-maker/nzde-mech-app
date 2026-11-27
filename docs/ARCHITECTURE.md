@@ -1120,7 +1120,8 @@ packages once and runs typecheck, lint, formatting, unit tests and coverage, con
 validation and reporting, build, Playwright (Chromium and WebKit) and Lighthouse CI in order.
 CI provisions the cached browsers and their system dependencies just before Playwright.
 Playwright's HTML report and screenshots, unit and content coverage, and Lighthouse reports
-are uploaded as artefacts. See [branch protection settings](BRANCH-PROTECTION.md) for the
+are uploaded as artefacts. Reruns include the attempt number in each artefact name
+so both attempts retain their own reports. See [branch protection settings](BRANCH-PROTECTION.md) for the
 required `main` check.
 
 Vercel serves fingerprinted files under `/assets/` with an immutable one-year cache.

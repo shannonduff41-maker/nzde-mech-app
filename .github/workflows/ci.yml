@@ -46,7 +46,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright
+          name: ${{ github.run_attempt == '1' && 'playwright' || format('playwright-attempt-{0}', github.run_attempt) }}
           path: |
             playwright-report/
             test-results/
@@ -55,14 +55,14 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: unit-coverage
+          name: ${{ github.run_attempt == '1' && 'unit-coverage' || format('unit-coverage-attempt-{0}', github.run_attempt) }}
           path: coverage/
           if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
       - name: Upload content coverage
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: content-coverage
+          name: ${{ github.run_attempt == '1' && 'content-coverage' || format('content-coverage-attempt-{0}', github.run_attempt) }}
           path: |
             reports/coverage.md
             reports/coverage.json
@@ -71,6 +71,6 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse
+          name: ${{ github.run_attempt == '1' && 'lighthouse' || format('lighthouse-attempt-{0}', github.run_attempt) }}
           path: reports/lighthouse/
           if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
