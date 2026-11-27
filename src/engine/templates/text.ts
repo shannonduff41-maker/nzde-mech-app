@@ -79,8 +79,9 @@ function compileInterpolation(
               ? String(value)
               : String(Number(value.toPrecision(figures)))
         : undefined,
+      !!target && kind !== 'calculator',
     );
-    const exactValue = prepareQuantityFormatter(options, String);
+    const exactValue = prepareQuantityFormatter(options, String, false);
     const checked = new Set<Quantity>();
     parts.push((values, givens) => {
       const value = Object.hasOwn(values, name) ? values[name] : undefined;

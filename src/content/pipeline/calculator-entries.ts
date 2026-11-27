@@ -3,9 +3,9 @@ import {
   calculatorEntry,
   calculatorRegisters,
 } from '../../engine/calculator.ts';
-import { magnitude } from '../../engine/marking/numeric-policy.ts';
 import { at } from '../../engine/templates/instantiate.ts';
 import { compileTemplateLiteral } from '../../engine/templates/text.ts';
+import { prepareQuantityMagnitude } from '../../units/index.ts';
 import { readNumber, readValue } from '../../units/notation.ts';
 
 import type { ItemInstance } from '../../engine/templates/instantiate.ts';
@@ -44,6 +44,10 @@ export function prepareCalculatorEntries(template: QuestionTemplate) {
       };
     }),
   );
+  const readers = new Map<
+    string,
+    ReturnType<typeof prepareQuantityMagnitude>
+  >();
   const verifiedDraws = new Set<string>();
   return (
     item: Pick<ItemInstance, 'constants' | 'params' | 'derived' | 'steps'>,
@@ -70,7 +74,13 @@ export function prepareCalculatorEntries(template: QuestionTemplate) {
         Array.isArray(answer.expected)
       )
         throw new Error('Calculator entries require a numeric model answer.');
-      return magnitude(answer.expected, answer.answerSpec.unit);
+      const { unit } = answer.answerSpec;
+      let read = readers.get(unit);
+      if (!read) {
+        read = prepareQuantityMagnitude(unit);
+        readers.set(unit, read);
+      }
+      return read(answer.expected);
     });
 
     // Replay starts with empty registers, so identical programs and model

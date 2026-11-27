@@ -17,6 +17,7 @@ import {
   prepareTemplate,
   TemplateIssue,
 } from '../../engine/templates/instantiate.ts';
+import { prepareQuantityMagnitude } from '../../units/index.ts';
 
 import type { Field, Issue, Located } from './source.ts';
 import type { ExpressionValue } from '../../engine/expr.ts';
@@ -130,6 +131,9 @@ export function checkTemplate(
           const field = ['steps', index, 'misconceptions', i, 'expr'];
           return { id, field, code: compile(expr, field) };
         });
+        const readMagnitude = at([...field, 'unit'], () =>
+          prepareQuantityMagnitude(unit),
+        );
         graph.set(`$${id}`, expr);
         return (expected: Quantity, scope: Readonly<Scope>) => {
           const quantityAt = (code: Compiled, field: Field) =>
@@ -150,11 +154,11 @@ export function checkTemplate(
             );
           }
           const displayed = at([...field, 'expr'], () =>
-            magnitude(expected, unit),
+            readMagnitude(expected),
           );
           for (const misconception of wrong) {
             const q = quantityAt(misconception.code, misconception.field);
-            const value = at(misconception.field, () => magnitude(q, unit));
+            const value = at(misconception.field, () => readMagnitude(q));
             const precision = answer.sigFigs;
             const roundedWrong =
               precision === undefined

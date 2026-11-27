@@ -131,25 +131,49 @@ function differentDimensions(unit: string): never {
 export function convertQuantity(q: Quantity, unit: string): Quantity {
   amount(q);
   const symbol = normaliseUnit(unit);
-  if (symbol === '' || symbol === '1') {
-    if (typeof q === 'number') return q;
-    if (q.dimensions.some((power) => power !== 0)) differentDimensions(unit);
-    return q.value;
-  }
-
+  if (symbol === '' || symbol === '1') return dimensionless(q, unit);
   return convertToUnit(q, unitQuantity(1, symbol), symbol, unit);
 }
 
-function convertToUnit(
-  q: Quantity,
-  target: Unit,
-  symbol: string,
-  unit: string,
-): Unit {
+function dimensionless(q: Quantity, unit: string) {
+  if (typeof q === 'number') return q;
+  if (q.dimensions.some((power) => power !== 0)) differentDimensions(unit);
+  return q.value;
+}
+
+/** Prepare repeated numeric reads in one answer unit with the usual conversion checks. */
+export function prepareQuantityMagnitude(unit: string) {
+  const symbol = normaliseUnit(unit);
+  if (symbol === '' || symbol === '1')
+    return (q: Quantity) => {
+      amount(q);
+      return dimensionless(q, unit);
+    };
+  const target = unitQuantity(1, symbol);
+  const converted = new Map<number, number>();
+  return (q: Quantity) => {
+    amount(q);
+    const kind = conversionKind(q, target, unit);
+    if (typeof q !== 'number' && kind === 'absolute')
+      return absoluteInUnit(q, symbol).toNumber();
+
+    // Once the source is checked, a linear conversion depends only on its
+    // coherent value and the fixed target. Keep signed zero on the direct path.
+    const value = typeof q === 'number' ? q : q.value;
+    if (value === 0) return linearInUnit(value, target, symbol).toNumber();
+    const previous = converted.get(value);
+    if (previous !== undefined) return previous;
+    const magnitude = linearInUnit(value, target, symbol).toNumber();
+    if (converted.size < 512) converted.set(value, magnitude);
+    return magnitude;
+  };
+}
+
+function conversionKind(q: Quantity, target: Unit, unit: string) {
   if (typeof q === 'number') {
     if (target.dimensions.some((power) => power !== 0))
       differentDimensions(unit);
-    return unitQuantity(rejectUnderflow(q / target.value, q !== 0), symbol);
+    return undefined;
   }
   if (!q.equalBase(target)) differentDimensions(unit);
   const kind = temperatureKind(q);
@@ -158,16 +182,33 @@ function convertToUnit(
       'Cannot convert between an absolute temperature and a temperature difference.',
     );
   }
-  if (kind === 'absolute') {
-    const converted = q.to(symbol);
-    amount(converted);
-    return converted;
-  }
+  return kind;
+}
+
+function absoluteInUnit(q: Unit, symbol: string) {
+  const converted = q.to(symbol);
+  amount(converted);
+  return converted;
+}
+
+function linearInUnit(value: number, target: Unit, symbol: string) {
   // A compound temperature factor is linear, even if its symbol is °C.
   return unitQuantity(
-    rejectUnderflow(q.value / target.value, q.value !== 0),
+    rejectUnderflow(value / target.value, value !== 0),
     symbol,
   );
+}
+
+function convertToUnit(
+  q: Quantity,
+  target: Unit,
+  symbol: string,
+  unit: string,
+): Unit {
+  const kind = conversionKind(q, target, unit);
+  if (typeof q !== 'number' && kind === 'absolute')
+    return absoluteInUnit(q, symbol);
+  return linearInUnit(typeof q === 'number' ? q : q.value, target, symbol);
 }
 
 /** Add a temperature difference to an absolute temperature in its original scale. */
@@ -258,6 +299,7 @@ export function formatQuantityParts(
   q: Quantity,
   options: FormatQuantityOptions = {},
   numberFormat = formatNumber,
+  includeUnit = true,
 ): { magnitude: string; unit: string } {
   const notation = options.notation ?? 'fixed';
   let display = q;
@@ -266,7 +308,10 @@ export function formatQuantityParts(
   } else if (typeof q !== 'number' && notation !== 'fixed') {
     display = coherentQuantity(q);
   }
-  return formatParts(display, options.sigFigs, notation, numberFormat);
+  return {
+    magnitude: numberFormat(amount(display), options.sigFigs, notation),
+    unit: includeUnit ? unitSuffix(display) : '',
+  };
 }
 
 function unitSuffix(display: Quantity): string {
@@ -274,30 +319,20 @@ function unitSuffix(display: Quantity): string {
   return unit === '' || unit === '°' ? unit : ` ${unit}`;
 }
 
-function formatParts(
-  display: Quantity,
-  sigFigs: number | undefined,
-  notation: Notation,
-  numberFormat: typeof formatNumber,
-) {
-  return {
-    magnitude: numberFormat(amount(display), sigFigs, notation),
-    unit: unitSuffix(display),
-  };
-}
-
-/** Prepare a formatter that reuses the validated target unit across quantities. */
+/** Reuse the validated target unit and format its suffix only when requested. */
 export function prepareQuantityFormatter(
   options: FormatQuantityOptions,
   numberFormat = formatNumber,
+  includeUnit = true,
 ) {
   const { unit, sigFigs, notation = 'fixed' } = options;
   const symbol = unit === undefined ? '' : normaliseUnit(unit);
   if (unit === undefined || symbol === '' || symbol === '1')
-    return (q: Quantity) => formatQuantityParts(q, options, numberFormat);
+    return (q: Quantity) =>
+      formatQuantityParts(q, options, numberFormat, includeUnit);
 
   const target = unitQuantity(1, symbol);
-  const suffix = unitSuffix(target);
+  const suffix = includeUnit ? unitSuffix(target) : '';
   const formatted = new Map<number, string>();
   return (q: Quantity) => {
     // Equivalent display components already carry the requested scale. Compare

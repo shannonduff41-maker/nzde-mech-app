@@ -9,6 +9,7 @@ import {
   isScientificNotation,
   parseQuantity,
   prepareQuantityFormatter,
+  prepareQuantityMagnitude,
   temperatureDelta,
 } from './index';
 import { formatNumber } from './notation';
@@ -459,6 +460,38 @@ describe('formatQuantity', () => {
   });
 });
 
+describe('prepareQuantityMagnitude', () => {
+  it('reads linear scales repeatedly and checks dimensions even for a cached value', () => {
+    const inMetres = prepareQuantityMagnitude('m');
+    for (const text of ['1725 mm', '1.725 m', '1725 mm', '−0 mm']) {
+      const q = parseQuantity(text);
+      expect(inMetres(q)).toBe(amount(convertQuantity(q, 'm')));
+    }
+    expect(() => inMetres(parseQuantity('1.725 s'))).toThrow(
+      /incompatible dimensions/u,
+    );
+  });
+
+  it('checks dimensionless values and keeps absolute and delta temperatures distinct', () => {
+    const scalar = prepareQuantityMagnitude('1');
+    expect(scalar(3.5)).toBe(3.5);
+    expect(() => scalar(parseQuantity('3.5 m'))).toThrow(
+      /incompatible dimensions/u,
+    );
+    expect(() => scalar(Infinity)).toThrow(/finite/u);
+    const celsius = prepareQuantityMagnitude('°C');
+    const delta = prepareQuantityMagnitude('Δ °C');
+    for (const text of ['20 °C', '293.15 K']) {
+      const q = parseQuantity(text);
+      expect(celsius(q)).toBe(amount(convertQuantity(q, '°C')));
+    }
+    expect(delta(parseQuantity('delta 20 K'))).toBe(20);
+    expect(() => celsius(parseQuantity('delta 20 K'))).toThrow(
+      /temperature difference/u,
+    );
+  });
+});
+
 describe('prepareQuantityFormatter', () => {
   it('formats repeated values and conversions while checking each input dimension', () => {
     const format = prepareQuantityFormatter({ unit: 'kN', sigFigs: 3 });
@@ -477,6 +510,23 @@ describe('prepareQuantityFormatter', () => {
       magnitude: '7.00',
       unit: ' kN',
     });
+  });
+
+  it('can render only a magnitude in the current or requested unit', () => {
+    const length = parseQuantity('1725 mm');
+    const current = prepareQuantityFormatter({}, String, false);
+    const metres = prepareQuantityFormatter({ unit: 'm' }, String, false);
+    const engineering = prepareQuantityFormatter(
+      { notation: 'engineering', sigFigs: 3 },
+      undefined,
+      false,
+    );
+    expect(current(length)).toEqual({ magnitude: '1725', unit: '' });
+    expect(metres(length)).toEqual({ magnitude: '1.725', unit: '' });
+    expect(engineering(length)).toEqual({ magnitude: '1.73 × 10⁰', unit: '' });
+    expect(() => metres(parseQuantity('1725 s'))).toThrow(
+      /incompatible dimensions/u,
+    );
   });
 
   it('uses the target scale for temperatures and supports unitless output', () => {
