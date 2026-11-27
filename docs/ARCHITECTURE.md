@@ -493,8 +493,12 @@ with the papers that use them. Loaded templates carry their shared constants and
 catalogue content version, ready for `instantiate(template, seed)`. Lessons expose a lazy compiled component alongside
 their source and metadata. MDX compilation strips frontmatter, produces native MathML with KaTeX,
 and generates the same heading IDs used in link validation. Fixed worked examples are prepared
-by the instantiation engine at build time. Inline checks load that engine and the marker when
-started. The fictional catalogue is available through the separate `loadExamplePaper(code)`
+by the instantiation engine at build time. Paper content exposes `loadGenerators()` to
+keep generator dependencies off lesson and assessment entry routes. Practice loads the
+registry when drawing a question at runtime or marking. The assessment player loads it
+before starting or resuming a sitting. Inline checks load the engine and marker when
+started and request the registry when the authored template uses a generator. The fictional
+catalogue is available through the separate `loadExamplePaper(code)`
 entry point and stays outside the programme index (ADR-0015).
 
 Authoring notes:

@@ -7,7 +7,11 @@ import {
   checkGeneratorGolden,
   firstDifference,
 } from './accuracy.ts';
-import { createGeneratorRegistry, defineGenerator } from './index.ts';
+import {
+  bindGenerator,
+  createGeneratorRegistry,
+  defineGenerator,
+} from './index.ts';
 import template from '../../../content/_sample/DE0000/modules/m01-motion/templates/speed-concept.json';
 import {
   generator,
@@ -27,6 +31,24 @@ const registration = (override: Partial<typeof rectCentroid>) =>
   defineGenerator({ ...rectCentroid, ...override }, params);
 
 describe('generator verification', () => {
+  it('binds only templates that declare a generator and carry a catalogue context', () => {
+    const schema = QuestionTemplate.parse(template);
+    const registry = createGeneratorRegistry([generator]);
+    expect(bindGenerator(schema, registry)).toBe(schema);
+    const authored = { ...schema, generator: generator.id };
+    expect(bindGenerator(authored, registry)).toBe(authored);
+    const contextual = {
+      ...authored,
+      context: {
+        contentVersion: 'test',
+        constants: { values: {}, tables: {} },
+      },
+    };
+    expect(bindGenerator(contextual, registry).context?.generator).toBe(
+      generator,
+    );
+  });
+
   it('identifies the generator, seed, difficulty, coordinate, values and tolerance for a broken check', () => {
     const broken = registration({
       independentCheck(p) {

@@ -6,6 +6,7 @@ import { Figure } from './figure';
 import { useLesson } from './lesson-context';
 import styles from './lesson.module.css';
 import { TemplateText } from './template-text';
+import { bindGenerator } from '../../engine/generators';
 import { calculateMasteryCredit, markItem } from '../../engine/marking';
 import { prepareTemplate } from '../../engine/templates/instantiate';
 import { renderTemplateText } from '../../engine/templates/text';
@@ -16,6 +17,7 @@ import { studyRepositories } from '../../storage/repositories';
 import { Button } from '../components/button';
 
 import type { Response } from '../../engine/marking';
+import type { ItemInstance } from '../../engine/templates/instantiate';
 
 const draftSchema = z.strictObject({
   index: z.int().nonnegative(),
@@ -54,34 +56,44 @@ export function CheckSession({
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
   const place = useRef<HTMLHeadingElement>(null);
-  const [makeItem] = useState(
-    () => template && prepareTemplate(template, 'mathml'),
-  );
+  const [makeItem, setMakeItem] =
+    useState<ReturnType<typeof prepareTemplate>>();
   const index = draft?.index;
-  const [item, setItem] = useState(() => makeItem?.(seed));
+  const [item, setItem] = useState<ItemInstance>();
 
   useEffect(() => {
+    if (!template) return;
     let active = true;
-    void storage
-      .getDraft(lessonId, draftId)
-      .then((saved) => {
-        const value = saved ? draftSchema.parse(JSON.parse(saved.text)) : start;
-        if (active) {
-          const restored = value.index < count ? value : start;
-          setItem(makeItem?.((seed + restored.index) >>> 0));
-          setDraft(restored);
-        }
+    void Promise.all([
+      storage
+        .getDraft(lessonId, draftId)
+        .then((saved) => ({
+          value: saved ? draftSchema.parse(JSON.parse(saved.text)) : start,
+          failed: false,
+        }))
+        .catch(() => ({ value: start, failed: true })),
+      template.generator
+        ? paper
+            .loadGenerators()
+            .then((registry) => bindGenerator(template, registry))
+        : template,
+    ])
+      .then(([{ value, failed }, authored]) => {
+        if (!active) return;
+        const restored = value.index < count ? value : start;
+        const create = prepareTemplate(authored, 'mathml');
+        setItem(create((seed + restored.index) >>> 0));
+        setMakeItem(() => create);
+        setDraft(restored);
+        setError(failed);
       })
       .catch(() => {
-        if (active) {
-          setDraft(start);
-          setError(true);
-        }
+        if (active) setError(true);
       });
     return () => {
       active = false;
     };
-  }, [lessonId, draftId, count, seed, makeItem]);
+  }, [lessonId, draftId, count, seed, paper, template]);
 
   useEffect(() => {
     if (index !== undefined) place.current?.focus();
@@ -102,8 +114,8 @@ export function CheckSession({
     }
   }
 
-  if (!template || !item) return <p>This check is unavailable.</p>;
-  if (!draft) return <p role="status">Opening check…</p>;
+  if (!template || (!item && error)) return <p>This check is unavailable.</p>;
+  if (!item || !draft) return <p role="status">Opening check…</p>;
   const { result } = draft;
   const values = { ...item.constants, ...item.params, ...item.derived };
   const diagram = template.diagram?.component;
@@ -141,9 +153,7 @@ export function CheckSession({
       const access = gates.questionAccess(templateId, lessonId);
       const [skillId, ...additionalSkills] = template?.skills ?? [];
       if (!skillId || access.blocked) throw new Error('This check is locked.');
-      const result = markItem(item, responses, {
-        markGridSketch: paper.generators.markGridSketch,
-      });
+      const result = markItem(item, responses);
       const policy = paper.shared.mastery;
       const credit = (id: string) =>
         calculateMasteryCredit(result, responses, {

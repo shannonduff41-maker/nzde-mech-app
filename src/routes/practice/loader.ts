@@ -5,6 +5,7 @@ import {
   requiresStudyGate,
 } from '../../content/load';
 import { initialPracticeSeed } from '../../content/practice';
+import { bindGenerator } from '../../engine/generators';
 import { openStudyAccess, templateModule } from '../../engine/mastery/access';
 import { seedFrom } from '../../engine/random';
 import { readPracticeStart } from '../../storage/initial-reads';
@@ -67,7 +68,8 @@ export async function loadPracticeTemplate(question: PracticeQuestion) {
   );
   if (!paper || !template)
     throw new Error('The practice template is unavailable.');
-  return { paper, template };
+  const generators = await paper.loadGenerators();
+  return { paper, generators, template: bindGenerator(template, generators) };
 }
 
 /** Open the build-time first draw or prepare a different seed on demand. */

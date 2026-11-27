@@ -8,7 +8,10 @@ import type {
   ItemStep,
 } from '../marking/types.ts';
 import type { Rng } from '../random.ts';
-import type { ItemInstance } from '../templates/instantiate.ts';
+import type {
+  ItemInstance,
+  RuntimeQuestionTemplate,
+} from '../templates/instantiate.ts';
 import type { ZodType } from 'zod';
 
 /** Component and serialisable props accompanying a generated stem. */
@@ -120,3 +123,16 @@ export function createGeneratorRegistry(
 }
 
 export type GeneratorRegistry = ReturnType<typeof createGeneratorRegistry>;
+
+/** Bind a template to its paper's generator after loading the registry. */
+export function bindGenerator(
+  template: RuntimeQuestionTemplate,
+  registry: GeneratorRegistry,
+): RuntimeQuestionTemplate {
+  const { generator, context } = template;
+  if (!generator || !context) return template;
+  return {
+    ...template,
+    context: { ...context, generator: registry.get(generator) },
+  };
+}

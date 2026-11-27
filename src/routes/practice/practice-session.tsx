@@ -226,7 +226,7 @@ export function PracticeSession({
         },
       );
       const result = markItem(instance, responses, {
-        markGridSketch: source.paper.generators.markGridSketch,
+        markGridSketch: source.generators.markGridSketch,
       });
       const [skillId, ...additionalSkills] = template.skills;
       if (!skillId) throw new Error('The practice template has no skill.');

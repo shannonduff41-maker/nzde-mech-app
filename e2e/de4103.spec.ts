@@ -290,6 +290,14 @@ test('marks individual citation fields and reloads the lesson offline', async ({
   await expect
     .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state))
     .toBe('activated');
+  const loadedMath = await page.evaluate(() =>
+    performance
+      .getEntriesByType('resource')
+      .some(({ name }) =>
+        /\/assets\/math-[^/]+\.js$/u.test(new URL(name).pathname),
+      ),
+  );
+  expect(loadedMath).toBe(false);
   await accessibility(page);
   await context.setOffline(true);
   await page.reload();
@@ -333,4 +341,25 @@ test('marks individual citation fields and reloads the lesson offline', async ({
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBe(320);
+
+  await page.goto('/p/DE4103/m/m01/l/l07');
+  const matrix = page.getByRole('region', { name: 'Try a complete matrix' });
+  await matrix
+    .getByRole('button', { name: 'Start check', exact: true })
+    .click();
+  const stem = await matrix
+    .getByText(/Relative weights for access, setup and upkeep/u)
+    .innerText();
+  const [, access = '0', setup = '0', upkeep = '0'] =
+    /upkeep are (\d+), (\d+) and (\d+)\./u.exec(stem) ?? [];
+  const sum = Number(access) + Number(setup) + Number(upkeep);
+  expect(sum).toBeGreaterThan(0);
+  await matrix
+    .getByRole('textbox', { name: 'Answer', exact: true })
+    .first()
+    .fill(String(Number(access) / sum));
+  await matrix
+    .getByRole('button', { name: 'Mark answer', exact: true })
+    .click();
+  await expect(matrix.getByText('1 / 7 marks', { exact: true })).toBeVisible();
 });

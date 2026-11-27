@@ -52,12 +52,13 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
         setEntry({ saved });
         if (saved && saved.contentVersion === source.contentVersion) {
           const { prepareAssessment } = await import('./assessment-data');
+          const prepared = await prepareAssessment(source, saved.seed);
           if (stillMounted())
             setEntry({
               saved,
               run: {
                 draft: saved,
-                prepared: prepareAssessment(source, saved.seed),
+                prepared,
               },
             });
         }

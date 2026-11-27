@@ -29,6 +29,8 @@ const shared = `${prefix}shared`;
 const example = `${prefix}example/`;
 const practice = `${prefix}practice/`;
 const examplePractice = `${example}practice/`;
+const generator = `${prefix}generators/`;
+const exampleGenerator = `${example}generators/`;
 const budget = 350_000;
 const registryPath = fileURLToPath(
   new URL('../engine/generators/index.ts', import.meta.url),
@@ -114,7 +116,7 @@ export function contentPlugin(): Plugin {
     },
     resolveId(id) {
       if (
-        [practice, examplePractice].some(
+        [practice, examplePractice, generator, exampleGenerator].some(
           (base) =>
             id.startsWith(base) &&
             PaperCode.safeParse(id.slice(base.length)).success,
@@ -253,10 +255,17 @@ export async function loadExamplePaper(code) { return examples.get(code)?.(); }`
       }
 
       const practiceBase = isExample ? examplePractice : practice;
+      const generatorBase = isExample ? exampleGenerator : generator;
       const isPractice = id.startsWith(`\0${practiceBase}`);
-      const code = id.slice(
-        (isPractice ? practiceBase : isExample ? example : prefix).length + 1,
-      );
+      const isGenerator = id.startsWith(`\0${generatorBase}`);
+      const base = isGenerator
+        ? generatorBase
+        : isPractice
+          ? practiceBase
+          : isExample
+            ? example
+            : prefix;
+      const code = id.slice(base.length + 1);
       const paper = c.papers.get(code)?.data;
       if (!paper) this.error(`Unknown content paper "${code}".`);
       const modules = paper.modules.flatMap(
@@ -266,6 +275,18 @@ export async function loadExamplePaper(code) { return examples.get(code)?.(); }`
       const generatorEntries = (isExample ? sampleGenerators : generators).get(
         code,
       );
+      if (isGenerator) {
+        const imports = [...(generatorEntries?.values() ?? [])].map(
+          ({ source }, i) =>
+            `import { generator as generator${String(i)} } from ${JSON.stringify(resolve(root, source.path))};`,
+        );
+        const registrations = imports
+          .map((_, i) => `generator${String(i)}`)
+          .join(', ');
+        return `import { createGeneratorRegistry } from ${JSON.stringify(registryPath)};
+${imports.join('\n')}
+export const generators = createGeneratorRegistry([${registrations}]);`;
+      }
       if (isPractice) {
         const context = {
           contentVersion,
@@ -326,7 +347,7 @@ export async function loadExamplePaper(code) { return examples.get(code)?.(); }`
       const blueprint = c.blueprints.get(code);
       const payload: Omit<
         PaperContent,
-        'generators' | 'shared' | 'lessons' | 'loadFormulaSheet'
+        'loadGenerators' | 'shared' | 'lessons' | 'loadFormulaSheet'
       > = {
         paper,
         resources: c.resources.get(code)?.data ?? [],
@@ -376,26 +397,17 @@ export async function loadExamplePaper(code) { return examples.get(code)?.(); }`
       const loadFormulaSheet = blueprint
         ? `() => import(${JSON.stringify(resolve(root, pathFor(blueprint.source, blueprint.data.formulaSheet)))})`
         : 'null';
-      const imports = [...(generatorEntries?.values() ?? [])].map(
-        ({ source }, i) =>
-          `import { generator as generator${String(i)} } from ${JSON.stringify(resolve(root, source.path))};`,
-      );
-      const registrations = imports
-        .map((_, i) => `generator${String(i)}`)
-        .join(', ');
+      const loadGenerators = generatorEntries?.size
+        ? `() => import(${JSON.stringify(generatorBase + code)}).then(module => module.generators)`
+        : `() => import(${JSON.stringify(registryPath)}).then(module => module.createGeneratorRegistry([]))`;
       return `import { shared } from ${JSON.stringify(isExample ? exampleShared : shared)};
-import { createGeneratorRegistry } from ${JSON.stringify(registryPath)};
-${imports.join('\n')}
 ${lessonImports.join('\n')}
 const payload = ${encode(payload)};
 const context = { contentVersion: ${JSON.stringify(contentVersion)}, constants: shared.constants, misconceptions: shared.misconceptions };
-const generators = createGeneratorRegistry([${registrations}]);
-const templates = payload.templates.map(template => ({
-  ...template,
-  context: template.generator ? { ...context, generator: generators.get(template.generator) } : context,
-}));
+const templates = payload.templates.map(template => ({ ...template, context }));
 export const paperContent = {
-  ...payload, templates, shared, generators,
+  ...payload, templates, shared,
+  loadGenerators: ${loadGenerators},
   lessons: { ${lessons.join(', ')} }, loadFormulaSheet: ${loadFormulaSheet}
 };`;
     },
