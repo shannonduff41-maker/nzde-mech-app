@@ -12,7 +12,6 @@ import {
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { performance } from 'node:perf_hooks';
 import { promisify } from 'node:util';
 
 import { build, createServer } from 'vite';
@@ -469,11 +468,33 @@ describe('shared validator', () => {
           );
         }),
       );
-      const start = performance.now();
-      const result = await validateContent(root);
-      const elapsed = performance.now() - start;
-      expect(result.errors).toEqual([]);
-      expect(result.templates).toBe(200);
+      // Measure the production Node validator even when Vitest collects coverage.
+      const validator = new URL('./index.ts', import.meta.url).href;
+      const { stdout } = await run(
+        process.execPath,
+        [
+          '--input-type=module',
+          '-e',
+          `import { validateContent } from ${JSON.stringify(validator)};
+           const started = performance.now();
+           const { errors, templates } = await validateContent(process.argv[1]);
+           console.log(JSON.stringify({ errors, templates, elapsed: performance.now() - started }));`,
+          root,
+        ],
+        {
+          env: { ...process.env, NODE_V8_COVERAGE: undefined },
+          timeout: 24_000,
+        },
+      );
+      const { errors, templates, elapsed } = z
+        .strictObject({
+          errors: z.array(z.string()),
+          templates: z.int(),
+          elapsed: z.number(),
+        })
+        .parse(JSON.parse(stdout));
+      expect(errors).toEqual([]);
+      expect(templates).toBe(200);
       process.stdout.write(
         `P1-06 benchmark: 200 templates × 500 seeds in ${(elapsed / 1000).toFixed(3)} s (limit 20 s).\n`,
       );

@@ -1105,6 +1105,10 @@ that none of those chunks contain mathjs (ADR-0010).
 | A11y | axe + manual checklist in REVIEW | Every route in all three themes, plus 320 px reflow |
 | Perf | Lighthouse CI | Budgets per AGENTS §6 |
 
+The 200-template timing benchmark runs the production Node validator in a child
+process, including when Vitest is collecting coverage. It checks all 500 seeds per
+template and retains the 20-second limit.
+
 CI (`.github/workflows/ci.yml`) runs on PRs into `main` and pushes to `main`. Superseded
 runs in the same PR or branch are cancelled. The `Verify` job configures pnpm and Node 22,
 restores the pnpm and Playwright caches, then runs `pnpm verify`. That command installs
