@@ -1107,7 +1107,10 @@ to the document and remembers the preference locally. Startup applies the stored
 while the router loads the first page. The base components live in
 `src/ui/components/`. `/dev/components` exercises their interactive states for axe and keyboard
 checks. Lighthouse CI audits the dashboard, example lesson and mock exam, the DE4103
-referencing lesson, the weak-spots entry and a loaded three-step practice question.
+referencing and freehand-sketching lessons, the weak-spots entry and a loaded three-step practice question. The drawing audit sets the local study-ahead
+preference through Settings. Lighthouse clears its browser and service-worker
+caches before navigation, so the audit measures the accessible lesson from a cold
+network load.
 
 Core UI components: `UnitInput` (a numeric field + unit field with a unit picker and a
 superscript keyboard on mobile), `Calculator` (fx-991ES PLUS-style functions, history, deg/rad),
@@ -1138,8 +1141,11 @@ On cold study routes, a read-only IndexedDB adapter checks the current schema wi
 creating a database. Older schemas go through the normal Dexie migration. A saved
 practice draft loads its validator when its stored payload is present. Weak-spots
 practice loads mastery calculation only when local evidence exists. Mock entry loads the
-full sitting reader only when the paper has saved sittings. The lesson restores progress,
-notes and bookmarks after the first paint. A first visit uses a short-lived module worker
+full sitting reader only when the paper has saved sittings. Lesson navigation loads the paper's reading metadata and only the requested
+compiled MDX. Authored templates, generator code and the answer player load when
+the learner opens a check or practice session. Current study gates read their
+snapshot through the read-only adapter. Older databases still load the migration
+path. The lesson restores progress, notes and bookmarks after the first paint. A first visit uses a short-lived module worker
 to record progress through the same validated repository. The lesson body stays in place
 when progress arrives, and restoration preserves scrolling that has already happened.
 Lesson text uses normal document flow on narrow screens. The two-column grid is applied

@@ -1,10 +1,10 @@
 import { createContext, useContext } from 'react';
 
-import type { LessonContent, PaperContent } from '../../content/load';
+import type { LessonContent, LessonPaper } from '../../content/load';
 import type { Theme } from '../theme';
 
 export const LessonContext = createContext<{
-  paper: PaperContent;
+  paper: LessonPaper;
   lesson: LessonContent;
   theme: Theme;
 } | null>(null);

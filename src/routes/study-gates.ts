@@ -5,7 +5,7 @@ import { studyAccess, templateModule } from '../engine/mastery/access';
 import { mockAssessment } from '../engine/mastery/assessments';
 import { gateGraph, unlockState } from '../engine/mastery/gates';
 import { isUnaidedCorrect } from '../engine/mastery/scores';
-import { readMasterySnapshot } from '../storage/mastery-snapshot';
+import { readMasteryStart } from '../storage/initial-reads';
 
 import type { PaperAssessment } from '../engine/mastery/gates';
 
@@ -27,7 +27,7 @@ const examples = gateGraph({
   modules: gateContent.exampleGateModules,
 });
 
-type Snapshot = Awaited<ReturnType<typeof readMasterySnapshot>>;
+type Snapshot = Awaited<ReturnType<typeof readMasteryStart>>;
 
 /** Translate authored assessment results from the study records into paper mastery evidence. */
 function assessmentEvidence(snapshot: Snapshot, now: Date) {
@@ -58,7 +58,7 @@ function assessmentEvidence(snapshot: Snapshot, now: Date) {
 
 /** Read progress and evaluate study gates together, with a clock supplied by the caller. */
 export async function loadStudyGates(now = new Date()) {
-  const snapshot = await readMasterySnapshot();
+  const snapshot = await readMasteryStart();
   const officialPasses = new Set(
     Object.entries(snapshot.profile?.officialResults ?? {}).flatMap(
       ([code, result]) => (result?.passed ? [code] : []),

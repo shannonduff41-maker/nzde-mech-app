@@ -1,7 +1,7 @@
 import { Diagram } from '../diagram';
 import { WorldLabel } from '../drawing';
 import { studyMarkers } from './study-variants';
-import { Dimension } from '../primitives/dimension';
+import { DimensionLine } from '../primitives/dimension-line';
 import { Hatch } from '../primitives/hatch';
 import { WorldPath } from '../primitives/world-path';
 
@@ -111,7 +111,7 @@ function LineTypes() {
         dash="centre"
         weight="thin"
       />
-      <Dimension
+      <DimensionLine
         from={{ x: 22, y: 43 }}
         to={{ x: 273, y: 43 }}
         offset={-23}
@@ -136,25 +136,25 @@ function DimensionAudit() {
         closed
         weight="heavy"
       />
-      <Dimension
+      <DimensionLine
         from={{ x: 30, y: 52 }}
         to={{ x: 250, y: 52 }}
         offset={-28}
         label={{ text: '80' }}
       />
-      <Dimension
+      <DimensionLine
         from={{ x: 30, y: 88 }}
         to={{ x: 250, y: 88 }}
         offset={60}
         label={{ text: '80' }}
       />
-      <Dimension
+      <DimensionLine
         from={{ x: 250, y: 52 }}
         to={{ x: 250, y: 122 }}
         offset={-24}
         label={{ text: '2.5 cm' }}
       />
-      <Dimension
+      <DimensionLine
         from={{ x: 152, y: 122 }}
         to={{ x: 250, y: 122 }}
         offset={-23}

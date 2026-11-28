@@ -8,6 +8,7 @@ import { studyDatabase } from './db';
 import {
   hasStoredAssessment,
   readLessonStart,
+  readMasteryStart,
   readPracticeStart,
 } from './initial-reads';
 import { recordLessonOpened } from './open-lesson';
@@ -36,6 +37,13 @@ test('cold reads leave a new browser without a database until its first write', 
     scrollPosition: 0,
   });
   expect(await hasStoredAssessment('DE0000')).toBe(false);
+  expect(await readMasteryStart()).toEqual({
+    profile: undefined,
+    progress: [],
+    evidence: [],
+    checkpoints: [],
+    exams: [],
+  });
   expect((await indexedDB.databases()).map(({ name }) => name)).not.toContain(
     studyDatabaseName,
   );
@@ -50,6 +58,7 @@ test('cold reads see progress, notes and drafts written by the existing reposito
   await studyDatabase.open();
   await studyRepositories.profile.updateStudySettings({
     showRailContext: false,
+    studyAhead: true,
   });
   await studyRepositories.lesson.updateProgress(lesson, {
     complete: true,
@@ -69,6 +78,16 @@ test('cold reads see progress, notes and drafts written by the existing reposito
     seed: 19,
     units: {},
     responses: [],
+  });
+  expect(await readMasteryStart()).toMatchObject({
+    profile: { settings: { studyAhead: true } },
+    progress: [
+      {
+        lessonId: lesson,
+        completed: (await studyRepositories.lesson.updateProgress(lesson))
+          .completed,
+      },
+    ],
   });
   expect(await readLessonStart(lesson, reportId)).toMatchObject({
     opened: true,

@@ -65,6 +65,7 @@
     "jsdom": "^31.0.1",
     "jsonc-parser": "^3.3.1",
     "prettier": "^3.10.1",
+    "puppeteer-core": "25.18.1",
     "rehype-katex": "^7.0.1",
     "remark-frontmatter": "^5.0.0",
     "remark-math": "^6.0.0",

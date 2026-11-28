@@ -654,7 +654,7 @@ describe('command and Vite integration', () => {
       const entry = join(dir, 'main.js');
       await writeFile(
         entry,
-        `export { contentIndex, loadPaper, loadPracticePaper } from 'virtual:content/index';`,
+        `export { contentIndex, loadLessonPaper, loadPaper, loadPracticePaper } from 'virtual:content/index';`,
       );
       const plugin = contentPlugin();
       const server = await createServer({
@@ -672,6 +672,9 @@ describe('command and Vite integration', () => {
               contentVersion: z.string(),
               papers: z.array(z.object({ code: z.string() })),
             }),
+            loadLessonPaper: z.custom<(code: string) => Promise<unknown>>(
+              (value) => typeof value === 'function',
+            ),
             loadPaper: z.custom<(code: string) => Promise<unknown>>(
               (value) => typeof value === 'function',
             ),
@@ -693,6 +696,16 @@ describe('command and Vite integration', () => {
           get: z.custom<(id: string) => unknown>(
             (value) => typeof value === 'function',
           ),
+        });
+        const reader = await exposed.loadLessonPaper('DE0000');
+        expect(reader).not.toHaveProperty('templates');
+        expect(reader).not.toHaveProperty('loadGenerators');
+        expect(reader).toMatchObject({
+          lessons: {
+            'DE0000.m01.l01': {
+              frontmatter: { minutes: 10 },
+            },
+          },
         });
         const paper = await exposed.loadPaper('DE0000');
         expect(paper).not.toHaveProperty('generators');
@@ -792,32 +805,55 @@ describe('command and Vite integration', () => {
       );
       if (entryChunk?.type !== 'chunk')
         throw new Error('Expected a library entry.');
-      expect(entryChunk.imports).toEqual([]);
-      expect(entryChunk.dynamicImports).toHaveLength(6);
-      expect(entryChunk.code).not.toContain('leading trolley');
-      expect(entryChunk.code).not.toContain('rect-centroid');
       const chunks = output.output.filter((file) => file.type === 'chunk');
-      const paperChunk = chunks.find(
-        ({ facadeModuleId }) => facadeModuleId === '\0virtual:content/DE0000',
+      function eagerlyLoaded(fileName: string) {
+        const paths = new Set([fileName]);
+        for (const fileName of paths) {
+          const chunk = chunks.find((entry) => entry.fileName === fileName);
+          for (const dependency of chunk?.imports ?? []) paths.add(dependency);
+        }
+        return chunks.filter((chunk) => paths.has(chunk.fileName));
+      }
+      const find = (id: string) =>
+        chunks.find(
+          ({ facadeModuleId }) => facadeModuleId === `\0virtual:content/${id}`,
+        );
+      const paperChunk = find('DE0000');
+      const readingChunk = find('reading/DE0000');
+      const generatorChunk = find('generators/DE0000');
+      if (!paperChunk || !readingChunk || !generatorChunk)
+        throw new Error(
+          'Expected separate reading, paper and generator chunks.',
+        );
+
+      const shell = eagerlyLoaded(entryChunk.fileName);
+      const deferred = shell.flatMap(({ dynamicImports }) => dynamicImports);
+      expect(deferred).toContain(paperChunk.fileName);
+      expect(deferred).toContain(readingChunk.fileName);
+      for (const chunk of shell) {
+        expect(chunk.code).not.toContain('leading trolley');
+        expect(chunk.code).not.toContain('rect-centroid');
+      }
+      const reading = eagerlyLoaded(readingChunk.fileName);
+      expect(reading).not.toContain(paperChunk);
+      expect(reading).not.toContain(generatorChunk);
+      expect(
+        reading
+          .flatMap(({ moduleIds }) => moduleIds)
+          .some((id) => id.endsWith('.mdx')),
+      ).toBe(false);
+      expect(readingChunk.dynamicImports).toContain(
+        chunks.find(({ facadeModuleId }) =>
+          facadeModuleId?.endsWith('/l01-motion.mdx'),
+        )?.fileName,
       );
-      const generatorChunk = chunks.find(
-        ({ facadeModuleId }) =>
-          facadeModuleId === '\0virtual:content/generators/DE0000',
-      );
-      if (!paperChunk || !generatorChunk)
-        throw new Error('Expected separate paper and generator chunks.');
+
       expect(paperChunk.dynamicImports).toContain(generatorChunk.fileName);
       expect(generatorChunk.code).toContain('rect-centroid');
-      const eagerChunks = new Set([paperChunk.fileName]);
-      for (const fileName of eagerChunks) {
-        const chunk = chunks.find((entry) => entry.fileName === fileName);
-        for (const dependency of chunk?.imports ?? [])
-          eagerChunks.add(dependency);
-      }
-      expect(eagerChunks.has(generatorChunk.fileName)).toBe(false);
+      const authored = eagerlyLoaded(paperChunk.fileName);
+      expect(authored).not.toContain(generatorChunk);
       expect(
-        chunks
-          .filter(({ fileName }) => eagerChunks.has(fileName))
+        authored
           .flatMap(({ moduleIds }) => moduleIds)
           .some((id) => id.endsWith('/rect-centroid.ts')),
       ).toBe(false);

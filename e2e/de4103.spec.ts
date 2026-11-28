@@ -277,6 +277,11 @@ test('marks individual citation fields and reloads the lesson offline', async ({
   context,
 }, info) => {
   const route = '/p/DE4103/m/m01/l/l08';
+  const scripts: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script')
+      scripts.push(new URL(request.url()).pathname);
+  });
   await page.goto(route);
   await expect(
     page.getByRole('heading', {
@@ -298,6 +303,14 @@ test('marks individual citation fields and reloads the lesson offline', async ({
       ),
   );
   expect(loadedMath).toBe(false);
+  expect(
+    scripts.some((path) =>
+      /\/(?:l01-freehand-sketching-|l02-isometric-|l05-choosing-views-|ortho-views-|iso-grid-|voxel-projection-)/u.test(
+        path,
+      ),
+    ),
+  ).toBe(false);
+
   await accessibility(page);
   await context.setOffline(true);
   await page.reload();

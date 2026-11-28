@@ -1,25 +1,15 @@
 import katex from 'katex';
 
+import { labelSize } from './label-metrics';
 import { SvgLabel } from './svg-label';
 import { useDiagram } from '../diagram-context';
 import styles from '../diagram.module.css';
 
+import type { LabelContent } from './label-metrics';
 import type { Point } from '../geometry';
 
-/** Give complex TeX labels an equivalent plain-text fallback. */
-export interface LabelContent {
-  text: string;
-  italic?: boolean;
-  tex?: string;
-}
-
-/** Estimate centred label bounds in viewBox units without relying on browser font metrics. */
-export function labelSize(label: LabelContent, size: number) {
-  return {
-    width: Math.max(size, label.text.length * size * 0.65),
-    height: size * (label.tex ? 2.2 : 1.15),
-  };
-}
+export { labelSize } from './label-metrics';
+export type { LabelContent } from './label-metrics';
 
 /** Draw a centred annotation at a viewBox point, using native SVG text for simple labels. */
 export function Label({ at, label }: { at: Point; label: LabelContent }) {

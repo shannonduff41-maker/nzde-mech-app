@@ -14,11 +14,13 @@ export function Figure({
   props = {},
   caption,
   alt,
+  openLabel,
 }: {
   component: string;
   props?: unknown;
   caption?: string;
   alt?: string;
+  openLabel?: string;
 }) {
   const { theme } = useLesson();
   const id = useId();
@@ -26,7 +28,8 @@ export function Figure({
   const [nearby, setNearby] = useState(false);
   useEffect(() => {
     const element = ref.current;
-    if (!element || typeof IntersectionObserver === 'undefined') return;
+    if (openLabel || !element || typeof IntersectionObserver === 'undefined')
+      return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -40,18 +43,30 @@ export function Figure({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [openLabel]);
   const loading = <p className={styles.diagramLoading}>Loading diagram…</p>;
+  const diagram = (
+    <Suspense fallback={loading}>
+      <FigureDiagram component={component} props={props} mode={theme} />
+    </Suspense>
+  );
   return (
     <figure
       ref={ref}
       className={styles.figure}
       aria-describedby={alt ? id : undefined}
     >
-      {nearby || typeof IntersectionObserver === 'undefined' ? (
-        <Suspense fallback={loading}>
-          <FigureDiagram component={component} props={props} mode={theme} />
-        </Suspense>
+      {openLabel ? (
+        <details
+          onToggle={(event) => {
+            if (event.currentTarget.open) setNearby(true);
+          }}
+        >
+          <summary>{openLabel}</summary>
+          {nearby && diagram}
+        </details>
+      ) : nearby || typeof IntersectionObserver === 'undefined' ? (
+        diagram
       ) : (
         loading
       )}

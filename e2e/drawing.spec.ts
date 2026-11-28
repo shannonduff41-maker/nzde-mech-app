@@ -53,6 +53,13 @@ test('traces three views, resumes its grid and marks it offline', async ({
   context,
 }, info) => {
   await allowStudyAhead(page);
+  await page.goto('/p/DE4103/m/m03/l/l01');
+  const overlay = page.getByRole('checkbox', { name: 'Show reference' });
+  await expect(overlay).toHaveCount(0);
+  await page.getByText('Open sketch grid', { exact: true }).click();
+  await expect(overlay).toBeVisible();
+  await overlay.check();
+  await expect(overlay).toBeChecked();
   await page.goto(lesson);
   await page
     .getByRole('link', { name: 'Draw three views including hidden edges' })

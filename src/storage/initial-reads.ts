@@ -1,5 +1,7 @@
 import { databaseVersion, studyDatabaseName } from './database-info';
 
+import type { BackupTables } from './schema';
+
 type ColdRead<T> =
   { status: 'ready'; value?: T | undefined } | { status: 'upgrade' };
 
@@ -196,4 +198,124 @@ export async function hasStoredAssessment(paper: string) {
     result(tx.objectStore('exams').index('paper').count(paper)),
   );
   return lookup.status === 'upgrade' || (lookup.value ?? 0) > 0;
+}
+
+type MasteryStart = {
+  profile:
+    | Pick<
+        BackupTables['profile'][number],
+        'settings' | 'officialResults' | 'paperCompletion'
+      >
+    | undefined;
+  evidence: BackupTables['evidence'];
+  checkpoints: BackupTables['checkpoints'];
+  exams: BackupTables['exams'];
+  progress: Pick<
+    BackupTables['lessonProgress'][number],
+    'lessonId' | 'opened' | 'completed'
+  >[];
+};
+
+function hasNoEntries(value: unknown) {
+  return (
+    !!value &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Object.keys(value).length === 0
+  );
+}
+
+/** Read the records used by study gates. Older stores still open through Dexie. */
+export async function readMasteryStart(): Promise<MasteryStart> {
+  const lookup = await readExisting(
+    ['profile', 'evidence', 'checkpoints', 'lessonProgress', 'exams'],
+    async (transaction) => {
+      const [profile, evidence, checkpoints, progress, exams] =
+        await Promise.all([
+          result<unknown>(transaction.objectStore('profile').get('me')),
+          result<unknown[]>(transaction.objectStore('evidence').getAll()),
+          result<unknown[]>(transaction.objectStore('checkpoints').getAll()),
+          result<unknown[]>(transaction.objectStore('lessonProgress').getAll()),
+          result<unknown[]>(transaction.objectStore('exams').getAll()),
+        ]);
+      return { profile, evidence, checkpoints, progress, exams };
+    },
+  );
+  if (lookup.status === 'upgrade') {
+    const { readMasterySnapshot } = await import('./mastery-snapshot');
+    return readMasterySnapshot();
+  }
+  const empty = {
+    profile: undefined,
+    evidence: [],
+    checkpoints: [],
+    progress: [],
+    exams: [],
+  };
+  if (!lookup.value) return empty;
+  const { profile, evidence, checkpoints, progress, exams } = lookup.value;
+
+  // Visiting lessons and changing a preference does not require the assessment schema.
+  // Keep every visit's completion and preserve the full validation path for scored records.
+  if (
+    !evidence.length &&
+    !checkpoints.length &&
+    !exams.length &&
+    (profile === undefined ||
+      (profile !== null &&
+        typeof profile === 'object' &&
+        'officialResults' in profile &&
+        hasNoEntries(profile.officialResults) &&
+        (!('paperCompletion' in profile) ||
+          profile.paperCompletion === undefined ||
+          hasNoEntries(profile.paperCompletion))))
+  ) {
+    const visits = progress.flatMap((row) => {
+      if (
+        !row ||
+        typeof row !== 'object' ||
+        !('lessonId' in row) ||
+        typeof row.lessonId !== 'string' ||
+        !('opened' in row) ||
+        typeof row.opened !== 'string'
+      )
+        return [];
+      return [
+        {
+          lessonId: row.lessonId,
+          opened: row.opened,
+          completed:
+            'completed' in row && typeof row.completed === 'string'
+              ? row.completed
+              : undefined,
+        },
+      ];
+    });
+    if (visits.length === progress.length) {
+      const ahead =
+        !!profile &&
+        'settings' in profile &&
+        !!profile.settings &&
+        typeof profile.settings === 'object' &&
+        'studyAhead' in profile.settings &&
+        profile.settings.studyAhead === true;
+      return {
+        ...empty,
+        profile: profile && {
+          officialResults: {},
+          settings: { studyAhead: ahead },
+        },
+        progress: visits,
+      };
+    }
+  }
+  const { profileRow, evidenceRow, checkpointRow, lessonProgressRow, examRow } =
+    await import('./schema');
+  return {
+    profile: profileRow.optional().parse(profile),
+    evidence: evidenceRow.array().parse(evidence),
+    checkpoints: checkpointRow.array().parse(checkpoints),
+    progress: lessonProgressRow.array().parse(progress),
+    exams: examRow.array().parse(exams),
+  };
 }
