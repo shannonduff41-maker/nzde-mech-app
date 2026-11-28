@@ -1182,15 +1182,14 @@ process, including when Vitest is collecting coverage. It checks all 500 seeds p
 template and retains the 20-second limit.
 
 CI (`.github/workflows/ci.yml`) runs on PRs into `main` and pushes to `main`. Superseded
-runs in the same PR or branch are cancelled. The `Verify` job configures pnpm and Node 22,
-restores the pnpm and Playwright caches, then runs `pnpm verify`. That command installs
-packages once and runs typecheck, lint, formatting, unit tests and coverage, content
-validation and reporting, build, Playwright (Chromium and WebKit) and Lighthouse CI in order.
-CI provisions the cached browsers and their system dependencies just before Playwright.
-Playwright's HTML report and screenshots, unit and content coverage, and Lighthouse reports
-are uploaded as artefacts. Reruns include the attempt number in each artefact name
-so both attempts retain their own reports. See [branch protection settings](BRANCH-PROTECTION.md) for the
-required `main` check.
+runs in the same PR or branch are cancelled. Static checks, unit coverage and the production
+build run in parallel. Four test-level Playwright shards and Lighthouse download that build.
+Browser jobs restore their browser downloads from cache and install system dependencies on
+each runner. Lighthouse uses full Chromium. The aggregate `Verify` job requires every job to
+succeed. `pnpm verify` runs the same checks serially on a local machine.
+Each Playwright shard uploads its HTML report and screenshots. Unit coverage, content
+coverage and Lighthouse also publish reports for each attempt. See [branch protection
+settings](BRANCH-PROTECTION.md).
 
 Vercel serves fingerprinted files under `/assets/` with an immutable one-year cache.
 Missing asset paths return a 404. App routes still use the navigation shell rewrite.

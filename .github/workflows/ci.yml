@@ -14,63 +14,159 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Verify
+  static:
+    name: Static checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - name: Cache Playwright browsers
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ runner.arch }}-ubuntu-24.04-${{ hashFiles('pnpm-lock.yaml') }}
-      # Ubuntu 24.04 blocks unprivileged user namespaces via AppArmor, which stops the
-      # Playwright-provided Chromium used by Lighthouse from starting its sandbox.
-      # Re-enable them instead of running Chromium with --no-sandbox.
-      - name: Allow the Chromium sandbox
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Run pnpm verify
-        id: verify
-        run: pnpm verify
-        env:
-          VERIFY_INSTALL_PLAYWRIGHT: '1'
-      - name: Upload Playwright report and screenshots
-        if: ${{ !cancelled() }}
+      - uses: ./.github/actions/setup-node-project
+      - name: Check source and content
+        run: |
+          pnpm typecheck
+          pnpm lint
+          pnpm lint:nz-english
+          pnpm format:check
+          pnpm content:validate
+          pnpm content:originality
+          pnpm content:report
+      - name: Upload content coverage
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.run_attempt == '1' && 'playwright' || format('playwright-attempt-{0}', github.run_attempt) }}
+          name: content-coverage-${{ github.run_attempt }}
           path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
+            reports/coverage.md
+            reports/coverage.json
+          if-no-files-found: error
+
+  unit:
+    name: Unit coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-project
+      - name: Test with coverage
+        id: coverage
+        run: pnpm test:coverage
       - name: Upload unit coverage
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.run_attempt == '1' && 'unit-coverage' || format('unit-coverage-attempt-{0}', github.run_attempt) }}
+          name: unit-coverage-${{ github.run_attempt }}
           path: coverage/
-          if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
-      - name: Upload content coverage
+          if-no-files-found: ${{ steps.coverage.outcome == 'success' && 'error' || 'ignore' }}
+
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-project
+      - run: pnpm build
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          overwrite: true
+
+  e2e:
+    name: Playwright (${{ matrix.shard }})
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/4, 2/4, 3/4, 4/4]
+        include:
+          - { shard: 1/4, number: 1 }
+          - { shard: 2/4, number: 2 }
+          - { shard: 3/4, number: 3 }
+          - { shard: 4/4, number: 4 }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-project
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-ubuntu-24.04-chromium-shell-webkit-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Install headless Chromium and WebKit
+        run: pnpm exec playwright install --with-deps --only-shell chromium webkit
+      - name: Run Playwright shard
+        id: playwright
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: pnpm exec playwright test --shard="$SHARD"
+      - name: Upload Playwright report and screenshots
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.run_attempt == '1' && 'content-coverage' || format('content-coverage-attempt-{0}', github.run_attempt) }}
+          name: playwright-shard-${{ matrix.number }}-attempt-${{ github.run_attempt }}
           path: |
-            reports/coverage.md
-            reports/coverage.json
-          if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
+            playwright-report/
+            test-results/
+          if-no-files-found: ${{ steps.playwright.outcome == 'success' && 'error' || 'ignore' }}
+
+  lighthouse:
+    name: Lighthouse
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-project
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-ubuntu-24.04-chromium-full-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Install Chromium for Lighthouse
+        run: pnpm exec playwright install --with-deps --no-shell chromium
+      # AppArmor on Ubuntu 24.04 blocks the Chromium sandbox's user namespaces.
+      - name: Allow the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run Lighthouse
+        id: lighthouse
+        run: pnpm lhci
       - name: Upload Lighthouse reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.run_attempt == '1' && 'lighthouse' || format('lighthouse-attempt-{0}', github.run_attempt) }}
+          name: lighthouse-${{ github.run_attempt }}
           path: reports/lighthouse/
-          if-no-files-found: ${{ steps.verify.outcome == 'success' && 'error' || 'ignore' }}
+          if-no-files-found: ${{ steps.lighthouse.outcome == 'success' && 'error' || 'ignore' }}
+
+  verify:
+    name: Verify
+    needs: [static, unit, build, e2e, lighthouse]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Require all jobs to pass
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$JOBS"
+          jq -e 'all(.[]; .result == "success")' <<< "$JOBS" > /dev/null

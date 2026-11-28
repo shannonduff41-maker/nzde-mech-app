@@ -205,6 +205,8 @@ test('checkpoint opens both independently seeded projection questions', async ({
   ).toBeVisible();
 });
 
+const teachingReview = test.extend({ serviceWorkers: 'block' });
+
 for (const setup of [
   {
     number: '05',
@@ -219,60 +221,58 @@ for (const setup of [
     model: 'Isometric view',
   },
 ]) {
-  test(`teaching review for five seeded ${setup.template} instances`, async ({
-    page,
-  }, info) => {
-    test.setTimeout(100_000);
-    await allowStudyAhead(page);
-    await page.goto(drill(setup.number, setup.template));
-    for (let seed = 2026; seed <= 2030; seed++) {
+  teachingReview(
+    `teaching review for five seeded ${setup.template} instances`,
+    async ({ page }, info) => {
+      teachingReview.setTimeout(100_000);
+      await allowStudyAhead(page);
+      await page.goto(drill(setup.number, setup.template));
       const source = page
         .getByRole('img', { name: setup.source, exact: true })
         .first();
-      await expect(source).toBeVisible();
-      await page.evaluate(() => document.fonts.ready);
-      await attach(
-        info,
-        `${setup.template} ${String(seed)} prompt`,
-        await source.screenshot({ scale: 'css' }),
-      );
-      if (setup.template === 'ortho-to-iso') {
-        const option = page.getByRole('radio', { name: /^Option A/u });
-        await expect(
-          page.getByRole('radio', { name: /^Option [A-D]/u }),
-        ).toHaveCount(4);
-        if (seed === 2026) await accessibility(page);
-        await attach(
-          info,
-          `ortho-to-iso ${String(seed)} alternatives`,
-          await option.locator('../../..').screenshot({ scale: 'css' }),
-        );
-        if (info.project.name === 'webkit-iphone-13') await option.tap();
-        else await option.press('Space');
-        await expect(option).toBeChecked();
-      } else {
-        await drawFromOrigin(
-          page.getByRole('button', { name: 'Draw on front view grid' }),
-        );
-      }
-      await page.getByRole('button', { name: 'Check answers' }).click();
-      await page.getByText('View worked solution', { exact: true }).click();
-      const solution = page
-        .getByText('View worked solution', { exact: true })
+      const option = page.getByRole('radio', { name: /^Option A/u });
+      const worked = page.getByText('View worked solution', { exact: true });
+      const solution = worked
         .locator('..')
         .getByRole('img', { name: setup.model, exact: true });
-      await expect(solution).toBeVisible();
-      await attach(
-        info,
-        `${setup.template} ${String(seed)} solution`,
-        await solution.screenshot({ scale: 'css' }),
-      );
-      if (seed < 2030) {
-        await page.getByRole('button', { name: 'Try a similar one' }).click();
-        await expect(
-          page.getByRole('button', { name: 'Check answers' }),
-        ).toBeVisible();
+      const capture = async (label: string, figure: Locator) => {
+        await attach(
+          info,
+          label,
+          await figure.screenshot({ animations: 'disabled', scale: 'css' }),
+        );
+      };
+      for (let seed = 2026; seed <= 2030; seed++) {
+        await expect(source).toBeVisible();
+        await capture(`${setup.template} ${String(seed)} prompt`, source);
+        if (setup.template === 'ortho-to-iso') {
+          await expect(
+            page.getByRole('radio', { name: /^Option [A-D]/u }),
+          ).toHaveCount(4);
+          if (seed === 2026) await accessibility(page);
+          await capture(
+            `ortho-to-iso ${String(seed)} alternatives`,
+            option.locator('../../..'),
+          );
+          if (info.project.name === 'webkit-iphone-13') await option.tap();
+          else await option.press('Space');
+          await expect(option).toBeChecked();
+        } else {
+          await drawFromOrigin(
+            page.getByRole('button', { name: 'Draw on front view grid' }),
+          );
+        }
+        await page.getByRole('button', { name: 'Check answers' }).click();
+        await worked.click();
+        await expect(solution).toBeVisible();
+        await capture(`${setup.template} ${String(seed)} solution`, solution);
+        if (seed < 2030) {
+          await page.getByRole('button', { name: 'Try a similar one' }).click();
+          await expect(
+            page.getByRole('button', { name: 'Check answers' }),
+          ).toBeVisible();
+        }
       }
-    }
-  });
+    },
+  );
 }

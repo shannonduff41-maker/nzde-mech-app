@@ -7,7 +7,6 @@ const commands = [
   'pnpm lint',
   'pnpm lint:nz-english',
   'pnpm format:check',
-  'pnpm test',
   'pnpm test:coverage',
   'pnpm content:validate',
   'pnpm content:originality',
