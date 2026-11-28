@@ -330,7 +330,12 @@ export function DrawingStudy({
       padding={16}
       world={
         variant === 'line-types' || variant === 'dimension-errors'
-          ? { x: 0, y: -16, width: 310, height: 208 }
+          ? {
+              x: 0,
+              y: -16,
+              width: variant === 'dimension-errors' ? 340 : 310,
+              height: 208,
+            }
           : { x: 0, y: 0, width: 310, height: 166 }
       }
       overlay={overlay}

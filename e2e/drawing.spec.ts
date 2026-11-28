@@ -149,6 +149,22 @@ test('marks line and dimension hotspots with native touch and keyboard controls'
   await expect(
     page.getByText('4 / 4 marks', { exact: true }).first(),
   ).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 740 });
+  await expect
+    .poll(() =>
+      figure.locator('text').evaluateAll((labels) =>
+        labels.every((label) => {
+          if (!(label instanceof SVGTextElement) || !label.ownerSVGElement)
+            return false;
+          const bounds = label.getBBox();
+          return (
+            bounds.x + bounds.width <=
+            label.ownerSVGElement.viewBox.baseVal.width
+          );
+        }),
+      ),
+    )
+    .toBe(true);
 });
 
 test('checkpoint opens both independently seeded projection questions', async ({
