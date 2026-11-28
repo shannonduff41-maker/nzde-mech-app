@@ -31,8 +31,8 @@ map to them, and they are the only official text that may appear verbatim in the
 |---:|---|---|---:|---|---|---|---|---|
 | 1 | DE4102 | Engineering Mathematics 1 | 4 | 60% internal, 40% exam | – | none | Jul–Oct 2026 (done) | 4 (revision) |
 | 2 | DE4103 | Technical Literacy | 4 | 100% internal | – | none | Nov 2026 – Feb 2027 (current) | **1** |
-| 3 | DE3301 | Engineering Practice | 3 | 100% internal (32 wks, workshop + local trainer) | – | none | Mar–Oct 2027 | 2 |
-| 4 | DE4101 | Engineering Fundamentals | 4 | 50% internal, 50% exam | ✔ | none | Jul–Oct 2027 | **1** |
+| 3 | DE4101 | Engineering Fundamentals | 4 | 50% internal, 50% exam | ✔ | none | Jul–Oct 2027 | **1** |
+| 4 | DE3301 | Engineering Practice | 3 | 100% internal (32 wks, workshop + local trainer) | – | none | Mar–Oct 2027 | 2 |
 | 5 | DE4301 | Engineering CAD | 4 | internal | – | DE4103 | Nov 2027 – Feb 2028 | 2 |
 | 6 | DE5305 | Mechanics | 5 | 20% assignment, 30% lab, 50% exam | ✔ | DE4101, DE4102, DE4103 | Mar–Jun 2028 | 2 |
 | 7 | DE5301 | Thermodynamics and Heat Transfer | 5 | 50% internal, 50% exam | ✔ | DE4101, DE4102, DE4103 | Jul–Oct 2028 | 2 |
@@ -380,7 +380,7 @@ air 0.025.
 
 **Errata and traps the app must handle:**
 - The data sheet gives −75 °C as the ammonia melting point. The shared property table uses
-  approximately −77.7 °C at standard atmospheric pressure (NBSIR 77-1409, §2, Eq. 13).
+  the sheet value. The normal melting point is approximately −77.7 °C (NBSIR 77-1409, §2, Eq. 13).
 - One past paper defines 1 kWh as 600 000 J. That is wrong: **1 kWh = 3.6 MJ**. Teach the
   correct value. Add a "spot the error" item.
 - One past paper refers to E for concrete as "in the Formulae Book", but the data sheet has

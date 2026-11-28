@@ -1,5 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
-import { Link, useOutletContext } from 'react-router';
+import { useOutletContext } from 'react-router';
 
 import { hasAnswer, pendingRubrics, responsesFor } from './assessment-data';
 import { AssessmentQuestion } from './assessment-question';
@@ -11,6 +11,7 @@ import { useAssessment } from './use-assessment';
 import { Button } from '../../ui/components/button';
 import { Dialog } from '../../ui/components/dialog';
 import { GateNotice } from '../../ui/components/gate-notice';
+import { StudyLink } from '../../ui/components/study-link';
 import { saveFailed } from '../../ui/practice/use-draft-save';
 
 import type { PreparedAssessment } from './assessment-data';
@@ -393,11 +394,11 @@ export function AssessmentRun({
           </Button>
         )}
         {startError && <p role="alert">{startError}</p>}
-        <Link to={source.returnTo}>
+        <StudyLink to={source.returnTo} status="Study">
           {running
             ? 'Leave sitting'
             : `Return to ${source.checkpoint ? 'module' : 'paper'}`}
-        </Link>
+        </StudyLink>
       </footer>
       <Dialog
         title="Scientific calculator"

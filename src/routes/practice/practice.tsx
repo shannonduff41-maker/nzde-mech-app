@@ -1,9 +1,10 @@
-import { Link, useLoaderData } from 'react-router';
+import { useLoaderData } from 'react-router';
 
 import { PracticeSession, startQuestion } from './practice-session';
 import { initialPracticeSeed } from '../../content/practice';
 import { EmptyState } from '../../ui/components/empty-state';
 import { GateNotice } from '../../ui/components/gate-notice';
+import { StudyLink } from '../../ui/components/study-link';
 import styles from '../../ui/practice/practice.module.css';
 
 import type { loader } from './loader';
@@ -65,10 +66,12 @@ export default function Practice() {
         >
           <p>
             {scope === 'weak-spots'
-              ? 'Complete some practice questions. Skills that need more work will appear here.'
+              ? 'Questions you missed will appear here after practice.'
               : 'Choose a lesson, module or paper with practice questions.'}
           </p>
-          <Link to="/study">Browse study material</Link>
+          <StudyLink to="/study" status="Study">
+            Browse study material
+          </StudyLink>
         </EmptyState>
       )}
     </div>

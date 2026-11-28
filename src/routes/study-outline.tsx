@@ -1,8 +1,10 @@
-import { Link, useLoaderData } from 'react-router';
+import { useLoaderData } from 'react-router';
 
 import { loadStudyGates, studyStatusLabels } from './study-gates';
 import { contentIndex, loadExamplePaper, loadPaper } from '../content/load';
 import { GateNotice } from '../ui/components/gate-notice';
+import { StudyLink } from '../ui/components/study-link';
+import styles from '../ui/shell.module.css';
 
 import type { LoaderFunctionArgs } from 'react-router';
 
@@ -87,10 +89,19 @@ export function StudyOutline() {
       <GateNotice access={access} />
       {!access.blocked && children.length > 0 && (
         <section aria-label={module ? 'Lessons' : 'Modules'}>
-          <ul>
+          <ul className={styles.routeLinks}>
             {children.map((child) => (
               <li key={child.id}>
-                <Link to={child.path}>{child.title}</Link>
+                <StudyLink
+                  to={child.path}
+                  status={
+                    child.access.ahead
+                      ? 'Study ahead'
+                      : studyStatusLabels[child.access.status]
+                  }
+                >
+                  {child.title}
+                </StudyLink>
                 {!access.ahead && (
                   <GateNotice access={child.access} settingsLink={false} />
                 )}
@@ -103,35 +114,31 @@ export function StudyOutline() {
         <p>Study material for this paper is in development.</p>
       )}
       {!access.blocked && hasPractice && (
-        <p>
-          <Link to={`/practice/${id}`}>
-            Practise this {module ? 'module' : 'paper'}
-          </Link>
-        </p>
+        <StudyLink to={`/practice/${id}`} status="Practice">
+          Practise this {module ? 'module' : 'paper'}
+        </StudyLink>
       )}
       {!access.blocked && hasQuick && (
-        <p>
-          <Link to={`/practice/${id}?mode=quick`}>Quick 5</Link>
-        </p>
+        <StudyLink to={`/practice/${id}?mode=quick`} status="Practice">
+          Quick 5
+        </StudyLink>
       )}
       {!access.blocked && hasCheckpoint && (
-        <p>
-          <Link to={`/checkpoint/${id}`}>
-            {example ? 'Example checkpoint' : 'Checkpoint'}
-          </Link>
-        </p>
+        <StudyLink to={`/checkpoint/${id}`} status="Timed">
+          {example ? 'Example checkpoint' : 'Checkpoint'}
+        </StudyLink>
       )}
       {!access.blocked && mocks.length > 0 && (
         <section aria-labelledby="paper-mocks">
           <h2 id="paper-mocks">Mock exams</h2>
-          <ul>
+          <ul className={styles.routeLinks}>
             {mocks.map((mock) => (
               <li key={mock}>
-                <Link to={`/exam/${code}/${mock}`}>
+                <StudyLink to={`/exam/${code}/${mock}`} status="Timed">
                   {mock === 'generated'
                     ? 'Generated mock'
                     : `Mock ${mock.slice(5).toUpperCase()}`}
-                </Link>
+                </StudyLink>
               </li>
             ))}
           </ul>

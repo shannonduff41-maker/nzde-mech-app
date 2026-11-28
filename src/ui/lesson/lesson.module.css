@@ -285,16 +285,6 @@
   cursor: default;
 }
 
-.lessonFooter a {
-  display: inline-flex;
-  min-block-size: var(--target-size);
-  align-items: center;
-}
-
-.practiceLink {
-  justify-self: start;
-}
-
 .srOnly {
   position: absolute;
   inline-size: 1px;

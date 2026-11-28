@@ -172,3 +172,9 @@ Lighthouse. Keep the aggregate `Verify` check and give every job 20 minutes.
 **Consequences** The same tests and budgets run locally in `pnpm verify` and across CI jobs.
 The coverage run includes the unit suite and its timing benchmark. Production deployment
 still requires a successful CI run for a push to `main`.
+
+## ADR-0020 — Dashboard study plan and credit estimate — 28 November 2026 — Accepted
+
+**Context** The programme has paper dates through February 2029 and the learner's planning timetable names 2029 as the final year. Eight papers have no individual plan dates.
+**Decision** Prefill July 2026 through the end of 2029 as an editable programme goal. Use 10 NZQA notional hours per remaining credit and the inclusive weeks from the later of today or the planned start.
+**Consequences** The weekly estimate includes every unfinished paper. The official paper sequence and existing paper dates can overlap. The target is a planning preference and can be edited at any time.

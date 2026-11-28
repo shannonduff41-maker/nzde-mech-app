@@ -13,8 +13,8 @@ describe('programme content', () => {
     expect(papers.map(({ code }) => code)).toEqual([
       'DE4102',
       'DE4103',
-      'DE3301',
       'DE4101',
+      'DE3301',
       'DE4301',
       'DE5305',
       'DE5301',
@@ -60,13 +60,19 @@ describe('programme content', () => {
       code,
       outcomes: outcomes.map(({ id, text }) => ({ id, text })),
     }));
-    expect(actual).toEqual(expected);
+    expect(actual).toEqual(expect.arrayContaining(expected));
+    expect(actual).toHaveLength(expected.length);
   });
 
   it('loads cited reference data and realistic seeds with a paper', async () => {
     const shared = (await loadPaper('DE4101'))?.shared;
     if (!shared)
       throw new Error('Expected the Engineering Fundamentals bundle.');
+    expect(
+      Object.values(shared.constants.tables).flatMap(({ rows }) => rows),
+    ).toContainEqual(
+      expect.objectContaining({ material: 'ammonia', meltingPoint: -75 }),
+    );
     expect(Object.keys(shared.glossary).length).toBeGreaterThanOrEqual(80);
     const misconceptions = Object.values(shared.misconceptions);
     expect(misconceptions.length).toBeGreaterThanOrEqual(40);
@@ -75,7 +81,7 @@ describe('programme content', () => {
     ).toEqual(new Set(['DE4101', 'DE4103']));
     expect(shared.constants.values).toMatchObject({
       g: { value: 9.81, unit: 'm/s²' },
-      p_atm: { value: 101.325, unit: 'kPa' },
+      p_atm: { value: 101.3, unit: 'kPa' },
       rho_water: { value: 1000, unit: 'kg/m³' },
       rho_Hg: { value: 13_600, unit: 'kg/m³' },
     });

@@ -104,3 +104,47 @@ for (const { path, heading } of routes) {
     }
   });
 }
+
+test('primary study rows have a full-width tap target at least 44 px tall', async ({
+  page,
+}) => {
+  async function check(links: ReturnType<typeof page.locator>) {
+    await expect(links.first()).toBeVisible();
+    for (const link of await links.all()) {
+      const box = await link.boundingBox();
+      expect(box?.height, await link.innerText()).toBeGreaterThanOrEqual(44);
+      expect(
+        await link.evaluate((row) => {
+          const parent = row.parentElement;
+          if (!parent) throw new Error('Study link should have a container.');
+          const { paddingInlineStart, paddingInlineEnd } =
+            getComputedStyle(parent);
+          return Math.abs(
+            row.getBoundingClientRect().width -
+              (parent.clientWidth -
+                parseFloat(paddingInlineStart) -
+                parseFloat(paddingInlineEnd)),
+          );
+        }),
+        await link.innerText(),
+      ).toBeLessThanOrEqual(2);
+    }
+  }
+
+  await page.goto('/study');
+  await check(
+    page.getByRole('navigation', { name: 'Primary' }).getByRole('link'),
+  );
+  for (const path of [
+    '/',
+    '/study',
+    '/p/DE4103',
+    '/p/DE4103/m/m01',
+    '/p/DE0000/m/m01/l/l01',
+    '/checkpoint/DE0000.m01',
+    '/exam/DE0000/mock-a',
+  ]) {
+    await page.goto(path);
+    await check(page.locator('main [data-study-link]'));
+  }
+});

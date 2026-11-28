@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The dashboard shows your 16 papers in the official study order, earned credits, learning
+  outcomes, Quick 5, today's review queue and a weekly study estimate. Optional setup
+  saves your plan, official passes and daily review cap on this device. Edit them in Settings.
+- Paper, module, lesson and resource links now use larger tap targets, and scrollable
+  equations can be reached with a keyboard.
+
 - Study DE4103 sketching and engineering drawing through ten lessons and a timed checkpoint.
   Draw and compare seeded third-angle views, identify the matching isometric solid, and
   practise reading linework, dimensions, scales and sections.

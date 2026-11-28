@@ -46,6 +46,19 @@ export interface MasteryContent {
   mockGates: Record<string, MockGate>;
 }
 
+/** Only the catalogue entries needed to choose a dashboard action and explain mistakes. */
+export interface DashboardContent {
+  modules: Record<
+    string,
+    {
+      title: string;
+      lessons: Pick<LessonFrontmatter, 'id' | 'title'>[];
+      quick: Pick<RuntimeQuestionTemplate, 'id' | 'contexts'>[];
+    }
+  >;
+  misconceptions: Misconceptions;
+}
+
 /** Shared reference data used by the lazy paper payloads. */
 export interface SharedContent {
   books: Books;

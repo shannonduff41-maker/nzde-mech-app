@@ -41,7 +41,9 @@ function assessmentEvidence(snapshot: Snapshot, now: Date) {
         ...(result.labComplete ? { labComplete: true } : {}),
       });
   }
-  for (const exam of snapshot.exams) {
+  for (const exam of [...snapshot.exams].sort((a, b) =>
+    a.updatedAt.localeCompare(b.updatedAt),
+  )) {
     if (exam.session?.moduleId) continue;
     const blueprint = gateContent.mockGates[exam.paper];
     if (!blueprint || Date.parse(exam.updatedAt) > +now) continue;
@@ -108,5 +110,6 @@ export async function loadStudyGates(
     masteredPercent: gateContent.mastery.masteredPercent,
     outcomeStatus: live.outcomes,
     officialPasses,
+    assessments: study.assessments,
   };
 }

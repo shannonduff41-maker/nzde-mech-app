@@ -21,3 +21,7 @@ declare module 'virtual:content/DE*' {
 declare module 'virtual:content/gates' {
   export const gateContent: import('./load.ts').MasteryContent;
 }
+
+declare module 'virtual:content/dashboard' {
+  export const dashboardContent: import('./load.ts').DashboardContent;
+}

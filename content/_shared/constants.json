@@ -6,9 +6,9 @@
       "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Rounded standard gravity (9.80665 m/s²), NIST SP 811 Appendix B (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). Use the stated local value when given."
     },
     "p_atm": {
-      "value": 101.325,
+      "value": 101.3,
       "unit": "kPa",
-      "source": "NIST SP 811 Appendix B, exact standard atmosphere (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). The DE4101 data sheet rounds this to 101.3 kPa. Use the stated ambient pressure when given."
+      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. The exact standard atmosphere is 101.325 kPa, NIST SP 811 Appendix B (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). Use the stated ambient pressure when given."
     },
     "rho_water": {
       "value": 1000,
@@ -147,7 +147,7 @@
         {
           "material": "ammonia",
           "fusion": 339.0,
-          "meltingPoint": -77.7,
+          "meltingPoint": -75,
           "vaporisation": 1369.0,
           "boilingPoint": -33.34
         },

@@ -58,7 +58,7 @@ test('keeps the study hierarchy and indicates the current page and section', asy
   ).toBe('location');
   expect(
     within(main)
-      .getByRole('link', { name: 'Practice this lesson' })
+      .getByRole('link', { name: /^Practice this lesson/u })
       .getAttribute('href'),
   ).toBe('/practice/DE0000.m01.l01');
 

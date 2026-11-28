@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Link, useLoaderData, useRevalidator } from 'react-router';
+import { useLoaderData, useRevalidator } from 'react-router';
 
 import { ConceptReview } from './concept-review';
 import { ReviewFeedback } from './review-feedback';
@@ -8,6 +8,7 @@ import { reviewRepository } from '../../storage/review';
 import { reviewDraft } from '../../storage/review-schema';
 import { EmptyState } from '../../ui/components/empty-state';
 import { GateNotice } from '../../ui/components/gate-notice';
+import { StudyLink } from '../../ui/components/study-link';
 import styles from '../../ui/practice/practice.module.css';
 import { PracticeSession } from '../practice/practice-session';
 import { loadStudyGates } from '../study-gates';
@@ -134,7 +135,9 @@ export default function Review() {
                 ? 'Come back when more cards are due, or study another lesson.'
                 : 'Finish a lesson to add its cards to your review queue.'}
           </p>
-          <Link to="/study">Browse study material</Link>
+          <StudyLink to="/study" status="Study">
+            Browse study material
+          </StudyLink>
         </EmptyState>
       )}
       {error && <p role="alert">{error}</p>}

@@ -12,6 +12,7 @@ import { gateGraph } from '../engine/mastery/gates.ts';
 
 import type {
   ContentIndex,
+  DashboardContent,
   MasteryContent,
   PaperContent,
   SharedContent,
@@ -25,6 +26,7 @@ import type { Plugin } from 'vite';
 const prefix = 'virtual:content/';
 const index = `${prefix}index`;
 const gates = `${prefix}gates`;
+const dashboard = `${prefix}dashboard`;
 const shared = `${prefix}shared`;
 const example = `${prefix}example/`;
 const practice = `${prefix}practice/`;
@@ -135,6 +137,7 @@ export function contentPlugin(): Plugin {
       if (
         id === index ||
         id === gates ||
+        id === dashboard ||
         id === shared ||
         id === exampleShared ||
         (id.startsWith(example) &&
@@ -160,6 +163,35 @@ export function contentPlugin(): Plugin {
       if (errors.length) this.error(errors.join('\n'));
       const isExample = id.startsWith(`\0${example}`);
       const c = isExample ? sample : catalogue;
+      if (id === `\0${dashboard}`) {
+        const templates = [...c.templates.values()].map(({ data }) => data);
+        const modules = [...c.modules.values()].map(({ data }) => {
+          const { id, title, lessons } = data;
+          const mapped = new Set(lessons.flatMap(({ templates }) => templates));
+          return [
+            id,
+            {
+              title,
+              lessons: lessons.map(({ id, title }) => ({ id, title })),
+              quick: templates
+                .filter(
+                  ({ id: template, quick }) =>
+                    quick &&
+                    (template.startsWith(`${id}.t.`) || mapped.has(template)),
+                )
+                .map(({ id, contexts }) => ({ id, contexts })),
+            },
+          ] satisfies [string, DashboardContent['modules'][string]];
+        });
+        const data: DashboardContent = {
+          modules: Object.fromEntries(modules),
+          misconceptions: {
+            ...sample.misconceptions?.data,
+            ...c.misconceptions?.data,
+          },
+        };
+        return `export const dashboardContent = ${encode(data)};`;
+      }
       if (id === resolvedShared || id === `\0${exampleShared}`) {
         const data: SharedContent = {
           books: c.books?.data ?? {},

@@ -862,3 +862,56 @@ test('upgrades a v2 backup and keeps local watch-later entries on merge', async 
   await preview.apply('replace');
   expect(await repo.watchLater.list()).toEqual([]);
 });
+
+test('setup and profile edits preserve unrelated flags and recorded result details', async () => {
+  await repo.profile.save({
+    id: 'me',
+    name: 'Learner',
+    settings: { studyAhead: true },
+    officialResults: {
+      DE4102: { passed: true, percent: 75, at: '2026-10-22' },
+    },
+    updatedAt: at,
+  });
+  const now = new Date(at);
+  await repo.profile.skipOnboarding(now);
+  const skipped = await repo.profile.get('me');
+  expect(skipped?.name).toBe('Learner');
+  expect(skipped?.planStart).toBeUndefined();
+  expect(skipped?.settings.onboardingComplete).toBe(true);
+  const plan = {
+    name: 'Shannon',
+    planStart: '2026-07-01',
+    planEnd: '2029-12-31',
+    reviewCap: 0,
+  };
+  await Promise.all([
+    repo.profile.savePlan(
+      plan,
+      new Map([
+        ['DE4102', false],
+        ['DE4103', true],
+        ['DE4101', false],
+      ]),
+      now,
+    ),
+    repo.profile.updateStudySettings({ showRailContext: false }, now),
+  ]);
+  expect(await repo.profile.get('me')).toEqual({
+    id: 'me',
+    name: plan.name,
+    planStart: plan.planStart,
+    planEnd: plan.planEnd,
+    settings: {
+      reviewCap: 0,
+      studyAhead: true,
+      showRailContext: false,
+      onboardingComplete: true,
+    },
+    officialResults: {
+      DE4102: { passed: false, percent: 75, at: '2026-10-22' },
+      DE4103: { passed: true },
+    },
+    updatedAt: at,
+  });
+});
