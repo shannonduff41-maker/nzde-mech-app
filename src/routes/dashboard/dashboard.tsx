@@ -78,7 +78,10 @@ export default function Dashboard() {
           <h2 id="study-plan">Study plan</h2>
           {data.pace !== null && (
             <p className={styles.metric}>
-              {hoursFormat.format(data.pace)} h/week
+              {hoursFormat
+                .format(data.pace)
+                .replaceAll(',', data.pace >= 10_000 ? '\u2009' : '')}{' '}
+              h/week
             </p>
           )}
           {data.end && (
