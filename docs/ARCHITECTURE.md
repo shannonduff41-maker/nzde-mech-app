@@ -1143,7 +1143,7 @@ practice draft loads its validator when its stored payload is present. Weak-spot
 practice loads mastery calculation only when local evidence exists. Mock entry loads the
 full sitting reader only when the paper has saved sittings. Lesson navigation loads the paper's reading metadata and only the requested
 compiled MDX. Authored templates, generator code and the answer player load when
-the learner opens a check or practice session. Current study gates read their
+the learner opens a check or practice session. Lesson access reads its gate
 snapshot through the read-only adapter. Older databases still load the migration
 path. The lesson restores progress, notes and bookmarks after the first paint. A first visit uses a short-lived module worker
 to record progress through the same validated repository. The lesson body stays in place

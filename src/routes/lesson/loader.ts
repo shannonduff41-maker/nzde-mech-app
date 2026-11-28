@@ -1,5 +1,6 @@
 import { loadLessonPaper, requiresStudyGate } from '../../content/load';
 import { openStudyAccess } from '../../engine/mastery/access';
+import { readMasteryStart } from '../../storage/initial-reads';
 
 import type { LoaderFunctionArgs } from 'react-router';
 
@@ -11,7 +12,7 @@ export async function lessonLoader({ params }: LoaderFunctionArgs) {
     loadLessonPaper(code),
     requiresStudyGate(id)
       ? import('../study-gates').then(async ({ loadStudyGates }) =>
-          (await loadStudyGates()).access(id),
+          (await loadStudyGates(new Date(), readMasteryStart)).access(id),
         )
       : openStudyAccess,
   ]);
