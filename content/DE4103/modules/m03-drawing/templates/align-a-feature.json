@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m03.t.align-a-feature",
+  "title": "Transfer a feature between views",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s04"],
+  "difficulty": "exam",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. On the front view of a bracket, a hole axis is 18 mm above the base and 24 mm from the left edge.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which coordinate can you transfer directly to the right-side view?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "24 mm from its left edge"
+          },
+          {
+            "id": "b",
+            "text": "18 mm above the same base"
+          },
+          {
+            "id": "c",
+            "text": "Both coordinates"
+          },
+          {
+            "id": "d",
+            "text": "Neither coordinate"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "Front and Right share height. The horizontal direction in Right measures depth, which you get from Top.",
+      "hint": [
+        "Check which directions the two views have in common.",
+        "Compare their vertical axes."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/align-a-feature.golden.json"
+}

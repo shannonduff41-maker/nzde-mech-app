@@ -55,10 +55,12 @@ export function OrthoViews({
   voxels,
   mode,
   showHidden = true,
+  compact = false,
 }: {
   voxels: readonly Voxel[];
   mode: DiagramMode;
   showHidden?: boolean;
+  compact?: boolean;
 }) {
   const x = Math.min(...voxels.map((voxel) => voxel.x), Infinity);
   const y = Math.min(...voxels.map((voxel) => voxel.y), Infinity);
@@ -86,8 +88,16 @@ export function OrthoViews({
   const description = model.length
     ? `Top above front and right alongside front. ${String(width)} units wide, ${String(depth)} deep and ${String(height)} high. ${projections
         .map(({ view, edges }) => {
-          const hidden = edges.filter((edge) => edge.hidden);
-          return `${names[view]} view has ${String(edges.length - hidden.length)} visible unit edges${hidden.length ? ` and dashed hidden edges from ${hidden.map(({ from, to }) => `(${String(from.x)}, ${String(from.y)}) to (${String(to.x)}, ${String(to.y)})`).join(', ')}` : ''}.`;
+          if (!compact) {
+            const hidden = edges.filter((edge) => edge.hidden);
+            return `${names[view]} view has ${String(edges.length - hidden.length)} visible unit edges${hidden.length ? ` and dashed hidden edges from ${hidden.map(({ from, to }) => `(${String(from.x)}, ${String(from.y)}) to (${String(to.x)}, ${String(to.y)})`).join(', ')}` : ''}.`;
+          }
+          return `${names[view]} view. ${strokes(edges)
+            .map(
+              ({ from, to, hidden }) =>
+                `${hidden ? 'Dashed' : 'Visible'} (${String(from.x)}, ${String(from.y)}) to (${String(to.x)}, ${String(to.y)})`,
+            )
+            .join('. ')}.`;
         })
         .join(' ')}`
     : 'Empty model. Top above front and right alongside front.';
@@ -96,7 +106,8 @@ export function OrthoViews({
       title="Third-angle orthographic views"
       description={description}
       mode={mode}
-      height={360}
+      width={compact ? 400 : 600}
+      height={compact ? 300 : 360}
       padding={30}
       world={{
         x: 0,

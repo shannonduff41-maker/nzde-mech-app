@@ -1,0 +1,68 @@
+{
+  "id": "DE4103.m03.t.hatch-rules",
+  "title": "Place hatching on a simple section",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s09"],
+  "difficulty": "core",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. The cutting plane passes through a metal spacer and its empty through-hole.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What should be hatched?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "The metal intersected by the cutting plane"
+          },
+          {
+            "id": "b",
+            "text": "The hole only"
+          },
+          {
+            "id": "c",
+            "text": "Both the metal and the hole"
+          },
+          {
+            "id": "d",
+            "text": "Visible surfaces that are beyond the plane"
+          }
+        ],
+        "correct": ["a"],
+        "multiple": false
+      },
+      "workedSolution": "Use evenly spaced thin strokes at an angle, usually 45°, in the material actually cut. Leave the void open.",
+      "hint": [
+        "Imagine which parts physically touch the cutting plane.",
+        "An empty hole leaves no cut face to hatch."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "diagram": {
+    "component": "drawing/DrawingStudy",
+    "props": {
+      "variant": "\"full-section\""
+    }
+  },
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/hatch-rules.golden.json"
+}

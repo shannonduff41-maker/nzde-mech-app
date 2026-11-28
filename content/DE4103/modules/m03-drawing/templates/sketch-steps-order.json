@@ -1,0 +1,49 @@
+{
+  "id": "DE4103.m03.t.sketch-steps-order",
+  "title": "Build a freehand sketch in passes",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s01"],
+  "difficulty": "intro",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. You are sketching a stepped holder before the team agrees on dimensions.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Put the passes in order.",
+      "marks": 4,
+      "answer": {
+        "type": "order",
+        "items": [
+          "Mark the overall bounding box lightly.",
+          "Place the step and hole on light guides.",
+          "Check relative sizes and alignments.",
+          "Darken the final outline."
+        ],
+        "scoring": "position"
+      },
+      "workedSolution": "The box fixes the proportions. Light feature guides are easy to move before you commit to the outline.",
+      "hint": [
+        "Which marks are easiest to change?",
+        "Establish the overall size before positioning any feature.",
+        "Start with the bounding box."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "boundy-ed",
+      "section": "Sketching and pictorial drawing"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/sketch-steps-order.golden.json"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "DE4103.m03.t.oblique-depth-scale",
+  "title": "Set cabinet depth",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s03"],
+  "difficulty": "core",
+  "params": {
+    "depth": {
+      "kind": "choice",
+      "values": [24, 38, 54],
+      "unit": "mm"
+    }
+  },
+  "stem": "A case is {{depth|mm}} deep. The front face is drawn full size in a cabinet oblique sketch.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "How long is its receding edge on the sheet? Give the exact length in millimetres.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "depth / 2",
+        "check": "unit(12 * (depth == unit(24, \"mm\")) + 19 * (depth == unit(38, \"mm\")) + 27 * (depth == unit(54, \"mm\")), \"mm\")",
+        "unit": "mm",
+        "tolerance": {
+          "abs": 0.001
+        }
+      },
+      "workedSolution": "Cabinet oblique halves depth along the receding axis. The front face stays full size.",
+      "hint": [
+        "Which axis does the convention shorten?",
+        "The front face is unchanged. Divide the depth by two."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "boundy-ed",
+      "section": "Sketching and pictorial drawing"
+    }
+  ],
+  "calculator": false,
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/oblique-depth-scale.golden.json"
+}

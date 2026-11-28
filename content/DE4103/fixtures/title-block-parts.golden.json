@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "site": "small repair workshop"
+    },
+    "expected": {
+      "response": [
+        ["Revision C", "Issue of the drawing"],
+        ["1:5", "Drawing-to-object scale"],
+        ["mm", "Default unit of written dimensions"],
+        ["Third angle", "Arrangement of views"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "community tool library"
+    },
+    "expected": {
+      "response": [
+        ["Revision C", "Issue of the drawing"],
+        ["1:5", "Drawing-to-object scale"],
+        ["mm", "Default unit of written dimensions"],
+        ["Third angle", "Arrangement of views"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "training workshop"
+    },
+    "expected": {
+      "response": [
+        ["Revision C", "Issue of the drawing"],
+        ["1:5", "Drawing-to-object scale"],
+        ["mm", "Default unit of written dimensions"],
+        ["Third angle", "Arrangement of views"]
+      ]
+    }
+  }
+]

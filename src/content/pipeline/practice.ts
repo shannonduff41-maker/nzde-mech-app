@@ -57,25 +57,35 @@ export function presentPractice(
   const values = { ...item.constants, ...item.params, ...item.derived };
   const render = (text: string) => renderTemplateText(text, values, 'mathml');
   const calc = prepareCalculatorEntries(template)?.(item);
+  const { generated } = item;
+  const diagram =
+    generated?.diagram ??
+    (template.diagram && item.diagramProps
+      ? { component: template.diagram.component, props: item.diagramProps }
+      : undefined);
+
   return {
     stemHtml: item.stemHtml,
     steps: item.steps.map((step, index) => ({
       promptHtml: step.promptHtml,
       hints: (template.steps[index]?.hint ?? []).slice(0, 3).map(render),
       solutionHtml: render(template.steps[index]?.workedSolution ?? ''),
-      modelAnswer: modelAnswer(step),
+      modelAnswer: generated?.modelAnswer ?? modelAnswer(step),
       ...(step.answerSpec.type === 'hotspot' && step.answerSpec.regions
         ? { regions: step.answerSpec.regions }
         : {}),
       ...(calc?.[index] ? { calc: calc[index] } : {}),
     })),
-    ...(template.diagram && item.diagramProps
-      ? {
-          diagram: {
-            component: template.diagram.component,
-            props: item.diagramProps,
-          },
-        }
-      : {}),
+    ...(diagram && { diagram }),
+    ...(diagram?.component === 'drawing/DrawingStudy' &&
+      item.steps.some(
+        ({ answerSpec }) =>
+          answerSpec.type === 'hotspot' &&
+          answerSpec.diagram === diagram.component,
+      ) && { diagramInAnswer: true }),
+    ...(generated?.answerControl && { answerControl: generated.answerControl }),
+    ...(generated?.solutionDiagram && {
+      solutionDiagram: generated.solutionDiagram,
+    }),
   };
 }

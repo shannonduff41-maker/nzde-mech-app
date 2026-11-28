@@ -1,6 +1,7 @@
 import {
   contentIndex,
   loadExamplePaper,
+  loadLessonPaper,
   loadPaper,
   loadPracticePaper,
 } from 'virtual:content/index';
@@ -67,18 +68,26 @@ export type MdxModule = {
 /** A compiled lesson, loaded only when its route is requested. */
 export interface LessonContent {
   frontmatter: LessonFrontmatter;
-  mdx: string;
   load: () => Promise<MdxModule>;
   examples: Record<string, PreparedWorkedExample>;
   links: Record<string, string>;
 }
 
-/** The authored payload loaded for a single paper. */
-export interface PaperContent {
-  paper: Paper;
+/** Only the records needed to read a lesson and render its reference components. */
+export interface LessonPaper {
+  paper: Pick<Paper, 'code'>;
   resources?: Resources;
-  modules: Module[];
+  modules: { lessons: Pick<LessonFrontmatter, 'id' | 'title'>[] }[];
   lessons: Record<string, LessonContent>;
+  shared: Pick<SharedContent, 'books' | 'glossary' | 'misconceptions'>;
+}
+
+/** The authored payload loaded for a single paper. */
+export interface PaperContent extends LessonPaper {
+  paper: Paper;
+  modules: Module[];
+  shared: SharedContent;
+  lessons: Record<string, LessonContent & { mdx: string }>;
   templates: RuntimeQuestionTemplate[];
   cards: Cards;
   blueprint: ExamBlueprint | null;
@@ -90,10 +99,15 @@ export interface PaperContent {
   >;
   cases: CaseFile[];
   loadGenerators: () => Promise<GeneratorRegistry>;
-  shared: SharedContent;
 }
 
-export { contentIndex, loadExamplePaper, loadPaper, loadPracticePaper };
+export {
+  contentIndex,
+  loadExamplePaper,
+  loadLessonPaper,
+  loadPaper,
+  loadPracticePaper,
+};
 
 const gatedStudyNodes = new Set(contentIndex.gatedStudyNodes);
 

@@ -15,6 +15,8 @@ export interface SketchGridProps {
   columns?: number;
   rows?: number;
   title?: string;
+  lineTypes?: readonly SketchLine[];
+  removeSegments?: boolean;
   /** Current drawing. Omit for an editor that manages its own sketch. */
   segments?: readonly SketchSegment[];
   onChange?: (segments: readonly SketchSegment[]) => void;
@@ -43,6 +45,8 @@ export function SketchGrid({
   columns = 6,
   rows = 5,
   title = 'Sketch grid',
+  lineTypes = ['visible', 'hidden', 'centre'],
+  removeSegments = false,
   segments,
   onChange,
   reference,
@@ -215,9 +219,7 @@ export function SketchGrid({
       <div className={styles.controls}>
         <fieldset className={styles.lineTypes}>
           <legend>Line type</legend>
-          {(
-            ['visible', 'hidden', 'centre'] satisfies readonly SketchLine[]
-          ).map((type) => (
+          {lineTypes.map((type) => (
             <label key={type}>
               <input
                 type="radio"
@@ -272,6 +274,20 @@ export function SketchGrid({
             {sketch.map(({ from, to, line }) => (
               <li key={sketchKey({ from, to })}>
                 {names[line]} from {position(from)} to {position(to)}.
+                {removeSegments && (
+                  <button
+                    type="button"
+                    aria-label={`Remove ${names[line].toLowerCase()} segment from ${position(from)} to ${position(to)}`}
+                    onClick={() => {
+                      const key = sketchKey({ from, to });
+                      edit(
+                        sketch.filter((segment) => sketchKey(segment) !== key),
+                      );
+                    }}
+                  >
+                    Remove segment
+                  </button>
+                )}
               </li>
             ))}
           </ol>

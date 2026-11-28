@@ -1,0 +1,47 @@
+{
+  "id": "DE4103.m03.t.view-placement",
+  "title": "Place the views in third angle",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s04"],
+  "difficulty": "core",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. The front view is already on the sheet.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Match the other views to the spaces around it.",
+      "marks": 3,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Top view", "Directly above Front"],
+          ["Right-side view", "Directly right of Front"],
+          ["Left-side view", "Directly left of Front"]
+        ]
+      },
+      "workedSolution": "In third angle each adjacent view goes on the side from which you looked. Align the top width and both side heights with the front view.",
+      "hint": [
+        "Put yourself on the side named by the view.",
+        "Keep the view on that side when you unfold the sheet."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/view-placement.golden.json"
+}

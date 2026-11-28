@@ -286,5 +286,9 @@
   "meeting-action-no-owner": {
     "description": "Recording an agreed action without a named owner or a due date.",
     "fixLesson": "DE4103.m05.l03"
+  },
+  "scale-ratio-reversed": {
+    "description": "Applying the drawing scale in the opposite direction to the one requested.",
+    "fixLesson": "DE4103.m03.l08"
   }
 }

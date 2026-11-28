@@ -1,0 +1,35 @@
+{
+  "id": "DE4103.m03.t.ortho-to-iso",
+  "title": "Reconstruct an isometric solid",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s02", "DE4103.LO4.s10"],
+  "difficulty": "exam",
+  "params": {},
+  "stem": "The views show the same stepped training block from three directions. Width is shared by Front and Top. Height is shared by Front and Right.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Choose the isometric drawing that fits all three views and has no extra edges.",
+      "marks": 1,
+      "answer": {
+        "type": "grid-sketch",
+        "generator": "ortho-to-iso"
+      },
+      "workedSolution": "Locate the highest tier using the front and top views. Use the right view to check its depth and trace the remaining edges.",
+      "hint": [
+        "Find which side of the front view rises highest.",
+        "Use the top view to locate the tier from front to back.",
+        "Check the overall height and look for lines without a matching edge."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "boundy-ed",
+      "section": "Sketching and pictorial drawing"
+    }
+  ],
+  "calculator": false,
+  "generator": "ortho-to-iso",
+  "goldenCases": "content/DE4103/fixtures/ortho-to-iso.golden.json"
+}

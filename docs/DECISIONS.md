@@ -161,3 +161,14 @@ the steps the learner retrieved. Shared practice templates keep one implicit FSR
 **Decision** Persist the end of reading and writing as UTC epoch milliseconds. Attribute elapsed writing time to the question open during that interval. Count the learner's choices and fill unused optional slots in paper order with blank answers at timeout.
 **Decision** Scale native question marks to the authored part weight. Attribute marks and time to the first template outcome mapped to the section. Evidence still credits all assessed skills. Lock written work before exposing self-marking criteria.
 **Consequences** The report can sum by section or outcome without double-counting a question. Time spent on excluded sections is shown separately. Completed checkpoint evidence and mock section results follow the existing mastery policy.
+
+## ADR-0019 — Parallel hosted verification — 28 November 2026 — Accepted
+
+**Context** The 30-minute hosted job timed out during Lighthouse after all 441 browser tests
+passed. The private repository can use more runner minutes to reduce time to feedback.
+**Decision** Supersede the hosted execution strategy in ADR-0005. Run static checks, unit
+coverage and the build in parallel. Share the build with four Playwright shards and
+Lighthouse. Keep the aggregate `Verify` check and give every job 20 minutes.
+**Consequences** The same tests and budgets run locally in `pnpm verify` and across CI jobs.
+The coverage run includes the unit suite and its timing benchmark. Production deployment
+still requires a successful CI run for a push to `main`.

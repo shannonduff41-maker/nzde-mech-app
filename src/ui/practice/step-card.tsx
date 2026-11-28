@@ -1,4 +1,4 @@
-import { lazy, Suspense, useId } from 'react';
+import { lazy, Suspense, useId, useState } from 'react';
 
 import { HintLadder } from './hint-ladder';
 import styles from './practice.module.css';
@@ -8,6 +8,7 @@ import { TemplateText } from '../lesson/template-text';
 
 import type { AnswerSpec } from '../../content/schema';
 import type { CalculatorEntry } from '../../content/schema/calculator';
+import type { DiagramSpec } from '../../engine/generators';
 import type { Response, StepMark } from '../../engine/marking';
 import type { Theme } from '../theme';
 import type { FocusEvent } from 'react';
@@ -30,9 +31,23 @@ const SketchAnswer = lazy(() =>
   })),
 );
 
+const DrawingHotspots = lazy(() =>
+  import('../../diagrams/drawing/drawing-hotspots').then((module) => ({
+    default: module.DrawingHotspots,
+  })),
+);
+
+const SolutionDiagram = lazy(() =>
+  import('../lesson/figure-diagram').then((module) => ({
+    default: module.FigureDiagram,
+  })),
+);
+
 interface StepCardProps {
   step: { answer: AnswerSpec; marks: number; promptHtml: string };
   diagram?: { component: string; props: Record<string, unknown> } | undefined;
+  answerControl?: DiagramSpec | undefined;
+  solutionDiagram?: DiagramSpec | undefined;
   regions?: { id: string; label: string }[] | undefined;
   index: number;
   response: Response;
@@ -58,6 +73,8 @@ interface StepCardProps {
 export function StepCard({
   step,
   diagram,
+  answerControl,
+  solutionDiagram,
   regions,
   index,
   response,
@@ -79,6 +96,7 @@ export function StepCard({
   onBlur,
 }: StepCardProps) {
   const id = useId();
+  const [solutionOpened, setSolutionOpened] = useState(false);
   const { answer } = step;
   const { raw, usedHints, revealed } = response;
   const setRaw = (next: Response['raw']) => {
@@ -86,7 +104,14 @@ export function StepCard({
   };
   const stepMarks = formatMarks(step.marks);
   const worked = (
-    <WorkedSolution answer={modelAnswer} html={solution} calc={calc} />
+    <>
+      <WorkedSolution answer={modelAnswer} html={solution} calc={calc} />
+      {solutionDiagram && (
+        <Suspense fallback={<p role="status">Loading worked drawing…</p>}>
+          <SolutionDiagram {...solutionDiagram} mode={theme} />
+        </Suspense>
+      )}
+    </>
   );
   return (
     <section
@@ -142,6 +167,18 @@ export function StepCard({
           <Suspense fallback={<p role="status">Loading writing drill…</p>}>
             <WritingAnswer answer={answer} raw={raw} onChange={setRaw} />
           </Suspense>
+        ) : answer.type === 'hotspot' &&
+          diagram?.component === 'drawing/DrawingStudy' &&
+          answer.diagram === diagram.component ? (
+          <Suspense fallback={<p role="status">Loading drawing…</p>}>
+            <DrawingHotspots
+              variant={diagram.props.variant}
+              mode={theme}
+              regions={regions ?? answer.regions ?? answer.targets}
+              selected={Array.isArray(raw) ? raw : []}
+              onSelect={setRaw}
+            />
+          </Suspense>
         ) : answer.type === 'hotspot' ? (
           <div className={styles.entry}>
             {!answer.regions && (
@@ -174,8 +211,8 @@ export function StepCard({
             <SketchAnswer
               raw={raw}
               onChange={setRaw}
-              component={diagram?.component}
-              props={diagram?.props}
+              component={answerControl?.component ?? diagram?.component}
+              props={answerControl?.props ?? diagram?.props}
               theme={theme}
             />
           </Suspense>
@@ -208,9 +245,15 @@ export function StepCard({
           {mark.feedback.map((message) => (
             <p key={message}>{message}</p>
           ))}
-          <details className={styles.disclosure} open={showSolution}>
+          <details
+            className={styles.disclosure}
+            open={showSolution}
+            onToggle={(event) => {
+              setSolutionOpened(event.currentTarget.open);
+            }}
+          >
             <summary>View worked solution</summary>
-            {worked}
+            {(showSolution || solutionOpened) && worked}
           </details>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { drawingStudies } from './drawing/study-variants.ts';
 import { z } from '../content/schema/zod-browser.ts';
 
 const number = z.number();
@@ -235,8 +236,18 @@ export const diagramSchemas = {
     left: number,
     right: number,
   }),
-  'drawing/IsoView': z.strictObject({ voxels, title: text.optional() }),
-  'drawing/OrthoViews': z.strictObject({ voxels, showHidden: bool }),
+  'drawing/DrawingStudy': z.strictObject({ variant: z.enum(drawingStudies) }),
+  'drawing/IsoView': z.strictObject({
+    voxels,
+    title: text.optional(),
+    showHeights: bool,
+    compact: bool,
+  }),
+  'drawing/OrthoViews': z.strictObject({
+    voxels,
+    showHidden: bool,
+    compact: bool,
+  }),
   'drawing/OrthoGrid': grid,
   'drawing/IsoGrid': grid,
 };

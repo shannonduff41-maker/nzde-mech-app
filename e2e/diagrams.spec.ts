@@ -81,6 +81,14 @@ for (const [group, fixtures] of Object.entries(fixtureGroups)) {
           const images = fixtureImages(page, component);
           await expect(images).toHaveCount(count);
           for (const [index, image] of (await images.all()).entries()) {
+            // The light vertical-flight fixture accumulates a fractional crop offset after
+            // unrelated figures. Keep the same fixture and capture its own gallery.
+            const verticalFlight =
+              component === 'Projectile' && index === 1 && mode === 'light';
+            if (verticalFlight) {
+              await openGallery(page, mode, component);
+              await page.evaluate(() => document.fonts.ready);
+            }
             await expect(image).toHaveAccessibleName(/\S/);
             await expect(image).toHaveAccessibleDescription(/\S/);
             await expect(image.locator(':scope > title')).toHaveText(/\S/);
@@ -131,6 +139,10 @@ for (const [group, fixtures] of Object.entries(fixtureGroups)) {
                 scale: 'css',
               },
             );
+            if (verticalFlight) {
+              await openGallery(page, mode);
+              await page.evaluate(() => document.fonts.ready);
+            }
           }
         });
       }

@@ -1,0 +1,63 @@
+{
+  "id": "DE4103.m03.t.scale-calc",
+  "title": "Recover an actual length from a scale",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s08"],
+  "difficulty": "exam",
+  "params": {
+    "drawn": {
+      "kind": "range",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "mm"
+    },
+    "multiplier": {
+      "kind": "choice",
+      "values": [2, 5, 0.5]
+    }
+  },
+  "stem": "In an exercise to plan a mock-up, a test line on a drawing measures {{drawn|mm}} at scale {{paperPart}}:{{realPart}}.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Calculate the actual length in millimetres. Give the exact value.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "drawn / paperPart * realPart",
+        "check": "drawn * (multiplier)",
+        "unit": "mm",
+        "tolerance": {
+          "abs": 0.001
+        }
+      },
+      "workedSolution": "The scale is drawing length : real length. Divide the given length by the number on its own side of the ratio, then multiply by the number on the real side.",
+      "hint": [
+        "Label the sides of the scale ratio before doing any arithmetic.",
+        "Check whether the direction you need should shrink or enlarge the given length.",
+        "Divide by {{paperPart}} and multiply by {{realPart}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "scale-ratio-reversed",
+          "expr": "drawn / realPart * paperPart",
+          "feedback": "Scale is drawing length to real length. Check which side the given length belongs on."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "derived": {
+    "paperPart": "1 + 1 * (multiplier < 1)",
+    "realPart": "1 * (multiplier < 1) + multiplier * (multiplier >= 1)"
+  },
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/scale-calc.golden.json"
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "site": "small repair workshop"
+    },
+    "expected": {
+      "response": [
+        "Mark the overall bounding box lightly.",
+        "Place the step and hole on light guides.",
+        "Check relative sizes and alignments.",
+        "Darken the final outline."
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "community tool library"
+    },
+    "expected": {
+      "response": [
+        "Mark the overall bounding box lightly.",
+        "Place the step and hole on light guides.",
+        "Check relative sizes and alignments.",
+        "Darken the final outline."
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "training workshop"
+    },
+    "expected": {
+      "response": [
+        "Mark the overall bounding box lightly.",
+        "Place the step and hole on light guides.",
+        "Check relative sizes and alignments.",
+        "Darken the final outline."
+      ]
+    }
+  }
+]

@@ -42,7 +42,7 @@ type MdxElement = Extract<
 const lessonProps = new Map<string, readonly string[]>([
   ['Why', []],
   ['Formula', ['id', 'tex', 'symbols']],
-  ['Figure', ['component', 'props', 'caption', 'alt']],
+  ['Figure', ['component', 'props', 'caption', 'alt', 'openLabel']],
   ['WorkedExample', ['template', 'seed']],
   ['Check', ['title', 'template', 'seed', 'count']],
   ['Mistake', ['id']],
@@ -529,6 +529,7 @@ export function readMdx(source: Source, issue: Issue, isLesson: boolean) {
       const id = literal('component');
       literal('alt');
       literal('caption');
+      if (attribute('openLabel')) literal('openLabel');
       const definition = id && getDiagramSchema(id);
       if (id && !definition)
         issue(

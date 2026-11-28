@@ -1,0 +1,61 @@
+{
+  "id": "DE4103.m03.t.pictorial-audience",
+  "title": "Choose a pictorial view for a decision",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s03", "DE4103.LO4.s11"],
+  "difficulty": "exam",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. A manager needs to recognise a circular access opening and see how much space a short cover projects into a work area.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which image gives the clearest view for this purpose?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "A rear view with only hidden lines for the opening"
+          },
+          {
+            "id": "b",
+            "text": "A cabinet oblique with the opening on the face and a plain callout for the projecting cover"
+          },
+          {
+            "id": "c",
+            "text": "A perspective view with the opening obscured"
+          },
+          {
+            "id": "d",
+            "text": "A line-type key with no sketch of the cover"
+          }
+        ],
+        "correct": ["b"],
+        "multiple": false
+      },
+      "workedSolution": "An oblique front face keeps the circular opening round. A short callout links the projecting edge to the space the manager needs to judge.",
+      "hint": [
+        "Think about the feature this reader must recognise.",
+        "Choose a view with the opening in true shape and a callout for depth."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "boundy-ed",
+      "section": "Sketching and pictorial drawing"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/pictorial-audience.golden.json"
+}

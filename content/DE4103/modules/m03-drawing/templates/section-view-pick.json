@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m03.t.section-view-pick",
+  "title": "Choose a cutting plane that reveals the bore",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s09"],
+  "difficulty": "intro",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. A long straight bore changes diameter partway along a block.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which section reveals where that step begins?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "A transverse plane through one end of the bore"
+          },
+          {
+            "id": "b",
+            "text": "A longitudinal plane offset beyond the bore"
+          },
+          {
+            "id": "c",
+            "text": "A longitudinal plane through the bore axis"
+          },
+          {
+            "id": "d",
+            "text": "A plane touching the top face only"
+          }
+        ],
+        "correct": ["c"],
+        "multiple": false
+      },
+      "workedSolution": "A plane through the axis follows the bore along its length and reveals both diameters and the step.",
+      "hint": [
+        "Decide whether you need to see along or across the bore.",
+        "The plane must intersect both portions of the bore."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101, Section 7"
+    }
+  ],
+  "calculator": false,
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/section-view-pick.golden.json"
+}

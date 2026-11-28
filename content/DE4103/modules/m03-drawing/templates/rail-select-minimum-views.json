@@ -1,0 +1,63 @@
+{
+  "id": "DE4103.m03.t.rail-select-minimum-views",
+  "title": "Choose views for a rail workbench label plate",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s05"],
+  "difficulty": "intro",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional rail maintenance workbench example. A rectangular label plate has two different through-holes normal to the large face and a uniform thickness. The large face shows both holes clearly.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which description defines the plate without an extra view?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "A dimensioned large face plus a thickness note"
+          },
+          {
+            "id": "b",
+            "text": "An unlabelled end view and a side view"
+          },
+          {
+            "id": "c",
+            "text": "A large-face view with hole sizes omitted"
+          },
+          {
+            "id": "d",
+            "text": "An isometric picture without dimensions"
+          }
+        ],
+        "correct": ["a"],
+        "multiple": false
+      },
+      "workedSolution": "Put locations and diameters on the face where the holes appear as circles. A thickness note gives the one remaining dimension.",
+      "hint": [
+        "Choose the face that reveals the holes.",
+        "Check how the third dimension will be specified."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/rail-select-minimum-views.golden.json",
+  "contexts": ["rail"]
+}

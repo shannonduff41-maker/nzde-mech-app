@@ -18,14 +18,16 @@ export const GoldenCases = z
   )
   .min(3, 'Provide at least three hand-verified golden cases.');
 
+const diagram = z.strictObject({
+  component: z.string().trim().min(1),
+  props: z.record(z.string(), z.json()),
+});
 const Rendered = z.strictObject({
   stem: z.string().trim().min(1),
-  diagram: z
-    .strictObject({
-      component: z.string().trim().min(1),
-      props: z.record(z.string(), z.json()),
-    })
-    .optional(),
+  diagram: diagram.optional(),
+  answerControl: diagram.optional(),
+  solutionDiagram: diagram.optional(),
+  modelAnswer: z.string().trim().min(1).optional(),
 });
 
 /** Find the first differing JSON value, with a relative limit of 1e-9 for finite numbers. */

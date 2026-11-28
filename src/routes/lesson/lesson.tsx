@@ -9,6 +9,7 @@ import {
 import { useLessonStudy } from './use-lesson-study';
 import { Button } from '../../ui/components/button';
 import { Disclosure } from '../../ui/components/disclosure';
+import { GateNotice } from '../../ui/components/gate-notice';
 import { LessonContext } from '../../ui/lesson/lesson-context';
 import { LessonLink } from '../../ui/lesson/lesson-link';
 import styles from '../../ui/lesson/lesson.module.css';
@@ -19,12 +20,6 @@ import type { ThemeContext } from '../../ui/theme';
 const Dialog = lazy(() =>
   import('../../ui/components/dialog').then(({ Dialog }) => ({
     default: Dialog,
-  })),
-);
-
-const GateNotice = lazy(() =>
-  import('../../ui/components/gate-notice').then(({ GateNotice }) => ({
-    default: GateNotice,
   })),
 );
 
@@ -102,11 +97,7 @@ function LessonContent({
           )}
         </div>
       </header>
-      {access.reasons.length > 0 && (
-        <Suspense fallback={null}>
-          <GateNotice access={access} />
-        </Suspense>
-      )}
+      <GateNotice access={access} />
       <LessonBody Body={Body} paper={paper} lesson={lesson} theme={theme} />
       <footer className={styles.lessonFooter}>
         <Disclosure label="Your notes">
@@ -217,9 +208,7 @@ export default function Lesson() {
     return (
       <>
         <h1>{result.pageTitle}</h1>
-        <Suspense fallback={null}>
-          <GateNotice access={result.access} />
-        </Suspense>
+        <GateNotice access={result.access} />
       </>
     );
   return (

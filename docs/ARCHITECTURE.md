@@ -645,16 +645,21 @@ export interface Generator<P, A> {
   solve(params: P): A;
   independentCheck(params: P): A;
   equal(a: A, b: A): boolean;
-  render(params: P): { stem: string; diagram?: DiagramSpec };
+  render(params: P): GeneratorRender;
   mark(params: P, response: unknown): MarkResult;
 }
 ```
+
+A generator helper can live one directory below `generators/`. The content hash includes
+it and only files directly in `generators/` register generators.
 
 Each `content/<paper>/generators/<name>.ts` exports `generator`, created by calling
 `defineGenerator(definition, parameterSchema)`. Use a Zod schema for the authored parameter
 domain and explicit `.ts` extensions for local imports. The pipeline loads the committed
 module under Node and the browser loads it with its paper. The optional diagram has a component
-name and JSON props, and the stem is plain text. The supplied RNG is seeded by generator ID and
+name and JSON props, and the stem is plain text. A generator can also supply JSON props for
+an answer control, a solution diagram and short model-answer text. The template drives the
+prompt and provides hints and worked reasoning. The supplied RNG is seeded by generator ID and
 unsigned seed. Replaying the seed and difficulty recreates the same question.
 
 A declarative template can take its printed inputs from a registered generator. Set
@@ -918,6 +923,12 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   unit segments in local view coordinates with visibility flags for marking. `IsoGrid`
   and `OrthoGrid` emit snapped endpoints and line types through `onChange`. Supply
   `segments` to control the sketch from the calling lesson or practice player.
+- Drawing generators return serialisable prompt and solution diagrams plus optional answer
+  control props. The shared practice, review and checkpoint players use the same seeded
+  presentation and sketch marker. Orthographic responses store snapped segments
+  by view. The marker splits long strokes into unit segments and gives independent
+  marks for Front, Top and Right. Technical drawing hotspot buttons sit in an HTML
+  layer over the drawing and have accessible feature labels.
 - Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
   generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
   load 2 m from A…"). Interactive diagrams expose a data table toggle.
@@ -1096,7 +1107,10 @@ to the document and remembers the preference locally. Startup applies the stored
 while the router loads the first page. The base components live in
 `src/ui/components/`. `/dev/components` exercises their interactive states for axe and keyboard
 checks. Lighthouse CI audits the dashboard, example lesson and mock exam, the DE4103
-referencing lesson, the weak-spots entry and a loaded three-step practice question.
+referencing and freehand-sketching lessons, the weak-spots entry and a loaded three-step practice question. The drawing audit sets the local study-ahead
+preference through Settings. Lighthouse clears its browser and service-worker
+caches before navigation, so the audit measures the accessible lesson from a cold
+network load.
 
 Core UI components: `UnitInput` (a numeric field + unit field with a unit picker and a
 superscript keyboard on mobile), `Calculator` (fx-991ES PLUS-style functions, history, deg/rad),
@@ -1127,8 +1141,11 @@ On cold study routes, a read-only IndexedDB adapter checks the current schema wi
 creating a database. Older schemas go through the normal Dexie migration. A saved
 practice draft loads its validator when its stored payload is present. Weak-spots
 practice loads mastery calculation only when local evidence exists. Mock entry loads the
-full sitting reader only when the paper has saved sittings. The lesson restores progress,
-notes and bookmarks after the first paint. A first visit uses a short-lived module worker
+full sitting reader only when the paper has saved sittings. Lesson navigation loads the paper's reading metadata and only the requested
+compiled MDX. Authored templates, generator code and the answer player load when
+the learner opens a check or practice session. Lesson access reads its gate
+snapshot through the read-only adapter. Older databases still load the migration
+path. The lesson restores progress, notes and bookmarks after the first paint. A first visit uses a short-lived module worker
 to record progress through the same validated repository. The lesson body stays in place
 when progress arrives, and restoration preserves scrolling that has already happened.
 Lesson text uses normal document flow on narrow screens. The two-column grid is applied
@@ -1165,15 +1182,14 @@ process, including when Vitest is collecting coverage. It checks all 500 seeds p
 template and retains the 20-second limit.
 
 CI (`.github/workflows/ci.yml`) runs on PRs into `main` and pushes to `main`. Superseded
-runs in the same PR or branch are cancelled. The `Verify` job configures pnpm and Node 22,
-restores the pnpm and Playwright caches, then runs `pnpm verify`. That command installs
-packages once and runs typecheck, lint, formatting, unit tests and coverage, content
-validation and reporting, build, Playwright (Chromium and WebKit) and Lighthouse CI in order.
-CI provisions the cached browsers and their system dependencies just before Playwright.
-Playwright's HTML report and screenshots, unit and content coverage, and Lighthouse reports
-are uploaded as artefacts. Reruns include the attempt number in each artefact name
-so both attempts retain their own reports. See [branch protection settings](BRANCH-PROTECTION.md) for the
-required `main` check.
+runs in the same PR or branch are cancelled. Static checks, unit coverage and the production
+build run in parallel. Four test-level Playwright shards and Lighthouse download that build.
+Browser jobs restore their browser downloads from cache and install system dependencies on
+each runner. Lighthouse uses full Chromium. The aggregate `Verify` job requires every job to
+succeed. `pnpm verify` runs the same checks serially on a local machine.
+Each Playwright shard uploads its HTML report and screenshots. Unit coverage, content
+coverage and Lighthouse also publish reports for each attempt. See [branch protection
+settings](BRANCH-PROTECTION.md).
 
 Vercel serves fingerprinted files under `/assets/` with an immutable one-year cache.
 Missing asset paths return a 404. App routes still use the navigation shell rewrite.

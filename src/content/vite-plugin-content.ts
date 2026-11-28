@@ -29,6 +29,8 @@ const shared = `${prefix}shared`;
 const example = `${prefix}example/`;
 const practice = `${prefix}practice/`;
 const examplePractice = `${example}practice/`;
+const reader = `${prefix}reading/`;
+const exampleReader = `${example}reading/`;
 const generator = `${prefix}generators/`;
 const exampleGenerator = `${example}generators/`;
 const budget = 350_000;
@@ -116,7 +118,14 @@ export function contentPlugin(): Plugin {
     },
     resolveId(id) {
       if (
-        [practice, examplePractice, generator, exampleGenerator].some(
+        [
+          practice,
+          examplePractice,
+          reader,
+          exampleReader,
+          generator,
+          exampleGenerator,
+        ].some(
           (base) =>
             id.startsWith(base) &&
             PaperCode.safeParse(id.slice(base.length)).success,
@@ -248,30 +257,35 @@ export function contentPlugin(): Plugin {
         return `export const contentIndex = ${encode(data)};
 const loaders = new Map(Object.entries({ ${loaders(c.papers.keys(), prefix)} }));
 const examples = new Map(Object.entries({ ${loaders(sample.papers.keys(), example)} }));
+const readers = new Map(Object.entries({ ${[loaders(sample.papers.keys(), exampleReader, 'lessonPaper'), loaders(c.papers.keys(), reader, 'lessonPaper')].filter(Boolean).join(', ')} }));
+export async function loadLessonPaper(code) { return readers.get(code)?.(); }
 const practicePapers = new Map(Object.entries({ ${[loaders(sample.papers.keys(), examplePractice, 'practicePaper'), loaders(c.papers.keys(), practice, 'practicePaper')].filter(Boolean).join(', ')} }));
 export async function loadPracticePaper(code) { return practicePapers.get(code)?.(); }
 export async function loadPaper(code) { return loaders.get(code)?.(); }
 export async function loadExamplePaper(code) { return examples.get(code)?.(); }`;
       }
 
+      const readerBase = isExample ? exampleReader : reader;
+      const isReader = id.startsWith(`\0${readerBase}`);
       const practiceBase = isExample ? examplePractice : practice;
       const generatorBase = isExample ? exampleGenerator : generator;
       const isPractice = id.startsWith(`\0${practiceBase}`);
       const isGenerator = id.startsWith(`\0${generatorBase}`);
-      const base = isGenerator
-        ? generatorBase
-        : isPractice
-          ? practiceBase
-          : isExample
-            ? example
-            : prefix;
+      const base = isReader
+        ? readerBase
+        : isGenerator
+          ? generatorBase
+          : isPractice
+            ? practiceBase
+            : isExample
+              ? example
+              : prefix;
       const code = id.slice(base.length + 1);
       const paper = c.papers.get(code)?.data;
       if (!paper) this.error(`Unknown content paper "${code}".`);
       const modules = paper.modules.flatMap(
         (id) => c.modules.get(id)?.data ?? [],
       );
-      const templates = records(c.templates.values(), code);
       const generatorEntries = (isExample ? sampleGenerators : generators).get(
         code,
       );
@@ -287,6 +301,67 @@ export async function loadExamplePaper(code) { return examples.get(code)?.(); }`
 ${imports.join('\n')}
 export const generators = createGeneratorRegistry([${registrations}]);`;
       }
+      const targets = linkTargets(c);
+      const bookLessons = inPaper(c.lessons.values(), code);
+      const sharedModule = JSON.stringify(isExample ? exampleShared : shared);
+      if (isReader) {
+        const lessons = bookLessons.map(({ data, source, references }) => {
+          const examples = workedExamples.get(source.path) ?? {};
+          const links = Object.fromEntries(
+            references.flatMap(({ kind, value }) => {
+              if (kind !== 'link' || /^(?:[a-z]+:|\/\/|#)/iu.test(value))
+                return [];
+              const url = new URL(
+                value,
+                `https://content.invalid/${source.path}`,
+              );
+              const target = targets.get(
+                decodeURIComponent(url.pathname.slice(1)),
+              );
+              return target ? [[value, target + url.hash]] : [];
+            }),
+          );
+          return `${JSON.stringify(data.id)}: { ...${encode({ frontmatter: data, examples, links })}, load: () => import(${JSON.stringify(resolve(root, source.path))}) }`;
+        });
+        const referencedBooks = new Set(
+          bookLessons.flatMap(({ citations }) =>
+            citations.map(({ book }) => book),
+          ),
+        );
+        const referenced = (kind: 'glossary' | 'misconception') =>
+          new Set(
+            bookLessons.flatMap(({ references }) =>
+              references
+                .filter((entry) => entry.kind === kind)
+                .map(({ value }) => value),
+            ),
+          );
+        function select<T>(
+          records: Record<string, T> | undefined,
+          keys: Set<string>,
+        ) {
+          return Object.fromEntries(
+            Object.entries(records ?? {}).filter(([key]) => keys.has(key)),
+          );
+        }
+        const payload = {
+          paper: { code },
+          modules: modules.map(({ lessons }) => ({
+            lessons: lessons.map(({ id, title }) => ({ id, title })),
+          })),
+          resources: c.resources.get(code)?.data ?? [],
+          shared: {
+            books: select(c.books?.data, referencedBooks),
+            glossary: select(c.glossary?.data, referenced('glossary')),
+            misconceptions: select(
+              c.misconceptions?.data,
+              referenced('misconception'),
+            ),
+          },
+        };
+        return `export const lessonPaper = { ...${encode(payload)}, lessons: { ${lessons.join(', ')} } };`;
+      }
+      const templates = records(c.templates.values(), code);
       if (isPractice) {
         const context = {
           contentVersion,
@@ -347,10 +422,13 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
       const blueprint = c.blueprints.get(code);
       const payload: Omit<
         PaperContent,
-        'loadGenerators' | 'shared' | 'lessons' | 'loadFormulaSheet'
+        | 'resources'
+        | 'loadGenerators'
+        | 'shared'
+        | 'lessons'
+        | 'loadFormulaSheet'
       > = {
         paper,
-        resources: c.resources.get(code)?.data ?? [],
         modules,
         templates,
         cards: records(c.cards.values(), code).flat(),
@@ -367,32 +445,8 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
         ),
         cases: records(c.cases.values(), code),
       };
-      const targets = linkTargets(c);
-      const lessonImports: string[] = [];
-      const lessons = inPaper(c.lessons.values(), code).map(
-        ({ data, source, references }, i) => {
-          const binding = `Lesson${String(i)}`;
-          lessonImports.push(
-            `import ${binding} from ${JSON.stringify(resolve(root, source.path))};`,
-          );
-          const load = `() => Promise.resolve({ default: ${binding} })`;
-          const examples = workedExamples.get(source.path) ?? {};
-          const links = Object.fromEntries(
-            references.flatMap(({ kind, value }) => {
-              if (kind !== 'link' || /^(?:[a-z]+:|\/\/|#)/iu.test(value))
-                return [];
-              const url = new URL(
-                value,
-                `https://content.invalid/${source.path}`,
-              );
-              const target = targets.get(
-                decodeURIComponent(url.pathname.slice(1)),
-              );
-              return target ? [[value, target + url.hash]] : [];
-            }),
-          );
-          return `${JSON.stringify(data.id)}: { ...${encode({ frontmatter: data, mdx: source.text, examples, links })}, load: ${load} }`;
-        },
+      const mdx = Object.fromEntries(
+        bookLessons.map(({ data, source }) => [data.id, source.text]),
       );
       const loadFormulaSheet = blueprint
         ? `() => import(${JSON.stringify(resolve(root, pathFor(blueprint.source, blueprint.data.formulaSheet)))})`
@@ -400,15 +454,16 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
       const loadGenerators = generatorEntries?.size
         ? `() => import(${JSON.stringify(generatorBase + code)}).then(module => module.generators)`
         : `() => import(${JSON.stringify(registryPath)}).then(module => module.createGeneratorRegistry([]))`;
-      return `import { shared } from ${JSON.stringify(isExample ? exampleShared : shared)};
-${lessonImports.join('\n')}
+      return `import { lessonPaper } from ${JSON.stringify(readerBase + code)};
+import { shared } from ${sharedModule};
 const payload = ${encode(payload)};
+const mdx = ${encode(mdx)};
+const lessons = Object.fromEntries(Object.entries(lessonPaper.lessons).map(([id, lesson]) => [id, { ...lesson, mdx: mdx[id] }]));
 const context = { contentVersion: ${JSON.stringify(contentVersion)}, constants: shared.constants, misconceptions: shared.misconceptions };
 const templates = payload.templates.map(template => ({ ...template, context }));
 export const paperContent = {
-  ...payload, templates, shared,
-  loadGenerators: ${loadGenerators},
-  lessons: { ${lessons.join(', ')} }, loadFormulaSheet: ${loadFormulaSheet}
+  ...lessonPaper, ...payload, templates, lessons, shared,
+  loadGenerators: ${loadGenerators}, loadFormulaSheet: ${loadFormulaSheet}
 };`;
     },
     async generateBundle(_, bundle) {

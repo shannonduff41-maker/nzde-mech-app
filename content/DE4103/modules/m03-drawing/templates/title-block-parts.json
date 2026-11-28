@@ -1,0 +1,48 @@
+{
+  "id": "DE4103.m03.t.title-block-parts",
+  "title": "Read the title block before using the sheet",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s08"],
+  "difficulty": "core",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. A fictional supplier sends a print marked Revision C, 1:5, mm and third angle.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Match each field to the information it gives.",
+      "marks": 4,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Revision C", "Issue of the drawing"],
+          ["1:5", "Drawing-to-object scale"],
+          ["mm", "Default unit of written dimensions"],
+          ["Third angle", "Arrangement of views"]
+        ]
+      },
+      "workedSolution": "Revision identifies the issue. Scale helps interpret the illustration. The unit note applies to dimensions and the projection method tells you where to look for the adjacent views.",
+      "hint": [
+        "Find the field that will change after an authorised revision.",
+        "Distinguish the unit note from the scale ratio."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "quick": true,
+  "goldenCases": "content/DE4103/fixtures/title-block-parts.golden.json"
+}

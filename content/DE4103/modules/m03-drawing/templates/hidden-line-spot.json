@@ -1,0 +1,72 @@
+{
+  "id": "DE4103.m03.t.hidden-line-spot",
+  "title": "Locate the hidden bore wall",
+  "outcomes": ["DE4103.LO4"],
+  "skills": ["DE4103.LO4.s06"],
+  "difficulty": "exam",
+  "params": {
+    "site": {
+      "kind": "choice",
+      "values": [
+        "small repair workshop",
+        "community tool library",
+        "training workshop"
+      ]
+    }
+  },
+  "stem": "Fictional case at a {{site}}. This side view looks across a bore whose axis runs left to right.",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Select the labelled line that represents a hidden edge.",
+      "marks": 1,
+      "answer": {
+        "type": "hotspot",
+        "diagram": "drawing/DrawingStudy",
+        "regions": [
+          {
+            "id": "a",
+            "label": "Heavy continuous top boundary"
+          },
+          {
+            "id": "b",
+            "label": "Short dashed line inside the plate"
+          },
+          {
+            "id": "c",
+            "label": "Long dash–dot line through the middle"
+          },
+          {
+            "id": "d",
+            "label": "Thin arrowed line below the plate"
+          }
+        ],
+        "targets": [
+          {
+            "id": "b",
+            "label": "Upper hidden bore wall"
+          }
+        ]
+      },
+      "workedSolution": "Short, even dashes show the bore wall behind the face. The central long dash–dot line represents the axis.",
+      "hint": [
+        "The surface of the bore is behind the near face.",
+        "Look for a row of evenly spaced short dashes."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "as1100",
+      "section": "Part 101 and Part 201"
+    }
+  ],
+  "calculator": false,
+  "diagram": {
+    "component": "drawing/DrawingStudy",
+    "props": {
+      "variant": "\"line-types\""
+    }
+  },
+  "goldenCases": "content/DE4103/fixtures/hidden-line-spot.golden.json"
+}

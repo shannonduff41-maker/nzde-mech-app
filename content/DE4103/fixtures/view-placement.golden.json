@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "site": "small repair workshop"
+    },
+    "expected": {
+      "response": [
+        ["Top view", "Directly above Front"],
+        ["Right-side view", "Directly right of Front"],
+        ["Left-side view", "Directly left of Front"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "community tool library"
+    },
+    "expected": {
+      "response": [
+        ["Top view", "Directly above Front"],
+        ["Right-side view", "Directly right of Front"],
+        ["Left-side view", "Directly left of Front"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "site": "training workshop"
+    },
+    "expected": {
+      "response": [
+        ["Top view", "Directly above Front"],
+        ["Right-side view", "Directly right of Front"],
+        ["Left-side view", "Directly left of Front"]
+      ]
+    }
+  }
+]

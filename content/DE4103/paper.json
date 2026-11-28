@@ -270,6 +270,6 @@
   ],
   "plannedStart": "2026-11",
   "plannedEnd": "2027-02",
-  "modules": ["DE4103.m01", "DE4103.m02"],
+  "modules": ["DE4103.m01", "DE4103.m02", "DE4103.m03"],
   "books": ["silyn-roberts", "boundy-ed", "moaveni-6e", "as1100"]
 }
