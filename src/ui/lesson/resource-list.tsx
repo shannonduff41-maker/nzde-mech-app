@@ -47,9 +47,12 @@ export function ResourceList() {
                   status={status}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${section} ${status}, MIT OpenCourseWare (opens in a new tab)`}
                 >
                   {section}
+                  <span className={styles.srOnly}>
+                    {' '}
+                    MIT OpenCourseWare (opens in a new tab)
+                  </span>
                 </StudyLink>
                 <small className={styles.resourceCredit}>
                   {courseNumber} {courseTitle} · {attribution.term} ·{' '}
