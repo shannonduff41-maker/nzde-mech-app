@@ -1318,6 +1318,30 @@ describe('exam answer formats', () => {
     ]);
   });
 
+  it('combines the notation unit and precision deductions without a zero-mark event', () => {
+    const item = makeItem({
+      type: 'notation',
+      expr: '10 m',
+      check: '2 * (5 m)',
+      unit: 'm',
+      form: 'scientific',
+      sigFigs: 3,
+    });
+    expect(
+      markItem(item, [response('a', '1.0e1')], { exam: true }),
+    ).toMatchObject({
+      awarded: 1,
+      steps: [
+        {
+          deductions: [
+            { cause: 'rounding', marks: 0.5 },
+            { cause: 'unit', marks: 0.5 },
+          ],
+        },
+      ],
+    });
+  });
+
   it('keeps method marks and takes only the result deduction with three figures by default', () => {
     const item = instantiate(
       { ...tie, context: { ...sample, misconceptions: catalogue } },

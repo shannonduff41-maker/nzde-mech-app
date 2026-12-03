@@ -137,7 +137,8 @@ export function markItem(
           const rounding = grade.deductions?.[0]?.marks ?? 0;
           const marks = Math.min(
             grade.awarded,
-            numeric.missingUnitPenalty - (options.exam ? rounding : 0),
+            numeric.missingUnitPenalty,
+            options.exam ? 1 - rounding : grade.awarded,
           );
           grade.awarded -= marks;
           grade.deductions = [
