@@ -33,6 +33,10 @@ interface BeamLoadsProps {
   };
   /** Set false to show the support symbols and conceal the computed reactions. */
   showReactions?: boolean;
+  /** Dimension the support and load stations when they are needed for a calculation. */
+  showLoadStations?: boolean;
+  /** Put point load labels above the arrow to leave distribution labels clear. */
+  pointLabelsAbove?: boolean;
   mode?: DiagramMode;
 }
 
@@ -90,6 +94,8 @@ export function BeamLoads({
   plots = false,
   interactive,
   showReactions = true,
+  showLoadStations = false,
+  pointLabelsAbove = false,
   mode = 'light',
 }: BeamLoadsProps) {
   const [edit, setEdit] = useState<{ input: BeamModel; model: BeamModel }>();
@@ -123,7 +129,7 @@ export function BeamLoads({
     };
   });
   const tops = Math.max(depth / 2, ...loadTops.map(({ height }) => height));
-  const handleY = tops + length * 0.16;
+  const handleY = tops + length * (pointLabelsAbove ? 0.32 : 0.16);
   const direction = (force: number) =>
     force > 0 ? 'upwards' : force < 0 ? 'downwards' : 'zero';
   const labelledForce = (value: number, unit: string, up: boolean) =>
@@ -159,8 +165,37 @@ export function BeamLoads({
       ? `Shear is plotted positive up and sagging moment positive down. The bending moment ranges from ${valueText(analysis.extrema.momentMin.value)} kN·m at ${valueText(analysis.extrema.momentMin.at)} m to ${valueText(analysis.extrema.momentMax.value)} kN·m at ${valueText(analysis.extrema.momentMax.at)} m.`
       : '',
   ];
-  const fromY = -length * (analysis ? 1.09 : 0.51);
+  const fromY = -length * (analysis ? 1.09 : showLoadStations ? 0.61 : 0.51);
   const toY = handleY + length * 0.25;
+  const stations = showLoadStations
+    ? [
+        ...new Set([
+          0,
+          a,
+          b,
+          length,
+          ...points.map(({ at }) => at),
+          ...udls.flatMap(({ from, to }) => [from, to]),
+        ]),
+      ].sort((first, second) => first - second)
+    : [0, length];
+  const pointArrows = points
+    .filter(({ force }) => force !== 0)
+    .map(({ at, force }) => {
+      const loaded = { x: at, y: depth / 2 };
+      const away = {
+        x: at,
+        y: handleY + length * 0.065 + Math.abs(force) * forceScale,
+      };
+      return {
+        at,
+        away,
+        from: force > 0 ? away : loaded,
+        to: force > 0 ? loaded : away,
+        text: `${valueText(Math.abs(force))} kN`,
+        side: -1 as const,
+      };
+    });
   return (
     <>
       {selected && (
@@ -209,23 +244,21 @@ export function BeamLoads({
             dashed
           />
         )}
-        <ForceSet
-          arrows={points
-            .filter(({ force }) => force !== 0)
-            .map(({ at, force }) => {
-              const loaded = { x: at, y: depth / 2 };
-              const away = {
-                x: at,
-                y: handleY + length * 0.065 + Math.abs(force) * forceScale,
-              };
-              return {
-                from: force > 0 ? away : loaded,
-                to: force > 0 ? loaded : away,
-                text: `${valueText(Math.abs(force))} kN`,
-                side: -1,
-              };
-            })}
-        />
+        {pointLabelsAbove ? (
+          pointArrows.map(({ at, away, from, to, text }, index) => (
+            <g key={index}>
+              <ForceArrow from={from} to={to} />
+              <WorldLabel
+                at={away}
+                dy={-11}
+                dx={at < length * 0.1 ? 16 : at > 0.9 * length ? -16 : 0}
+                text={text}
+              />
+            </g>
+          ))
+        ) : (
+          <ForceSet arrows={pointArrows} />
+        )}
         {(
           [
             { name: 'A', x: a, reaction: reactions.a, support: 'pin' },
@@ -268,7 +301,7 @@ export function BeamLoads({
           from={{ x: 0, y: -length * (analysis ? 0.29 : 0.43) }}
           to={{ x: length, y: -length * (analysis ? 0.29 : 0.43) }}
         />
-        {[0, length].map((x) => (
+        {stations.map((x, index) => (
           <g key={x}>
             <Line
               from={{ x, y: -length * (analysis ? 0.27 : 0.41) }}
@@ -276,7 +309,7 @@ export function BeamLoads({
             />
             <WorldLabel
               at={{ x, y: -length * (analysis ? 0.29 : 0.43) }}
-              dy={12}
+              dy={showLoadStations && index % 2 === 1 ? 25 : 12}
               text={`${valueText(x)} m`}
             />
           </g>
@@ -323,7 +356,7 @@ export function BeamLoads({
                 [
                   'Section moment',
                   `${valueText(section.from)} to ${valueText(section.to)}`,
-                  `${valueText(section.moment)} to ${valueText(end.moment)} kN·m`,
+                  `${valueText(section.moment)} to ${valueText(section.to === length ? 0 : end.moment)} kN·m`,
                 ],
               ];
             }) ?? []),

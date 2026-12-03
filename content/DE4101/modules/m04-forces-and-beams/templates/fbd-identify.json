@@ -1,0 +1,69 @@
+{
+  "id": "DE4101.m04.t.fbd-identify",
+  "title": "Read the forces on an isolated knot",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s04"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A stationary junction joins three taut cords. One runs up left to an anchor, another runs right to a guide, and the last runs straight down to a load.",
+        "Three light ropes meet at a knot. They lead up left to a ceiling support, right to a wall eye and down to a hanging container.",
+        "Model the joining ring as a particle. The only attachments are taut ropes along the upper left, right and vertically down directions."
+      ]
+    }
+  },
+  "stem": "{{scenario}} The junction has negligible mass.",
+  "steps": [
+    {
+      "id": "fbd-build",
+      "prompt": "Identify the three force directions on the isolated junction.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "error",
+            "text": "Two arrows pulling away towards the anchors and a third arrow pointing up along the vertical rope.",
+            "misconception": "wrong-fbd-build"
+          },
+          {
+            "id": "other",
+            "text": "Draw all three tension forces towards the knot.",
+            "misconception": "wrong-fbd-build"
+          },
+          {
+            "id": "model",
+            "text": "Three arrows away from the knot, one up left, one right and one vertically down."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "Each taut rope pulls the junction away along its own segment. The hanging load acts through the lower rope, so that rope’s pull on the junction points down.",
+      "hint": [
+        "Isolate just the knot or ring.",
+        "A light rope in tension can pull the knot towards its far end."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "6",
+      "pages": "59"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/fbd-identify.golden.json",
+  "quick": true,
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 1
+  },
+  "calculator": false
+}

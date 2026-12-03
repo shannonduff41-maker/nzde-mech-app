@@ -46,6 +46,37 @@ const area = z.discriminatedUnion('kind', [
   }),
 ]);
 
+const particleForces = z
+  .array(
+    z.strictObject({
+      label: text,
+      angle: number,
+      magnitude: number.nonnegative().optional(),
+      schematic: bool,
+    }),
+  )
+  .min(1);
+
+const beamModel = z
+  .strictObject({
+    length: positive,
+    supports: z.strictObject({ a: number, b: number }).optional(),
+    points: z.array(z.strictObject({ at: number, force: number })),
+    distributed: z.array(
+      z.strictObject({ from: number, to: number, rate: number }),
+    ),
+    selfWeight: number.optional(),
+  })
+  .refine(
+    ({ supports, length }) =>
+      !supports ||
+      (supports.a >= 0 && supports.b > supports.a && supports.b <= length),
+    {
+      path: ['supports'],
+      message: 'Place the left and right supports in order on the beam.',
+    },
+  );
+
 export const diagramSchemas = {
   'mechanics/VTGraph': z
     .strictObject({
@@ -87,17 +118,13 @@ export const diagramSchemas = {
     b: mass,
     restitution: number.min(0).max(1),
   }),
-  'mechanics/CompositeArea': z.strictObject({ parts: z.array(area).min(1) }),
+  'mechanics/CompositeArea': z.strictObject({
+    parts: z.array(area).min(1),
+    showCentroid: bool,
+    showDimensions: bool,
+  }),
   'mechanics/ParticleFBD': z.strictObject({
-    forces: z
-      .array(
-        z.strictObject({
-          label: text,
-          angle: number,
-          magnitude: number.nonnegative().optional(),
-        }),
-      )
-      .min(1),
+    forces: particleForces,
   }),
   'mechanics/ForcePolygon': z.strictObject({
     vectors: z.array(point.extend({ label: text })).min(1),
@@ -114,29 +141,31 @@ export const diagramSchemas = {
   'mechanics/PulleySystem': z.strictObject({
     kind: z.enum(['fixed', 'moving']),
     load: positive,
+    showTension: bool,
+  }),
+  'mechanics/Lever': z.strictObject({
+    pivot: bool,
+    loads: z
+      .array(
+        z.strictObject({
+          at: number.nonnegative(),
+          direction: z.enum(['up', 'down']),
+          label: text,
+          magnitude: positive.optional(),
+        }),
+      )
+      .min(1),
+  }),
+  'mechanics/StaticsPair': z.strictObject({
+    forces: particleForces,
+    model: beamModel,
   }),
   'mechanics/BeamLoads': z.strictObject({
-    model: z
-      .strictObject({
-        length: positive,
-        supports: z.strictObject({ a: number, b: number }).optional(),
-        points: z.array(z.strictObject({ at: number, force: number })),
-        distributed: z.array(
-          z.strictObject({ from: number, to: number, rate: number }),
-        ),
-        selfWeight: number.optional(),
-      })
-      .refine(
-        ({ supports, length }) =>
-          !supports ||
-          (supports.a >= 0 && supports.b > supports.a && supports.b <= length),
-        {
-          path: ['supports'],
-          message: 'Place the left and right supports in order on the beam.',
-        },
-      ),
+    model: beamModel,
     plots: bool,
     showReactions: bool,
+    showLoadStations: bool,
+    pointLabelsAbove: bool,
     interactive: z
       .strictObject({
         pointIndex: z.int().nonnegative(),

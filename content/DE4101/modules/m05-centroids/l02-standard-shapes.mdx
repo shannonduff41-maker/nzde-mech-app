@@ -1,0 +1,44 @@
+---
+id: DE4101.m05.l02
+title: Centroids of standard shapes
+skills: [DE4101.LO1.s07]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A cutting plan can place each piece’s centroid before the pieces are combined into a bracket.
+
+</Why>
+
+## Find a centre locally, then shift to the datum
+
+A rectangle balances at the intersection of its mid-width and mid-height lines. A circle balances at its centre. For a right triangle, start at the right-angle vertex. Go one-third of its base and one-third of its height towards the ends of those legs. Reverse the sign of a step if the leg points left or down.
+
+## Try a curved boundary
+
+For a semicircle of radius $r$, the centroid lies on its symmetry axis at $4r/(3\pi)$ from the straight diameter towards the curved edge. If $r$ is in mm, the offset is in mm. This is a standard centroid result for a semicircular area. For a semicircular arc of thin wire the result differs.
+
+<WorkedExample template="DE4101.m05.t.centroid-standard" seed={410752} />
+
+<Check template="DE4101.m05.t.rectangle-centroid" count={1} />
+
+<Check template="DE4101.m05.t.circle-centroid" count={1} />
+
+<Check template="DE4101.m05.t.centroid-concept" count={1} />
+
+<Video id="centroid-shapes-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="12" pages="123–135" />
+  <Cite book="bolton-es6" chapter="2" />
+</FurtherReading>

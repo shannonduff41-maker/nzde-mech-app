@@ -1,0 +1,90 @@
+---
+id: DE4101.m05.l03
+title: Composite areas, holes and sections
+skills: [DE4101.LO1.s07]
+minutes: 8
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A hole near the top of a plate can move the remaining area centroid downwards. The shape’s envelope can stay the same.
+
+</Why>
+
+## Make an area and first-moment table
+
+Choose one datum with rightwards and upwards positive. Split the shape into non-overlapping pieces. For each one record signed area $A_i$ in mm², and centroid coordinates $x_i,y_i$ in mm from the same datum. A hole has negative area. Its coordinates keep their usual geometric signs. An I-section can use three rectangular rows. A T-section needs only two.
+
+## Divide by the net area
+
+Divide the net first moment about the y-axis by the net area for the horizontal coordinate. Use moments about the x-axis for the vertical coordinate. First moments have units mm³, so each quotient is in mm. A symmetric vertical centreline fixes $\bar x$ even when heights are asymmetric. On an asymmetric profile, check that the result moves away from a removed part and towards an added one.
+
+<Formula
+  id="centroid-horizontal"
+  tex="x_c=Q_y/A"
+  symbols={{
+    x_c: { meaning: 'Horizontal coordinate of the area centroid', unit: 'mm' },
+    Q_y: {
+      meaning: 'Net first moment of area about the vertical axis',
+      unit: 'mm³',
+    },
+    A: { meaning: 'Net area', unit: 'mm²' },
+  }}
+/>
+
+<Formula
+  id="centroid-vertical"
+  tex="y_c=Q_x/A"
+  symbols={{
+    y_c: { meaning: 'Vertical coordinate of the area centroid', unit: 'mm' },
+    Q_x: {
+      meaning: 'Net first moment of area about the horizontal axis',
+      unit: 'mm³',
+    },
+    A: { meaning: 'Net area', unit: 'mm²' },
+  }}
+/>
+
+<Figure
+  component="mechanics/CompositeArea"
+  props={{
+    parts: [
+      { kind: 'rectangle', x: 0, y: 0, width: 120, height: 80 },
+      { kind: 'circle', x: 60, y: 54, radius: 16, hole: true },
+    ],
+  }}
+  caption="The hole removes area above the plate’s half-height. Its centroid shifts down the symmetry line."
+  alt="A rectangular plate with one centred hole near the top. Its centroid remains on the vertical centreline and falls below the middle of the uncut rectangle."
+/>
+
+<WorkedExample template="DE4101.m05.t.composite-centroid" seed={410753} />
+
+<Check template="DE4101.m05.t.i-section-centroid" count={1} />
+
+<Check template="DE4101.m05.t.tee-section-centroid" count={1} />
+
+<Check template="DE4101.m05.t.points-crank-centroid" count={1} />
+
+<Video id="centroid-table-video" />
+
+<FurtherReading>
+  <Cite book="bolton-es6" chapter="2" />
+  <Cite book="bird-sme" chapter="12" pages="123–135" />
+  <Cite
+    book="meriam-statics-9e"
+    chapter="5"
+    section="5/4"
+    note="Extension: composite bodies."
+  />
+</FurtherReading>

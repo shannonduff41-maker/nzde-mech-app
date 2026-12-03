@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "width": 74,
+      "rise": 96,
+      "left": 23
+    },
+    "expected": {
+      "abscissa": 60.0
+    }
+  },
+  {
+    "params": {
+      "width": 108,
+      "rise": 42,
+      "left": 37
+    },
+    "expected": {
+      "abscissa": 91.0
+    }
+  },
+  {
+    "params": {
+      "width": 152,
+      "rise": 76,
+      "left": 17
+    },
+    "expected": {
+      "abscissa": 93.0
+    }
+  }
+]

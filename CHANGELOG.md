@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Study DE4101 forces, beam reactions and centroids through ten short lessons with
+  review cards and two timed checkpoints. Move a beam load to see both support reactions
+  change, sketch a free-body diagram and practise locating the balance point of plates
+  and sections.
+
 - Study DE4101 units, kinematics and dynamics through 15 lessons, review cards and three
   timed checkpoints. Draw and check velocity–time graphs, practise signed collision
   calculations, and follow calculator steps for momentum, work and energy.

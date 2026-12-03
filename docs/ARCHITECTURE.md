@@ -243,7 +243,7 @@ export const QuestionTemplate = z.object({
   derived: z.record(z.string()).default({}),      // name → mathjs expr (intermediate values)
   constraints: z.array(z.string()).default([]),   // boolean exprs; resample until true (max 200 tries)
   stem: z.string(),                               // MDX-lite scenario text
-  diagram: z.object({ component: z.string(), props: z.record(z.string()) }).optional(), // props are exprs
+  diagram: z.object({ component: z.string(), props: z.record(z.string(), z.json()) }).optional(),
   steps: z.array(Step).min(1),
   cite: z.array(Cite).min(1),
   goldenCases: z.string(),                        // path to fixture
@@ -616,9 +616,11 @@ zeros. An explicit precision retains those zeros. Rounding affects display only.
 Stem and prompt prose are HTML-escaped and `$…$` segments render to local KaTeX HTML and
 MathML with trust disabled. Escape a literal dollar as `\$`. Browser consumers load
 `katex/dist/katex.min.css` from the installed package in the lazy route that displays the
-markup. Diagram expressions produce plain strings, booleans or unrounded numbers. A quantity
-contributes its magnitude in its current unit. Use an explicit `to` conversion if the
-diagram component expects a different engineering unit.
+markup. Diagram props may be nested JSON objects or arrays. Each string leaf is a
+scalar expression in the template sandbox. JSON booleans and numbers can be literals.
+The evaluated props must satisfy the registered component's schema. A quantity contributes
+its magnitude in its current unit. Use an explicit `to` conversion if the diagram component
+expects a different engineering unit.
 
 TS generators implement `Generator<P, A>` from `src/engine/generators`.
 
@@ -930,6 +932,9 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   credits correct motion phases even when a straight segment is drawn in pieces.
   A catalogue misconception detected by a sketch generator can be recorded with
   the attempt when the sketch earns zero.
+- A free-body sketch uses the two-point grid with a marked knot and directed force
+  arrows. Arrow identity preserves start and end order. The marker checks each ray
+  from the knot independently of drawn length, with deductions for extra arrows.
 - Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
   generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
   load 2 m from A…"). Interactive diagrams expose a data table toggle.

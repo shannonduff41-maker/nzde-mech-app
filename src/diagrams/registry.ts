@@ -68,6 +68,14 @@ const entries = {
     () => import('./mechanics/pulley-system').then((m) => m.PulleySystem),
     diagramSchemas['mechanics/PulleySystem'],
   ),
+  'mechanics/Lever': register(
+    () => import('./mechanics/lever').then((m) => m.Lever),
+    diagramSchemas['mechanics/Lever'],
+  ),
+  'mechanics/StaticsPair': register(
+    () => import('./mechanics/statics-pair').then((m) => m.StaticsPair),
+    diagramSchemas['mechanics/StaticsPair'],
+  ),
   'mechanics/BeamLoads': register(
     () => import('./mechanics/beam-loads').then((m) => m.BeamLoads),
     diagramSchemas['mechanics/BeamLoads'],

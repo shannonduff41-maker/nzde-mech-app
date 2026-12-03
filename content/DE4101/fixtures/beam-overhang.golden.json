@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "span": 5,
+      "tail": 2,
+      "centre": 12,
+      "tip": 7
+    },
+    "expected": {
+      "atA": 3.2,
+      "atB": 15.8
+    }
+  },
+  {
+    "params": {
+      "span": 6,
+      "tail": 1.5,
+      "centre": 18,
+      "tip": 5
+    },
+    "expected": {
+      "atA": 7.75,
+      "atB": 15.25
+    }
+  },
+  {
+    "params": {
+      "span": 7,
+      "tail": 1,
+      "centre": 24,
+      "tip": 3
+    },
+    "expected": {
+      "atA": 11.571428571428571,
+      "atB": 15.428571428571429
+    }
+  }
+]

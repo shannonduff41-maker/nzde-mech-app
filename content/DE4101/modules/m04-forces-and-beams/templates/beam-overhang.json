@@ -1,0 +1,141 @@
+{
+  "id": "DE4101.m04.t.beam-overhang",
+  "title": "Find reactions with an overhanging load",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s06"],
+  "difficulty": "stretch",
+  "params": {
+    "span": {
+      "kind": "choice",
+      "values": [5, 6, 7],
+      "unit": "m"
+    },
+    "tail": {
+      "kind": "choice",
+      "values": [1, 1.5, 2],
+      "unit": "m"
+    },
+    "centre": {
+      "kind": "choice",
+      "values": [12, 18, 24],
+      "unit": "kN"
+    },
+    "tip": {
+      "kind": "choice",
+      "values": [3, 5, 7],
+      "unit": "kN"
+    }
+  },
+  "stem": "An access platform has a pin at A and a roller at B, {{span|m}} apart. The beam continues {{tail|m}} beyond B. A load of {{centre|kN}} acts at the midpoint between A and B. A separate {{tip|kN}} load acts at the overhanging tip. Both loads act downwards. Ignore beam weight. Take upward forces and anticlockwise moments as positive.",
+  "steps": [
+    {
+      "id": "atA",
+      "prompt": "Determine the upward reaction at A.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "atA",
+        "check": "centre+tip-(centre*span/2+tip*(span+tail))/span",
+        "unit": "kN"
+      },
+      "workedSolution": "Take moments about B. The span load {{centre|kN}} turns anticlockwise at {{half|m}}, and the overhang load {{tip|kN}} turns clockwise at {{tail|m}}. Use $R_A=(P_c L/2-P_t e)/L$ with {{span|m}} for $L$. This gives {{atA|kN|3sf}}.",
+      "hint": [
+        "Loads on opposite sides of B give opposite moment senses.",
+        "The tip load is on the negative-moment side of B.",
+        "Start with {{centre|kN}} ÷ 2-{{tip|kN}} × {{tail|m}} ÷ {{span|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{centre|kN}}/2-{{tip|kN}}*{{tail|m}}/{{span|m}} STO A",
+          "result": "{{atA|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-ata",
+          "expr": "centre/2+tip*tail/span",
+          "feedback": "The tip load turns clockwise about B."
+        }
+      ]
+    },
+    {
+      "id": "atB",
+      "prompt": "Determine the upward reaction at B.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "centre+tip-$atA",
+        "check": "(centre*span/2+tip*(span+tail))/span",
+        "unit": "kN"
+      },
+      "workedSolution": "Use $R_B=P_c+P_t-R_A$. Add {{centre|kN}} and {{tip|kN}}, then subtract the stored reaction A shown as {{atA|kN|3sf}}. This gives {{atB|kN|3sf}}.",
+      "hint": [
+        "Both applied loads contribute to the total downward force.",
+        "Use the remaining share after reaction A.",
+        "Start by adding the downward force magnitudes. Keep the reaction you already found for the subtraction."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{centre|kN}}+{{tip|kN}}-A",
+          "result": "{{atB|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-atb",
+          "expr": "centre/2+tip",
+          "feedback": "The overhang increases reaction B above its share for a tip load directly over B."
+        }
+      ],
+      "followThrough": ["atA"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "22",
+      "pages": "234–242"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/beam-overhang.golden.json",
+  "diagram": {
+    "component": "mechanics/BeamLoads",
+    "props": {
+      "model": {
+        "length": "length",
+        "supports": {
+          "a": "0",
+          "b": "span"
+        },
+        "points": [
+          {
+            "at": "half",
+            "force": "centre"
+          },
+          {
+            "at": "length",
+            "force": "tip"
+          }
+        ],
+        "distributed": []
+      },
+      "showReactions": "false",
+      "showLoadStations": true,
+      "pointLabelsAbove": true
+    }
+  },
+  "derived": {
+    "length": "span+tail",
+    "half": "span/2",
+    "atA": "centre/2-tip*tail/span",
+    "atB": "centre+tip-atA"
+  }
+}

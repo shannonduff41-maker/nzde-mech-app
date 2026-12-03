@@ -97,6 +97,7 @@ export function SketchAnswer({
   }
   const size = grid.safeParse(props ?? {});
   const velocity = component === 'VelocitySketch';
+  const forces = component === 'ForceSketch';
   return (
     <SketchGrid
       {...size.data}
@@ -105,6 +106,12 @@ export function SketchAnswer({
         lineTypes: ['visible'],
         removeSegments: true,
         axes: { horizontal: 'Time (s)', vertical: 'Velocity (m/s)' },
+      })}
+      {...(forces && {
+        title: 'Free-body sketch grid',
+        lineTypes: ['visible'],
+        removeSegments: true,
+        forceOrigin: { column: 3, row: 3 },
       })}
       isometric={component === 'IsoGrid'}
       mode={theme}

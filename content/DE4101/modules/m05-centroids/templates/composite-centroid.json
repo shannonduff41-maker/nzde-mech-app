@@ -1,0 +1,209 @@
+{
+  "id": "DE4101.m05.t.composite-centroid",
+  "title": "Determine the centroid of a notched or extended plate",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "exam",
+  "params": {
+    "width": {
+      "kind": "range",
+      "min": 110,
+      "max": 180,
+      "step": 2,
+      "unit": "mm"
+    },
+    "height": {
+      "kind": "range",
+      "min": 85,
+      "max": 130,
+      "step": 1,
+      "unit": "mm"
+    },
+    "radius": {
+      "kind": "range",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "unit": "mm"
+    },
+    "holeX": {
+      "kind": "range",
+      "min": 30,
+      "max": 90,
+      "step": 1,
+      "unit": "mm"
+    },
+    "holeY": {
+      "kind": "range",
+      "min": 50,
+      "max": 65,
+      "step": 1,
+      "unit": "mm"
+    },
+    "base": {
+      "kind": "range",
+      "min": 24,
+      "max": 42,
+      "step": 1,
+      "unit": "mm"
+    },
+    "rise": {
+      "kind": "range",
+      "min": 18,
+      "max": 34,
+      "step": 1,
+      "unit": "mm"
+    },
+    "triangle": {
+      "kind": "choice",
+      "values": [-1, 0, 1]
+    },
+    "feature": {
+      "kind": "choice",
+      "values": [
+        "One triangle is cut from the bottom left corner.",
+        "Two equal triangles are cut from the lower corners.",
+        "One triangle extends rightwards from the bottom right corner."
+      ]
+    }
+  },
+  "stem": "A mounting plate starts as a {{width|mm}} wide by {{height|mm}} high rectangle. A circular hole of radius {{radius|mm}} is centred at ({{holeX|mm}}, {{holeY|mm}}). {{feature}} Each right triangle has a horizontal base of {{base|mm}} and a vertical rise of {{rise|mm}}. Measure rightwards and upwards from the original lower left corner.",
+  "steps": [
+    {
+      "id": "area",
+      "prompt": "Calculate the remaining area.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "area",
+        "check": "width*(height-rise)+rise*(2*width+(triangle^2+triangle-1)*(2-triangle^2)*base)/2-pi*radius^2",
+        "unit": "mm²"
+      },
+      "workedSolution": "Use $A=A_r-A_h+\\sum A_t$. The blank is {{width|mm}} × {{height|mm}}, the hole has radius {{radius|mm}}, and each triangle uses half of {{base|mm}} × {{rise|mm}}. With the sign and count for the pictured profile, the triangles contribute {{signedTri|mm²|3sf}}. This gives {{area|mm²|3sf}}.",
+      "hint": [
+        "Add a tab and subtract each hole or notch.",
+        "Use half the product of base and rise for every triangle.",
+        "Start with {{width|mm}} × {{height|mm}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{width|mm}}*{{height|mm}}-pi*{{radius|mm}}^2+({{triSign}})*{{triCount}}*{{base|mm}}*{{rise|mm}}/2 STO A",
+          "result": "{{area|mm²|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-area",
+          "expr": "blank+hole+signedTri",
+          "feedback": "A drilled hole removes material. Subtract its area."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "x",
+      "prompt": "Determine the centroid’s horizontal coordinate.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(blank*width/2-hole*holeX+signedTri*triX)/$area",
+        "check": "width/2+(-pi*radius^2*(holeX-width/2)+(triangle^2+triangle-1)*(2-triangle^2)*base*rise/2*(((1-triangle^2)*width/2+triangle^2*((triangle^2+triangle)*width/2+base/3))-width/2))/(width*height-pi*radius^2+(triangle^2+triangle-1)*(2-triangle^2)*base*rise/2)",
+        "unit": "mm"
+      },
+      "workedSolution": "Use $\\bar x=(A_r x_r-A_h x_h+\\sum A_t x_t)/A$. The blank’s centroid coordinate is half of {{width|mm}} and the hole’s is {{holeX|mm}}. The position for one triangle is a third of the base inwards from its right-angle corner. For the mirrored pair its average x is half the blank width. The triangle contribution acts at {{triX|mm|3sf}}. Multiply each coordinate by its signed area, add the moments and divide by the stored {{area|mm²|3sf}}. This gives {{x|mm|3sf}}.",
+      "hint": [
+        "Use a single datum when recording every x-coordinate.",
+        "Subtract the drilled hole’s first moment about that datum.",
+        "Start the horizontal moment sum with the blank area times half of {{width|mm}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{width|mm}}*{{height|mm}}*{{width|mm}}/2-pi*{{radius|mm}}^2*{{holeX|mm}}+({{triSign}})*{{triCount}}*{{base|mm}}*{{rise|mm}}/2*(({{triCount}}-1)*{{width|mm}}/2+(2-{{triCount}})*({{cornerX|mm}}+{{base|mm}}/3)))/A",
+          "result": "{{x|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-x",
+          "expr": "2*(x)",
+          "feedback": "This doubles the coordinate. Divide the signed first moment by the full net area."
+        }
+      ],
+      "followThrough": ["area"],
+      "examRole": "result"
+    },
+    {
+      "id": "y",
+      "prompt": "Determine the centroid’s vertical coordinate.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(blank*height/2-hole*holeY+signedTri*rise/3)/$area",
+        "check": "height/2+(-pi*radius^2*(holeY-height/2)+(triangle^2+triangle-1)*(2-triangle^2)*base*rise/2*(rise/3-height/2))/(width*height-pi*radius^2+(triangle^2+triangle-1)*(2-triangle^2)*base*rise/2)",
+        "unit": "mm"
+      },
+      "workedSolution": "Use $\\bar y=(A_r y_r-A_h y_h+\\sum A_t y_t)/A$. The blank’s centroid coordinate is half of {{height|mm}} and the hole’s is {{holeY|mm}}. The triangle contribution acts a third of the printed rise {{rise|mm}} above the base. Multiply each coordinate by its signed area, add the moments and divide by the stored {{area|mm²|3sf}}. This gives {{y|mm|3sf}}.",
+      "hint": [
+        "Use a single datum when recording every y-coordinate.",
+        "Subtract the drilled hole’s first moment about that datum.",
+        "Start the vertical moment sum with the blank area times half of {{height|mm}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{width|mm}}*{{height|mm}}*{{height|mm}}/2-pi*{{radius|mm}}^2*{{holeY|mm}}+({{triSign}})*{{triCount}}*{{base|mm}}*{{rise|mm}}/2*({{rise|mm}}/3))/A",
+          "result": "{{y|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-y",
+          "expr": "2*(y)",
+          "feedback": "This doubles the coordinate. Divide the signed first moment by the full net area."
+        }
+      ],
+      "followThrough": ["area"],
+      "examRole": "result"
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "12",
+      "pages": "123–135"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/composite-centroid.golden.json",
+  "generator": "composite-centroid",
+  "derived": {
+    "blank": "width*height",
+    "hole": "pi*radius^2",
+    "signedTri": "triSign*triCount*base*rise/2",
+    "triX": "(triCount-1)*width/2+(2-triCount)*(cornerX+base/3)",
+    "area": "blank-hole+signedTri",
+    "x": "(blank*width/2-hole*holeX+signedTri*triX)/area",
+    "y": "(blank*height/2-hole*holeY+signedTri*rise/3)/area",
+    "triCount": "2-triangle^2",
+    "triSign": "triangle^2+triangle-1",
+    "cornerX": "(triangle^2+triangle)*width/2"
+  },
+  "examStyle": {
+    "section": "Centroids and Centres of Gravity",
+    "typicalMarks": 6
+  }
+}

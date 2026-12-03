@@ -1,0 +1,219 @@
+{
+  "id": "DE4101.m04.t.three-force-resultant",
+  "title": "Determine the resultant of three ropes",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s03"],
+  "difficulty": "exam",
+  "params": {
+    "fOne": {
+      "kind": "choice",
+      "values": [176, 214, 258],
+      "unit": "N"
+    },
+    "fTwo": {
+      "kind": "choice",
+      "values": [142, 168, 196],
+      "unit": "N"
+    },
+    "fThree": {
+      "kind": "choice",
+      "values": [54, 68, 86],
+      "unit": "N"
+    },
+    "turn": {
+      "kind": "choice",
+      "values": [0, 90, 180, 270]
+    }
+  },
+  "stem": "Three coplanar ropes pull on a small mooring eye. Their forces are F₁ = {{fOne|N}} at {{turn}}°, F₂ = {{fTwo|N}} at {{secondAngle}}° and F₃ = {{fThree|N}} at {{thirdAngle}}°. Angles are anticlockwise from the positive x-axis. Take rightwards and upwards as positive.",
+  "steps": [
+    {
+      "id": "totalX",
+      "prompt": "Calculate the signed horizontal component of the resultant.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "totalX",
+        "check": "(fOne-fThree/sqrt(2))*cos(turn deg)-(fTwo-fThree/sqrt(2))*sin(turn deg)",
+        "unit": "N"
+      },
+      "workedSolution": "Add the signed projections. Substitute {{fOne|N}} × cos({{turn}}°) + {{fTwo|N}} × cos({{secondAngle}}°) + {{fThree|N}} × cos({{thirdAngle}}°). This gives {{totalX|N|3sf}}.",
+      "hint": [
+        "Use cos for the horizontal projection.",
+        "Add the three components with their signs.",
+        "Start with {{fOne|N}} × cos({{turn}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{fOne|N}}*cos({{turn}})+{{fTwo|N}}*cos({{secondAngle}})+{{fThree|N}}*cos({{thirdAngle}}) STO A",
+          "result": "{{totalX|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-totalx",
+          "expr": "-totalX",
+          "feedback": "Use the positive axes stated in the question to assign the sign."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "totalY",
+      "prompt": "Calculate the signed vertical component of the resultant.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "totalY",
+        "check": "(fOne-fThree/sqrt(2))*sin(turn deg)+(fTwo-fThree/sqrt(2))*cos(turn deg)",
+        "unit": "N"
+      },
+      "workedSolution": "Add the signed projections. Substitute {{fOne|N}} × sin({{turn}}°) + {{fTwo|N}} × sin({{secondAngle}}°) + {{fThree|N}} × sin({{thirdAngle}}°). This gives {{totalY|N|3sf}}.",
+      "hint": [
+        "Use sin for the vertical projection.",
+        "Add the three components with their signs.",
+        "Start with {{fOne|N}} × sin({{turn}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{fOne|N}}*sin({{turn}})+{{fTwo|N}}*sin({{secondAngle}})+{{fThree|N}}*sin({{thirdAngle}}) STO B",
+          "result": "{{totalY|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-totaly",
+          "expr": "-totalY",
+          "feedback": "Use the positive axes stated in the question to assign the sign."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "magnitude",
+      "prompt": "Determine the magnitude of the resultant.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "sqrt($totalX^2+$totalY^2)",
+        "check": "sqrt(fOne^2+fTwo^2+fThree^2+2*fThree*sqrt(fOne^2+fTwo^2)*cos(225 deg-(atan2(fTwo/(1 N),fOne/(1 N)) rad)))",
+        "unit": "N"
+      },
+      "workedSolution": "Use $R=\\sqrt{R_x^2+R_y^2}$ on the stored components, shown as {{totalX|N|3sf}} and {{totalY|N|3sf}}. This gives {{magnitude|N|3sf}}.",
+      "hint": [
+        "The signed components form the perpendicular legs of a right triangle.",
+        "Square both components before taking the square root.",
+        "Use the squares of the stored components A and B before taking the square root."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(A^2+B^2) STO C",
+          "result": "{{magnitude|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-magnitude",
+          "expr": "abs(totalX)+abs(totalY)",
+          "feedback": "The two components are perpendicular. Combine them with Pythagoras."
+        }
+      ],
+      "followThrough": ["totalX", "totalY"],
+      "examRole": "result"
+    },
+    {
+      "id": "direction",
+      "prompt": "Determine the direction of the resultant anticlockwise from +x, in the range 0° ≤ θ < 360°.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(((atan2($totalY/(1 N),$totalX/(1 N))*180/pi+360) % 360) deg)",
+        "check": "turn deg + (acos((fOne-fThree/sqrt(2))/sqrt(fOne^2+fTwo^2+fThree^2-sqrt(2)*fThree*(fOne+fTwo))) rad)",
+        "unit": "deg"
+      },
+      "workedSolution": "Use the signs of {{totalX|N|3sf}} and {{totalY|N|3sf}} to locate the quadrant. In the unrotated layout the first two rope components each exceed the opposing component of the third rope, so both totals start positive. For this layout, find the reference direction from $\\cos^{-1}((F_1-F_3/\\sqrt 2)/R)$ with {{fOne|N}}, {{fThree|N}} and the stored magnitude. Add the given rotation {{turn}}°. This gives {{direction|deg|3sf}}.",
+      "hint": [
+        "Sketch the signs of the horizontal and vertical totals before using inverse trig.",
+        "A one-argument inverse tangent identifies a line. Pick the ray in the correct quadrant.",
+        "Read the stored horizontal component and use its sign together with the vertical total to place the angle."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{turn}}+acos(({{fOne|N}}-{{fThree|N}}/sqrt(2))/C)",
+          "result": "{{direction|deg|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-direction",
+          "expr": "(((atan2(-totalY/(1 N),-totalX/(1 N))*180/pi+360) % 360) deg)",
+          "feedback": "That direction is opposite the component signs. Look for the ray in the same quadrant as the resultant."
+        }
+      ],
+      "followThrough": ["totalX", "totalY"],
+      "examRole": "result"
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    },
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/three-force-resultant.golden.json",
+  "diagram": {
+    "component": "mechanics/ParticleFBD",
+    "props": {
+      "forces": [
+        {
+          "label": "\"F₁\"",
+          "angle": "turn",
+          "magnitude": "fOne"
+        },
+        {
+          "label": "\"F₂\"",
+          "angle": "secondAngle",
+          "magnitude": "fTwo"
+        },
+        {
+          "label": "\"F₃\"",
+          "angle": "thirdAngle",
+          "magnitude": "fThree"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "secondAngle": "(turn+90) % 360",
+    "thirdAngle": "(turn+225) % 360",
+    "totalX": "fOne*cos(turn deg)+fTwo*cos(secondAngle deg)+fThree*cos(thirdAngle deg)",
+    "totalY": "fOne*sin(turn deg)+fTwo*sin(secondAngle deg)+fThree*sin(thirdAngle deg)",
+    "magnitude": "sqrt(totalX^2+totalY^2)",
+    "direction": "(((atan2(totalY/(1 N),totalX/(1 N))*180/pi+360) % 360) deg)"
+  },
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 6
+  }
+}

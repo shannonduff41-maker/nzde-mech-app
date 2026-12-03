@@ -1,0 +1,131 @@
+{
+  "id": "DE4101.m04.t.udl-equivalent",
+  "title": "Replace a uniform load with one force",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s06"],
+  "difficulty": "core",
+  "params": {
+    "offset": {
+      "kind": "choice",
+      "values": [1.2, 2.4, 3.6],
+      "unit": "m"
+    },
+    "loaded": {
+      "kind": "choice",
+      "values": [2.2, 3.8, 5.4],
+      "unit": "m"
+    },
+    "rate": {
+      "kind": "choice",
+      "values": [2.7, 4.5, 6.3],
+      "unit": "kN/m"
+    }
+  },
+  "stem": "A beam carries {{rate|kN/m}} downwards over a patch {{loaded|m}} long. The patch starts {{offset|m}} to the right of A. Use A as the datum, with rightwards positive.",
+  "steps": [
+    {
+      "id": "force",
+      "prompt": "Calculate the downward equivalent force.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "force",
+        "check": "rate*((offset+loaded)^2-offset^2)/(2*(offset+loaded/2))",
+        "unit": "kN"
+      },
+      "workedSolution": "Use the area under the rectangular load patch, $W=w\\ell$. Multiply {{rate|kN/m}} by {{loaded|m}}. This gives {{force|kN|3sf}}.",
+      "hint": [
+        "The whole patch has one constant intensity.",
+        "Multiply the intensity by the length of that patch.",
+        "Start with {{rate|kN/m}} × {{loaded|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rate|kN/m}}*{{loaded|m}}",
+          "result": "{{force|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-force",
+          "expr": "rate*(offset+loaded)",
+          "feedback": "The unladen offset from A contributes no downward load."
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "prompt": "Determine the position of that force, measured from A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "location",
+        "check": "rate*((offset+loaded)^2-offset^2)/(2*rate*loaded)",
+        "unit": "m"
+      },
+      "workedSolution": "The line of action is through the centre of the load patch. Add half of {{loaded|m}} to the {{offset|m}} offset from A. This gives {{location|m|3sf}}.",
+      "hint": [
+        "Mark the middle of the loaded interval.",
+        "Include the distance between A and the start of the distribution.",
+        "Start with {{offset|m}}+{{loaded|m}} ÷ 2 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{offset|m}}+{{loaded|m}}/2",
+          "result": "{{location|m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-location",
+          "expr": "loaded/2",
+          "feedback": "Add the offset so the distance uses A as its datum."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "22",
+      "pages": "234–242"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/udl-equivalent.golden.json",
+  "diagram": {
+    "component": "mechanics/BeamLoads",
+    "props": {
+      "model": {
+        "length": "10",
+        "points": [],
+        "distributed": [
+          {
+            "from": "offset",
+            "to": "patchEnd",
+            "rate": "rate"
+          }
+        ]
+      },
+      "showReactions": "false",
+      "showLoadStations": true,
+      "pointLabelsAbove": true
+    }
+  },
+  "derived": {
+    "patchEnd": "offset+loaded",
+    "force": "rate*loaded",
+    "location": "offset+loaded/2"
+  },
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 2
+  }
+}

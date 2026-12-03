@@ -1,0 +1,70 @@
+---
+id: DE4101.m04.l01
+title: Vectors and signed components
+skills: [DE4101.LO1.s03]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A tether can pull sideways on a guide even when most of its force points along the guide.
+
+</Why>
+
+## Choose axes before calculating
+
+A force is a vector with a magnitude and a direction. Set positive $x$ rightwards and positive $y$ upwards. Measure $\theta$ anticlockwise from $+x$. Project the arrow onto each axis. The two signed components replace the original force together. A leftwards projection is negative in $x$. A downwards projection is negative in $y$.
+
+## From angle to components
+
+For magnitude $F$ in N, the signed components $F_x$ and $F_y$ are also in N. If the printed angle starts at a different axis, first locate the arrow in the given coordinate system. Set the calculator to degrees and check the two signs before moving on.
+
+<Formula
+  id="horizontal-projection"
+  tex="F_x=F\cdot\cos(\theta)"
+  symbols={{
+    F_x: { meaning: 'Signed horizontal component', unit: 'N' },
+    F: { meaning: 'Force magnitude', unit: 'N' },
+    theta: {
+      meaning: 'Direction measured anticlockwise from the positive x-axis',
+      unit: 'deg',
+    },
+  }}
+/>
+
+<Formula
+  id="vertical-projection"
+  tex="F_y=F\cdot\sin(\theta)"
+  symbols={{
+    F_y: { meaning: 'Signed vertical component', unit: 'N' },
+    F: { meaning: 'Force magnitude', unit: 'N' },
+    theta: {
+      meaning: 'Direction measured anticlockwise from the positive x-axis',
+      unit: 'deg',
+    },
+  }}
+/>
+
+<WorkedExample template="DE4101.m04.t.resolve-force" seed={410741} />
+
+<Check template="DE4101.m04.t.vertical-component" count={1} />
+
+<Check template="DE4101.m04.t.points-drive-component" count={1} />
+
+<Check template="DE4101.m04.t.points-guide-component" count={1} />
+
+<Video id="force-components-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="20" pages="203–217" />
+</FurtherReading>

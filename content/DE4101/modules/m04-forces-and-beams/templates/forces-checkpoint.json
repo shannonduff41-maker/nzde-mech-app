@@ -1,0 +1,565 @@
+{
+  "id": "DE4101.m04.t.forces-checkpoint",
+  "title": "Forces and beams exam practice",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s03", "DE4101.LO1.s05", "DE4101.LO1.s06"],
+  "difficulty": "exam",
+  "params": {
+    "fOne": {
+      "kind": "choice",
+      "values": [176, 214, 258],
+      "unit": "N"
+    },
+    "fTwo": {
+      "kind": "choice",
+      "values": [142, 168, 196],
+      "unit": "N"
+    },
+    "fThree": {
+      "kind": "choice",
+      "values": [54, 68, 86],
+      "unit": "N"
+    },
+    "turn": {
+      "kind": "choice",
+      "values": [0, 90, 180, 270]
+    },
+    "span": {
+      "kind": "choice",
+      "values": [8, 12, 16],
+      "unit": "m"
+    },
+    "point": {
+      "kind": "choice",
+      "values": [8.8, 13.6, 18.4],
+      "unit": "kN"
+    },
+    "rateOne": {
+      "kind": "choice",
+      "values": [2.2, 3.4, 4.6],
+      "unit": "kN/m"
+    },
+    "rateTwo": {
+      "kind": "choice",
+      "values": [1.3, 2.1, 2.9],
+      "unit": "kN/m"
+    },
+    "rateWeight": {
+      "kind": "choice",
+      "values": [0.6, 0.9, 1.2],
+      "unit": "kN/m"
+    }
+  },
+  "stem": "Part A. Three coplanar ropes pull on a small mooring eye. Their forces are F₁ = {{fOne|N}} at {{turn}}°, F₂ = {{fTwo|N}} at {{secondAngle}}° and F₃ = {{fThree|N}} at {{thirdAngle}}°. Angles are anticlockwise from the positive x-axis. Take rightwards and upwards as positive. Part B. A uniform access beam sits on a pin at A (the left end) and a roller at B, {{span|m}} to the right. A hoist applies {{point|kN}} at {{pointAt|m}} from A. The first distributed load is {{rateOne|kN/m}} from {{startOne|m}} to {{endOne|m}}, measured from A. The second adds {{rateTwo|kN/m}} from {{startTwo|m}} to B. The beam’s self-weight is {{rateWeight|kN/m}} over its whole length. All loads act vertically downwards. Take upward forces and anticlockwise moments as positive.",
+  "steps": [
+    {
+      "id": "totalX",
+      "prompt": "Calculate the signed horizontal component of the resultant.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "totalX",
+        "check": "(fOne-fThree/sqrt(2))*cos(turn deg)-(fTwo-fThree/sqrt(2))*sin(turn deg)",
+        "unit": "N"
+      },
+      "workedSolution": "Add the signed projections. Substitute {{fOne|N}} × cos({{turn}}°) + {{fTwo|N}} × cos({{secondAngle}}°) + {{fThree|N}} × cos({{thirdAngle}}°). This gives {{totalX|N|3sf}}.",
+      "hint": [
+        "Use cos for the horizontal projection.",
+        "Add the three components with their signs.",
+        "Start with {{fOne|N}} × cos({{turn}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{fOne|N}}*cos({{turn}})+{{fTwo|N}}*cos({{secondAngle}})+{{fThree|N}}*cos({{thirdAngle}}) STO A",
+          "result": "{{totalX|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-totalx",
+          "expr": "-totalX",
+          "feedback": "Use the positive axes stated in the question to assign the sign."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "totalY",
+      "prompt": "Calculate the signed vertical component of the resultant.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "totalY",
+        "check": "(fOne-fThree/sqrt(2))*sin(turn deg)+(fTwo-fThree/sqrt(2))*cos(turn deg)",
+        "unit": "N"
+      },
+      "workedSolution": "Add the signed projections. Substitute {{fOne|N}} × sin({{turn}}°) + {{fTwo|N}} × sin({{secondAngle}}°) + {{fThree|N}} × sin({{thirdAngle}}°). This gives {{totalY|N|3sf}}.",
+      "hint": [
+        "Use sin for the vertical projection.",
+        "Add the three components with their signs.",
+        "Start with {{fOne|N}} × sin({{turn}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{fOne|N}}*sin({{turn}})+{{fTwo|N}}*sin({{secondAngle}})+{{fThree|N}}*sin({{thirdAngle}}) STO B",
+          "result": "{{totalY|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-totaly",
+          "expr": "-totalY",
+          "feedback": "Use the positive axes stated in the question to assign the sign."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "magnitude",
+      "prompt": "Determine the magnitude of the resultant.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "sqrt($totalX^2+$totalY^2)",
+        "check": "sqrt(fOne^2+fTwo^2+fThree^2+2*fThree*sqrt(fOne^2+fTwo^2)*cos(225 deg-(atan2(fTwo/(1 N),fOne/(1 N)) rad)))",
+        "unit": "N"
+      },
+      "workedSolution": "Use $R=\\sqrt{R_x^2+R_y^2}$ on the stored components, shown as {{totalX|N|3sf}} and {{totalY|N|3sf}}. This gives {{magnitude|N|3sf}}.",
+      "hint": [
+        "The signed components form the perpendicular legs of a right triangle.",
+        "Square both components before taking the square root.",
+        "Use the squares of the stored components A and B before taking the square root."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(A^2+B^2) STO C",
+          "result": "{{magnitude|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-magnitude",
+          "expr": "abs(totalX)+abs(totalY)",
+          "feedback": "The two components are perpendicular. Combine them with Pythagoras."
+        }
+      ],
+      "followThrough": ["totalX", "totalY"],
+      "examRole": "result"
+    },
+    {
+      "id": "direction",
+      "prompt": "Determine the direction of the resultant anticlockwise from +x, in the range 0° ≤ θ < 360°.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(((atan2($totalY/(1 N),$totalX/(1 N))*180/pi+360) % 360) deg)",
+        "check": "turn deg + (acos((fOne-fThree/sqrt(2))/sqrt(fOne^2+fTwo^2+fThree^2-sqrt(2)*fThree*(fOne+fTwo))) rad)",
+        "unit": "deg"
+      },
+      "workedSolution": "Use the signs of {{totalX|N|3sf}} and {{totalY|N|3sf}} to locate the quadrant. In the unrotated layout the first two rope components each exceed the opposing component of the third rope, so both totals start positive. For this layout, find the reference direction from $\\cos^{-1}((F_1-F_3/\\sqrt 2)/R)$ with {{fOne|N}}, {{fThree|N}} and the stored magnitude. Add the given rotation {{turn}}°. This gives {{direction|deg|3sf}}.",
+      "hint": [
+        "Sketch the signs of the horizontal and vertical totals before using inverse trig.",
+        "A one-argument inverse tangent identifies a line. Pick the ray in the correct quadrant.",
+        "Read the stored horizontal component and use its sign together with the vertical total to place the angle."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{turn}}+acos(({{fOne|N}}-{{fThree|N}}/sqrt(2))/C) STO M",
+          "result": "{{direction|deg|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-direction",
+          "expr": "(((atan2(-totalY/(1 N),-totalX/(1 N))*180/pi+360) % 360) deg)",
+          "feedback": "That direction is opposite the component signs. Look for the ray in the same quadrant as the resultant."
+        }
+      ],
+      "followThrough": ["totalX", "totalY"],
+      "examRole": "result"
+    },
+    {
+      "id": "equilibrant",
+      "prompt": "Determine the direction of the equilibrant anticlockwise from +x, in the interval [0°, 360°).",
+      "marks": 1,
+      "examRole": "result",
+      "answer": {
+        "type": "numeric",
+        "unit": "deg",
+        "expr": "((($direction/(1 deg)+180) % 360) deg)",
+        "check": "(((turn+180+atan2((fTwo-fThree/sqrt(2))/(1 N),(fOne-fThree/sqrt(2))/(1 N))*180/pi) % 360) deg)"
+      },
+      "followThrough": ["direction"],
+      "workedSolution": "The equilibrant has the same magnitude as the resultant and points in the opposite direction. Add a half turn to the stored {{direction|deg|3sf}} direction and subtract a full turn if the result reaches or exceeds 360°. This gives {{equilibrant|deg|3sf}}.",
+      "hint": [
+        "Reverse both signs of the force components.",
+        "The equilibrant points a half turn away from the resultant.",
+        "Start by adding 180° to the stored direction in M."
+      ],
+      "misconceptions": [
+        {
+          "id": "equilibrant-repeats-resultant",
+          "expr": "direction",
+          "feedback": "The balancing pull points opposite the resultant."
+        }
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "M+180-360*{{returnShift}}",
+          "result": "{{equilibrant|deg|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "udlOne",
+      "prompt": "Calculate the equivalent downward force from the first distributed load.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "udlOne",
+        "check": "rateOne*((3*span/4)^2-(span/4)^2)/(2*(span/2))",
+        "unit": "kN"
+      },
+      "workedSolution": "Use $W=wL$ for the first distributed load. Multiply {{rateOne|kN/m}} by ({{endOne|m}} − {{startOne|m}}). This gives {{udlOne|kN|3sf}}.",
+      "hint": [
+        "Use only the distance covered by the first distributed load.",
+        "The area under a constant line load is its rate times its length.",
+        "Start with {{rateOne|kN/m}} × ({{endOne|m}}-{{startOne|m}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rateOne|kN/m}}*({{endOne|m}}-{{startOne|m}}) STO D",
+          "result": "{{udlOne|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-udlone",
+          "expr": "udlOne/2",
+          "feedback": "The equivalent force uses the full loaded length. The centre lies halfway along that length."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "udlTwo",
+      "prompt": "Calculate the equivalent downward force from the second distributed load.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "udlTwo",
+        "check": "rateTwo*(span^2-(span/2)^2)/(2*(3*span/4))",
+        "unit": "kN"
+      },
+      "workedSolution": "Use $W=wL$ for the second distributed load. Multiply {{rateTwo|kN/m}} by ({{span|m}} − {{startTwo|m}}). This gives {{udlTwo|kN|3sf}}.",
+      "hint": [
+        "Use only the distance covered by the second distributed load.",
+        "The area under a constant line load is its rate times its length.",
+        "Start with {{rateTwo|kN/m}} × ({{span|m}}-{{startTwo|m}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rateTwo|kN/m}}*({{span|m}}-{{startTwo|m}}) STO E",
+          "result": "{{udlTwo|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-udltwo",
+          "expr": "udlTwo/2",
+          "feedback": "The equivalent force uses the full loaded length. The centre lies halfway along that length."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "beamWeight",
+      "prompt": "Calculate the equivalent downward force from the uniform self-weight.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "beamWeight",
+        "check": "rateWeight*span^2/(2*(span/2))",
+        "unit": "kN"
+      },
+      "workedSolution": "Use $W=wL$ for the uniform self-weight. Multiply {{rateWeight|kN/m}} by {{span|m}}. This gives {{beamWeight|kN|3sf}}.",
+      "hint": [
+        "Use only the distance covered by the uniform self-weight.",
+        "The area under a constant line load is its rate times its length.",
+        "Start with {{rateWeight|kN/m}} × {{span|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rateWeight|kN/m}}*{{span|m}} STO F",
+          "result": "{{beamWeight|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-beamweight",
+          "expr": "beamWeight/2",
+          "feedback": "The equivalent force uses the full loaded length. The centre lies halfway along that length."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "armsTwo",
+      "prompt": "Determine where the equivalent force from the second load acts, measured from A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "armsTwo",
+        "check": "span-(span-startTwo)/2",
+        "unit": "m"
+      },
+      "workedSolution": "The second patch runs from {{startTwo|m}} to {{span|m}}. Use $x_2=(x_\\mathrm{start}+x_\\mathrm{end})/2$ to find its midpoint from A. This gives {{armsTwo|m|3sf}}.",
+      "hint": [
+        "Stay within the second load patch when placing its equivalent force.",
+        "Average the two endpoints measured from A.",
+        "Start with ({{startTwo|m}}+{{span|m}}) ÷ 2 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{startTwo|m}}+{{span|m}})/2",
+          "result": "{{armsTwo|m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-armstwo",
+          "expr": "(span-startTwo)/2",
+          "feedback": "That distance starts at the patch edge. Add the offset from A."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "down",
+      "prompt": "Calculate the total downward force.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "point+$udlOne+$udlTwo+$beamWeight",
+        "check": "point+span*(rateWeight+(rateOne+rateTwo)/2)",
+        "unit": "kN"
+      },
+      "workedSolution": "Add the {{point|kN}} hoist load and the stored downward forces shown as {{udlOne|kN|3sf}}, {{udlTwo|kN|3sf}} and {{beamWeight|kN|3sf}}. This gives {{down|kN|3sf}}.",
+      "hint": [
+        "All four loads contribute to vertical equilibrium.",
+        "Count each overlapping distribution once over its own interval.",
+        "Start the vertical load sum with the hoist load {{point|kN}} and add the three stored equivalent forces."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{point|kN}}+D+E+F STO X",
+          "result": "{{down|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-down",
+          "expr": "point+udlOne+beamWeight",
+          "feedback": "The second patch contributes additional load even where it overlaps the first."
+        }
+      ],
+      "followThrough": ["udlOne", "udlTwo", "beamWeight"],
+      "examRole": "method"
+    },
+    {
+      "id": "reactionB",
+      "prompt": "Determine the upward reaction at B.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(point*pointAt+$udlOne*armsOne+$udlTwo*$armsTwo+$beamWeight*span/2)/span",
+        "check": "(point*(span/8)+rateOne*((3*span/4)^2-(span/4)^2)/2+rateTwo*(span^2-(span/2)^2)/2+rateWeight*span^2/2)/span",
+        "unit": "kN"
+      },
+      "workedSolution": "Take moments about A. The hoist force $P$, equivalent patch forces $W_1$ and $W_2$, beam weight $W_b$ and reaction $R_B$ are in kN. Their respective arms $x_P$, $x_1$, $x_2$ and $L/2$ are in m, with span $L$ also in m. Use $R_B L=P x_P+W_1x_1+W_2x_2+W_bL/2$. Substitute {{point|kN}} at {{pointAt|m}} and the stored loads shown as {{udlOne|kN|3sf}} at {{armsOne|m}}, {{udlTwo|kN|3sf}} at {{armsTwo|m|3sf}} and {{beamWeight|kN|3sf}} at {{armsOne|m}}. Divide by {{span|m}}. This gives {{reactionB|kN|3sf}}.",
+      "hint": [
+        "Take moments about A to remove its unknown reaction.",
+        "Multiply each load by its own distance from A before dividing by the span.",
+        "Start the moment sum about A with the hoist’s contribution, {{point|kN}} × {{pointAt|m}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{point|kN}}*{{pointAt|m}}+D*{{armsOne|m}}+E*(({{startTwo|m}}+{{span|m}})/2)+F*{{span|m}}/2)/{{span|m}} STO Y",
+          "result": "{{reactionB|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-reactionb",
+          "expr": "(point*pointAt+udlOne*armsOne+udlTwo*armsTwo)/span",
+          "feedback": "The beam’s own weight also produces a clockwise moment about A."
+        }
+      ],
+      "followThrough": ["udlOne", "udlTwo", "armsTwo", "beamWeight"],
+      "examRole": "result"
+    },
+    {
+      "id": "reactionA",
+      "prompt": "Determine the upward reaction at A.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$down-$reactionB",
+        "check": "(point*(span-span/8)+rateOne*((3*span/4)^2-(span/4)^2)/2+rateTwo*(span/2)^2/2+rateWeight*span^2/2)/span",
+        "unit": "kN"
+      },
+      "workedSolution": "Upward forces balance downward forces, so $R_A=W_\\mathrm{total}-R_B$. Subtract the stored values displayed as {{down|kN|3sf}} and {{reactionB|kN|3sf}} in that order. A separate check sums moments about B. This gives {{reactionA|kN|3sf}}.",
+      "hint": [
+        "Now sum the vertical forces.",
+        "Subtract the reaction at B from the total downward load.",
+        "Start by adding the downward force magnitudes. Keep the reaction you already found for the subtraction."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "X-Y",
+          "result": "{{reactionA|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-reactiona",
+          "expr": "down",
+          "feedback": "That assigns the full load to A. Subtract the share carried by B."
+        }
+      ],
+      "followThrough": ["down", "reactionB"],
+      "examRole": "result"
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "22",
+      "pages": "234–242"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/forces-checkpoint.golden.json",
+  "diagram": {
+    "component": "mechanics/StaticsPair",
+    "props": {
+      "forces": [
+        {
+          "label": "\"F₁\"",
+          "angle": "turn",
+          "magnitude": "fOne"
+        },
+        {
+          "label": "\"F₂\"",
+          "angle": "secondAngle",
+          "magnitude": "fTwo"
+        },
+        {
+          "label": "\"F₃\"",
+          "angle": "thirdAngle",
+          "magnitude": "fThree"
+        }
+      ],
+      "model": {
+        "length": "span",
+        "points": [
+          {
+            "at": "pointAt",
+            "force": "point"
+          }
+        ],
+        "distributed": [
+          {
+            "from": "startOne",
+            "to": "endOne",
+            "rate": "rateOne"
+          },
+          {
+            "from": "startTwo",
+            "to": "span",
+            "rate": "rateTwo"
+          }
+        ],
+        "selfWeight": "rateWeight"
+      }
+    }
+  },
+  "derived": {
+    "secondAngle": "(turn+90) % 360",
+    "thirdAngle": "(turn+225) % 360",
+    "totalX": "fOne*cos(turn deg)+fTwo*cos(secondAngle deg)+fThree*cos(thirdAngle deg)",
+    "totalY": "fOne*sin(turn deg)+fTwo*sin(secondAngle deg)+fThree*sin(thirdAngle deg)",
+    "magnitude": "sqrt(totalX^2+totalY^2)",
+    "direction": "(((atan2(totalY/(1 N),totalX/(1 N))*180/pi+360) % 360) deg)",
+    "pointAt": "span/8",
+    "startOne": "span/4",
+    "endOne": "3*span/4",
+    "startTwo": "span/2",
+    "armsOne": "span/2",
+    "armsTwo": "3*span/4",
+    "udlOne": "rateOne*(endOne-startOne)",
+    "udlTwo": "rateTwo*(span-startTwo)",
+    "beamWeight": "rateWeight*span",
+    "down": "point+udlOne+udlTwo+beamWeight",
+    "reactionB": "(point*pointAt+udlOne*armsOne+udlTwo*armsTwo+beamWeight*span/2)/span",
+    "reactionA": "down-reactionB",
+    "returnShift": "min(1,max(0,turn/90-1))",
+    "equilibrant": "(((direction/(1 deg)+180) % 360) deg)"
+  },
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 15
+  }
+}

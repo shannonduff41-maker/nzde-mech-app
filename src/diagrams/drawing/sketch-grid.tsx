@@ -5,6 +5,7 @@ import { Dot, WorldLabel } from '../drawing';
 import { SketchCanvas } from './sketch-canvas';
 import styles from './sketch-grid.module.css';
 import { latticePoint, sketchKey } from './sketch-model';
+import { ForceArrow } from '../primitives/force-arrow';
 import { WorldPath } from '../primitives/world-path';
 
 import type { DiagramMode } from '../theme';
@@ -18,6 +19,7 @@ export interface SketchGridProps {
   lineTypes?: readonly SketchLine[];
   removeSegments?: boolean;
   axes?: { horizontal: string; vertical: string };
+  forceOrigin?: SketchPoint;
   /** Current drawing. Omit for an editor that manages its own sketch. */
   segments?: readonly SketchSegment[];
   onChange?: (segments: readonly SketchSegment[]) => void;
@@ -49,6 +51,7 @@ export function SketchGrid({
   lineTypes = ['visible', 'hidden', 'centre'],
   removeSegments = false,
   axes,
+  forceOrigin,
   segments,
   onChange,
   reference,
@@ -67,11 +70,17 @@ export function SketchGrid({
   const instructions = useId();
   const [local, setLocal] = useState<readonly SketchSegment[]>([]);
   const [history, setHistory] = useState<readonly Edit[]>([]);
-  const [cursor, setCursor] = useState<SketchPoint>({ column: 0, row: 0 });
+  const [cursor, setCursor] = useState<SketchPoint>(
+    forceOrigin ?? { column: 0, row: 0 },
+  );
   const [start, setStart] = useState<SketchPoint | null>(null);
   const [line, setLine] = useState<SketchLine>('visible');
   const [showReference, setShowReference] = useState(false);
   const sketch = segments ?? local;
+  const keyOf = ({ from, to }: Pick<SketchSegment, 'from' | 'to'>) =>
+    forceOrigin
+      ? `${gridPosition(from)} to ${gridPosition(to)}`
+      : sketchKey({ from, to });
   const last = history.at(-1);
   const canUndo =
     last !== undefined &&
@@ -81,7 +90,7 @@ export function SketchGrid({
       return (
         current &&
         current.line === segment.line &&
-        sketchKey(current) === sketchKey(segment)
+        keyOf(current) === keyOf(segment)
       );
     });
   const point = (value: SketchPoint) => latticePoint(value, isometric);
@@ -124,10 +133,7 @@ export function SketchGrid({
     setStart(null);
     if (same(start, end)) return;
     const next = { from: start, to: end, line };
-    edit([
-      ...sketch.filter((segment) => sketchKey(segment) !== sketchKey(next)),
-      next,
-    ]);
+    edit([...sketch.filter((segment) => keyOf(segment) !== keyOf(next)), next]);
   }
 
   return (
@@ -141,7 +147,7 @@ export function SketchGrid({
         }
         mode={mode}
         width={480}
-        height={300}
+        height={forceOrigin ? 480 : 300}
         padding={axes ? 44 : 21}
         world={{
           x: 0,
@@ -242,20 +248,29 @@ export function SketchGrid({
         {showReference &&
           reference?.map(({ from, to }) => (
             <WorldPath
-              key={sketchKey({ from, to })}
+              key={keyOf({ from, to })}
               points={[point(from), point(to)]}
               dash="centre"
               weight="thin"
             />
           ))}
-        {sketch.map(({ from, to, line }) => (
-          <WorldPath
-            key={sketchKey({ from, to })}
-            points={[point(from), point(to)]}
-            weight={line === 'visible' ? 'heavy' : 'medium'}
-            {...(line === 'visible' ? {} : { dash: line })}
-          />
-        ))}
+        {forceOrigin && <Dot at={point(forceOrigin)} />}
+        {sketch.map(({ from, to, line }) =>
+          forceOrigin ? (
+            <ForceArrow
+              key={keyOf({ from, to })}
+              from={point(from)}
+              to={point(to)}
+            />
+          ) : (
+            <WorldPath
+              key={keyOf({ from, to })}
+              points={[point(from), point(to)]}
+              weight={line === 'visible' ? 'heavy' : 'medium'}
+              {...(line === 'visible' ? {} : { dash: line })}
+            />
+          ),
+        )}
         {start && (
           <WorldPath
             points={[point(start), point(cursor)]}
@@ -266,11 +281,14 @@ export function SketchGrid({
         <Dot at={point(cursor)} open={start !== null} />
       </Diagram>
       <p id={instructions}>
-        Tap two points to draw. On a keyboard, move with arrow keys and press
-        Enter or Space at each point. Escape cancels. Backspace undoes.
+        {forceOrigin
+          ? 'Tap the centre knot, then tap a point in the direction of the force. '
+          : 'Tap two points to draw. '}
+        On a keyboard, move with arrow keys and press Enter or Space at each
+        point. Escape cancels. Backspace undoes.
       </p>
       <div className={styles.controls}>
-        {!axes && (
+        {!axes && !forceOrigin && (
           <fieldset className={styles.lineTypes}>
             <legend>Line type</legend>
             {lineTypes.map((type) => (
@@ -327,18 +345,16 @@ export function SketchGrid({
           <summary>Drawn segments</summary>
           <ol>
             {sketch.map(({ from, to, line }) => (
-              <li key={sketchKey({ from, to })}>
-                {axes ? 'Line' : names[line]} from {position(from)} to{' '}
-                {position(to)}.
+              <li key={keyOf({ from, to })}>
+                {forceOrigin ? 'Force arrow' : axes ? 'Line' : names[line]} from{' '}
+                {position(from)} to {position(to)}.
                 {removeSegments && (
                   <button
                     type="button"
                     aria-label={`Remove ${names[line].toLowerCase()} segment from ${position(from)} to ${position(to)}`}
                     onClick={() => {
-                      const key = sketchKey({ from, to });
-                      edit(
-                        sketch.filter((segment) => sketchKey(segment) !== key),
-                      );
+                      const key = keyOf({ from, to });
+                      edit(sketch.filter((segment) => keyOf(segment) !== key));
                     }}
                   >
                     Remove segment

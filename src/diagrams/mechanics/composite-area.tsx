@@ -4,6 +4,7 @@ import { useDiagram } from '../diagram-context';
 import { Dot, Line, WorldLabel, valueText } from '../drawing';
 import { coordinates } from '../geometry';
 import { Axes } from '../primitives/axes';
+import { DimensionLine } from '../primitives/dimension-line';
 
 import type { AreaPart } from '../../engine/mechanics';
 import type { DiagramMode } from '../theme';
@@ -63,9 +64,13 @@ function AreaShape({ part }: { part: AreaPart }) {
 /** Draw a composite plate in millimetres. Solids may share edges, and each hole lies within the plate. */
 export function CompositeArea({
   parts,
+  showCentroid = true,
+  showDimensions = false,
   mode = 'light',
 }: {
   parts: readonly AreaPart[];
+  showCentroid?: boolean;
+  showDimensions?: boolean;
   mode?: DiagramMode;
 }) {
   const centroid = areaCentroid(parts);
@@ -74,7 +79,8 @@ export function CompositeArea({
   const right = Math.max(...points.map(({ x }) => x));
   const bottom = Math.min(...points.map(({ y }) => y));
   const top = Math.max(...points.map(({ y }) => y));
-  const margin = Math.max(right - left, top - bottom, 1) * 0.16;
+  const margin =
+    Math.max(right - left, top - bottom, 1) * (showDimensions ? 0.24 : 0.16);
   const details = parts.map((part) => {
     const role = part.hole ? 'cut-out' : 'solid';
     const position = (x: number, y: number) =>
@@ -91,8 +97,8 @@ export function CompositeArea({
   const { x, y, area } = centroid;
   return (
     <Diagram
-      title="Composite area and centroid"
-      description={`Positive x points right and positive y up from O. ${details.join(' ')} ${area > 0 ? `The net area is ${valueText(area)} mm² and centroid C is at x = ${valueText(x)} mm, y = ${valueText(y)} mm.` : 'The net area is zero and there is no centroid.'}`}
+      title={showCentroid ? 'Composite area and centroid' : 'Composite area'}
+      description={`Positive x points right and positive y up from O. ${details.join(' ')}${!showCentroid ? '' : area > 0 ? ` The net area is ${valueText(area)} mm² and centroid C is at x = ${valueText(x)} mm, y = ${valueText(y)} mm.` : ' The net area is zero and there is no centroid.'}`}
       world={{
         x: left - margin,
         y: bottom - margin,
@@ -115,7 +121,23 @@ export function CompositeArea({
         yLength={top + margin * 0.6}
         originLabel
       />
-      {area > 0 && (
+      {showDimensions && (
+        <>
+          <DimensionLine
+            from={{ x: left, y: top }}
+            to={{ x: right, y: top }}
+            offset={margin * 0.42}
+            label={{ text: `${valueText(right - left)} mm` }}
+          />
+          <DimensionLine
+            from={{ x: right, y: bottom }}
+            to={{ x: right, y: top }}
+            offset={-margin * 0.4}
+            label={{ text: `${valueText(top - bottom)} mm` }}
+          />
+        </>
+      )}
+      {showCentroid && area > 0 && (
         <>
           <Line from={{ x, y: 0 }} to={centroid} dashed />
           <Line from={{ x: 0, y }} to={centroid} dashed />

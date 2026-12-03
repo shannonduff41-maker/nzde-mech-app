@@ -1,0 +1,134 @@
+{
+  "id": "DE4101.m04.t.rope-pulley-angle",
+  "title": "Determine a stay angle and tension",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s04"],
+  "difficulty": "exam",
+  "params": {
+    "counter": {
+      "kind": "choice",
+      "values": [78, 126, 183],
+      "unit": "N"
+    },
+    "load": {
+      "kind": "choice",
+      "values": [95, 147, 228],
+      "unit": "N"
+    }
+  },
+  "stem": "A knot in a display rig is held stationary by three ropes. A horizontal rope leads right over an ideal fixed pulley to a freely hanging {{counter|N}} counterweight. A short vertical cord carries a {{load|N}} display weight. An inclined stay pulls up and left. Ropes are light and taut, and the pulley is frictionless. Take rightwards and upwards as positive.",
+  "steps": [
+    {
+      "id": "stay",
+      "prompt": "Determine the tension in the inclined stay.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "stay",
+        "check": "load/sin((atan2(load/(1 N),counter/(1 N)) rad))",
+        "unit": "N"
+      },
+      "workedSolution": "Label the horizontal tension $H$, the display weight $W$ and the stay tension $T$, all in N. The pulley keeps $H$ equal to {{counter|N}}. The stay balances this leftwards and balances $W$ = {{load|N}} upwards. Use $T=\\sqrt{H^2+W^2}$ with those two component magnitudes. This gives {{stay|N|3sf}}.",
+      "hint": [
+        "Isolate the knot, and use the counterweight to label the horizontal rope.",
+        "Combine the two perpendicular component magnitudes.",
+        "Enter the horizontal leg {{counter|N}} squared and the vertical leg {{load|N}} squared."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt({{counter|N}}^2+{{load|N}}^2) STO A",
+          "result": "{{stay|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-stay",
+          "expr": "counter+load",
+          "feedback": "The two known forces act at right angles. Add the vectors."
+        }
+      ]
+    },
+    {
+      "id": "incline",
+      "prompt": "Determine the acute angle between the stay and the leftward horizontal.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(asin(load/$stay) rad)",
+        "check": "(atan2(load/(1 N),counter/(1 N)) rad)",
+        "unit": "deg"
+      },
+      "workedSolution": "The triangle of forces has vertical leg {{load|N}} and a hypotenuse stored as A, shown as {{stay|N|3sf}}. The angle from the leftward horizontal is $\\theta=\\sin^{-1}(W/T)$. This gives {{incline|deg|3sf}}.",
+      "hint": [
+        "Draw the right triangle with tension in the stay as its hypotenuse.",
+        "The hanging display weight is the side opposite the requested angle.",
+        "Divide the display weight {{load|N}} by the stored stay tension A before using inverse sine."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "asin({{load|N}}/A)",
+          "result": "{{incline|deg|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-incline",
+          "expr": "(atan2(counter/(1 N),load/(1 N)) rad)",
+          "feedback": "You found the angle from the vertical. Use the angle from the leftward horizontal."
+        }
+      ],
+      "followThrough": ["stay"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    },
+    {
+      "book": "bolton-es6",
+      "chapter": "6",
+      "pages": "59"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/rope-pulley-angle.golden.json",
+  "diagram": {
+    "component": "mechanics/ParticleFBD",
+    "props": {
+      "forces": [
+        {
+          "label": "\"Horizontal rope\"",
+          "angle": "0",
+          "magnitude": "counter"
+        },
+        {
+          "label": "\"Weight\"",
+          "angle": "270",
+          "magnitude": "load"
+        },
+        {
+          "label": "\"Inclined stay\"",
+          "angle": "180-incline/(1 deg)",
+          "schematic": "true"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "stay": "sqrt(counter^2+load^2)",
+    "incline": "(asin(load/stay) rad)"
+  },
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 4
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "DE4101.m05.t.rectangle-centroid",
+  "title": "Locate a rectangle from an offset datum",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "core",
+  "params": {
+    "width": {
+      "kind": "choice",
+      "values": [74, 108, 152],
+      "unit": "mm"
+    },
+    "rise": {
+      "kind": "choice",
+      "values": [42, 76, 96],
+      "unit": "mm"
+    },
+    "left": {
+      "kind": "choice",
+      "values": [17, 23, 37],
+      "unit": "mm"
+    }
+  },
+  "stem": "A rectangular blank is {{width|mm}} wide and {{rise|mm}} high. Its left edge is {{left|mm}} rightwards of the y-axis. Positive x points to the right.",
+  "steps": [
+    {
+      "id": "abscissa",
+      "prompt": "Determine the horizontal coordinate of the centroid.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "left+width/2",
+        "check": "rise*((left+width)^2-left^2)/(2*width*rise)",
+        "unit": "mm"
+      },
+      "workedSolution": "The centroid lies on the vertical symmetry line. From the datum, go {{left|mm}} to the left edge and add half the width of {{width|mm}}. This gives {{abscissa|mm|3sf}}.",
+      "hint": [
+        "Find the mid-width line.",
+        "Keep the origin fixed when accounting for the offset.",
+        "Start with {{left|mm}}+{{width|mm}} ÷ 2 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{left|mm}}+{{width|mm}}/2",
+          "result": "{{abscissa|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-abscissa",
+          "expr": "width/2",
+          "feedback": "That distance starts from the blank’s edge. Measure from the y-axis."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "12",
+      "pages": "123–135"
+    },
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/rectangle-centroid.golden.json",
+  "quick": true,
+  "diagram": {
+    "component": "mechanics/CompositeArea",
+    "props": {
+      "parts": [
+        {
+          "kind": "\"rectangle\"",
+          "x": "left",
+          "y": "0",
+          "width": "width",
+          "height": "rise"
+        }
+      ],
+      "showCentroid": "false"
+    }
+  },
+  "derived": {
+    "abscissa": "left+width/2"
+  }
+}

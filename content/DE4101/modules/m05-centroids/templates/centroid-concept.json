@@ -1,0 +1,64 @@
+{
+  "id": "DE4101.m05.t.centroid-concept",
+  "title": "Distinguish the centroid and centre of gravity",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A cover plate has the same outline as a solid design, but the designer makes one edge thicker.",
+        "One side of a panel has a denser alloy bonded into the same original outline.",
+        "A bracket is lightened by using less dense material on one side without changing its outline."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "centroid-concept",
+      "prompt": "Which statement still holds when the mass distribution changes?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "model",
+            "text": "The outline’s area centroid stays fixed. The centre of gravity can move."
+          },
+          {
+            "id": "error",
+            "text": "The outline’s area centroid always follows the heavier side.",
+            "misconception": "wrong-centroid-concept"
+          },
+          {
+            "id": "other",
+            "text": "Both points must remain at their original locations.",
+            "misconception": "wrong-centroid-concept"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "An area centroid depends on shape. With uniform gravity, the balance point follows the centre of mass. In these examples, mass shifts without changing the outline.",
+      "hint": [
+        "Ask whether the area outline has changed.",
+        "Separate a geometric average from a mass-weighted average."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/centroid-concept.golden.json",
+  "quick": true,
+  "calculator": false
+}

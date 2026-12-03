@@ -1,0 +1,60 @@
+{
+  "id": "DE4101.m04.t.polygon-closure",
+  "title": "Read a force polygon",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s03"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "The force vectors on a small instrument eye are redrawn head to tail.",
+        "The three rope pulls on a floating marker are plotted consecutively to scale.",
+        "An isolated bracket is modelled as a particle. Each force arrow starts at the tip of the preceding arrow in a force polygon."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "polygon-closure",
+      "prompt": "Which arrow gives the resultant?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "error",
+            "text": "From the last head to the first tail.",
+            "misconception": "wrong-polygon-closure"
+          },
+          {
+            "id": "other",
+            "text": "From the head of the first force to the head of the last force.",
+            "misconception": "wrong-polygon-closure"
+          },
+          {
+            "id": "model",
+            "text": "From the first tail to the last head."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "Adding vectors places them head to tail. The arrow from the first tail to the last tip represents their sum. The opposite arrow closes the polygon and balances the sum.",
+      "hint": [
+        "Follow the direction in which the arrows were added.",
+        "The resultant points towards the end of that path."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/polygon-closure.golden.json",
+  "quick": true,
+  "calculator": false
+}

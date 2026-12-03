@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A stationary junction joins three taut cords. One runs up left to an anchor, another runs right to a guide, and the last runs straight down to a load."
+    },
+    "expected": {
+      "fbd-build": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Three light ropes meet at a knot. They lead up left to a ceiling support, right to a wall eye and down to a hanging container."
+    },
+    "expected": {
+      "fbd-build": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Model the joining ring as a particle. The only attachments are taut ropes along the upper left, right and vertically down directions."
+    },
+    "expected": {
+      "fbd-build": ["model"]
+    }
+  }
+]

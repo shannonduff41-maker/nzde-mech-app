@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "counter": 78,
+      "load": 228
+    },
+    "expected": {
+      "stay": 240.97302753627844,
+      "incline": 71.11391263029071
+    }
+  },
+  {
+    "params": {
+      "counter": 126,
+      "load": 95
+    },
+    "expected": {
+      "stay": 157.8005069700348,
+      "incline": 37.01513378474342
+    }
+  },
+  {
+    "params": {
+      "counter": 183,
+      "load": 147
+    },
+    "expected": {
+      "stay": 234.72963170422264,
+      "incline": 38.77417093557423
+    }
+  }
+]

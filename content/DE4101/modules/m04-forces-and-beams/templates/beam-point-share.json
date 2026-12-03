@@ -1,0 +1,95 @@
+{
+  "id": "DE4101.m04.t.beam-point-share",
+  "title": "Determine a reaction from one point load",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s06"],
+  "difficulty": "core",
+  "params": {
+    "span": {
+      "kind": "choice",
+      "values": [6, 8, 10],
+      "unit": "m"
+    },
+    "position": {
+      "kind": "choice",
+      "values": [1.5, 2.25, 3.5],
+      "unit": "m"
+    },
+    "load": {
+      "kind": "choice",
+      "values": [9.6, 12.8, 17.6],
+      "unit": "kN"
+    }
+  },
+  "stem": "A pin at A and a roller at B support a light beam of span {{span|m}}. A {{load|kN}} crate pushes down at {{position|m}} from A. Ignore beam weight. Take upwards and anticlockwise as positive.",
+  "steps": [
+    {
+      "id": "reaction",
+      "prompt": "Determine the vertical reaction at B.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "load*position/span",
+        "check": "load-load*(span-position)/span",
+        "unit": "kN"
+      },
+      "workedSolution": "Use moments about A. The crate gives a clockwise moment of {{load|kN}} × {{position|m}}. Divide by the {{span|m}} reaction arm to find $R_B$. This gives {{reaction|kN|3sf}}.",
+      "hint": [
+        "The pin at A produces no moment about A.",
+        "Reaction B must cancel the crate’s clockwise moment.",
+        "Start with {{load|kN}} × {{position|m}} ÷ {{span|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{load|kN}}*{{position|m}}/{{span|m}}",
+          "result": "{{reaction|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-reaction",
+          "expr": "load/2",
+          "feedback": "The load is away from midspan, so the reactions are unequal."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "22",
+      "pages": "234–242"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/beam-point-share.golden.json",
+  "quick": true,
+  "diagram": {
+    "component": "mechanics/BeamLoads",
+    "props": {
+      "model": {
+        "length": "span",
+        "points": [
+          {
+            "at": "position",
+            "force": "load"
+          }
+        ],
+        "distributed": []
+      },
+      "showReactions": "false",
+      "showLoadStations": true,
+      "pointLabelsAbove": true
+    }
+  },
+  "derived": {
+    "reaction": "load*position/span"
+  },
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 1
+  }
+}

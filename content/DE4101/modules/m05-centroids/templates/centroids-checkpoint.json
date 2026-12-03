@@ -1,0 +1,332 @@
+{
+  "id": "DE4101.m05.t.centroids-checkpoint",
+  "title": "Centroids and centres of gravity exam practice",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "exam",
+  "params": {
+    "wide": {
+      "kind": "choice",
+      "values": [142, 164, 188],
+      "unit": "mm"
+    },
+    "high": {
+      "kind": "choice",
+      "values": [56, 72, 84],
+      "unit": "mm"
+    },
+    "stemWidth": {
+      "kind": "choice",
+      "values": [64, 76, 94],
+      "unit": "mm"
+    },
+    "stemHeight": {
+      "kind": "choice",
+      "values": [32, 44, 58],
+      "unit": "mm"
+    },
+    "radius": {
+      "kind": "choice",
+      "values": [9, 12, 16],
+      "unit": "mm"
+    },
+    "spread": {
+      "kind": "choice",
+      "values": [28, 35, 46],
+      "unit": "mm"
+    },
+    "holeY": {
+      "kind": "choice",
+      "values": [28, 31, 36],
+      "unit": "mm"
+    },
+    "thickness": {
+      "kind": "choice",
+      "values": [11, 18, 25],
+      "unit": "mm"
+    }
+  },
+  "stem": "A mounting plate is made from a {{wide|mm}} by {{high|mm}} lower rectangle and a centred rectangle {{stemWidth|mm}} wide by {{stemHeight|mm}} high sitting on its upper edge. Both holes have radius {{radius|mm}}. Their centres lie {{holeY|mm}} above the base and {{spread|mm}} each side of the vertical centreline. The plate is homogeneous, {{thickness|mm}} thick, and in uniform gravity. O is at the lower left corner of the lower rectangle. Measure rightwards, upwards and into the plate from its front face.",
+  "steps": [
+    {
+      "id": "axis",
+      "prompt": "State the horizontal coordinate of the centroid.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "axis",
+        "check": "(holeLeft+holeRight)/2",
+        "unit": "mm"
+      },
+      "workedSolution": "The plate and paired holes are symmetric about the line halfway across {{wide|mm}}. Use $\\bar x=b/2$. This gives {{axis|mm|3sf}}.",
+      "hint": [
+        "Look for a vertical line reflecting both the outline and the holes.",
+        "The width of the lower rectangle gives the centreline.",
+        "Start with {{wide|mm}} ÷ 2 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{wide|mm}}/2",
+          "result": "{{axis|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-axis",
+          "expr": "wide",
+          "feedback": "That is the outside edge. Use the centreline."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "holes",
+      "prompt": "Calculate the combined area of the two holes.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "holes",
+        "check": "(2*pi*radius)*(radius/2)*2",
+        "unit": "mm²"
+      },
+      "workedSolution": "Both holes have radius {{radius|mm}}. The combined area to subtract is $A_h=2\\pi r^2$. This gives {{holes|mm²|3sf}}.",
+      "hint": [
+        "The holes are identical circles.",
+        "Double the area of one hole.",
+        "Start with 2 × pi × {{radius|mm}}² in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "2*pi*{{radius|mm}}^2 STO A",
+          "result": "{{holes|mm²|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-holes",
+          "expr": "holes/2",
+          "feedback": "There are two holes to subtract."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "area",
+      "prompt": "Calculate the net area of the plate.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "blank+extension-$holes",
+        "check": "wide*(high+stemHeight)-(wide-stemWidth)*stemHeight-2*pi*radius^2",
+        "unit": "mm²"
+      },
+      "workedSolution": "Add the lower {{wide|mm}} × {{high|mm}} rectangle and upper {{stemWidth|mm}} × {{stemHeight|mm}} rectangle, then subtract the stored hole area shown as {{holes|mm²|3sf}}. This gives {{area|mm²|3sf}}.",
+      "hint": [
+        "The two rectangles share an edge so their areas add.",
+        "Subtract both holes from the combined area.",
+        "Start with {{wide|mm}} × {{high|mm}}+{{stemWidth|mm}} × {{stemHeight|mm}}-A in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{wide|mm}}*{{high|mm}}+{{stemWidth|mm}}*{{stemHeight|mm}}-A STO B",
+          "result": "{{area|mm²|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-area",
+          "expr": "blank+extension+holes",
+          "feedback": "The openings remove material."
+        }
+      ],
+      "followThrough": ["holes"],
+      "examRole": "method"
+    },
+    {
+      "id": "moment",
+      "prompt": "Calculate the net first moment of area about the base.",
+      "marks": 3,
+      "answer": {
+        "type": "numeric",
+        "expr": "blank*high/2+extension*webY-$holes*holeY",
+        "check": "wide*high^2/2+stemWidth*((high+stemHeight)^2-high^2)/2-2*pi*radius^2*holeY",
+        "unit": "mm³"
+      },
+      "workedSolution": "Multiply the two rectangle areas, {{blank|mm²|3sf}} and {{extension|mm²|3sf}}, by their centre heights {{high|mm}}/2 and {{webY|mm}}. Subtract the stored hole area × {{holeY|mm}}. This gives {{moment|mm³|3sf}}.",
+      "hint": [
+        "Use each centre’s height from the base.",
+        "Treat a cut-out as a negative area at its own centre.",
+        "Start by finding the moment of the lower rectangle using its area and half of {{high|mm}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{wide|mm}}*{{high|mm}}^2/2+{{stemWidth|mm}}*{{stemHeight|mm}}*({{high|mm}}+{{stemHeight|mm}}/2)-A*{{holeY|mm}} STO C",
+          "result": "{{moment|mm³|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-moment",
+          "expr": "blank*high/2+extension*stemHeight/2-holes*holeY",
+          "feedback": "The upper rectangle starts above the base. Add that offset to its centroid height."
+        }
+      ],
+      "followThrough": ["holes"],
+      "examRole": "method"
+    },
+    {
+      "id": "ordinate",
+      "prompt": "Determine the height of the centroid.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$moment/$area",
+        "check": "(wide*high*(high-holeY)-(wide*high^2/2)+stemWidth*stemHeight*(high+stemHeight/2-holeY))/(wide*high+stemWidth*stemHeight-2*pi*radius^2)+holeY",
+        "unit": "mm"
+      },
+      "workedSolution": "Use $\\bar y=Q_x/A$. Divide the stored net moment (shown as {{moment|mm³|3sf}}) by the stored net area (shown as {{area|mm²|3sf}}). This gives {{ordinate|mm|3sf}}.",
+      "hint": [
+        "The first moment has dimensions of length cubed.",
+        "Divide by the remaining area to obtain a length.",
+        "Use C for the signed first moment and B for the net area."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "C/B",
+          "result": "{{ordinate|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-ordinate",
+          "expr": "high+stemHeight/2",
+          "feedback": "That is the upper rectangle’s own centroid. Weight all the pieces and holes."
+        }
+      ],
+      "followThrough": ["moment", "area"],
+      "examRole": "result"
+    },
+    {
+      "id": "depth",
+      "prompt": "State the depth of the centre of gravity from the front face.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "depth",
+        "check": "(thickness^2/2)/thickness",
+        "unit": "mm"
+      },
+      "workedSolution": "Through the uniform thickness {{thickness|mm}}, the centre of gravity is at the mid-plane. Its frontal coordinates remain the centroid coordinates. This gives {{depth|mm|3sf}}.",
+      "hint": [
+        "Uniform layers balance halfway through the plate.",
+        "Use the thickness, not the height.",
+        "Start with {{thickness|mm}} ÷ 2 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{thickness|mm}}/2",
+          "result": "{{depth|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-depth",
+          "expr": "thickness",
+          "feedback": "The centre of gravity is midway between the two faces."
+        }
+      ],
+      "examRole": "result"
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "12",
+      "pages": "123–135"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/centroids-checkpoint.golden.json",
+  "diagram": {
+    "component": "mechanics/CompositeArea",
+    "props": {
+      "parts": [
+        {
+          "kind": "\"rectangle\"",
+          "x": "0",
+          "y": "0",
+          "width": "wide",
+          "height": "high"
+        },
+        {
+          "kind": "\"rectangle\"",
+          "x": "stemLeft",
+          "y": "high",
+          "width": "stemWidth",
+          "height": "stemHeight"
+        },
+        {
+          "kind": "\"circle\"",
+          "x": "holeLeft",
+          "y": "holeY",
+          "radius": "radius",
+          "hole": "true"
+        },
+        {
+          "kind": "\"circle\"",
+          "x": "holeRight",
+          "y": "holeY",
+          "radius": "radius",
+          "hole": "true"
+        }
+      ],
+      "showCentroid": "false",
+      "showDimensions": true
+    }
+  },
+  "derived": {
+    "axis": "wide/2",
+    "stemLeft": "(wide-stemWidth)/2",
+    "holeLeft": "wide/2-spread",
+    "holeRight": "wide/2+spread",
+    "blank": "wide*high",
+    "extension": "stemWidth*stemHeight",
+    "holes": "2*pi*radius^2",
+    "area": "blank+extension-holes",
+    "webY": "high+stemHeight/2",
+    "moment": "blank*high/2+extension*webY-holes*holeY",
+    "ordinate": "moment/area",
+    "depth": "thickness/2"
+  },
+  "examStyle": {
+    "section": "Centroids and Centres of Gravity",
+    "typicalMarks": 10
+  }
+}

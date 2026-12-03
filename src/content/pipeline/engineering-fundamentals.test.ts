@@ -7,6 +7,9 @@ import { z } from 'zod';
 import { readCatalogue } from './catalogue';
 import { measureCoverage } from './coverage';
 import { readSources } from './source';
+import { generator as centroid } from '../../../content/DE4101/generators/composite-centroid';
+import { generator as fbd } from '../../../content/DE4101/generators/fbd-build';
+import fbdGolden from '../../../content/DE4101/generators/fbd-build.golden.json';
 import { generator as sketch } from '../../../content/DE4101/generators/vt-sketch';
 import golden from '../../../content/DE4101/generators/vt-sketch.golden.json';
 import { compileExpression } from '../../engine/expr';
@@ -27,7 +30,7 @@ import type { Quantity } from '../../units';
 let catalogue: ReturnType<typeof readCatalogue>;
 let coverage: ReturnType<typeof measureCoverage>;
 let contentVersion: string;
-const gridRegistry = createGeneratorRegistry([sketch]);
+const gridRegistry = createGeneratorRegistry([sketch, centroid, fbd]);
 const gridResponse = z.record(z.string(), z.json());
 
 function response(stepId: string, raw: Response['raw']): Response {
@@ -52,7 +55,10 @@ function models(item: ItemInstance) {
         return response(
           id,
           gridResponse.parse(
-            sketch.sample(item.seed, item.difficulty).answers().primary,
+            gridRegistry
+              .get(answer.generator)
+              ?.sample(item.seed, item.difficulty)
+              .answers().primary,
           ),
         );
       default:
@@ -72,7 +78,9 @@ function present(data: RuntimeQuestionTemplate, seed: number) {
           tables: {},
         },
         misconceptions: catalogue.misconceptions?.data ?? {},
-        ...(data.generator && { generator: sketch }),
+        ...(data.generator && {
+          generator: gridRegistry.get(data.generator),
+        }),
       },
     },
     seed,
@@ -144,7 +152,7 @@ beforeAll(async () => {
   coverage = measureCoverage(catalogue, issue);
 });
 
-test('covers all seven skills, with worked examples, checkpoints and Quick 5 banks', () => {
+test('covers all LO1 skills, with worked examples, checkpoints and Quick 5 banks', () => {
   const modules = [...catalogue.modules.values()]
     .map(({ data }) => data)
     .filter(({ id }) => id.startsWith('DE4101.'));
@@ -159,11 +167,14 @@ test('covers all seven skills, with worked examples, checkpoints and Quick 5 ban
     [4, 18, 10, 10],
     [5, 15, 6, 8],
     [6, 15, 6, 7],
+    [6, 30, 6, 25],
+    [4, 20, 4, 14],
   ]);
   const paper = coverage.find(({ code }) => code === 'DE4101');
   const skills = paper?.outcomes[0]?.skills ?? [];
-  for (const number of ['01', '02', '08', '09', '10', '11', '12']) {
-    const skill = skills.find(({ id }) => id.endsWith(`s${number}`));
+  for (let number = 1; number <= 12; number++) {
+    const id = `DE4101.LO1.s${String(number).padStart(2, '0')}`;
+    const skill = skills.find((entry) => entry.id === id);
     expect(skill?.lessons.length).toBeGreaterThan(0);
     expect(skill?.templates.length).toBeGreaterThanOrEqual(3);
     expect(skill?.checkpoints).toHaveLength(1);
@@ -181,7 +192,15 @@ test('covers all seven skills, with worked examples, checkpoints and Quick 5 ban
     const cards = [...catalogue.cards.values()]
       .flatMap(({ data }) => data)
       .filter((card) => card.id.startsWith(`${id}.c.`));
-    expect(rail.length / cards.length).toBeGreaterThanOrEqual(0.15);
+    const practiceCards = cards.filter((card) => card.kind === 'template');
+    const railCards = practiceCards.filter((card) =>
+      rail.some((template) => template.id === card.template),
+    );
+    expect(railCards.length / practiceCards.length).toBeGreaterThanOrEqual(
+      0.15,
+    );
+    expect(railCards.length / practiceCards.length).toBeLessThanOrEqual(0.2);
+    expect(railCards.length / cards.length).toBeGreaterThanOrEqual(0.15);
     expect(
       rail.every(
         ({ stem }) =>
@@ -292,7 +311,11 @@ test('awards consequential credit at each authored numeric dependency', () => {
         const converted = convertQuantity(quantity, dependency.unit);
         const magnitude =
           typeof converted === 'number' ? converted : converted.toNumber();
-        const raw = `${String(magnitude === 0 ? 2 : 1.15 * magnitude)} ${dependency.unit}`;
+        const factor =
+          model.stepId === 'totalX'
+            ? -1.15
+            : 1.15 + 0.12 * followThrough.indexOf(model.stepId);
+        const raw = `${String(magnitude === 0 ? 2 : factor * magnitude)} ${dependency.unit}`;
         altered[`$${model.stepId}`] = parseQuantity(raw);
         return response(model.stepId, raw);
       });
@@ -378,4 +401,121 @@ test('records the sketch misconception through the ordinary item marker', () => 
     misconceptionId: 'vt-zero-plateau',
     awarded: 0,
   });
+});
+
+test('marks each resultant quadrant and diagnoses an opposite ray', () => {
+  const data = catalogue.templates.get(
+    'DE4101.m04.t.three-force-resultant',
+  )?.data;
+  if (!data) throw new Error('Missing resultant template.');
+  const quadrants = new Set<number>();
+  for (let seed = 1; seed <= 40; seed++) {
+    const item = present(data, seed);
+    const model = models(item);
+    const angle = model[3]?.raw;
+    const x = item.derived.totalX;
+    const y = item.derived.totalY;
+    if (typeof angle !== 'string' || x === undefined || y === undefined)
+      throw new Error('Missing resultant components.');
+    const degrees = Number.parseFloat(angle);
+    const quadrant = Math.floor(degrees / 90) + 1;
+    const positiveX = quadrant === 1 || quadrant === 4;
+    const positiveY = quadrant <= 2;
+    expect(Math.sign(typeof x === 'number' ? x : x.value)).toBe(
+      positiveX ? 1 : -1,
+    );
+    expect(Math.sign(typeof y === 'number' ? y : y.value)).toBe(
+      positiveY ? 1 : -1,
+    );
+    quadrants.add(quadrant);
+    const exact = convertQuantity(item.derived.direction ?? 0, 'deg');
+    const unrounded = typeof exact === 'number' ? exact : exact.toNumber();
+    const wrong = model.map((entry) =>
+      entry.stepId === 'direction'
+        ? response('direction', `${String((unrounded + 180) % 360)} deg`)
+        : entry,
+    );
+    expect(markItem(item, model).steps[3]?.outcome).toBe('correct');
+    expect(markItem(item, wrong).steps[3]).toMatchObject({
+      awarded: 0,
+      misconceptionId: 'wrong-direction',
+    });
+  }
+  expect([...quadrants].sort()).toEqual([1, 2, 3, 4]);
+});
+
+test('a free-body sketch accepts shorter arrows, gives partial credit and diagnoses reversed pull', () => {
+  const fixture = fbdGolden[0];
+  if (!fixture) throw new Error('Missing free-body fixture.');
+  const item = fbd.fromFixture(fixture.params);
+  const [first, second, third] = fixture.expected.segments;
+  if (!first || !second || !third) throw new Error('Missing direction.');
+  expect(
+    item.mark({
+      segments: [{ ...first, to: { column: 4, row: 3 } }, second, third],
+    }).awarded,
+  ).toBe(3);
+  expect(item.mark({ segments: [first, third] }).awarded).toBe(2);
+  expect(
+    item.mark({ segments: [{ ...first, from: first.to, to: first.from }] })
+      .steps[0],
+  ).toMatchObject({
+    outcome: 'misconception',
+    misconceptionId: 'fbd-inward-arrows',
+    awarded: 0,
+  });
+  expect(
+    item.mark({ segments: [{ ...first, from: { column: 0, row: 0 } }] })
+      .steps[0]?.outcome,
+  ).toBe('wrong');
+  expect(item.mark({ segments: [] }).steps[0]?.outcome).toBe('blank');
+  const extra = Array.from({ length: 13 }, (_, index) => ({
+    from: { column: index % 7, row: 0 },
+    to: { column: (index + 1) % 7, row: 1 + Math.floor(index / 7) },
+    line: 'visible',
+  }));
+  expect(item.mark({ segments: extra }).steps[0]).toMatchObject({
+    awarded: 0,
+    outcome: 'wrong',
+  });
+});
+
+test('verifies the beam against the moment sum about each support', () => {
+  const data = catalogue.templates.get('DE4101.m04.t.beam-reactions')?.data;
+  if (!data) throw new Error('Missing beam template.');
+  const figure = z.object({
+    model: z.object({
+      length: z.number(),
+      points: z.array(z.object({ at: z.number(), force: z.number() })),
+      distributed: z.array(
+        z.object({ from: z.number(), to: z.number(), rate: z.number() }),
+      ),
+      selfWeight: z.number(),
+    }),
+  });
+  for (const seed of [1, 17, 98, 236, 500]) {
+    const item = present(data, seed);
+    const {
+      model: { length, points, distributed, selfWeight },
+    } = figure.parse(item.diagramProps);
+    const [point] = points;
+    if (!point) throw new Error('Missing point load.');
+    const strips = [...distributed, { from: 0, to: length, rate: selfWeight }];
+    for (const [id, support] of [
+      ['reactionB', 0],
+      ['reactionA', length],
+    ] as const) {
+      const reaction = item.derived[id];
+      if (typeof reaction !== 'object') throw new Error('Missing reaction.');
+      const lever = (at: number) => Math.abs(at - support);
+      const moment =
+        point.force * lever(point.at) +
+        strips.reduce(
+          (sum, { from, to, rate }) =>
+            sum + rate * (to - from) * lever((from + to) / 2),
+          0,
+        );
+      expect(reaction.toNumber('kN') * length).toBeCloseTo(moment, 10);
+    }
+  }
 });

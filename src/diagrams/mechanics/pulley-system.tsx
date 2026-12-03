@@ -48,10 +48,12 @@ function Wheel({ x, y }: { x: number; y: number }) {
 export function PulleySystem({
   kind,
   load,
+  showTension = true,
   mode = 'light',
 }: {
   kind: 'fixed' | 'moving';
   load: number;
+  showTension?: boolean;
   mode?: DiagramMode;
 }) {
   const moving = kind === 'moving';
@@ -61,7 +63,7 @@ export function PulleySystem({
   return (
     <Diagram
       title={moving ? 'Movable pulley with a fixed redirect' : 'Fixed pulley'}
-      description={`Static equilibrium with a light rope and ideal frictionless, massless pulleys. ${moving ? 'Two vertical rope legs support the movable pulley' : 'One vertical rope leg supports the suspended load'}. The load is ${valueText(load)} N. Every leg of the same rope has tension ${valueText(tension)} N. The free end is pulled vertically downwards with that force.`}
+      description={`Static equilibrium with a light rope and ideal frictionless, massless pulleys. ${moving ? 'Two vertical rope legs support the movable pulley' : 'One vertical rope leg supports the suspended load'}. The load is ${valueText(load)} N. ${showTension ? `Every leg of the same rope has tension ${valueText(tension)} N. The free end is pulled vertically downwards with that force.` : 'The free end is pulled vertically downwards.'}`}
       world={{
         x: moving ? -2.4 : -2.6,
         y: -3.2,

@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "offset": 1.2,
+      "loaded": 5.4,
+      "rate": 2.7
+    },
+    "expected": {
+      "force": 14.580000000000002,
+      "location": 3.9000000000000004
+    }
+  },
+  {
+    "params": {
+      "offset": 2.4,
+      "loaded": 2.2,
+      "rate": 6.3
+    },
+    "expected": {
+      "force": 13.860000000000001,
+      "location": 3.5
+    }
+  },
+  {
+    "params": {
+      "offset": 3.6,
+      "loaded": 3.8,
+      "rate": 4.5
+    },
+    "expected": {
+      "force": 17.099999999999998,
+      "location": 5.5
+    }
+  }
+]

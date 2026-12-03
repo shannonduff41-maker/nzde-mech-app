@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "The force vectors on a small instrument eye are redrawn head to tail."
+    },
+    "expected": {
+      "polygon-closure": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The three rope pulls on a floating marker are plotted consecutively to scale."
+    },
+    "expected": {
+      "polygon-closure": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An isolated bracket is modelled as a particle. Each force arrow starts at the tip of the preceding arrow in a force polygon."
+    },
+    "expected": {
+      "polygon-closure": ["model"]
+    }
+  }
+]

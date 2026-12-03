@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m04.t.fbd-build",
+  "title": "Sketch the forces on an isolated knot",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s04"],
+  "difficulty": "core",
+  "params": {
+    "layout": {
+      "kind": "choice",
+      "values": [
+        "The cords run right, diagonally up and left at 45°, and straight down.",
+        "The cords run straight up, diagonally down and left at 45°, and right.",
+        "The cords run left, diagonally down and right at 45°, and straight up."
+      ]
+    }
+  },
+  "stem": "Three taut cords hold a light knot stationary on a horizontal bench. {{layout}} View the bench from above. Take rightwards and upwards on the page as positive. Ignore friction with the bench.",
+  "steps": [
+    {
+      "id": "arrows",
+      "prompt": "Sketch the three horizontal forces on the isolated knot. Start each arrow at the centre dot. Arrow length does not matter.",
+      "marks": 3,
+      "answer": {
+        "type": "grid-sketch",
+        "generator": "fbd-build"
+      },
+      "workedSolution": "{{layout}} Draw the three rope tensions along those same lines, with each arrow starting at the knot and pointing away. The weight and normal reaction are perpendicular to the plan and have no horizontal component.",
+      "hint": [
+        "Ignore the parts that hold the far ends of the cords. Isolate the knot.",
+        "Trace each cord outwards from the centre dot. Use that direction for its tension arrow.",
+        "The three arrows all start at the dot. Follow the cord directions given in this problem."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "6",
+      "pages": "59"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/fbd-build.golden.json",
+  "generator": "fbd-build",
+  "calculator": false
+}

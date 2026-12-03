@@ -12,6 +12,7 @@ import {
   at,
   coherentValue,
   equalDimensions,
+  mapDiagramExpressions,
   numericQuantity,
   parseUnit,
   prepareTemplate,
@@ -115,8 +116,11 @@ function checkUsedParams(
   template.constraints.forEach((source, i) => {
     expression(source, ['constraints', i]);
   });
-  for (const [name, source] of Object.entries(template.diagram?.props ?? {}))
-    expression(source, ['diagram', 'props', name]);
+  mapDiagramExpressions(
+    template.diagram?.props ?? {},
+    ['diagram', 'props'],
+    expression,
+  );
   // Expanding only reachable intermediates keeps unused derived values from hiding dead params.
   for (const name of references) {
     const derived = template.derived[name];

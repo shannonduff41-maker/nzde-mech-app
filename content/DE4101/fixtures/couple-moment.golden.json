@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "force": 65,
+      "gap": 0.14
+    },
+    "expected": {
+      "couple": 9.100000000000001
+    }
+  },
+  {
+    "params": {
+      "force": 84,
+      "gap": 0.36
+    },
+    "expected": {
+      "couple": 30.24
+    }
+  },
+  {
+    "params": {
+      "force": 102,
+      "gap": 0.24
+    },
+    "expected": {
+      "couple": 24.48
+    }
+  }
+]

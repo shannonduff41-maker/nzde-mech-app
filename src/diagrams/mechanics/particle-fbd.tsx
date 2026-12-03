@@ -11,6 +11,8 @@ export interface ParticleForce {
   angle: number;
   /** Non-negative force magnitude in newtons. Omit for an unknown. */
   magnitude?: number;
+  /** Draw this direction schematically without stating the angle as a given. */
+  schematic?: boolean;
 }
 
 /** Draw an isolated particle and its applied forces. Supply weight explicitly when relevant. */
@@ -42,7 +44,7 @@ export function ParticleFBD({
   return (
     <Diagram
       title="Particle free-body diagram"
-      description={`Isolated particle. Positive x points right, positive y points up. Directions are measured anticlockwise from positive x. ${forces.map((force) => `${arrowText(force)} acts at ${valueText(((force.angle % 360) + 360) % 360)}°.`).join(' ')}`}
+      description={`Isolated particle. Positive x points right, positive y points up. Directions are measured anticlockwise from positive x. ${forces.map((force) => (force.schematic ? `${arrowText(force)} is shown schematically.` : `${arrowText(force)} acts at ${valueText(((force.angle % 360) + 360) % 360)}°.`)).join(' ')}`}
       world={{ x: -4.1, y: -3.5, width: 8.2, height: 7 }}
       padding={14}
       height={425}

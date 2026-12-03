@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "base": 69,
+      "rise": 111
+    },
+    "expected": {
+      "ordinate": 37.0
+    }
+  },
+  {
+    "params": {
+      "base": 96,
+      "rise": 57
+    },
+    "expected": {
+      "ordinate": 19.0
+    }
+  },
+  {
+    "params": {
+      "base": 138,
+      "rise": 84
+    },
+    "expected": {
+      "ordinate": 28.0
+    }
+  }
+]

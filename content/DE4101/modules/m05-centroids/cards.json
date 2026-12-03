@@ -1,0 +1,82 @@
+[
+  {
+    "id": "DE4101.m05.c.centroid-concept-practice",
+    "lesson": "DE4101.m05.l01",
+    "kind": "template",
+    "template": "DE4101.m05.t.centroid-concept"
+  },
+  {
+    "id": "DE4101.m05.c.rectangle-centroid-practice",
+    "lesson": "DE4101.m05.l01",
+    "kind": "template",
+    "template": "DE4101.m05.t.rectangle-centroid"
+  },
+  {
+    "id": "DE4101.m05.c.circle-centroid-practice",
+    "lesson": "DE4101.m05.l01",
+    "kind": "template",
+    "template": "DE4101.m05.t.circle-centroid"
+  },
+  {
+    "id": "DE4101.m05.c.centroid-standard-practice",
+    "lesson": "DE4101.m05.l01",
+    "kind": "template",
+    "template": "DE4101.m05.t.centroid-standard"
+  },
+  {
+    "id": "DE4101.m05.c.centroid-definition",
+    "lesson": "DE4101.m05.l01",
+    "kind": "concept",
+    "front": "What is an area centroid?",
+    "back": "The point giving the area-weighted average position of the shape."
+  },
+  {
+    "id": "DE4101.m05.c.composite-centroid-practice",
+    "lesson": "DE4101.m05.l03",
+    "kind": "template",
+    "template": "DE4101.m05.t.composite-centroid"
+  },
+  {
+    "id": "DE4101.m05.c.i-section-centroid-practice",
+    "lesson": "DE4101.m05.l03",
+    "kind": "template",
+    "template": "DE4101.m05.t.i-section-centroid"
+  },
+  {
+    "id": "DE4101.m05.c.tee-section-centroid-practice",
+    "lesson": "DE4101.m05.l03",
+    "kind": "template",
+    "template": "DE4101.m05.t.tee-section-centroid"
+  },
+  {
+    "id": "DE4101.m05.c.points-crank-centroid-practice",
+    "lesson": "DE4101.m05.l03",
+    "kind": "template",
+    "template": "DE4101.m05.t.points-crank-centroid"
+  },
+  {
+    "id": "DE4101.m05.c.hole-first-moment",
+    "lesson": "DE4101.m05.l03",
+    "kind": "concept",
+    "front": "How does a hole enter an area-moment table?",
+    "back": "Enter negative area at the hole centre, measured from the common datum."
+  },
+  {
+    "id": "DE4101.m05.c.cg-uniform-plate-practice",
+    "lesson": "DE4101.m05.l04",
+    "kind": "template",
+    "template": "DE4101.m05.t.cg-uniform-plate"
+  },
+  {
+    "id": "DE4101.m05.c.cg-uniform-beam-practice",
+    "lesson": "DE4101.m05.l04",
+    "kind": "template",
+    "template": "DE4101.m05.t.cg-uniform-beam"
+  },
+  {
+    "id": "DE4101.m05.c.cg-points-lock-plate-practice",
+    "lesson": "DE4101.m05.l04",
+    "kind": "template",
+    "template": "DE4101.m05.t.cg-points-lock-plate"
+  }
+]

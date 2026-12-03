@@ -249,9 +249,14 @@ export function CheckSession({
       <p>
         <TemplateText html={item.stemHtml} />
       </p>
-      {diagram && item.diagramProps && (
+      {item.generated?.diagram ? (
+        <Figure
+          component={item.generated.diagram.component}
+          props={item.generated.diagram.props}
+        />
+      ) : diagram && item.diagramProps ? (
         <Figure component={diagram} props={item.diagramProps} />
-      )}
+      ) : null}
       {item.steps.map(({ id: stepId, promptHtml, answerSpec }, i) => {
         const order =
           answerSpec.type === 'choice'

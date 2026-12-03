@@ -1,0 +1,81 @@
+---
+id: DE4101.m04.l06
+title: Simply supported beams
+skills: [DE4101.LO1.s06]
+minutes: 8
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A beam’s supports usually share the load unevenly. Move a hoist towards a support and watch how its reaction changes.
+
+</Why>
+
+## Replace spread loads before taking moments
+
+A pin can exert horizontal and vertical force. An ideal roller on a horizontal surface exerts only a vertical force. A uniform distributed load of rate $w$ in kN/m over length $\ell$ in m becomes a point force $w\ell$ in kN at the patch midpoint. Convert every patch separately, including overlapping patches and the beam’s own uniform weight.
+
+## Use two independent balances
+
+Take upwards and anticlockwise as positive. Sum moments about A to find $R_B$. A clockwise downward load at distance $x$ from A contributes $-Wx$. Then add the reactions and equate their sum to the total downward load. As a check, take moments about B with the correct lever arms and signs. Loads on an overhang can turn in the opposite sense to loads between the supports.
+
+<Formula
+  id="total-vertical-load"
+  tex="R_A+R_B=W"
+  symbols={{
+    R_A: { meaning: 'Upward reaction at A', unit: 'kN' },
+    R_B: { meaning: 'Upward reaction at B', unit: 'kN' },
+    W: { meaning: 'Sum of downward load magnitudes', unit: 'kN' },
+  }}
+/>
+
+<Figure
+  component="mechanics/BeamLoads"
+  props={{
+    model: {
+      length: 12,
+      points: [{ at: 1.5, force: 8.8 }],
+      distributed: [
+        { from: 3, to: 9, rate: 3.4 },
+        { from: 6, to: 12, rate: 2.9 },
+      ],
+      selfWeight: 0.6,
+    },
+    plots: true,
+    pointLabelsAbove: true,
+    interactive: { pointIndex: 0, step: 0.5 },
+  }}
+  caption="Move the hoist from its worked-example position. Open the data table to compare the reactions and section values."
+  alt="The movable hoist, two overlapping downward load patches and uniform beam weight load a pin–roller beam. The visual updates both reactions and the shear and bending plots."
+/>
+
+<WorkedExample template="DE4101.m04.t.beam-reactions" seed={410746} />
+
+<Check template="DE4101.m04.t.udl-equivalent" count={1} />
+
+<Check template="DE4101.m04.t.beam-point-share" count={1} />
+
+<Check template="DE4101.m04.t.beam-overhang" count={1} />
+
+<Video id="beam-loads-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="22" pages="234–242" />
+  <Cite
+    book="bolton-es6"
+    chapter="21"
+    pages="254–255"
+    note="Extension: shear force and bending moment."
+  />
+</FurtherReading>

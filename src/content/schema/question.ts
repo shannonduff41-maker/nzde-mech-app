@@ -405,7 +405,7 @@ export const QuestionTemplate = z
       })
       .optional(),
     diagram: z
-      .strictObject({ component: Text, props: z.record(z.string(), Text) })
+      .strictObject({ component: Text, props: z.record(z.string(), z.json()) })
       .optional(),
     steps: z
       .array(Step)

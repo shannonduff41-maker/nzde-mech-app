@@ -1,0 +1,171 @@
+{
+  "id": "DE4101.m04.t.pulley-tensions-weight",
+  "title": "Determine the rope tensions and suspended weight",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s04"],
+  "difficulty": "exam",
+  "params": {
+    "counter": {
+      "kind": "choice",
+      "values": [68, 115, 172],
+      "unit": "N"
+    },
+    "alpha": {
+      "kind": "choice",
+      "values": [25, 36, 48]
+    },
+    "beta": {
+      "kind": "choice",
+      "values": [33, 46, 57]
+    }
+  },
+  "stem": "At a motionless knot, the left rope runs upwards towards a fixed frictionless pulley at {{alpha}}° above the leftward horizontal, then drops to a hanging {{counter|N}} counterweight. The right rope is anchored at {{beta}}° above the rightward horizontal. The knot carries an unknown instrument weight on a vertical cord. All ropes are light and taut. Take rightwards and upwards as positive.",
+  "steps": [
+    {
+      "id": "left",
+      "prompt": "Determine the tension in the left rope.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "left",
+        "check": "(counter * (0.3 m))/(0.3 m)",
+        "unit": "N"
+      },
+      "workedSolution": "The freely hanging counterweight is {{counter|N}}. Its upward rope force balances it, and the same tension reaches the knot across the ideal pulley. This gives {{left|N|3sf}}.",
+      "hint": [
+        "Find the tension at the counterweight first.",
+        "An ideal fixed pulley changes the rope direction.",
+        "Start with {{counter|N}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{counter|N}} STO A",
+          "result": "{{left|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-left",
+          "expr": "counter/2",
+          "feedback": "A single strand supports the counterweight. A fixed pulley does not halve its tension."
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "prompt": "Determine the tension in the right rope.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$left*cos(alpha deg)/cos(beta deg)",
+        "check": "counter*sin((90-alpha) deg)/sin((90-beta) deg)",
+        "unit": "N"
+      },
+      "workedSolution": "Horizontal balance gives $T_R\\cos\\beta=T_L\\cos\\alpha$. Use the stored {{left|N|3sf}} with $\\alpha$ = {{alpha}}° and $\\beta$ = {{beta}}°. This gives {{right|N|3sf}}.",
+      "hint": [
+        "The horizontal projections have opposite directions.",
+        "Use the cosines of the rope angles measured from horizontal.",
+        "Start with the horizontal projection of the left tension, A times cos of {{alpha}}°."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*cos({{alpha}})/cos({{beta}}) STO B",
+          "result": "{{right|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-right",
+          "expr": "counter*cos(beta deg)/cos(alpha deg)",
+          "feedback": "Divide by the cosine of the angle made by the unknown right-hand tension."
+        }
+      ],
+      "followThrough": ["left"]
+    },
+    {
+      "id": "weight",
+      "prompt": "Determine the unknown instrument weight.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$left*sin(alpha deg)+$right*sin(beta deg)",
+        "check": "counter*sin((alpha+beta) deg)/cos(beta deg)",
+        "unit": "N"
+      },
+      "workedSolution": "Vertical balance gives $W=T_L\\sin\\alpha+T_R\\sin\\beta$. Use the stored tensions, shown as {{left|N|3sf}} and {{right|N|3sf}}, with {{alpha}}° and {{beta}}° respectively. This gives {{weight|N|3sf}}.",
+      "hint": [
+        "Both rope slopes create upward components.",
+        "Add the two sine projections to balance the vertical weight.",
+        "The first upward projection is the stored left tension A times sin of {{alpha}}°."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*sin({{alpha}})+B*sin({{beta}})",
+          "result": "{{weight|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-weight",
+          "expr": "right*sin(beta deg)",
+          "feedback": "The left rope also contributes to the upward force."
+        }
+      ],
+      "followThrough": ["left", "right"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "25",
+      "pages": "258–268"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/pulley-tensions-weight.golden.json",
+  "diagram": {
+    "component": "mechanics/ParticleFBD",
+    "props": {
+      "forces": [
+        {
+          "label": "\"Left rope\"",
+          "angle": "leftAngle"
+        },
+        {
+          "label": "\"Right rope\"",
+          "angle": "beta"
+        },
+        {
+          "label": "\"Weight\"",
+          "angle": "270"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "left": "counter",
+    "right": "counter*cos(alpha deg)/cos(beta deg)",
+    "weight": "counter*sin(alpha deg)+right*sin(beta deg)",
+    "leftAngle": "180-alpha"
+  },
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 5
+  }
+}

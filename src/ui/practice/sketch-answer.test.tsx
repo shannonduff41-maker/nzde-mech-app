@@ -166,3 +166,46 @@ test('retains line selection and optional reference for drawing grids', () => {
   draw(screen.getByRole('button', { name: /Draw on/u }));
   expect(onChange).toHaveBeenCalledWith([{ ...segment, line: 'hidden' }]);
 });
+
+test('draws directed tension arrows from the central knot by keyboard', () => {
+  const onChange = vi.fn();
+  const view = render(
+    <SketchAnswer
+      component="ForceSketch"
+      props={{ columns: 6, rows: 6 }}
+      raw={null}
+      theme="light"
+      onChange={onChange}
+    />,
+  );
+  const grid = screen.getByRole('button', {
+    name: 'Draw on free-body sketch grid',
+  });
+  draw(grid);
+  const arrow = {
+    from: { column: 3, row: 3 },
+    to: { column: 4, row: 3 },
+    line: 'visible',
+  };
+  expect(onChange).toHaveBeenCalledWith({ segments: [arrow] });
+  view.rerender(
+    <SketchAnswer
+      component="ForceSketch"
+      props={{ columns: 6, rows: 6 }}
+      raw={{ segments: [arrow] }}
+      theme="light"
+      onChange={onChange}
+    />,
+  );
+  expect(screen.queryByRole('radio')).toBeNull();
+  fireEvent.click(screen.getByText('Drawn segments'));
+  expect(
+    screen.getByText('Force arrow from column 3, row 3 to column 4, row 3.'),
+  ).toBeTruthy();
+  fireEvent.click(grid, { detail: 0 });
+  fireEvent.keyDown(grid, { key: 'ArrowLeft' });
+  fireEvent.click(grid, { detail: 0 });
+  expect(onChange).toHaveBeenLastCalledWith({
+    segments: [arrow, { ...arrow, from: arrow.to, to: arrow.from }],
+  });
+});
