@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "force": 280,
+      "speed": 0.12
+    },
+    "expected": {
+      "powerOut": 33.6
+    }
+  },
+  {
+    "params": {
+      "force": 425,
+      "speed": 0.18
+    },
+    "expected": {
+      "powerOut": 76.5
+    }
+  },
+  {
+    "params": {
+      "force": 675,
+      "speed": 0.36
+    },
+    "expected": {
+      "powerOut": 243
+    }
+  }
+]

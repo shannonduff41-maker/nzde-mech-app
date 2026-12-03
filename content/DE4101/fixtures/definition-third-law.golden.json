@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "The force of a hand on a spring and the spring’s force on the hand are equal in magnitude and ___ in direction."
+    },
+    "expected": {
+      "word": ["opposite"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A cart pushes on a bumper. The bumper pushes back with equal magnitude in the ___ direction."
+    },
+    "expected": {
+      "word": ["opposite"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Two bodies exert forces of equal magnitude on one another in ___ directions."
+    },
+    "expected": {
+      "word": ["opposite"]
+    }
+  }
+]

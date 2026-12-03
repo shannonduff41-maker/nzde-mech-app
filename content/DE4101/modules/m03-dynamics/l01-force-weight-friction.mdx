@@ -1,0 +1,82 @@
+---
+id: DE4101.m03.l01
+title: Net force, weight and friction
+skills: [DE4101.LO1.s10]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A loaded slide can have a large drive force and accelerate slowly if the opposing friction is large.
+
+</Why>
+
+## Isolate the moving body
+
+On a free-body diagram, draw all external forces on the chosen object. Resolve and add them along your positive axes. Weight is $mg$ downwards. On a ramp with no other normal loads and no perpendicular acceleration, the normal reaction is $mg\cos\theta$. Kinetic friction has magnitude $\mu_k N$ and opposes sliding relative to the surface. Static friction adapts to prevent slip up to its limiting value $\mu_s N$.
+
+For constant mass, divide the net force component by mass to find its acceleration component.
+
+<Formula
+  id="net-force"
+  tex="F=ma"
+  symbols={{
+    F: { meaning: 'Signed net force component', unit: 'N' },
+    m: { meaning: 'Mass', unit: 'kg' },
+    a: { meaning: 'Acceleration component', unit: 'm/s\u00b2' },
+  }}
+/>
+
+<Figure
+  component="mechanics/ParticleFBD"
+  props={{
+    forces: [
+      { label: 'Drive', angle: 0, magnitude: 8 },
+      { label: 'Resistance', angle: 180, magnitude: 4 },
+      { label: 'Normal', angle: 90, magnitude: 6 },
+      { label: 'Weight', angle: 270, magnitude: 6 },
+    ],
+  }}
+  caption="Four external forces on a driven sled. Take rightwards and upwards as positive."
+  alt="The drive arrow points right, resistance left, weight down and the normal reaction up. Vertical forces balance."
+/>
+
+<WorkedExample template="DE4101.m03.t.f-ma" seed={410401} />
+
+<Check template="DE4101.m03.t.weight-from-mass" count={1} />
+
+<Check template="DE4101.m03.t.friction-incline-intro" count={1} />
+
+<Check template="DE4101.m03.t.slide-guide-friction" count={1} />
+
+<Mistake id="normal-always-equals-weight">
+
+On an incline, resolve weight perpendicular to the surface before using the normal reaction in the friction equation.
+
+</Mistake>
+
+<KeyPoint>
+
+Apply Newton’s second law to the net force on one chosen body.
+
+</KeyPoint>
+
+<Video id="net-force-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="19" pages="195–202" />
+  <Cite book="bird-sme" chapter="24" pages="253–257" />
+</FurtherReading>

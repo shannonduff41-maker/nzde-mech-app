@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "massIn": 18,
+      "heightIn": 1.5,
+      "duration": 4,
+      "eff": 0.64
+    },
+    "expected": {
+      "work": 264.87,
+      "inputPower": 103.46484375
+    }
+  },
+  {
+    "params": {
+      "massIn": 24,
+      "heightIn": 2.5,
+      "duration": 6,
+      "eff": 0.72
+    },
+    "expected": {
+      "work": 588.6,
+      "inputPower": 136.25
+    }
+  },
+  {
+    "params": {
+      "massIn": 56,
+      "heightIn": 3.5,
+      "duration": 8,
+      "eff": 0.84
+    },
+    "expected": {
+      "work": 1922.76,
+      "inputPower": 286.125
+    }
+  }
+]

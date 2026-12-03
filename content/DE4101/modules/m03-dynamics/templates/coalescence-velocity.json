@@ -1,0 +1,82 @@
+{
+  "id": "DE4101.m03.t.coalescence-velocity",
+  "title": "Determine the direction of joined carriers",
+  "skills": ["DE4101.LO1.s11"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 2
+  },
+  "params": {
+    "massA": {
+      "kind": "choice",
+      "values": [2, 3, 4, 5],
+      "unit": "kg"
+    },
+    "massB": {
+      "kind": "choice",
+      "values": [2, 3, 4, 5],
+      "unit": "kg"
+    },
+    "uA": {
+      "kind": "choice",
+      "values": [2, 3, 4, 6],
+      "unit": "m/s"
+    },
+    "speedB": {
+      "kind": "choice",
+      "values": [2, 3, 4, 6],
+      "unit": "m/s"
+    }
+  },
+  "stem": "A moving {{massA|kg}} inspection carrier heads rightwards at {{uA|m/s}}. It catches a magnetic connector on a {{massB|kg}} return carrier moving leftwards at {{speedB|m/s}}, and the two stay coupled. Neglect external horizontal impulse and take rightwards as positive.",
+  "steps": [
+    {
+      "id": "common",
+      "prompt": "Determine the signed velocity after coupling. Positive means rightwards, negative means leftwards and zero means stationary.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "common",
+        "check": "uA-(uA+speedB)*massB/(massA+massB)",
+        "unit": "m/s"
+      },
+      "workedSolution": "Divide the signed momentum sum, {{massA|kg}} × {{uA|m/s}} − {{massB|kg}} × {{speedB|m/s}}, by the combined mass. The signed velocity is {{common|m/s|3sf}}.",
+      "hint": [
+        "One initial velocity is negative.",
+        "After coupling there is one common velocity.",
+        "The model result is {{common|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{massA|kg}}*{{uA|m/s}}-{{massB|kg}}*{{speedB|m/s}})/({{massA|kg}}+{{massB|kg}})",
+          "result": "{{common|m/s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "collision-ignore-velocity-sign",
+          "expr": "(massA*uA+massB*speedB)/(massA+massB)",
+          "feedback": "The return carrier has negative momentum before coupling."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "27",
+      "pages": "282–289"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/coalescence-velocity.golden.json",
+  "derived": {
+    "common": "(massA*uA-massB*speedB)/(massA+massB)"
+  },
+  "quick": true
+}

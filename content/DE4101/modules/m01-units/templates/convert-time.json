@@ -1,0 +1,81 @@
+{
+  "id": "DE4101.m01.t.convert-time",
+  "title": "Convert hours and minutes to seconds",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "hours": {
+      "kind": "range",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "unit": "h"
+    },
+    "minutes": {
+      "kind": "choice",
+      "values": [6, 18, 24, 42, 54],
+      "unit": "min"
+    }
+  },
+  "stem": "A sensor logs for {{hours|h}} and {{minutes|min}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in s. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "60 s * ((hours / (1 h)) * 60 + minutes / (1 minute))",
+        "unit": "s"
+      },
+      "workedSolution": "Convert the two durations independently. $t=( {{hours|h}} \\times \\frac{3600\\,\\text{s}}{1\\,\\text{h}})+( {{minutes|min}} \\times \\frac{60\\,\\text{s}}{1\\,\\text{min}})$. {{value|s|3sf}}.",
+      "hint": [
+        "Write the hours and minutes as two separate durations.",
+        "Convert hours with 3600 s/h and minutes with 60 s/min, then add.",
+        "Convert the two durations independently. $t=( {{hours|h}} \\times \\frac{3600\\,\\text{s}}{1\\,\\text{h}})+( {{minutes|min}} \\times \\frac{60\\,\\text{s}}{1\\,\\text{min}})$. {{value|s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{hours|h}}*3600+{{minutes|min}}*60",
+          "result": "{{value|s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "minutes-as-seconds",
+          "expr": "hours + (minutes / (1 minute)) * (1 s)",
+          "feedback": "Convert the minutes as well as the hours."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-time.golden.json",
+  "derived": {
+    "value": "hours + minutes"
+  },
+  "quick": true
+}

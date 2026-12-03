@@ -328,7 +328,7 @@
   ],
   "plannedStart": "2027-07",
   "plannedEnd": "2027-10",
-  "modules": [],
+  "modules": ["DE4101.m01", "DE4101.m02", "DE4101.m03"],
   "books": [
     "bird-sme",
     "bolton-es6",
@@ -339,6 +339,7 @@
     "cengel-thermo-9e",
     "mott-asm",
     "schaum-fluids-wp",
-    "nz-esr"
+    "nz-esr",
+    "meriam-dynamics-9e"
   ]
 }

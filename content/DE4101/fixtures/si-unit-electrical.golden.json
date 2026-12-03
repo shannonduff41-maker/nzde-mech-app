@@ -1,0 +1,47 @@
+[
+  {
+    "params": {
+      "scenario": "Check the quantities on a study sheet for electrical quantities."
+    },
+    "expected": {
+      "units": [
+        ["Electrical potential difference", "volt (V)"],
+        ["Electrical resistance", "ohm (Ω)"],
+        ["Electric current", "ampere (A)"],
+        ["Electric charge", "coulomb (C)"],
+        ["Capacitance", "farad (F)"],
+        ["Electrical conductance", "siemens (S)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A data table for electrical quantities gives the quantities but leaves the units blank."
+    },
+    "expected": {
+      "units": [
+        ["Electrical potential difference", "volt (V)"],
+        ["Electrical resistance", "ohm (Ω)"],
+        ["Electric current", "ampere (A)"],
+        ["Electric charge", "coulomb (C)"],
+        ["Capacitance", "farad (F)"],
+        ["Electrical conductance", "siemens (S)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Choose the unit labels for a measurement log covering electrical quantities."
+    },
+    "expected": {
+      "units": [
+        ["Electrical potential difference", "volt (V)"],
+        ["Electrical resistance", "ohm (Ω)"],
+        ["Electric current", "ampere (A)"],
+        ["Electric charge", "coulomb (C)"],
+        ["Capacitance", "farad (F)"],
+        ["Electrical conductance", "siemens (S)"]
+      ]
+    }
+  }
+]

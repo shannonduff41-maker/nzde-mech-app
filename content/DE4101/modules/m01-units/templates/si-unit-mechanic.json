@@ -1,0 +1,68 @@
+{
+  "id": "DE4101.m01.t.si-unit-mechanic",
+  "title": "Force and motion quantities",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Check the quantities on a study sheet for force and motion quantities.",
+        "A data table for force and motion quantities gives the quantities but leaves the units blank.",
+        "Choose the unit labels for a measurement log covering force and motion quantities."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "units",
+      "prompt": "Match each quantity to the full SI unit name and its symbol.",
+      "marks": 1,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Force", "newton (N)"],
+          ["Velocity", "metre per second (m/s)"],
+          ["Acceleration", "metre per second squared (m/s²)"],
+          ["Torque", "newton metre (N·m)"],
+          ["Frequency", "hertz (Hz)"]
+        ],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "left": "Force",
+          "right": "metre per second (m/s)"
+        }
+      },
+      "workedSolution": "Read the unit from the definition. Force uses newton (N). Velocity uses metre per second (m/s). Acceleration uses metre per second squared (m/s²). Torque uses newton metre (N·m). Frequency uses hertz (Hz).",
+      "hint": [
+        "Compare force and velocity. Do they measure the same kind of quantity?",
+        "Force uses newton (N). Work through the other rows by their definitions."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "gu-units",
+      "section": "3.1 Fundamental and Derived Units",
+      "chapter": "3"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/si-unit-mechanic.golden.json",
+  "quick": true,
+  "calculator": false
+}

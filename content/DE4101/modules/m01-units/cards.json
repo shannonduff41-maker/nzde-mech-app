@@ -1,0 +1,320 @@
+[
+  {
+    "id": "DE4101.m01.c.base-unit-mass",
+    "lesson": "DE4101.m01.l01",
+    "kind": "concept",
+    "front": "What is the SI base unit for mass?",
+    "back": "kilogram (kg)",
+    "accept": ["kilogram", "kg"]
+  },
+  {
+    "id": "DE4101.m01.c.si-unit-name-symbol-practice",
+    "lesson": "DE4101.m01.l01",
+    "kind": "template",
+    "template": "DE4101.m01.t.si-unit-name-symbol"
+  },
+  {
+    "id": "DE4101.m01.c.si-unit-electrical-practice",
+    "lesson": "DE4101.m01.l01",
+    "kind": "template",
+    "template": "DE4101.m01.t.si-unit-electrical"
+  },
+  {
+    "id": "DE4101.m01.c.si-unit-mechanic-practice",
+    "lesson": "DE4101.m01.l01",
+    "kind": "template",
+    "template": "DE4101.m01.t.si-unit-mechanic"
+  },
+  {
+    "id": "DE4101.m01.c.si-unit-fluids-practice",
+    "lesson": "DE4101.m01.l01",
+    "kind": "template",
+    "template": "DE4101.m01.t.si-unit-fluids"
+  },
+  {
+    "id": "DE4101.m01.c.si-unit-base-practice",
+    "lesson": "DE4101.m01.l01",
+    "kind": "template",
+    "template": "DE4101.m01.t.si-unit-base"
+  },
+  {
+    "id": "DE4101.m01.c.si-unit-thermal-practice",
+    "lesson": "DE4101.m01.l01",
+    "kind": "template",
+    "template": "DE4101.m01.t.si-unit-thermal"
+  },
+  {
+    "id": "DE4101.m01.c.si-unit-materials-practice",
+    "lesson": "DE4101.m01.l01",
+    "kind": "template",
+    "template": "DE4101.m01.t.si-unit-materials"
+  },
+  {
+    "id": "DE4101.m01.c.si-unit-dynamics-practice",
+    "lesson": "DE4101.m01.l01",
+    "kind": "template",
+    "template": "DE4101.m01.t.si-unit-dynamics"
+  },
+  {
+    "id": "DE4101.m01.c.notation-exponent",
+    "lesson": "DE4101.m01.l02",
+    "kind": "concept",
+    "front": "What exponents can engineering notation use?",
+    "back": "Integer multiples of three.",
+    "accept": ["multiples of three", "multiples of 3"]
+  },
+  {
+    "id": "DE4101.m01.c.notation-convert-practice",
+    "lesson": "DE4101.m01.l02",
+    "kind": "template",
+    "template": "DE4101.m01.t.notation-convert"
+  },
+  {
+    "id": "DE4101.m01.c.notation-scientific-practice",
+    "lesson": "DE4101.m01.l02",
+    "kind": "template",
+    "template": "DE4101.m01.t.notation-scientific"
+  },
+  {
+    "id": "DE4101.m01.c.prefix-convert-practice",
+    "lesson": "DE4101.m01.l02",
+    "kind": "template",
+    "template": "DE4101.m01.t.prefix-convert"
+  },
+  {
+    "id": "DE4101.m01.c.convert-power-practice",
+    "lesson": "DE4101.m01.l02",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-power"
+  },
+  {
+    "id": "DE4101.m01.c.detector-travel-prefix-practice",
+    "lesson": "DE4101.m01.l02",
+    "kind": "template",
+    "template": "DE4101.m01.t.detector-travel-prefix"
+  },
+  {
+    "id": "DE4101.m01.c.points-drive-power-prefix-practice",
+    "lesson": "DE4101.m01.l02",
+    "kind": "template",
+    "template": "DE4101.m01.t.points-drive-power-prefix"
+  },
+  {
+    "id": "DE4101.m01.c.square-conversion",
+    "lesson": "DE4101.m01.l03",
+    "kind": "concept",
+    "front": "Why does a square metre contain one million square millimetres?",
+    "back": "The factor of 1000 applies separately to each length."
+  },
+  {
+    "id": "DE4101.m01.c.convert-speed-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-speed"
+  },
+  {
+    "id": "DE4101.m01.c.convert-speed-reverse-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-speed-reverse"
+  },
+  {
+    "id": "DE4101.m01.c.convert-time-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-time"
+  },
+  {
+    "id": "DE4101.m01.c.convert-stress-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-stress"
+  },
+  {
+    "id": "DE4101.m01.c.convert-stress-reverse-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-stress-reverse"
+  },
+  {
+    "id": "DE4101.m01.c.convert-mass-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-mass"
+  },
+  {
+    "id": "DE4101.m01.c.convert-pressure-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-pressure"
+  },
+  {
+    "id": "DE4101.m01.c.convert-pressure-bar-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.convert-pressure-bar"
+  },
+  {
+    "id": "DE4101.m01.c.guide-travel-units-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.guide-travel-units"
+  },
+  {
+    "id": "DE4101.m01.c.points-thrust-units-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.points-thrust-units"
+  },
+  {
+    "id": "DE4101.m01.c.points-throw-length-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.points-throw-length"
+  },
+  {
+    "id": "DE4101.m01.c.points-stroke-time-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.points-stroke-time"
+  },
+  {
+    "id": "DE4101.m01.c.lock-rod-travel-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.lock-rod-travel"
+  },
+  {
+    "id": "DE4101.m01.c.points-crank-rate-practice",
+    "lesson": "DE4101.m01.l03",
+    "kind": "template",
+    "template": "DE4101.m01.t.points-crank-rate"
+  },
+  {
+    "id": "DE4101.m01.c.first-law",
+    "lesson": "DE4101.m01.l04",
+    "kind": "concept",
+    "front": "What happens to velocity when the net force is zero?",
+    "back": "It remains constant, including zero velocity."
+  },
+  {
+    "id": "DE4101.m01.c.two-force-resultant-range-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.two-force-resultant-range"
+  },
+  {
+    "id": "DE4101.m01.c.definition-blank-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-blank"
+  },
+  {
+    "id": "DE4101.m01.c.definition-second-law-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-second-law"
+  },
+  {
+    "id": "DE4101.m01.c.definition-third-law-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-third-law"
+  },
+  {
+    "id": "DE4101.m01.c.definition-newton-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-newton"
+  },
+  {
+    "id": "DE4101.m01.c.definition-joule-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-joule"
+  },
+  {
+    "id": "DE4101.m01.c.definition-watt-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-watt"
+  },
+  {
+    "id": "DE4101.m01.c.definition-ohm-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-ohm"
+  },
+  {
+    "id": "DE4101.m01.c.definition-specific-heat-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-specific-heat"
+  },
+  {
+    "id": "DE4101.m01.c.definition-latent-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-latent"
+  },
+  {
+    "id": "DE4101.m01.c.definition-hooke-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-hooke"
+  },
+  {
+    "id": "DE4101.m01.c.definition-pascal-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-pascal"
+  },
+  {
+    "id": "DE4101.m01.c.definition-voltmeter-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-voltmeter"
+  },
+  {
+    "id": "DE4101.m01.c.definition-ammeter-practice",
+    "lesson": "DE4101.m01.l04",
+    "kind": "template",
+    "template": "DE4101.m01.t.definition-ammeter"
+  },
+  {
+    "id": "DE4101.m01.c.convert-mass-reverse-practice",
+    "kind": "template",
+    "lesson": "DE4101.m01.l03",
+    "template": "DE4101.m01.t.convert-mass-reverse"
+  },
+  {
+    "id": "DE4101.m01.c.convert-stress-pa-practice",
+    "kind": "template",
+    "lesson": "DE4101.m01.l03",
+    "template": "DE4101.m01.t.convert-stress-pa"
+  },
+  {
+    "id": "DE4101.m01.c.points-gearbox-torque-practice",
+    "kind": "template",
+    "lesson": "DE4101.m01.l03",
+    "template": "DE4101.m01.t.points-gearbox-torque"
+  },
+  {
+    "id": "DE4101.m01.c.unit-momentum-practice",
+    "kind": "template",
+    "lesson": "DE4101.m01.l01",
+    "template": "DE4101.m01.t.unit-momentum"
+  },
+  {
+    "id": "DE4101.m01.c.unit-potential-practice",
+    "kind": "template",
+    "lesson": "DE4101.m01.l01",
+    "template": "DE4101.m01.t.unit-potential"
+  },
+  {
+    "id": "DE4101.m01.c.unit-heat-rate-practice",
+    "kind": "template",
+    "lesson": "DE4101.m01.l01",
+    "template": "DE4101.m01.t.unit-heat-rate"
+  }
+]

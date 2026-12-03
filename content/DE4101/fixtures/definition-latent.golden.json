@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "scenario": "During ideal melting at fixed pressure, a pure substance gains latent energy at ___."
+    },
+    "expected": {
+      "word": [
+        "constant temperature",
+        "a constant temperature",
+        "fixed temperature",
+        "the same temperature"
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "For a pure material at fixed pressure, latent heat drives the change of phase while the material stays at ___."
+    },
+    "expected": {
+      "word": [
+        "constant temperature",
+        "a constant temperature",
+        "fixed temperature",
+        "the same temperature"
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "When a pure liquid boils at fixed pressure, energy continues entering at ___."
+    },
+    "expected": {
+      "word": [
+        "constant temperature",
+        "a constant temperature",
+        "fixed temperature",
+        "the same temperature"
+      ]
+    }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "When a force of 1 N moves its point of application 1 m in the force direction, the work is one ___."
+    },
+    "expected": {
+      "word": ["joule", "J"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The SI unit for work, equivalent to N·m, is the ___."
+    },
+    "expected": {
+      "word": ["joule", "J"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A net work input of one newton metre increases kinetic energy by one ___."
+    },
+    "expected": {
+      "word": ["joule", "J"]
+    }
+  }
+]

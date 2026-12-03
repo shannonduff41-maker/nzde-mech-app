@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A normal force of 1 N spread evenly over 1 m² produces a pressure of one ___."
+    },
+    "expected": {
+      "word": ["pascal", "Pa"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The SI pressure unit equivalent to N/m² is the ___."
+    },
+    "expected": {
+      "word": ["pascal", "Pa"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A normal load of one newton per square metre corresponds to one ___."
+    },
+    "expected": {
+      "word": ["pascal", "Pa"]
+    }
+  }
+]

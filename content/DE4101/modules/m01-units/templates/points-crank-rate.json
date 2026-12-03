@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m01.t.points-crank-rate",
+  "title": "Convert drive-rod speed to metres per second",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "speed": {
+      "kind": "choice",
+      "values": [38, 56, 76, 96],
+      "unit": "mm/s"
+    }
+  },
+  "stem": "A rotating crank drives a rod through part of its stroke in a fictional electro-mechanical points machine. Its instantaneous rod speed is {{speed|mm/s}}, assumed for this problem.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in m/s. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(speed/(1 mm/s)) * (0.1 cm)/(1 s)",
+        "unit": "m/s"
+      },
+      "workedSolution": "Only the length unit changes. Divide the magnitude of {{speed|mm/s}} by 1000 to obtain metres per second. {{value|m/s|3sf}}.",
+      "hint": [
+        "Keep the time unit as seconds in both speeds.",
+        "Divide only the length scale by 1000.",
+        "Only the length unit changes. Divide the magnitude of {{speed|mm/s}} by 1000 to obtain metres per second. {{value|m/s|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "speed*1000^2",
+          "feedback": "Each millimetre contributes one thousandth of a metre. Keep the time unit."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-crank-rate.golden.json",
+  "derived": {
+    "value": "speed to m/s"
+  },
+  "quick": true,
+  "contexts": ["rail"],
+  "calculator": false
+}

@@ -1,0 +1,72 @@
+{
+  "id": "DE4101.m03.t.guide-buffer-energy",
+  "title": "Find kinetic energy at a guide buffer",
+  "skills": ["DE4101.LO1.s12"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [18, 24, 36, 42],
+      "unit": "kg"
+    },
+    "speed": {
+      "kind": "choice",
+      "values": [0.12, 0.18, 0.24, 0.36],
+      "unit": "m/s"
+    }
+  },
+  "stem": "A packaging machine moves its guide carriage towards a buffer. The equivalent translating mass is {{massIn|kg}} and the approach speed is {{speed|m/s}}. Ignore rotation.",
+  "steps": [
+    {
+      "id": "energy",
+      "prompt": "Calculate the kinetic energy immediately before contact.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "energy",
+        "check": "(massIn*speed)*(speed/2)",
+        "unit": "J"
+      },
+      "workedSolution": "For translation, $E_k=mv^2/2$. Substitute {{massIn|kg}} and square {{speed|m/s}} before dividing by two. The approach energy is {{energy|J|3sf}}.",
+      "hint": [
+        "Use the approach speed before the buffer stops the motion.",
+        "Square the speed before multiplying by half the translating mass.",
+        "The approach energy is {{energy|J|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "kinetic-energy-linear-in-speed",
+          "expr": "massIn*speed*(1 m/s)/2",
+          "feedback": "A second factor of speed is needed to give energy in joules."
+        }
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{massIn|kg}}*{{speed|m/s}}^2/2",
+          "result": "{{energy|J|10sf}}"
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "21",
+      "pages": "218–233"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/guide-buffer-energy.golden.json",
+  "derived": {
+    "energy": "massIn*speed^2/2"
+  },
+  "quick": true
+}

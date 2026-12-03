@@ -52,7 +52,13 @@ export type GridSketchMarker = (
   item: ItemInstance,
   step: ItemStep,
   raw: GridSketch,
-) => { awarded: number; feedback: readonly string[] } | undefined;
+) =>
+  | {
+      awarded: number;
+      feedback: readonly string[];
+      misconceptionId?: string;
+    }
+  | undefined;
 
 export interface MarkingOptions {
   markGridSketch?: GridSketchMarker;

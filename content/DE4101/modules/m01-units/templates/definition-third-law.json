@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-third-law",
+  "title": "Newton’s third law",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "The force of a hand on a spring and the spring’s force on the hand are equal in magnitude and ___ in direction.",
+        "A cart pushes on a bumper. The bumper pushes back with equal magnitude in the ___ direction.",
+        "Two bodies exert forces of equal magnitude on one another in ___ directions."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["opposite"],
+        "mistake": {
+          "id": "action-reaction-cancel",
+          "text": "same"
+        }
+      },
+      "workedSolution": "The interaction forces have equal magnitudes, opposite directions and act on different bodies.",
+      "hint": [
+        "Draw the force on the hand and the force on the spring on separate objects.",
+        "Complete it using “opposite”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "1, 6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-third-law.golden.json",
+  "calculator": false
+}

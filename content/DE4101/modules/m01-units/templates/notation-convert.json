@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m01.t.notation-convert",
+  "title": "Write power in engineering notation",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "powerIn": {
+      "kind": "choice",
+      "values": [0.28, 0.53, 0.87, 2.42],
+      "unit": "nW"
+    }
+  },
+  "stem": "An optical calibration signal delivers {{powerIn|nW}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in W in engineering notation, to 3 significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "expr": "value",
+        "check": "(powerIn / (1 nW)) * (10^-12 W) * 1000",
+        "unit": "W",
+        "form": "engineering",
+        "sigFigs": 3
+      },
+      "workedSolution": "Expand nano as $10^{-9}$. Adjust the coefficient into the interval from 1 to below 1000, using an exponent that is a multiple of 3. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{W}$.",
+      "hint": [
+        "Start with the watt value using the nano factor.",
+        "If the coefficient at exponent −9 is below one, multiply it by 1000 and use exponent −12.",
+        "Expand nano as $10^{-9}$. Adjust the coefficient into the interval from 1 to below 1000, using an exponent that is a multiple of 3. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{W}$."
+      ],
+      "misconceptions": [
+        {
+          "id": "engineering-exponent",
+          "expr": "powerIn / 10",
+          "feedback": "When moving the decimal point, adjust the exponent to preserve the value."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/notation-convert.golden.json",
+  "derived": {
+    "value": "powerIn to W",
+    "exponent": "3 * (powerIn >= 1 nW) - 12",
+    "coefficient": "(value / (1 W)) / (10^exponent)"
+  },
+  "quick": true,
+  "calculator": false
+}

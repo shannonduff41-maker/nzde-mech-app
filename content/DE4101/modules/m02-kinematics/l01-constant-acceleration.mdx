@@ -1,0 +1,99 @@
+---
+id: DE4101.m02.l01
+title: Displacement, velocity and acceleration
+skills: [DE4101.LO1.s08]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A commissioning log may record only entry speed, exit speed and travel. You can still infer acceleration if it was uniform.
+
+</Why>
+
+## Choose a positive direction and name what you know
+
+Displacement $s$ is the change in position with sign. Distance adds travel in either direction. Velocity has direction, while speed is its magnitude. Acceleration is the rate at which velocity changes. In a straight-line problem take forwards as positive. Negative acceleration points backwards and can slow a forwards-moving object.
+
+For constant acceleration, list the known quantities and select an equation that contains the unknown and omits a quantity you do not need. Squared velocities lose their signs, so use the information about the motion when choosing a square root.
+
+<Formula
+  id="linear-velocity"
+  tex="v = u + at"
+  symbols={{
+    v: { meaning: 'Final velocity', unit: 'm/s' },
+    u: { meaning: 'Initial velocity', unit: 'm/s' },
+    a: { meaning: 'Constant acceleration', unit: 'm/s\u00b2' },
+    t: { meaning: 'Elapsed time', unit: 's' },
+  }}
+/>
+
+<Formula
+  id="linear-no-time"
+  tex="v^2 = u^2 + 2as"
+  symbols={{
+    v: { meaning: 'Final velocity', unit: 'm/s' },
+    u: { meaning: 'Initial velocity', unit: 'm/s' },
+    a: { meaning: 'Constant acceleration', unit: 'm/s\u00b2' },
+    s: { meaning: 'Signed displacement', unit: 'm' },
+  }}
+/>
+
+<Formula
+  id="displacement-acceleration"
+  tex="s=ut+at^2/2"
+  symbols={{
+    v: { meaning: 'Final velocity', unit: 'm/s' },
+    u: { meaning: 'Initial velocity', unit: 'm/s' },
+    a: { meaning: 'Constant acceleration', unit: 'm/s\u00b2' },
+    s: { meaning: 'Signed displacement', unit: 'm' },
+    t: { meaning: 'Elapsed time', unit: 's' },
+  }}
+/>
+
+<Formula
+  id="displacement-mean"
+  tex="s=(u+v)t/2"
+  symbols={{
+    v: { meaning: 'Final velocity', unit: 'm/s' },
+    u: { meaning: 'Initial velocity', unit: 'm/s' },
+    s: { meaning: 'Signed displacement', unit: 'm' },
+    t: { meaning: 'Elapsed time', unit: 's' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m02.t.suvat-solve" seed={410301} />
+
+<Check template="DE4101.m02.t.suvat-pick-equation" count={1} />
+
+<Check template="DE4101.m02.t.suvat-final-velocity" count={2} />
+
+<Mistake id="speed-as-displacement">
+
+If the object reverses, the net position change can be smaller than the total distance travelled.
+
+</Mistake>
+
+<KeyPoint>
+
+Choose the sign convention before copying numbers into a constant-acceleration equation.
+
+</KeyPoint>
+
+<Video id="suvat-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="17–18" pages="181–194" />
+</FurtherReading>

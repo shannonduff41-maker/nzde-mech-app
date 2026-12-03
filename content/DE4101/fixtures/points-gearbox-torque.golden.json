@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "torque": 62
+    },
+    "expected": {
+      "value": 0.062
+    }
+  },
+  {
+    "params": {
+      "torque": 86
+    },
+    "expected": {
+      "value": 0.086
+    }
+  },
+  {
+    "params": {
+      "torque": 94
+    },
+    "expected": {
+      "value": 0.094
+    }
+  }
+]

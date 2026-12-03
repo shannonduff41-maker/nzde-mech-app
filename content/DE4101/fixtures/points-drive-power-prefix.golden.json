@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "powerIn": 0.125
+    },
+    "expected": {
+      "value": 125
+    }
+  },
+  {
+    "params": {
+      "powerIn": 0.315
+    },
+    "expected": {
+      "value": 315
+    }
+  },
+  {
+    "params": {
+      "powerIn": 0.445
+    },
+    "expected": {
+      "value": 445
+    }
+  }
+]

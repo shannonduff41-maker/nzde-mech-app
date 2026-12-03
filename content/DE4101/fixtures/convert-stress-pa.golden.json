@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "stress": 267000
+    },
+    "expected": {
+      "value": 0.267
+    }
+  },
+  {
+    "params": {
+      "stress": 578000
+    },
+    "expected": {
+      "value": 0.578
+    }
+  },
+  {
+    "params": {
+      "stress": 813000
+    },
+    "expected": {
+      "value": 0.813
+    }
+  }
+]

@@ -1,4 +1,4 @@
-import { formatQuantity } from '../../units/index.ts';
+import { formatQuantity, formatQuantityParts } from '../../units/index.ts';
 import { readNumber } from '../../units/notation.ts';
 
 import type { AnswerSpec } from '../../content/schema/question.ts';
@@ -10,11 +10,18 @@ export function displayAnswer(
   spec: Extract<AnswerSpec, { type: 'numeric' | 'notation' }>,
 ) {
   const precision = { unit: spec.unit, sigFigs: spec.sigFigs ?? 3 };
-  if (spec.type === 'notation' && spec.form !== 'prefix')
-    return formatQuantity(expected, { ...precision, notation: spec.form });
+  if (spec.type === 'notation') {
+    if (spec.form !== 'prefix')
+      return formatQuantity(expected, { ...precision, notation: spec.form });
+    const { magnitude, unit } = formatQuantityParts(expected, precision);
+    const integerDigits = magnitude.replace(/[−\s]/gu, '');
+    const needsDecimal =
+      /^\d+0$/u.test(integerDigits) &&
+      integerDigits.replace(/0+$/u, '').length < spec.sigFigs;
+    return `${magnitude}${needsDecimal ? '.' : ''}${unit}`;
+  }
   const fixed = formatQuantity(expected, precision);
   if (
-    spec.type === 'numeric' &&
     spec.sigFigs !== undefined &&
     /^[-+]?\d*?[1-9]\d*0$/u.test(readNumber(fixed)?.mantissa ?? '')
   )

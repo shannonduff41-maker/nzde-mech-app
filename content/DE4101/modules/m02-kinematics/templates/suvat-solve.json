@@ -1,0 +1,105 @@
+{
+  "id": "DE4101.m02.t.suvat-solve",
+  "title": "Find acceleration and time on a test guide",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "start": {
+      "kind": "choice",
+      "values": [2, 3, 5, 7],
+      "unit": "m/s"
+    },
+    "finish": {
+      "kind": "choice",
+      "values": [9, 11, 13, 17],
+      "unit": "m/s"
+    },
+    "lengthIn": {
+      "kind": "choice",
+      "values": [16, 21, 32, 48],
+      "unit": "m"
+    }
+  },
+  "stem": "A sled enters a measured section of a straight test guide at {{start|m/s}} and exits at {{finish|m/s}} after travelling {{lengthIn|m}}. Acceleration is uniform. Take forwards as positive.",
+  "steps": [
+    {
+      "id": "acc",
+      "prompt": "Calculate the signed acceleration.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "acc",
+        "check": "(finish-start) / (2 lengthIn/(start+finish))",
+        "unit": "m/s²"
+      },
+      "workedSolution": "$a=(v^2-u^2)/(2s)$ gives $({{finish|m/s}}^2-{{start|m/s}}^2)/(2\\times {{lengthIn|m}})$. The acceleration is {{acc|m/s²|3sf}}.",
+      "hint": [
+        "Choose the relation that omits time.",
+        "Use squared velocities and twice the displacement.",
+        "The model result is {{acc|m/s²|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{finish|m/s}}^2-{{start|m/s}}^2)/(2*{{lengthIn|m}}) STO A",
+          "result": "{{acc|m/s²|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "suvat-assumes-rest",
+          "expr": "finish^2/(2 lengthIn)",
+          "feedback": "Keep the starting velocity term when applying the equation without time."
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "prompt": "Determine the elapsed time.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "(finish-start)/$acc",
+        "check": "2 lengthIn/(start+finish)",
+        "unit": "s"
+      },
+      "workedSolution": "$t=(v-u)/a$. Divide the difference between {{finish|m/s}} and {{start|m/s}} by the unrounded acceleration (shown as {{acc|m/s²|3sf}}). The time is {{time|s|3sf}}.",
+      "hint": [
+        "Acceleration is change in velocity per second.",
+        "Rearrange v = u + at and carry your earlier value.",
+        "The model result is {{time|s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{finish|m/s}}-{{start|m/s}})/A",
+          "result": "{{time|s|10sf}}"
+        }
+      ],
+      "followThrough": ["acc"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18",
+      "pages": "181–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/suvat-solve.golden.json",
+  "derived": {
+    "acc": "(finish^2-start^2)/(2 lengthIn)",
+    "time": "(finish-start)/acc"
+  }
+}

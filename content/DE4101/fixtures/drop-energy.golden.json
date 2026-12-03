@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "massIn": 1.8,
+      "drop": 1.2,
+      "level": 0.6
+    },
+    "expected": {
+      "peStart": 31.7844,
+      "peEnd": 10.5948,
+      "ke": 21.1896,
+      "speed": 4.852215988597375
+    }
+  },
+  {
+    "params": {
+      "massIn": 2.8,
+      "drop": 2.4,
+      "level": 1.4
+    },
+    "expected": {
+      "peStart": 104.3784,
+      "peEnd": 38.4552,
+      "ke": 65.9232,
+      "speed": 6.862069658637982
+    }
+  },
+  {
+    "params": {
+      "massIn": 5.6,
+      "drop": 3.6,
+      "level": 2.2
+    },
+    "expected": {
+      "peStart": 318.6288,
+      "peEnd": 120.8592,
+      "ke": 197.7696,
+      "speed": 8.404284621548701
+    }
+  }
+]

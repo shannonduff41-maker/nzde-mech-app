@@ -1,0 +1,44 @@
+[
+  {
+    "params": {
+      "scenario": "Check the quantities on a study sheet for thermal quantities."
+    },
+    "expected": {
+      "units": [
+        ["Thermal energy transferred as heat", "joule (J)"],
+        ["Thermal conductivity", "watt per metre kelvin (W/(m·K))"],
+        ["Specific heat capacity", "joule per kilogram kelvin (J/(kg·K))"],
+        ["Specific latent heat", "joule per kilogram (J/kg)"],
+        ["Heat flux", "watt per square metre (W/m²)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A data table for thermal quantities gives the quantities but leaves the units blank."
+    },
+    "expected": {
+      "units": [
+        ["Thermal energy transferred as heat", "joule (J)"],
+        ["Thermal conductivity", "watt per metre kelvin (W/(m·K))"],
+        ["Specific heat capacity", "joule per kilogram kelvin (J/(kg·K))"],
+        ["Specific latent heat", "joule per kilogram (J/kg)"],
+        ["Heat flux", "watt per square metre (W/m²)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Choose the unit labels for a measurement log covering thermal quantities."
+    },
+    "expected": {
+      "units": [
+        ["Thermal energy transferred as heat", "joule (J)"],
+        ["Thermal conductivity", "watt per metre kelvin (W/(m·K))"],
+        ["Specific heat capacity", "joule per kilogram kelvin (J/(kg·K))"],
+        ["Specific latent heat", "joule per kilogram (J/kg)"],
+        ["Heat flux", "watt per square metre (W/m²)"]
+      ]
+    }
+  }
+]

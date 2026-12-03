@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m01.t.guide-travel-units",
+  "title": "Convert a guide stroke length",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "lengthIn": {
+      "kind": "choice",
+      "values": [108, 134, 167, 186],
+      "unit": "mm"
+    }
+  },
+  "stem": "The stroke of a linear guide on a cardboard cutter is {{lengthIn|mm}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in m. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(lengthIn / (1 mm)) * (10^-1 cm)",
+        "unit": "m"
+      },
+      "workedSolution": "Divide {{lengthIn|mm}} by 1000 on the numerical scale so the stroke is expressed in metres. {{value|m|3sf}}.",
+      "hint": [
+        "The requested unit is larger than the one in the cutter specification.",
+        "Divide the stroke’s number in mm by 1000.",
+        "Divide {{lengthIn|mm}} by 1000 on the numerical scale so the stroke is expressed in metres. {{value|m|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "lengthIn*1000^2",
+          "feedback": "The magnitude in metres should be smaller than the magnitude in millimetres."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/guide-travel-units.golden.json",
+  "derived": {
+    "value": "lengthIn to m"
+  },
+  "quick": true,
+  "calculator": false
+}

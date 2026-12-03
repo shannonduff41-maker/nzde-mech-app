@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "rise": 2,
+      "steady": 3,
+      "fall": 4,
+      "peak": 6
+    },
+    "expected": {
+      "trace": null
+    }
+  },
+  {
+    "params": {
+      "rise": 4,
+      "steady": 2,
+      "fall": 3,
+      "peak": 8
+    },
+    "expected": {
+      "trace": null
+    }
+  },
+  {
+    "params": {
+      "rise": 2,
+      "steady": 2,
+      "fall": 2,
+      "peak": 2
+    },
+    "expected": {
+      "trace": null
+    }
+  }
+]

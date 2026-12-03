@@ -1,0 +1,74 @@
+{
+  "id": "DE4101.m01.t.convert-stress-reverse",
+  "title": "Convert a stress in N/mm² to GPa",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "stress": {
+      "kind": "choice",
+      "values": [145, 275, 485, 895],
+      "unit": "N/mm²"
+    }
+  },
+  "stem": "A compression chart uses N/mm². Its peak stress magnitude is {{stress|N/mm²}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in GPa. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(stress / (1 N/mm^2)) * (10^6 Pa)",
+        "unit": "GPa"
+      },
+      "workedSolution": "One N/mm² is one MPa. Divide the numerical value of {{stress|N/mm²}} by 1000 to move from MPa to GPa. {{value|GPa|3sf}}.",
+      "hint": [
+        "Replace N/mm² with the equivalent MPa.",
+        "Divide the number in MPa by 1000 to express it in GPa.",
+        "One N/mm² is one MPa. Divide the numerical value of {{stress|N/mm²}} by 1000 to move from MPa to GPa. {{value|GPa|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{stress|N/mm^2}}/1000",
+          "result": "{{value|GPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "stress * 1000^2",
+          "feedback": "GPa is a larger unit, so the numerical value is smaller."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-stress-reverse.golden.json",
+  "derived": {
+    "value": "stress to GPa"
+  },
+  "quick": true
+}

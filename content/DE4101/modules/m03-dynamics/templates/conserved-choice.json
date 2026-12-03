@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m03.t.conserved-choice",
+  "title": "Identify what is conserved during sticking",
+  "skills": ["DE4101.LO1.s11"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "core",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Two wheeled instrument carts stick together during a brief impact. External horizontal impulse on the pair is negligible.",
+        "During a short impact, two pucks join on a horizontal air table. Consider the pair and neglect external horizontal impulse.",
+        "After two gliders latch on contact, the pair has less kinetic energy than before. The track supplies negligible horizontal impulse during contact."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "principle",
+      "prompt": "Identify the correct statement about the collision.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "mom",
+            "text": "Total horizontal momentum is conserved. Some kinetic energy becomes other forms of energy."
+          },
+          {
+            "id": "both",
+            "text": "Both total horizontal momentum and kinetic energy are conserved.",
+            "misconception": "inelastic-conserves-ke"
+          },
+          {
+            "id": "neither",
+            "text": "Neither quantity is conserved because the gliders exert forces on each other.",
+            "misconception": "action-reaction-cancel"
+          }
+        ],
+        "correct": ["mom"]
+      },
+      "workedSolution": "The contact impulses are internal and cancel for the pair. Some kinetic energy becomes thermal energy, sound or deformation. Total energy includes all these forms.",
+      "hint": [
+        "Include both moving bodies in the system.",
+        "Ask which quantity can transfer to deformation without being destroyed."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "7"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/conserved-choice.golden.json",
+  "quick": true,
+  "calculator": false
+}

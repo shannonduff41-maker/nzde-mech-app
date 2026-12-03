@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "massA": 6,
+      "massB": 0.5,
+      "velocity": 2.5
+    },
+    "expected": {
+      "mom": 1.25,
+      "recoil": -0.20833333333333334
+    }
+  },
+  {
+    "params": {
+      "massA": 8,
+      "massB": 0.8,
+      "velocity": 3.5
+    },
+    "expected": {
+      "mom": 2.8,
+      "recoil": -0.35
+    }
+  },
+  {
+    "params": {
+      "massA": 15,
+      "massB": 1.6,
+      "velocity": 5.5
+    },
+    "expected": {
+      "mom": 8.8,
+      "recoil": -0.5866666666666667
+    }
+  }
+]

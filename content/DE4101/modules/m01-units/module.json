@@ -1,0 +1,150 @@
+{
+  "id": "DE4101.m01",
+  "title": "Units, notation, definitions and laws",
+  "summary": "Use SI quantities, convert scales and state basic laws precisely.",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s01", "DE4101.LO1.s02"],
+  "prerequisites": [],
+  "estimatedHours": 5,
+  "lessons": [
+    {
+      "id": "DE4101.m01.l01",
+      "file": "l01-si-units.mdx",
+      "title": "SI base and derived units",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s01"],
+      "templates": [
+        "DE4101.m01.t.si-unit-name-symbol",
+        "DE4101.m01.t.si-unit-electrical",
+        "DE4101.m01.t.si-unit-mechanic",
+        "DE4101.m01.t.si-unit-fluids",
+        "DE4101.m01.t.si-unit-base",
+        "DE4101.m01.t.si-unit-thermal",
+        "DE4101.m01.t.si-unit-materials",
+        "DE4101.m01.t.si-unit-dynamics",
+        "DE4101.m01.t.unit-momentum",
+        "DE4101.m01.t.unit-potential",
+        "DE4101.m01.t.unit-heat-rate"
+      ]
+    },
+    {
+      "id": "DE4101.m01.l02",
+      "file": "l02-prefixes-and-notation.mdx",
+      "title": "Prefixes and notation",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s01"],
+      "templates": [
+        "DE4101.m01.t.notation-convert",
+        "DE4101.m01.t.notation-scientific",
+        "DE4101.m01.t.prefix-convert",
+        "DE4101.m01.t.convert-power",
+        "DE4101.m01.t.detector-travel-prefix",
+        "DE4101.m01.t.points-drive-power-prefix"
+      ]
+    },
+    {
+      "id": "DE4101.m01.l03",
+      "file": "l03-conversions.mdx",
+      "title": "Unit conversions that catch people",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s01"],
+      "templates": [
+        "DE4101.m01.t.convert-speed",
+        "DE4101.m01.t.convert-speed-reverse",
+        "DE4101.m01.t.convert-time",
+        "DE4101.m01.t.convert-stress",
+        "DE4101.m01.t.convert-stress-reverse",
+        "DE4101.m01.t.convert-mass",
+        "DE4101.m01.t.convert-pressure",
+        "DE4101.m01.t.convert-pressure-bar",
+        "DE4101.m01.t.guide-travel-units",
+        "DE4101.m01.t.points-thrust-units",
+        "DE4101.m01.t.points-throw-length",
+        "DE4101.m01.t.points-stroke-time",
+        "DE4101.m01.t.lock-rod-travel",
+        "DE4101.m01.t.points-crank-rate",
+        "DE4101.m01.t.convert-mass-reverse",
+        "DE4101.m01.t.convert-stress-pa",
+        "DE4101.m01.t.points-gearbox-torque"
+      ]
+    },
+    {
+      "id": "DE4101.m01.l04",
+      "file": "l04-laws-and-definitions.mdx",
+      "title": "Laws and definitions",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s02"],
+      "templates": [
+        "DE4101.m01.t.two-force-resultant-range",
+        "DE4101.m01.t.definition-blank",
+        "DE4101.m01.t.definition-second-law",
+        "DE4101.m01.t.definition-third-law",
+        "DE4101.m01.t.definition-newton",
+        "DE4101.m01.t.definition-joule",
+        "DE4101.m01.t.definition-watt",
+        "DE4101.m01.t.definition-ohm",
+        "DE4101.m01.t.definition-specific-heat",
+        "DE4101.m01.t.definition-latent",
+        "DE4101.m01.t.definition-hooke",
+        "DE4101.m01.t.definition-pascal",
+        "DE4101.m01.t.definition-voltmeter",
+        "DE4101.m01.t.definition-ammeter"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 18,
+    "items": [
+      {
+        "template": "DE4101.m01.t.definition-blank",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.definition-ohm",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.definition-latent",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.unit-momentum",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.unit-potential",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.unit-heat-rate",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.notation-convert",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.convert-speed",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.convert-stress",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m01.t.convert-time",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  }
+}

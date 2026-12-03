@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "massIn": 18,
+      "drive": 78,
+      "dragIn": 18
+    },
+    "expected": {
+      "net": 60,
+      "acc": 3.3333333333333335
+    }
+  },
+  {
+    "params": {
+      "massIn": 24,
+      "drive": 96,
+      "dragIn": 24
+    },
+    "expected": {
+      "net": 72,
+      "acc": 3
+    }
+  },
+  {
+    "params": {
+      "massIn": 45,
+      "drive": 145,
+      "dragIn": 40
+    },
+    "expected": {
+      "net": 105,
+      "acc": 2.3333333333333335
+    }
+  }
+]

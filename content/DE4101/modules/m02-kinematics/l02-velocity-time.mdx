@@ -1,0 +1,79 @@
+---
+id: DE4101.m02.l02
+title: Velocity–time graphs
+skills: [DE4101.LO1.s08]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A motion trace shows where a drive speeds up, holds speed and brakes. A single average speed hides these phases.
+
+</Why>
+
+## Read height, slope and area separately
+
+Take forwards as positive. Height above or below the time axis gives signed velocity. Calculate acceleration as change in velocity divided by elapsed time over a segment. A horizontal segment has zero acceleration. Signed area gives displacement. For distance, divide the plot at every crossing of zero and add the magnitudes of the enclosed areas.
+
+Start a sketch by marking the cumulative times where the motion changes. Draw straight segments for constant acceleration. Explore the effect of changing the velocity at the first change of motion.
+
+<Figure
+  component="mechanics/VTGraph"
+  props={{
+    knots: [
+      { time: 0, velocity: 0 },
+      { time: 3, velocity: 4 },
+      { time: 8, velocity: 4 },
+      { time: 12, velocity: 0 },
+    ],
+    interactive: {
+      minVelocity: -4,
+      maxVelocity: 10,
+      velocityStep: 1,
+      timeStep: 0.5,
+    },
+  }}
+  caption="Drag a point, or select it and use the arrow keys. Open the data table to compare segment accelerations and signed displacements."
+  alt="The initial trace speeds up from rest to 4 m/s, holds that velocity and returns to rest. The controls alter the selected point. The table gives updated values."
+/>
+
+Try making the last point negative. The last segment crosses zero. Distance adds the magnitude of the part below the axis, while displacement subtracts it. Then [sketch a fresh graph](/practice/DE4101.m02.l02?template=DE4101.m02.t.vt-sketch).
+
+<WorkedExample template="DE4101.m02.t.vt-area-distance" seed={410302} />
+
+<Check template="DE4101.m02.t.vt-read-accel" count={1} />
+
+<Check template="DE4101.m02.t.vt-distance-sign" count={1} />
+
+<Check template="DE4101.m02.t.vt-area-distance" count={1} />
+
+<Mistake id="vt-negative-area-as-distance">
+
+An area below the time axis represents travel in the negative direction. Add its magnitude when the question asks for distance.
+
+</Mistake>
+
+<KeyPoint>
+
+Velocity is height, acceleration is slope and displacement is signed area.
+
+</KeyPoint>
+
+<Video id="vt-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="18" pages="187–194" />
+  <Cite book="bolton-es6" chapter="4" />
+</FurtherReading>

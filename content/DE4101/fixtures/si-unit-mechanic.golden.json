@@ -1,0 +1,44 @@
+[
+  {
+    "params": {
+      "scenario": "Check the quantities on a study sheet for force and motion quantities."
+    },
+    "expected": {
+      "units": [
+        ["Force", "newton (N)"],
+        ["Velocity", "metre per second (m/s)"],
+        ["Acceleration", "metre per second squared (m/s²)"],
+        ["Torque", "newton metre (N·m)"],
+        ["Frequency", "hertz (Hz)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A data table for force and motion quantities gives the quantities but leaves the units blank."
+    },
+    "expected": {
+      "units": [
+        ["Force", "newton (N)"],
+        ["Velocity", "metre per second (m/s)"],
+        ["Acceleration", "metre per second squared (m/s²)"],
+        ["Torque", "newton metre (N·m)"],
+        ["Frequency", "hertz (Hz)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Choose the unit labels for a measurement log covering force and motion quantities."
+    },
+    "expected": {
+      "units": [
+        ["Force", "newton (N)"],
+        ["Velocity", "metre per second (m/s)"],
+        ["Acceleration", "metre per second squared (m/s²)"],
+        ["Torque", "newton metre (N·m)"],
+        ["Frequency", "hertz (Hz)"]
+      ]
+    }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "To measure current through a low-voltage teaching resistor, connect the ammeter in ___."
+    },
+    "expected": {
+      "word": ["series"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An ammeter needs the branch current to pass through it, so it goes in ___."
+    },
+    "expected": {
+      "word": ["series"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Complete the sketch instruction for a classroom circuit. Draw the ammeter in ___ with the measured branch."
+    },
+    "expected": {
+      "word": ["series"]
+    }
+  }
+]

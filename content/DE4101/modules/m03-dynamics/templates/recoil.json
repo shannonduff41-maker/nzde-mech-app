@@ -1,0 +1,105 @@
+{
+  "id": "DE4101.m03.t.recoil",
+  "title": "Determine recoil of a spring launcher carriage",
+  "skills": ["DE4101.LO1.s11"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "massA": {
+      "kind": "choice",
+      "values": [6, 8, 12, 15],
+      "unit": "kg"
+    },
+    "massB": {
+      "kind": "choice",
+      "values": [0.5, 0.8, 1.2, 1.6],
+      "unit": "kg"
+    },
+    "velocity": {
+      "kind": "choice",
+      "values": [2.5, 3.5, 4.5, 5.5],
+      "unit": "m/s"
+    }
+  },
+  "stem": "A freely rolling carriage of mass {{massA|kg}} and a test slider of mass {{massB|kg}} are initially stationary on a horizontal platform. An internal spring pushes the slider to the right at {{velocity|m/s}} relative to the platform. External horizontal impulse is negligible. Take rightwards as positive.",
+  "steps": [
+    {
+      "id": "mom",
+      "prompt": "Calculate the slider’s signed final momentum.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mom",
+        "check": "(massB/(1 kg))*(velocity/(1 m/s))*(1 N s)",
+        "unit": "kg·m/s"
+      },
+      "workedSolution": "Take the rightward velocity as positive. Use $p=mv={{massB|kg}}\\times {{velocity|m/s}}$ to get {{mom|kg·m/s|3sf}}.",
+      "hint": [
+        "Use the slider mass and the platform-frame velocity.",
+        "Multiply them to obtain a positive momentum.",
+        "The model result is {{mom|kg·m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{massB|kg}}*{{velocity|m/s}} STO A",
+          "result": "{{mom|kg·m/s|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "recoil",
+      "prompt": "Determine the carriage’s signed recoil velocity.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "-$mom/massA",
+        "check": "(-massB/massA)*velocity",
+        "unit": "m/s"
+      },
+      "workedSolution": "Total momentum starts at zero, so the carriage momentum is the opposite of the slider momentum (shown as {{mom|kg·m/s|3sf}}). Divide by {{massA|kg}} to find its leftwards velocity {{recoil|m/s|3sf}}.",
+      "hint": [
+        "The spring is internal to the pair.",
+        "Carriage and slider momenta must add to zero.",
+        "The model result is {{recoil|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "-A/{{massA|kg}}",
+          "result": "{{recoil|m/s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "recoil-same-direction",
+          "expr": "mom/massA",
+          "feedback": "The carriage recoils leftwards so its momentum cancels the slider’s momentum."
+        }
+      ],
+      "followThrough": ["mom"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "27",
+      "pages": "282–289"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/recoil.golden.json",
+  "derived": {
+    "mom": "massB*velocity",
+    "recoil": "-mom/massA"
+  }
+}

@@ -48,7 +48,13 @@ function markSketch(
     result.awarded > step.marks
   )
     return wrong('Sketch marking is unavailable for this question.');
-  return scored(result.awarded, step.marks, [...result.feedback]);
+  const grade = scored(result.awarded, step.marks, [...result.feedback]);
+  const { misconceptionId } = result;
+  return grade.outcome === 'wrong' &&
+    misconceptionId &&
+    Object.hasOwn(item.misconceptionCatalogue, misconceptionId)
+    ? { ...grade, outcome: 'misconception', misconceptionId }
+    : grade;
 }
 
 /** Mark the latest response for each step, in the authored order. */

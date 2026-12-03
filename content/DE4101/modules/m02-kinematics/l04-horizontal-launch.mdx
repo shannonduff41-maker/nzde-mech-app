@@ -1,0 +1,86 @@
+---
+id: DE4101.m02.l04
+title: Horizontal launch
+skills: [DE4101.LO1.s09]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A part can leave a moving belt before it reaches the tray. Its landing position depends on both belt speed and the vertical drop.
+
+</Why>
+
+## Use one shared flight time
+
+Ignore drag. Choose outwards as positive horizontally and downwards as positive vertically. A horizontal launch starts with zero vertical velocity. During flight, gravity accelerates the object downwards and the horizontal velocity stays constant. Solve the vertical equation first for positive elapsed time, then multiply time by horizontal speed. Convert the range to the unit requested only after the calculation. Divide the metre value by one thousand for kilometres.
+
+<Formula
+  id="horizontal-drop"
+  tex="h=gt^2/2"
+  symbols={{
+    h: { meaning: 'Vertical drop', unit: 'm' },
+    g: { meaning: 'Downward acceleration due to gravity', unit: 'm/s\u00b2' },
+    t: { meaning: 'Flight time', unit: 's' },
+  }}
+/>
+
+<Formula
+  id="horizontal-range"
+  tex="x=u_x t"
+  symbols={{
+    x: { meaning: 'Horizontal displacement', unit: 'm' },
+    u_x: { meaning: 'Initial horizontal velocity', unit: 'm/s' },
+    t: { meaning: 'Flight time', unit: 's' },
+  }}
+/>
+
+<Figure
+  component="mechanics/Projectile"
+  props={{ launch: { height: 6.5, vx: 4.8, vy: 0, gravity: 9.81 } }}
+  caption="The launch vector starts horizontal. The path bends down as vertical speed grows."
+  alt="A capsule leaves the elevated outlet horizontally to the right and follows a curved path to the level tray below."
+/>
+
+<WorkedExample template="DE4101.m02.t.horizontal-launch" seed={410304} />
+
+<Check template="DE4101.m02.t.horizontal-fall-time" count={1} />
+
+<Check template="DE4101.m02.t.horizontal-launch" count={2} />
+
+<Mistake id="horizontal-speed-changes-fall-time">
+
+The initial horizontal speed changes the range. The vertical drop and the initial vertical velocity determine the time.
+
+</Mistake>
+
+<KeyPoint>
+
+Find time from the vertical motion and use that same time for horizontal travel.
+
+</KeyPoint>
+
+<Video id="horizontal-video" />
+
+<FurtherReading>
+  <Cite book="bolton-es6" chapter="4" />
+  <Cite book="bird-sme" chapter="17–18" pages="181–194" />
+  <Cite
+    book="meriam-dynamics-9e"
+    section="Projectile motion"
+    note="Extension"
+  />
+</FurtherReading>

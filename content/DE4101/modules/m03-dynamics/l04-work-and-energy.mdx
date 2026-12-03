@@ -1,0 +1,75 @@
+---
+id: DE4101.m03.l04
+title: Work, potential energy and kinetic energy
+skills: [DE4101.LO1.s12]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+An energy balance can give speed after a drop even when you do not know the shape of the track.
+
+</Why>
+
+## Account for energy changes between two positions
+
+For a constant force along the displacement, work is force times displacement. A component against the motion does negative work. Potential energy near Earth is mass times gravity times height above a chosen datum. Its change depends on the height difference. Kinetic energy depends on the square of speed. Double the speed and kinetic energy becomes four times larger.
+
+Track both kinetic and potential energy at each position. If heating or sound takes energy out of mechanical form, subtract that transfer before calculating the remaining kinetic energy.
+
+<Formula
+  id="gravitational-potential"
+  tex="E_p=mgh"
+  symbols={{
+    E_p: { meaning: 'Gravitational potential energy', unit: 'J' },
+    m: { meaning: 'Mass', unit: 'kg' },
+    g: { meaning: 'Gravitational acceleration magnitude', unit: 'm/s\u00b2' },
+    h: { meaning: 'Height above datum', unit: 'm' },
+  }}
+/>
+
+<Formula
+  id="translational-kinetic"
+  tex="E_k=mv^2/2"
+  symbols={{
+    E_k: { meaning: 'Translational kinetic energy', unit: 'J' },
+    m: { meaning: 'Mass', unit: 'kg' },
+    v: { meaning: 'Speed', unit: 'm/s' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m03.t.drop-energy" seed={410404} />
+
+<Check template="DE4101.m03.t.track-energy" count={1} />
+
+<Check template="DE4101.m03.t.actuator-stroke-energy" count={2} />
+
+<Mistake id="kinetic-energy-linear-in-speed">
+
+Speed is squared in kinetic energy. Keep a square-root step when you work back from energy to speed.
+
+</Mistake>
+
+<KeyPoint>
+
+Set a datum, write the starting and ending energies, then account for work and transfers.
+
+</KeyPoint>
+
+<Video id="energy-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="21" pages="218–233" />
+</FurtherReading>

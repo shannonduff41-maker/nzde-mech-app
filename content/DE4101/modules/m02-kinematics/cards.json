@@ -1,0 +1,159 @@
+[
+  {
+    "id": "DE4101.m02.c.signed-velocity",
+    "lesson": "DE4101.m02.l01",
+    "kind": "concept",
+    "front": "What does negative velocity on a one-dimensional axis mean?",
+    "back": "Motion in the negative direction."
+  },
+  {
+    "id": "DE4101.m02.c.suvat-pick-equation-practice",
+    "lesson": "DE4101.m02.l01",
+    "kind": "template",
+    "template": "DE4101.m02.t.suvat-pick-equation"
+  },
+  {
+    "id": "DE4101.m02.c.suvat-solve-practice",
+    "lesson": "DE4101.m02.l01",
+    "kind": "template",
+    "template": "DE4101.m02.t.suvat-solve"
+  },
+  {
+    "id": "DE4101.m02.c.suvat-final-velocity-practice",
+    "lesson": "DE4101.m02.l01",
+    "kind": "template",
+    "template": "DE4101.m02.t.suvat-final-velocity"
+  },
+  {
+    "id": "DE4101.m02.c.guide-rod-acceleration-practice",
+    "lesson": "DE4101.m02.l01",
+    "kind": "template",
+    "template": "DE4101.m02.t.guide-rod-acceleration"
+  },
+  {
+    "id": "DE4101.m02.c.lock-rod-acceleration-practice",
+    "lesson": "DE4101.m02.l01",
+    "kind": "template",
+    "template": "DE4101.m02.t.lock-rod-acceleration"
+  },
+  {
+    "id": "DE4101.m02.c.points-rod-displacement-practice",
+    "lesson": "DE4101.m02.l01",
+    "kind": "template",
+    "template": "DE4101.m02.t.points-rod-displacement"
+  },
+  {
+    "id": "DE4101.m02.c.slider-displacement-practice",
+    "lesson": "DE4101.m02.l01",
+    "kind": "template",
+    "template": "DE4101.m02.t.slider-displacement"
+  },
+  {
+    "id": "DE4101.m02.c.graph-area",
+    "lesson": "DE4101.m02.l02",
+    "kind": "concept",
+    "front": "What does signed area under a velocity–time trace give?",
+    "back": "Displacement.",
+    "accept": ["displacement"]
+  },
+  {
+    "id": "DE4101.m02.c.vt-sketch-practice",
+    "lesson": "DE4101.m02.l02",
+    "kind": "template",
+    "template": "DE4101.m02.t.vt-sketch"
+  },
+  {
+    "id": "DE4101.m02.c.vt-area-distance-practice",
+    "lesson": "DE4101.m02.l02",
+    "kind": "template",
+    "template": "DE4101.m02.t.vt-area-distance"
+  },
+  {
+    "id": "DE4101.m02.c.vt-read-accel-practice",
+    "lesson": "DE4101.m02.l02",
+    "kind": "template",
+    "template": "DE4101.m02.t.vt-read-accel"
+  },
+  {
+    "id": "DE4101.m02.c.vt-distance-sign-practice",
+    "lesson": "DE4101.m02.l02",
+    "kind": "template",
+    "template": "DE4101.m02.t.vt-distance-sign"
+  },
+  {
+    "id": "DE4101.m02.c.points-throw-vt-practice",
+    "lesson": "DE4101.m02.l02",
+    "kind": "template",
+    "template": "DE4101.m02.t.points-throw-vt"
+  },
+  {
+    "id": "DE4101.m02.c.guide-stroke-vt-practice",
+    "lesson": "DE4101.m02.l02",
+    "kind": "template",
+    "template": "DE4101.m02.t.guide-stroke-vt"
+  },
+  {
+    "id": "DE4101.m02.c.apex",
+    "lesson": "DE4101.m02.l03",
+    "kind": "concept",
+    "front": "What is the vertical acceleration at the top of a drag-free flight?",
+    "back": "Downwards with magnitude g."
+  },
+  {
+    "id": "DE4101.m02.c.vertical-projectile-practice",
+    "lesson": "DE4101.m02.l03",
+    "kind": "template",
+    "template": "DE4101.m02.t.vertical-projectile"
+  },
+  {
+    "id": "DE4101.m02.c.projectile-apex-practice",
+    "lesson": "DE4101.m02.l03",
+    "kind": "template",
+    "template": "DE4101.m02.t.projectile-apex"
+  },
+  {
+    "id": "DE4101.m02.c.launch-time",
+    "lesson": "DE4101.m02.l04",
+    "kind": "concept",
+    "front": "What initial vertical speed is used for a horizontal launch?",
+    "back": "Zero.",
+    "accept": ["zero", "0"]
+  },
+  {
+    "id": "DE4101.m02.c.horizontal-launch-practice",
+    "lesson": "DE4101.m02.l04",
+    "kind": "template",
+    "template": "DE4101.m02.t.horizontal-launch"
+  },
+  {
+    "id": "DE4101.m02.c.horizontal-fall-time-practice",
+    "lesson": "DE4101.m02.l04",
+    "kind": "template",
+    "template": "DE4101.m02.t.horizontal-fall-time"
+  },
+  {
+    "id": "DE4101.m02.c.stop-distance",
+    "lesson": "DE4101.m02.l05",
+    "kind": "concept",
+    "front": "Which two distances make up stopping distance?",
+    "back": "Reaction distance and braking distance."
+  },
+  {
+    "id": "DE4101.m02.c.stopping-distance-practice",
+    "lesson": "DE4101.m02.l05",
+    "kind": "template",
+    "template": "DE4101.m02.t.stopping-distance"
+  },
+  {
+    "id": "DE4101.m02.c.horizontal-range-km-practice",
+    "kind": "template",
+    "lesson": "DE4101.m02.l04",
+    "template": "DE4101.m02.t.horizontal-range-km"
+  },
+  {
+    "id": "DE4101.m02.c.points-rod-braking-practice",
+    "kind": "template",
+    "lesson": "DE4101.m02.l05",
+    "template": "DE4101.m02.t.points-rod-braking"
+  }
+]

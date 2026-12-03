@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "massA": 2,
+      "massB": 5,
+      "uA": 2,
+      "speedB": 6
+    },
+    "expected": {
+      "mom": -26,
+      "common": -3.7142857142857144
+    }
+  },
+  {
+    "params": {
+      "massA": 3,
+      "massB": 3,
+      "uA": 4,
+      "speedB": 4
+    },
+    "expected": {
+      "mom": 0,
+      "common": 0
+    }
+  },
+  {
+    "params": {
+      "massA": 5,
+      "massB": 2,
+      "uA": 6,
+      "speedB": 2
+    },
+    "expected": {
+      "mom": 26,
+      "common": 3.7142857142857144
+    }
+  }
+]

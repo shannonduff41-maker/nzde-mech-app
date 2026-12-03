@@ -1,0 +1,77 @@
+{
+  "id": "DE4101.m02.t.guide-stroke-vt",
+  "title": "Find a guide stroke from its velocity",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "speed": {
+      "kind": "choice",
+      "values": [32, 48, 64, 72],
+      "unit": "mm/s"
+    },
+    "ramp": {
+      "kind": "choice",
+      "values": [0.4, 0.6, 0.8],
+      "unit": "s"
+    },
+    "steady": {
+      "kind": "choice",
+      "values": [1.2, 1.4, 1.8],
+      "unit": "s"
+    }
+  },
+  "stem": "A reciprocating fixture drives a rod outwards on a straight guide. Starting at rest, the rod reaches {{speed|mm/s}} in {{ramp|s}}, stays at that speed for {{steady|s}} and slows uniformly to rest in another {{ramp|s}}. Both ramps are uniform. Take outward as positive.",
+  "steps": [
+    {
+      "id": "stroke",
+      "prompt": "Determine the outward stroke from this velocity profile.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "stroke",
+        "check": "speed*(steady+2 ramp)-speed ramp",
+        "unit": "mm"
+      },
+      "workedSolution": "Add the two triangular areas and the central rectangular area. The ramp durations are {{ramp|s}} each, the plateau lasts {{steady|s}} and the peak is {{speed|mm/s}}. The stroke is {{stroke|mm|3sf}}.",
+      "hint": [
+        "The two ramps have the same base and height.",
+        "Combine the two triangles into one rectangle of width equal to one ramp.",
+        "The model result is {{stroke|mm|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{speed|mm/s}}*({{ramp|s}}+{{steady|s}})",
+          "result": "{{stroke|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "travel-from-peak-speed",
+          "expr": "speed*(steady+2 ramp)",
+          "feedback": "Peak velocity does not persist throughout the ramps."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "18",
+      "pages": "187–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/guide-stroke-vt.golden.json",
+  "derived": {
+    "stroke": "speed*(ramp/2+steady+ramp/2)"
+  },
+  "quick": true
+}

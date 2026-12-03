@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { SketchAnswer } from './sketch-answer';
+import { SketchGrid } from '../../diagrams/drawing/sketch-grid';
 
 afterEach(cleanup);
 
@@ -95,4 +96,73 @@ test('responds on a stand-alone grid with a segment list', () => {
   );
   draw(screen.getByRole('button', { name: /Draw on/u }));
   expect(onChange).toHaveBeenCalledWith({ segments: [segment] });
+});
+
+test('labels velocity and time and exposes drawn coordinates in engineering units', () => {
+  const onChange = vi.fn();
+  render(
+    <SketchAnswer
+      component="VelocitySketch"
+      props={{ columns: 9, rows: 8 }}
+      raw={{ segments: [segment] }}
+      theme="light"
+      onChange={onChange}
+    />,
+  );
+  const graph = screen.getByRole('img', { name: 'Velocity–time grid' });
+  expect(graph.textContent).toContain('Time (s)');
+  expect(graph.textContent).toContain('Velocity (m/s)');
+  expect(screen.queryByRole('radio')).toBeNull();
+  fireEvent.click(screen.getByText('Drawn segments', { exact: true }));
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: 'Remove visible segment from 0 s, 0 m/s to 1 s, 0 m/s',
+    }),
+  );
+  expect(onChange).toHaveBeenCalledWith({ segments: [] });
+});
+
+test('undoes a graph stroke, clears a drawing and skips a zero-length stroke', () => {
+  render(
+    <SketchGrid
+      mode="light"
+      isometric={false}
+      axes={{ horizontal: 'Time (s)', vertical: 'Velocity (m/s)' }}
+    />,
+  );
+  const canvas = screen.getByRole('button', { name: /Draw on/u });
+  const status = screen.getByRole('status');
+  const undo = screen.getByRole('button', { name: 'Undo' });
+  draw(canvas);
+  expect(status.textContent).toContain('1 segment.');
+  fireEvent.click(undo);
+  expect(status.textContent).toContain('0 segments.');
+
+  fireEvent.click(canvas, { detail: 0 });
+  fireEvent.click(canvas, { detail: 0 });
+  expect(status.textContent).toContain('0 segments.');
+
+  draw(canvas);
+  fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+  expect(status.textContent).toContain('0 segments.');
+  fireEvent.keyDown(canvas, { key: 'Backspace' });
+  expect(status.textContent).toContain('1 segment.');
+});
+
+test('retains line selection and optional reference for drawing grids', () => {
+  const onChange = vi.fn();
+  render(
+    <SketchGrid
+      mode="light"
+      isometric={false}
+      onChange={onChange}
+      reference={[{ ...segment, line: 'visible' }]}
+    />,
+  );
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Show reference' }));
+  const hidden = screen.getByRole('radio', { name: 'Hidden' });
+  fireEvent.click(hidden);
+  expect(hidden).toHaveProperty('checked', true);
+  draw(screen.getByRole('button', { name: /Draw on/u }));
+  expect(onChange).toHaveBeenCalledWith([{ ...segment, line: 'hidden' }]);
 });

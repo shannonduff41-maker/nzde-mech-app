@@ -1,0 +1,81 @@
+{
+  "id": "DE4101.m02.t.vt-area-distance",
+  "title": "Find distance from a velocity history",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "peak": {
+      "kind": "choice",
+      "values": [4, 6, 8, 10],
+      "unit": "m/s"
+    },
+    "ramp": {
+      "kind": "choice",
+      "values": [2, 3, 5],
+      "unit": "s"
+    },
+    "cruise": {
+      "kind": "choice",
+      "values": [3, 5, 7],
+      "unit": "s"
+    },
+    "brake": {
+      "kind": "choice",
+      "values": [2, 4, 6],
+      "unit": "s"
+    }
+  },
+  "stem": "A gallery camera trolley starts at rest. It increases uniformly to {{peak|m/s}} in {{ramp|s}}, runs at that velocity for {{cruise|s}}, then slows uniformly to rest over {{brake|s}}. Take forwards as positive.",
+  "steps": [
+    {
+      "id": "distance",
+      "prompt": "Determine the total distance travelled.",
+      "marks": 3,
+      "answer": {
+        "type": "numeric",
+        "expr": "distance",
+        "check": "peak*(ramp+cruise+brake) - peak*(ramp+brake)/2",
+        "unit": "m"
+      },
+      "workedSolution": "Use the area of two triangles and the rectangle between them. The height is {{peak|m/s}} and the consecutive widths are {{ramp|s}}, {{cruise|s}} and {{brake|s}}. $s=v(t_1/2+t_2+t_3/2)$. The total is {{distance|m|3sf}}.",
+      "hint": [
+        "Plot the three consecutive intervals along the time axis.",
+        "Add the two half-base-times-height areas and the rectangle.",
+        "The model result is {{distance|m|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{peak|m/s}}*({{ramp|s}}/2+{{cruise|s}}+{{brake|s}}/2)",
+          "result": "{{distance|m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "travel-from-peak-speed",
+          "expr": "peak*(ramp+cruise+brake)",
+          "feedback": "The two sloping pieces have half the area of rectangles at peak speed."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "18",
+      "pages": "187–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/vt-area-distance.golden.json",
+  "derived": {
+    "distance": "peak*(ramp/2+cruise+brake/2)"
+  }
+}

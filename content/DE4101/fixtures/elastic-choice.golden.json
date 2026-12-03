@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A spring bumper returns all its stored energy and the pair separates. The collision is elastic and external horizontal impulse is negligible."
+    },
+    "expected": {
+      "principle": ["both"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Two hard pucks collide in an ideal elastic model with negligible external horizontal impulse."
+    },
+    "expected": {
+      "principle": ["both"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A light spring couples two carts briefly, stores energy during compression and returns it fully as they separate. Neglect external horizontal impulse."
+    },
+    "expected": {
+      "principle": ["both"]
+    }
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "id": "DE4101.m01.t.definition-specific-heat",
+  "title": "Specific heat capacity",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Specific heat capacity is the energy needed per kilogram to raise temperature by ___.",
+        "A 1 kg sample absorbs a quantity of energy equal numerically to its specific heat capacity in J/(kg·K). The temperature rise is ___.",
+        "For specific heat capacity, the reference temperature interval is ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": [
+          "1 K",
+          "1 °C",
+          "1°C",
+          "1 kelvin",
+          "one kelvin",
+          "1 degree Celsius",
+          "one degree Celsius"
+        ],
+        "mistake": {
+          "id": "temperature-interval-as-scale",
+          "text": "1 kg"
+        }
+      },
+      "workedSolution": "The reference mass is one kilogram and the reference temperature rise is one kelvin, or an interval of one degree Celsius.",
+      "hint": [
+        "The mass is already fixed at one kilogram. Think of the temperature interval.",
+        "Complete it using “1 K”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "8"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-specific-heat.golden.json",
+  "calculator": false
+}

@@ -1,0 +1,71 @@
+---
+id: DE4101.m01.l01
+title: SI base and derived units
+skills: [DE4101.LO1.s01]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A lab record is useful only if the next person can tell what each number measures. The quantity and its unit make that distinction.
+
+</Why>
+
+## Identify the quantity first
+
+The SI has seven base units. Derived units combine base units by multiplication, division or powers. One newton is one kilogram metre per second squared. The joule measures work or energy, and the watt measures the rate of energy transfer. Momentum has no special named SI unit. Multiply the units for mass and velocity to obtain kg·m/s.
+
+| Base quantity             | Unit name | Symbol |
+| ------------------------- | --------- | ------ |
+| Length                    | metre     | m      |
+| Mass                      | kilogram  | kg     |
+| Time                      | second    | s      |
+| Electric current          | ampere    | A      |
+| Thermodynamic temperature | kelvin    | K      |
+| Amount of substance       | mole      | mol    |
+| Luminous intensity        | candela   | cd     |
+
+Use lowercase names for units such as newton and joule. Their symbols use capitals because they are named after people. Kelvin is written K, without a degree sign.
+
+<WorkedExample template="DE4101.m01.t.si-unit-name-symbol" seed={410201} />
+
+<Check template="DE4101.m01.t.si-unit-base" count={1} />
+
+<Check template="DE4101.m01.t.si-unit-electrical" count={1} />
+
+<Check template="DE4101.m01.t.si-unit-fluids" count={1} />
+
+<Mistake id="unit-quantity-mismatch">
+
+Energy and rate of energy transfer require different units. Divide joules by seconds to get watts.
+
+</Mistake>
+
+<KeyPoint>
+
+Name the physical quantity and write its unit before substituting numbers.
+
+</KeyPoint>
+
+<Video id="si-units-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="15" pages="169–174" />
+  <Cite
+    book="gu-units"
+    chapter="3"
+    section="3.1 Fundamental and Derived Units"
+  />
+  <Cite book="moaveni-6e" chapter="6" />
+</FurtherReading>

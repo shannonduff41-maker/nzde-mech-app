@@ -925,6 +925,11 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   by view. The marker splits long strokes into unit segments and gives independent
   marks for Front, Top and Right. Technical drawing hotspot buttons sit in an HTML
   layer over the drawing and have accessible feature labels.
+- Velocity–time sketches reuse the two-point grid with time and velocity axes and
+  accessible coordinates. Responses store visible snapped segments and the marker
+  credits correct motion phases even when a straight segment is drawn in pieces.
+  A catalogue misconception detected by a sketch generator can be recorded with
+  the attempt when the sketch earns zero.
 - Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
   generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
   load 2 m from A…"). Interactive diagrams expose a data table toggle.
@@ -1229,6 +1234,12 @@ that none of those chunks contain mathjs (ADR-0010).
 The 200-template timing benchmark runs the production Node validator in a child
 process, including when Vitest is collecting coverage. It checks all 500 seeds per
 template and retains the 20-second limit.
+
+The real-content integration suite runs the full validator once in a single Vitest
+worker. Generator discovery, the generator property harness and Technical Literacy
+assertions use that result, including the live generator registrations. Tests that
+change content validate their own temporary fixture trees independently. The CLI
+and production build each validate their own inputs.
 
 CI (`.github/workflows/ci.yml`) runs on PRs into `main` and pushes to `main`. Superseded
 runs in the same PR or branch are cancelled. Static checks, unit coverage and the production

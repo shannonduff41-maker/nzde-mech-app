@@ -1,0 +1,74 @@
+{
+  "id": "DE4101.m01.t.convert-speed",
+  "title": "Convert a travel speed",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "speed": {
+      "kind": "choice",
+      "values": [54, 63, 72, 81, 99, 117],
+      "unit": "km/h"
+    }
+  },
+  "stem": "A sampling trolley travels at {{speed|km/h}}. Report the same speed on an SI data sheet.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in m/s. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(speed / (1 km/h)) * (1000 m) / (3600 s)",
+        "unit": "m/s"
+      },
+      "workedSolution": "Replace each kilometre by 1000 m and each hour by 3600 s. $v = {{speed|km/h}} \\div 3.6$ when converting the numerical value to m/s. {{value|m/s|3sf}}.",
+      "hint": [
+        "A kilometre contains more metres than the number of hours would suggest. Convert the numerator and denominator separately.",
+        "Multiply the km/h magnitude by 1000 ÷ 3600.",
+        "Replace each kilometre by 1000 m and each hour by 3600 s. $v = {{speed|km/h}} \\div 3.6$ when converting the numerical value to m/s. {{value|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{speed|km/h}}/3.6",
+          "result": "{{value|m/s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "speed-conversion-direction",
+          "expr": "speed * 3.6^2",
+          "feedback": "From km/h to m/s the number gets smaller. Divide by 3.6."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-speed.golden.json",
+  "derived": {
+    "value": "speed to m/s"
+  },
+  "quick": true
+}

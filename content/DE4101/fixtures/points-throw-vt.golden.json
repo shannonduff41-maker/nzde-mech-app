@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "speed": 32,
+      "ramp": 0.4,
+      "steady": 1.2
+    },
+    "expected": {
+      "stroke": 51.2
+    }
+  },
+  {
+    "params": {
+      "speed": 48,
+      "ramp": 0.6,
+      "steady": 1.4
+    },
+    "expected": {
+      "stroke": 96
+    }
+  },
+  {
+    "params": {
+      "speed": 72,
+      "ramp": 0.8,
+      "steady": 1.8
+    },
+    "expected": {
+      "stroke": 187.2
+    }
+  }
+]

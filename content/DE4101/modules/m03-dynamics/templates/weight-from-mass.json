@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m03.t.weight-from-mass",
+  "title": "Find the weight of a test mass",
+  "skills": ["DE4101.LO1.s10"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "core",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [8.2, 14.6, 21, 27.5],
+      "unit": "kg"
+    }
+  },
+  "stem": "A fixture holds an actuator assembly with mass {{massIn|kg}}. Use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "weight",
+      "prompt": "Calculate the magnitude of the downward weight.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "weight",
+        "check": "((massIn / (1 kg))* (g / (1 m/s^2))) * (1 N)",
+        "unit": "N"
+      },
+      "workedSolution": "Weight is the gravitational force. $W=mg={{massIn|kg}}\\times {{g|m/s²}}$. The downward force magnitude is {{weight|N|3sf}}.",
+      "hint": [
+        "Look for the acceleration that links mass to weight.",
+        "Multiply mass in kilograms by g.",
+        "The model result is {{weight|N|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{massIn|kg}}*{{g|m/s^2}}",
+          "result": "{{weight|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "mass-as-weight",
+          "expr": "(massIn / (1 kg)) * (1 N)",
+          "feedback": "Kilograms measure mass. Multiply by g to obtain weight in newtons."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "19",
+      "pages": "195–202"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/weight-from-mass.golden.json",
+  "derived": {
+    "weight": "massIn*g"
+  },
+  "quick": true
+}

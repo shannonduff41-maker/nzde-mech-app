@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-blank",
+  "title": "Newton’s first law",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "An object keeps the same velocity when the forces on it balance. A change in that velocity requires a(n) ___.",
+        "A puck stays at rest until a(n) ___ acts on it.",
+        "For an object in uniform straight-line motion, a(n) ___ is needed to change its velocity."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["unbalanced force", "net force", "resultant force"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "balanced force"
+        }
+      },
+      "workedSolution": "Zero net force gives constant velocity, including zero velocity. A non-zero resultant force changes velocity.",
+      "hint": [
+        "Choose what changes an object’s velocity in the first law.",
+        "Complete it using “unbalanced force”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "1, 6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-blank.golden.json",
+  "calculator": false
+}

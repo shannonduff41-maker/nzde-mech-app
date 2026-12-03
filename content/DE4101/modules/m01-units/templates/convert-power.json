@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m01.t.convert-power",
+  "title": "Convert a tiny power reading",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "powerIn": {
+      "kind": "choice",
+      "values": [0.36, 0.58, 0.86, 1.64],
+      "unit": "nW"
+    }
+  },
+  "stem": "A photodetector receives {{powerIn|nW}} of optical power.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the power in watts in scientific notation, to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "scientific",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(powerIn / (1 nW)) * (10^-6 mW)",
+        "unit": "W"
+      },
+      "workedSolution": "Nano means $10^{-9}$. Multiply the numerical value of {{powerIn|nW}} by $10^{-9}$ to give watts. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{W}$.",
+      "hint": [
+        "Nano describes a billionth of a unit.",
+        "Use an exponent of −9 to convert the given magnitude to watts.",
+        "Nano means $10^{-9}$. Multiply the numerical value of {{powerIn|nW}} by $10^{-9}$ to give watts. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{W}$."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "powerIn * 10^9",
+          "feedback": "A nanowatt is one billionth of a watt."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-power.golden.json",
+  "derived": {
+    "value": "powerIn to W",
+    "exponent": "(powerIn >= 1 nW) * 1 - 10",
+    "coefficient": "(value / (1 W)) / (10^exponent)"
+  },
+  "quick": true,
+  "calculator": false
+}

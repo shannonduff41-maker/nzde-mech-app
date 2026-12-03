@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m01.t.si-unit-materials",
+  "title": "Material quantities",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Check the quantities on a study sheet for material quantities.",
+        "A data table for material quantities gives the quantities but leaves the units blank.",
+        "Choose the unit labels for a measurement log covering material quantities."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "units",
+      "prompt": "Match each quantity to the full SI unit name and its symbol.",
+      "marks": 1,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Normal stress", "pascal (Pa)"],
+          ["Normal strain", "one (1)"],
+          ["Linear thermal expansion coefficient", "reciprocal kelvin (K⁻¹)"],
+          ["Specific volume", "cubic metre per kilogram (m³/kg)"],
+          ["Dynamic viscosity", "pascal second (Pa·s)"]
+        ],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "left": "Normal stress",
+          "right": "one (1)"
+        }
+      },
+      "workedSolution": "Read the unit from the definition. Normal stress uses pascal (Pa). Normal strain uses one (1). Linear thermal expansion coefficient uses reciprocal kelvin (K⁻¹). Specific volume uses cubic metre per kilogram (m³/kg). Dynamic viscosity uses pascal second (Pa·s).",
+      "hint": [
+        "Compare normal stress and normal strain. Do they measure the same kind of quantity?",
+        "Normal stress uses pascal (Pa). Work through the other rows by their definitions."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "gu-units",
+      "section": "3.1 Fundamental and Derived Units",
+      "chapter": "3"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/si-unit-materials.golden.json",
+  "calculator": false
+}

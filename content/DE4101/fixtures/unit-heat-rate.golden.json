@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "A thermal model gives the rate of heat transfer through a panel."
+    },
+    "expected": {
+      "name": ["watt"],
+      "symbol": ["W"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A test chamber reports the rate at which thermal energy crosses a window."
+    },
+    "expected": {
+      "name": ["watt"],
+      "symbol": ["W"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A heating experiment reports heat transfer per unit time."
+    },
+    "expected": {
+      "name": ["watt"],
+      "symbol": ["W"]
+    }
+  }
+]

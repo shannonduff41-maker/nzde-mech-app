@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-newton",
+  "title": "The newton",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A force of one ___ gives a 1 kg body an acceleration of 1 m/s² when it is the net force.",
+        "The SI unit equivalent to kg·m/s² is the ___.",
+        "A force unit formed by multiplying kilograms by metres per second squared is the ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["newton", "N"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "kilogram"
+        }
+      },
+      "workedSolution": "The newton measures force. The kilogram measures mass.",
+      "hint": [
+        "Start with mass times acceleration and name its unit.",
+        "Complete it using “newton”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "1, 6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-newton.golden.json",
+  "calculator": false
+}

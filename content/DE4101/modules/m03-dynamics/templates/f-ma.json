@@ -1,0 +1,105 @@
+{
+  "id": "DE4101.m03.t.f-ma",
+  "title": "Find the acceleration of a powered sled",
+  "skills": ["DE4101.LO1.s10"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 2
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [18, 24, 32, 45],
+      "unit": "kg"
+    },
+    "drive": {
+      "kind": "choice",
+      "values": [78, 96, 112, 145],
+      "unit": "N"
+    },
+    "dragIn": {
+      "kind": "choice",
+      "values": [18, 24, 32, 40],
+      "unit": "N"
+    }
+  },
+  "stem": "On a level rail inside a test rig, a horizontal drive pulls a sled of mass {{massIn|kg}} to the right with {{drive|N}}. Rolling resistance is {{dragIn|N}} to the left. Weight and normal force balance. Take rightwards as positive.",
+  "steps": [
+    {
+      "id": "net",
+      "prompt": "Determine the signed net horizontal force.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "net",
+        "check": "massIn*(drive/massIn-dragIn/massIn)",
+        "unit": "N"
+      },
+      "workedSolution": "Rightwards is positive, so the force sum is {{drive|N}} − {{dragIn|N}}, giving {{net|N|3sf}}.",
+      "hint": [
+        "Account for the leftwards resistance.",
+        "Subtract the opposing force from the drive.",
+        "The model result is {{net|N|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{drive|N}}-{{dragIn|N}} STO A",
+          "result": "{{net|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "applied-force-as-net",
+          "expr": "drive",
+          "feedback": "The drive is only one of the two horizontal forces."
+        }
+      ]
+    },
+    {
+      "id": "acc",
+      "prompt": "Calculate the acceleration.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$net/massIn",
+        "check": "drive/massIn-dragIn/massIn",
+        "unit": "m/s²"
+      },
+      "workedSolution": "$a=F_{\\mathrm{net}}/m$. Divide the unrounded net force (shown as {{net|N|3sf}}) by {{massIn|kg}} to get {{acc|m/s²|3sf}}.",
+      "hint": [
+        "Mass is the divisor in Newton’s second law.",
+        "Use the net force and keep its sign.",
+        "The model result is {{acc|m/s²|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A/{{massIn|kg}}",
+          "result": "{{acc|m/s²|10sf}}"
+        }
+      ],
+      "followThrough": ["net"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "19",
+      "pages": "195–202"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/f-ma.golden.json",
+  "derived": {
+    "net": "drive-dragIn",
+    "acc": "net/massIn"
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "hours": 1,
+      "minutes": 6
+    },
+    "expected": {
+      "value": 3960
+    }
+  },
+  {
+    "params": {
+      "hours": 3,
+      "minutes": 24
+    },
+    "expected": {
+      "value": 12240
+    }
+  },
+  {
+    "params": {
+      "hours": 4,
+      "minutes": 54
+    },
+    "expected": {
+      "value": 17640
+    }
+  }
+]

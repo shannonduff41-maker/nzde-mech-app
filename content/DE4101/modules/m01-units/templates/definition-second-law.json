@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-second-law",
+  "title": "Newton’s second law",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "For a body of fixed mass, net force equals mass times ___.",
+        "A fixed mass under a larger net force has a larger ___ in the direction of that force.",
+        "The ratio of net force to constant mass gives the body’s ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["acceleration"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "velocity"
+        }
+      },
+      "workedSolution": "At constant mass, the net force is mass times the signed acceleration.",
+      "hint": [
+        "Use the quantity that measures how quickly velocity changes.",
+        "Complete it using “acceleration”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "1, 6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-second-law.golden.json",
+  "calculator": false
+}

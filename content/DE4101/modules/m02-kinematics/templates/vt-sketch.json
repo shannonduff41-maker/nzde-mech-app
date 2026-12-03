@@ -1,0 +1,69 @@
+{
+  "id": "DE4101.m02.t.vt-sketch",
+  "title": "Sketch acceleration, cruise and braking",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 2
+  },
+  "params": {
+    "rise": {
+      "kind": "range",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "unit": "s"
+    },
+    "steady": {
+      "kind": "range",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "unit": "s"
+    },
+    "fall": {
+      "kind": "range",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "unit": "s"
+    },
+    "peak": {
+      "kind": "range",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "unit": "m/s"
+    }
+  },
+  "stem": "A trolley moves forwards on a straight guide. From rest it accelerates uniformly to {{peak|m/s}} in {{rise|s}}. It holds that velocity for {{steady|s}} and then brakes uniformly to rest in {{fall|s}}. Take forwards as positive.",
+  "steps": [
+    {
+      "id": "trace",
+      "prompt": "Sketch the velocity–time graph. Each grid interval is 1 s horizontally and 1 m/s vertically.",
+      "marks": 2,
+      "answer": {
+        "type": "grid-sketch",
+        "generator": "vt-sketch"
+      },
+      "workedSolution": "Place the endpoints at the cumulative times. Join the rise, the constant positive velocity and the fall to zero using straight lines.",
+      "hint": [
+        "Start at the origin and mark the end of acceleration.",
+        "Use the cumulative time for each change of motion.",
+        "Keep the middle segment horizontal at the top of the first ramp."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "18",
+      "pages": "187–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/vt-sketch.golden.json",
+  "generator": "vt-sketch",
+  "calculator": false
+}

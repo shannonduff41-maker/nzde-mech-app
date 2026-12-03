@@ -1,0 +1,64 @@
+{
+  "id": "DE4101.m01.t.convert-stress-pa",
+  "title": "Convert a stress from pascals to newtons per square millimetre",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "stress": {
+      "kind": "choice",
+      "values": [267000, 436000, 578000, 813000],
+      "unit": "Pa"
+    }
+  },
+  "stem": "A thin-film tension test reports {{stress|Pa}}. Treat it as a stress magnitude.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the stress in N/mm² using a decimal number and three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "expr": "value",
+        "check": "(stress / (1 Pa)) * (10^-6 MPa)",
+        "form": "prefix",
+        "unit": "N/mm²",
+        "sigFigs": 3
+      },
+      "workedSolution": "Expand Pa as N/m² and replace each square metre by one million square millimetres. Divide {{stress|Pa}} by one million on the numerical scale to obtain {{value|N/mm²|3sf}}.",
+      "hint": [
+        "Separate the force and area terms in a pascal.",
+        "Count square millimetres in a square metre along both axes.",
+        "Expand Pa as N/m² and replace each square metre by one million square millimetres. Divide {{stress|Pa}} by one million on the numerical scale to obtain {{value|N/mm²|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "area-prefix-once",
+          "expr": "stress*1000",
+          "feedback": "The denominator is area. Square the factor for one length."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-stress-pa.golden.json",
+  "derived": {
+    "value": "stress to N/mm^2"
+  },
+  "quick": true
+}

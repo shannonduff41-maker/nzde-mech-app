@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "speed": 24,
+      "decel": 60
+    },
+    "expected": {
+      "distance": 4.8
+    }
+  },
+  {
+    "params": {
+      "speed": 36,
+      "decel": 96
+    },
+    "expected": {
+      "distance": 6.75
+    }
+  },
+  {
+    "params": {
+      "speed": 56,
+      "decel": 120
+    },
+    "expected": {
+      "distance": 13.066666666666666
+    }
+  }
+]

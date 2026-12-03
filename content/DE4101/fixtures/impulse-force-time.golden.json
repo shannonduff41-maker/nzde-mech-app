@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "massIn": 1.5,
+      "start": 1.2,
+      "peak": 34,
+      "contact": 0.2
+    },
+    "expected": {
+      "kick": -3.4,
+      "finalVelocity": -1.0666666666666667
+    }
+  },
+  {
+    "params": {
+      "massIn": 2.5,
+      "start": 1.8,
+      "peak": 42,
+      "contact": 0.3
+    },
+    "expected": {
+      "kick": -6.3,
+      "finalVelocity": -0.72
+    }
+  },
+  {
+    "params": {
+      "massIn": 4.5,
+      "start": 2.4,
+      "peak": 68,
+      "contact": 0.4
+    },
+    "expected": {
+      "kick": -13.6,
+      "finalVelocity": -0.6222222222222222
+    }
+  }
+]

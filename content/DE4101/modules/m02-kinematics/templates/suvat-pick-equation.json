@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m02.t.suvat-pick-equation",
+  "title": "Choose an equation without time",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "intro",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A parts shuttle is accelerating uniformly. Its initial and final velocities and signed acceleration are known.",
+        "A test cart brakes uniformly. Its initial velocity, final velocity and signed acceleration are written in the log.",
+        "On a straight guide, the two endpoint velocities and constant signed acceleration are the only known quantities."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "equation",
+      "prompt": "Which equation determines the displacement without first finding time?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "no-time",
+            "text": "v² = u² + 2as"
+          },
+          {
+            "id": "time",
+            "text": "v = u + at",
+            "misconception": "suvat-missing-displacement"
+          },
+          {
+            "id": "average",
+            "text": "s = (u + v)t/2"
+          }
+        ],
+        "correct": ["no-time"]
+      },
+      "workedSolution": "The equation v² = u² + 2as contains both velocities, acceleration and displacement. It omits elapsed time.",
+      "hint": [
+        "Circle the given symbols u, v and a.",
+        "Use an equation with s that does not introduce t."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18",
+      "pages": "181–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/suvat-pick-equation.golden.json",
+  "quick": true,
+  "calculator": false
+}

@@ -1,0 +1,117 @@
+{
+  "id": "DE4101.m03.t.collision-rear-end",
+  "title": "Determine velocity and direction after rear contact",
+  "skills": ["DE4101.LO1.s11"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "massA": {
+      "kind": "choice",
+      "values": [2, 3, 4],
+      "unit": "kg"
+    },
+    "massB": {
+      "kind": "choice",
+      "values": [5, 6, 7],
+      "unit": "kg"
+    },
+    "entryA": {
+      "kind": "choice",
+      "values": [6, 7, 8, 9],
+      "unit": "m/s"
+    },
+    "entryB": {
+      "kind": "choice",
+      "values": [1, 2],
+      "unit": "m/s"
+    },
+    "gain": {
+      "kind": "choice",
+      "values": [2, 3, 4],
+      "unit": "m/s"
+    }
+  },
+  "stem": "During a guided bumper trial, cart A ({{massA|kg}}) catches cart B ({{massB|kg}}) from behind. Both are moving rightwards, at {{entryA|m/s}} and {{entryB|m/s}} respectively. Just after impact B moves rightwards at {{outB|m/s}}. Neglect external horizontal impulse during impact. Take rightwards as positive.",
+  "steps": [
+    {
+      "id": "impB",
+      "prompt": "Calculate the signed impulse received by B.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "impB",
+        "check": "massB*gain",
+        "unit": "N·s"
+      },
+      "workedSolution": "The impulse equals the change of B’s momentum. $J_B=m_B(v_B-u_B)$ with {{massB|kg}}, {{outB|m/s}} and {{entryB|m/s}}, giving {{impB|N·s|3sf}}.",
+      "hint": [
+        "Follow cart B alone through the contact.",
+        "Multiply its mass by the change of its signed velocity.",
+        "The model result is {{impB|N·s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{massB|kg}}*({{outB|m/s}}-{{entryB|m/s}}) STO A",
+          "result": "{{impB|N·s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "impulse-as-final-momentum",
+          "expr": "massB*outB",
+          "feedback": "B already had momentum before the contact. Subtract it."
+        }
+      ]
+    },
+    {
+      "id": "endA",
+      "prompt": "Determine A’s signed final velocity. Use a plus sign or a positive number for rightwards, a minus sign for leftwards and zero if stationary.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "entryA-$impB/massA",
+        "check": "(massA*entryA+massB*entryB-massB*(entryB+gain))/massA",
+        "unit": "m/s"
+      },
+      "workedSolution": "A receives the opposite impulse. Subtract the unrounded B impulse (shown as {{impB|N·s|3sf}}) divided by {{massA|kg}} from {{entryA|m/s}}. A positive result is rightwards, a negative result leftwards and zero means stationary. The signed velocity is {{endA|m/s|3sf}}.",
+      "hint": [
+        "Apply Newton’s third law to the two contact impulses.",
+        "Divide A’s negative impulse by its mass, then add to its initial velocity.",
+        "The model result is {{endA|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{entryA|m/s}}-A/{{massA|kg}}",
+          "result": "{{endA|m/s|10sf}}"
+        }
+      ],
+      "followThrough": ["impB"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "27",
+      "pages": "282–289"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/collision-rear-end.golden.json",
+  "constraints": ["outB >= endA", "outB-endA <= entryA-entryB"],
+  "derived": {
+    "outB": "entryB+gain",
+    "impB": "massB*(outB-entryB)",
+    "endA": "entryA-impB/massA"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "DE4101.m02.t.vt-read-accel",
+  "title": "Read acceleration on a sloping segment",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "start": {
+      "kind": "choice",
+      "values": [8, 11, 15, 18],
+      "unit": "m/s"
+    },
+    "finalSpeed": {
+      "kind": "choice",
+      "values": [1, 2, 4, 6],
+      "unit": "m/s"
+    },
+    "firstTime": {
+      "kind": "choice",
+      "values": [2, 4, 6],
+      "unit": "s"
+    },
+    "duration": {
+      "kind": "choice",
+      "values": [2, 3, 5, 7],
+      "unit": "s"
+    }
+  },
+  "stem": "A recorder’s velocity–time graph has a straight segment. Its endpoints are {{start|m/s}} at {{firstTime|s}} and {{finalSpeed|m/s}} at {{lastTime|s}}. Take forwards as positive.",
+  "steps": [
+    {
+      "id": "acc",
+      "prompt": "Calculate the signed gradient of the segment.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "acc",
+        "check": "2*(travel-start duration)/duration^2",
+        "unit": "m/s²"
+      },
+      "workedSolution": "Subtract the earlier velocity from the later velocity, and divide by the difference in times. $a=( {{finalSpeed|m/s}}-{{start|m/s}} )/( {{lastTime|s}}-{{firstTime|s}} )$. The gradient is {{acc|m/s²|3sf}}.",
+      "hint": [
+        "Use the gradient of this segment, including its sign.",
+        "Subtract the start time from the end time before dividing.",
+        "The model result is {{acc|m/s²|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{finalSpeed|m/s}}-{{start|m/s}})/({{lastTime|s}}-{{firstTime|s}})",
+          "result": "{{acc|m/s²|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "vt-divide-by-final-time",
+          "expr": "(finalSpeed-start)/lastTime",
+          "feedback": "Only the duration of this segment belongs in the denominator."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "18",
+      "pages": "187–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/vt-read-accel.golden.json",
+  "derived": {
+    "lastTime": "firstTime+duration",
+    "travel": "(start+finalSpeed)*duration/2",
+    "acc": "(finalSpeed-start)/(lastTime-firstTime)"
+  },
+  "quick": true
+}

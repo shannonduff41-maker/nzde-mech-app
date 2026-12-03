@@ -1,0 +1,47 @@
+[
+  {
+    "params": {
+      "scenario": "Check the quantities on a study sheet for dimensions and fluid quantities."
+    },
+    "expected": {
+      "units": [
+        ["Water head", "metre (m)"],
+        ["Tank volume", "cubic metre (m³)"],
+        ["Cross-sectional area", "square metre (m²)"],
+        ["Pressure", "pascal (Pa)"],
+        ["Mass density", "kilogram per cubic metre (kg/m³)"],
+        ["Volumetric flow rate", "cubic metre per second (m³/s)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A data table for dimensions and fluid quantities gives the quantities but leaves the units blank."
+    },
+    "expected": {
+      "units": [
+        ["Water head", "metre (m)"],
+        ["Tank volume", "cubic metre (m³)"],
+        ["Cross-sectional area", "square metre (m²)"],
+        ["Pressure", "pascal (Pa)"],
+        ["Mass density", "kilogram per cubic metre (kg/m³)"],
+        ["Volumetric flow rate", "cubic metre per second (m³/s)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Choose the unit labels for a measurement log covering dimensions and fluid quantities."
+    },
+    "expected": {
+      "units": [
+        ["Water head", "metre (m)"],
+        ["Tank volume", "cubic metre (m³)"],
+        ["Cross-sectional area", "square metre (m²)"],
+        ["Pressure", "pascal (Pa)"],
+        ["Mass density", "kilogram per cubic metre (kg/m³)"],
+        ["Volumetric flow rate", "cubic metre per second (m³/s)"]
+      ]
+    }
+  }
+]

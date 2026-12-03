@@ -1,0 +1,58 @@
+---
+id: DE4101.m01.l03
+title: Unit conversions that catch people
+skills: [DE4101.LO1.s01]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A stress value can look very different on two data sheets. Convert it before comparing the values.
+
+</Why>
+
+## Cancel units before calculating
+
+Write each conversion as a fraction equal to one. Arrange it to cancel the original unit. Speed in km/h becomes m/s by multiplying by one thousand and dividing by three thousand six hundred. Convert hours and minutes separately, then add seconds. For area, square the length factor. A square metre contains a million square millimetres, so a newton per square millimetre equals a megapascal.
+
+A tonne is one thousand kilograms. Divide the kilogram value by one thousand to recover tonnes. One bar is one hundred kilopascals. Use the stated factor for mmHg and keep its precision until the final answer. Finally check the scale: a larger unit gives a smaller number for the same quantity.
+
+<WorkedExample template="DE4101.m01.t.convert-stress" seed={410203} />
+
+<Check template="DE4101.m01.t.convert-speed" count={1} />
+
+<Check template="DE4101.m01.t.convert-time" count={1} />
+
+<Check template="DE4101.m01.t.convert-pressure" count={1} />
+
+<Check template="DE4101.m01.t.convert-mass" count={1} />
+
+<Mistake id="area-prefix-once">
+
+Convert the length factor in both directions of a square. The result is an area ratio.
+
+</Mistake>
+
+<KeyPoint>
+
+Name both units and cancel the original one.
+
+</KeyPoint>
+
+<Video id="conversion-video" />
+
+<FurtherReading>
+  <Cite book="gu-units" chapter="4" section="4.4 Conversions in the SI" />
+  <Cite book="bird-sme" chapter="15" pages="169–174" />
+</FurtherReading>

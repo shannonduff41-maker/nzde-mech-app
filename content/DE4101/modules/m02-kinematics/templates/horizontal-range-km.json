@@ -1,0 +1,103 @@
+{
+  "id": "DE4101.m02.t.horizontal-range-km",
+  "title": "Express horizontal range in kilometres",
+  "skills": ["DE4101.LO1.s09"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "heightIn": {
+      "kind": "choice",
+      "values": [15, 25, 35, 45],
+      "unit": "m"
+    },
+    "horizontal": {
+      "kind": "choice",
+      "values": [12, 16, 21, 26],
+      "unit": "m/s"
+    }
+  },
+  "stem": "In a drop-tower trial a test sphere leaves an elevated guide at {{horizontal|m/s}} horizontally, {{heightIn|m}} above a level catch surface. Neglect air resistance and take outwards and downwards as positive. Use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "fall",
+      "prompt": "Calculate the time until the sphere reaches the catch surface.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "fall",
+        "check": "(2 heightIn)/sqrt(2 g heightIn)",
+        "unit": "s"
+      },
+      "workedSolution": "The sphere starts with zero vertical speed. From $h=gt^2/2$, take the positive root of $2\\times {{heightIn|m}} / {{g|m/s²}}$. The fall time is {{fall|s|3sf}}.",
+      "hint": [
+        "Use only the vertical data to find time.",
+        "Rearrange h = gt²/2.",
+        "The model result is {{fall|s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2*{{heightIn|m}}/{{g|m/s^2}}) STO A",
+          "result": "{{fall|s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "horizontal-speed-changes-fall-time",
+          "expr": "heightIn/horizontal",
+          "feedback": "The horizontal speed does not appear in the vertical motion."
+        }
+      ]
+    },
+    {
+      "id": "rangeX",
+      "prompt": "Determine the horizontal range in kilometres.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "horizontal*$fall",
+        "check": "sqrt(heightIn/(g/(2 horizontal^2)))",
+        "unit": "km"
+      },
+      "workedSolution": "Multiply {{horizontal|m/s}} by the unrounded fall time (shown as {{fall|s|3sf}}), then divide the numerical distance in metres by 1000. The horizontal range is {{rangeX|km|3sf}}.",
+      "hint": [
+        "The horizontal component stays constant while the sphere falls.",
+        "Convert the product of speed in m/s and fall time in s from metres to kilometres.",
+        "The horizontal range is {{rangeX|km|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{horizontal|m/s}}*A/1000",
+          "result": "{{rangeX|km|10sf}}"
+        }
+      ],
+      "followThrough": ["fall"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "4"
+    },
+    {
+      "book": "meriam-dynamics-9e",
+      "section": "Projectile motion"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/horizontal-range-km.golden.json",
+  "derived": {
+    "fall": "sqrt(2 heightIn/g)",
+    "rangeX": "horizontal*fall"
+  }
+}

@@ -1,0 +1,68 @@
+---
+id: DE4101.m03.l03
+title: Collisions and recoil
+skills: [DE4101.LO1.s11]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+After two objects contact, one can reverse even when they were initially moving in the same direction.
+
+</Why>
+
+## Separate the intervals and choose a system
+
+During a short collision, take both objects as the system. Negligible external impulse along the motion means total signed momentum is unchanged. Stick together means one shared velocity and both masses in the denominator. If they separate, account for both final momenta. For recoil from rest, the final momenta are equal in magnitude and opposite in sign.
+
+A pile driver needs three intervals. Use gravity during free fall, momentum during impact, and work–energy during penetration. Downwards is positive for that vertical model. Gravity continues doing work as the joined hammer and pile move down; the upward soil force removes that work as well as their post-impact kinetic energy.
+
+<Figure
+  component="mechanics/Collision"
+  props={{
+    a: { mass: 3, velocity: 4 },
+    b: { mass: 5, velocity: -2 },
+    restitution: 0,
+  }}
+  caption="A rightward arrival and a leftward arrival give opposite signs. Both carts leave together to the right in this illustration."
+  alt="Cart A moves right, cart B moves left, and the joined pair moves slowly right after contact."
+/>
+
+<WorkedExample template="DE4101.m03.t.collision-rear-end" seed={410403} />
+
+<Check template="DE4101.m03.t.collision-head-on-coalesce" count={1} />
+
+<Check template="DE4101.m03.t.recoil" count={1} />
+
+<Check template="DE4101.m03.t.pile-driver" count={1} />
+
+<Mistake id="collision-ignore-velocity-sign">
+
+Copy velocities with signs before multiplying by mass. This also tells you the direction from the final answer.
+
+</Mistake>
+
+<KeyPoint>
+
+When the body pair sticks, conserve its momentum across impact. Carry its common velocity into the next model.
+
+</KeyPoint>
+
+<Video id="collision-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="27" pages="282–289" />
+  <Cite book="bird-sme" chapter="21" pages="218–233" />
+</FurtherReading>

@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "heightIn": 15,
+      "horizontal": 12
+    },
+    "expected": {
+      "fall": 1.7487435419566724,
+      "rangeX": 0.020984922503480066
+    }
+  },
+  {
+    "params": {
+      "heightIn": 25,
+      "horizontal": 21
+    },
+    "expected": {
+      "fall": 2.2576182049286544,
+      "rangeX": 0.04740998230350174
+    }
+  },
+  {
+    "params": {
+      "heightIn": 45,
+      "horizontal": 26
+    },
+    "expected": {
+      "fall": 3.0289126640769135,
+      "rangeX": 0.07875172926599976
+    }
+  }
+]

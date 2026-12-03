@@ -1,0 +1,64 @@
+{
+  "id": "DE4101.m02.t.vt-distance-sign",
+  "title": "Use area when direction reverses",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "core",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A robot first moves forwards and then returns partway along the same guide.",
+        "A shuttle moves to the right, stops briefly, and then comes back to the left.",
+        "A trace crosses from positive velocity to negative velocity on a straight guide."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "method",
+      "prompt": "How should you use the velocity–time graph to determine total distance?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "signed",
+            "text": "Add the signed areas, keeping negative areas negative.",
+            "misconception": "vt-negative-area-as-distance"
+          },
+          {
+            "id": "slope",
+            "text": "Add the magnitudes of the gradients.",
+            "misconception": "vt-slope-as-distance"
+          },
+          {
+            "id": "absolute",
+            "text": "Split at zero velocity and add the magnitudes of the areas."
+          }
+        ],
+        "correct": ["absolute"]
+      },
+      "workedSolution": "Distance accumulates during travel in either direction. Split the trace at each crossing of zero and add the magnitudes of the areas.",
+      "hint": [
+        "Consider what the part below the axis means.",
+        "Distance cannot decrease when the object comes back."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "18",
+      "pages": "187–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/vt-distance-sign.golden.json",
+  "quick": true,
+  "calculator": false
+}

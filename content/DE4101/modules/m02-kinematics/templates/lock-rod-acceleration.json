@@ -1,0 +1,78 @@
+{
+  "id": "DE4101.m02.t.lock-rod-acceleration",
+  "title": "Calculate a lock rod’s acceleration",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "entry": {
+      "kind": "choice",
+      "values": [5, 8, 12],
+      "unit": "mm/s"
+    },
+    "exit": {
+      "kind": "choice",
+      "values": [23, 32, 38, 44],
+      "unit": "mm/s"
+    },
+    "duration": {
+      "kind": "choice",
+      "values": [0.25, 0.4, 0.5],
+      "unit": "s"
+    }
+  },
+  "stem": "Use a fictional model of the lock rod in an electro-mechanical points machine. The following velocities and time are assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise. It changes uniformly from {{entry|mm/s}} to {{exit|mm/s}} in {{duration|s}}. Take outward as positive.",
+  "steps": [
+    {
+      "id": "acc",
+      "prompt": "Calculate the acceleration.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "acc",
+        "check": "2*((entry+exit)*duration/2-entry duration)/duration^2",
+        "unit": "mm/s²"
+      },
+      "workedSolution": "Subtract the initial velocity {{entry|mm/s}} from the final velocity {{exit|mm/s}}. Divide by {{duration|s}} to get {{acc|mm/s²|3sf}}.",
+      "hint": [
+        "Read the change in velocity across the interval.",
+        "Convert only if you change the length unit in both speeds.",
+        "The model result is {{acc|mm/s²|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{exit|mm/s}}-{{entry|mm/s}})/{{duration|s}}",
+          "result": "{{acc|mm/s²|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "suvat-assumes-rest",
+          "expr": "exit/duration",
+          "feedback": "Use the change in velocity. The rod was moving when the interval began."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "18",
+      "pages": "187–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/lock-rod-acceleration.golden.json",
+  "derived": {
+    "acc": "(exit-entry)/duration"
+  },
+  "quick": true,
+  "contexts": ["rail"]
+}

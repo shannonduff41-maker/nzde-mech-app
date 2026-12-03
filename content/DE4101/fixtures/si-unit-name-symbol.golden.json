@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "scenario": "Check the quantities on a study sheet for energy, power, momentum and temperature."
+    },
+    "expected": {
+      "units": [
+        ["Gravitational potential energy", "joule (J)"],
+        ["Rate of heat transfer", "watt (W)"],
+        ["Linear momentum", "kilogram metre per second (kg·m/s)"],
+        ["Absolute temperature", "kelvin (K)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A data table for energy, power, momentum and temperature gives the quantities but leaves the units blank."
+    },
+    "expected": {
+      "units": [
+        ["Gravitational potential energy", "joule (J)"],
+        ["Rate of heat transfer", "watt (W)"],
+        ["Linear momentum", "kilogram metre per second (kg·m/s)"],
+        ["Absolute temperature", "kelvin (K)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Choose the unit labels for a measurement log covering energy, power, momentum and temperature."
+    },
+    "expected": {
+      "units": [
+        ["Gravitational potential energy", "joule (J)"],
+        ["Rate of heat transfer", "watt (W)"],
+        ["Linear momentum", "kilogram metre per second (kg·m/s)"],
+        ["Absolute temperature", "kelvin (K)"]
+      ]
+    }
+  }
+]

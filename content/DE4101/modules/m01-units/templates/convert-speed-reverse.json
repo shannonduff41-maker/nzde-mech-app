@@ -1,0 +1,74 @@
+{
+  "id": "DE4101.m01.t.convert-speed-reverse",
+  "title": "Convert a speed to kilometres per hour",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "speed": {
+      "kind": "choice",
+      "values": [3.5, 7.5, 12.5, 16.5],
+      "unit": "m/s"
+    }
+  },
+  "stem": "A trackless camera dolly moves at {{speed|m/s}} on a test strip.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in km/h. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(speed / (1 m/s)) * (0.001 km) / (1/3600 h)",
+        "unit": "km/h"
+      },
+      "workedSolution": "Multiply the numerical value in m/s by 3.6, because a metre is one thousandth of a kilometre and an hour contains 3600 seconds. Use {{speed|m/s}} × 3.6. {{value|km/h|3sf}}.",
+      "hint": [
+        "Change metres to kilometres and seconds to hours.",
+        "Use the factor 3600 ÷ 1000 on the m/s magnitude.",
+        "Multiply the numerical value in m/s by 3.6, because a metre is one thousandth of a kilometre and an hour contains 3600 seconds. Use {{speed|m/s}} × 3.6. {{value|km/h|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{speed|m/s}}*3.6",
+          "result": "{{value|km/h|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "speed / 3.6^2",
+          "feedback": "A speed expressed in km/h has a larger numerical value than the same speed in m/s."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-speed-reverse.golden.json",
+  "derived": {
+    "value": "speed to km/h"
+  },
+  "quick": true
+}

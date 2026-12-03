@@ -1,0 +1,84 @@
+{
+  "id": "DE4101.m01.t.two-force-resultant-range",
+  "title": "Find the range of a two-force resultant",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1.0
+  },
+  "params": {
+    "forceA": {
+      "kind": "range",
+      "min": 28,
+      "max": 40,
+      "step": 4,
+      "unit": "N"
+    },
+    "forceB": {
+      "kind": "range",
+      "min": 12,
+      "max": 28,
+      "step": 4,
+      "unit": "N"
+    }
+  },
+  "stem": "Two actuators apply forces of magnitudes {{forceA|N}} and {{forceB|N}} at one point. The angle between them can range from 0° to 180°.",
+  "steps": [
+    {
+      "id": "low",
+      "prompt": "Determine the smallest resultant magnitude.",
+      "marks": 0.5,
+      "answer": {
+        "type": "numeric",
+        "expr": "low",
+        "check": "sqrt(forceA^2 + forceB^2 - 2 forceA forceB)",
+        "unit": "N"
+      },
+      "workedSolution": "Opposed forces give the smallest magnitude. In the direction of the larger force, subtract {{forceB|N}} from {{forceA|N}} to get {{low|N|3sf}}.",
+      "hint": [
+        "Rotate the smaller vector to oppose the larger one.",
+        "Subtract the smaller magnitude from the larger.",
+        "The model result is {{low|N|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "laws-confused",
+          "expr": "forceA+forceB",
+          "feedback": "The sum is the largest resultant. Oppose the forces to minimise it."
+        }
+      ]
+    },
+    {
+      "id": "high",
+      "prompt": "Determine the greatest resultant magnitude.",
+      "marks": 0.5,
+      "answer": {
+        "type": "numeric",
+        "expr": "high",
+        "check": "sqrt(forceA^2 + forceB^2 + 2 forceA forceB)",
+        "unit": "N"
+      },
+      "workedSolution": "Align both forces in the same direction. Add {{forceA|N}} and {{forceB|N}} to get {{high|N|3sf}}.",
+      "hint": [
+        "Which orientation means the smaller force contributes all of its magnitude?",
+        "Point both forces in the same direction and add.",
+        "The model result is {{high|N|3sf}}."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/two-force-resultant-range.golden.json",
+  "derived": {
+    "low": "forceA-forceB",
+    "high": "forceA+forceB"
+  },
+  "calculator": false
+}

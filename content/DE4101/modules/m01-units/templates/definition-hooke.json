@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-hooke",
+  "title": "Hooke’s law",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Within its proportional range, the force needed to stretch a spring is directly proportional to its ___.",
+        "After subtracting the unloaded length, Hooke’s law relates force to the spring’s ___.",
+        "In the linear part of a spring test, doubling the tensile force doubles the ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["extension", "elongation", "change in length"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "length"
+        }
+      },
+      "workedSolution": "Hooke’s law relates force to extension measured from the unloaded position within the proportional range.",
+      "hint": [
+        "Measure the spring’s change from its unloaded state.",
+        "Complete it using “extension”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "3"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-hooke.golden.json",
+  "calculator": false
+}

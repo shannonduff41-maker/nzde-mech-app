@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-voltmeter",
+  "title": "Voltmeter placement",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "To measure the potential difference across a low-voltage teaching resistor, connect the voltmeter in ___.",
+        "A voltmeter measures between the two ends of a component, so it goes in ___.",
+        "Complete the sketch instruction for a classroom circuit. Draw the voltmeter in ___ with the resistor."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["parallel"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "series"
+        }
+      },
+      "workedSolution": "A voltmeter measures between two nodes, across the component. Draw it in parallel.",
+      "hint": [
+        "Find the two nodes whose potential difference you need.",
+        "Complete it using “parallel”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "9"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-voltmeter.golden.json",
+  "calculator": false
+}

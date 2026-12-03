@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m01.t.prefix-convert",
+  "title": "Express a small clearance with a prefix",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "lengthIn": {
+      "kind": "choice",
+      "values": [0.23, 0.48, 0.67, 0.91],
+      "unit": "mm"
+    }
+  },
+  "stem": "A camera carriage has a guide clearance of {{lengthIn|mm}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in µm in prefix notation, to 3 significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "expr": "value",
+        "check": "(lengthIn / (1 mm)) * (10^-3 m)",
+        "unit": "µm",
+        "form": "prefix",
+        "sigFigs": 3
+      },
+      "workedSolution": "A millimetre is one thousand micrometres. Multiply the numerical value of {{lengthIn|mm}} by 1000 and write the micrometre symbol. Enter {{value|µm|3sf}} in prefix notation.",
+      "hint": [
+        "How many micrometres fit into one millimetre?",
+        "Use the factor 1000 on the numerical clearance.",
+        "A millimetre is one thousand micrometres. Multiply the numerical value of {{lengthIn|mm}} by 1000 and write the micrometre symbol. Enter {{value|µm|3sf}} in prefix notation."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "lengthIn/1000^2",
+          "feedback": "More micrometres than millimetres fit into the same clearance."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/prefix-convert.golden.json",
+  "derived": {
+    "value": "lengthIn to um"
+  },
+  "quick": true,
+  "calculator": false
+}
