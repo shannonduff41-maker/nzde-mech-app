@@ -9,8 +9,7 @@ import {
 import { allowsContext } from '../../content/contexts';
 import { contentIndex } from '../../content/load';
 import { reviewDay } from '../../engine/srs/queue';
-import { readDashboardActivity } from '../../storage/dashboard-activity';
-import { readMasterySnapshot } from '../../storage/mastery-snapshot';
+import { hasDashboardRecords } from '../../storage/initial-reads';
 import { loadStudyGates } from '../study-gates';
 
 export function lessonPath(id: string) {
@@ -78,12 +77,28 @@ function currentStudy(
 
 /** Use one clock for review, evidence and activity. */
 export async function loadDashboard(now = new Date()) {
-  const snapshot = readMasterySnapshot();
+  const hasRecords = await hasDashboardRecords();
+  const snapshot = hasRecords
+    ? import('../../storage/mastery-snapshot').then(({ readMasterySnapshot }) =>
+        readMasterySnapshot(),
+      )
+    : Promise.resolve({
+        profile: undefined,
+        evidence: [],
+        checkpoints: [],
+        progress: [],
+        exams: [],
+      });
+  const activityRead = hasRecords
+    ? import('../../storage/dashboard-activity').then(
+        ({ readDashboardActivity }) => readDashboardActivity(now),
+      )
+    : { activity: [], attempts: [], recordedMs: 0 };
   const gatesPromise = loadStudyGates(now, () => snapshot);
   const [{ profile, progress }, gates, activity] = await Promise.all([
     snapshot,
     gatesPromise,
-    readDashboardActivity(now),
+    activityRead,
   ]);
   const due = progress.some(({ completed }) => completed)
     ? await (

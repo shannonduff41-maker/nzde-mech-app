@@ -201,6 +201,27 @@ export async function hasStoredAssessment(paper: string) {
   return lookup.status === 'upgrade' || (lookup.value ?? 0) > 0;
 }
 
+/** Decide whether the dashboard needs to open the full study repositories. */
+export async function hasDashboardRecords() {
+  const stores = [
+    'profile',
+    'lessonProgress',
+    'evidence',
+    'checkpoints',
+    'exams',
+    'attempts',
+    'reviewLog',
+    'drafts',
+  ];
+  const lookup = await readExisting(stores, async (transaction) => {
+    const counts = await Promise.all(
+      stores.map((name) => result(transaction.objectStore(name).count())),
+    );
+    return counts.some((count) => count > 0);
+  });
+  return lookup.status === 'upgrade' || lookup.value === true;
+}
+
 type MasteryStart = {
   profile:
     | Pick<

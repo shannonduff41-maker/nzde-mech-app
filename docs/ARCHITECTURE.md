@@ -1068,7 +1068,8 @@ start time so they remain usable if the authored catalogue changes.
 ### 10.1 Dashboard profile and progress
 
 The dashboard evaluates one mastery snapshot and shares that evaluation with the daily
-review count. The programme index supplies credit values and plan defaults. A paper counts
+review count. A native IndexedDB check lets an empty dashboard open without loading
+the full repositories. Existing or older study records still use the repository path. The programme index supplies credit values and plan defaults. A paper counts
 once towards the total if mastered (including later refresh) or officially passed. The LO
 heatmap shows current mastery states. Exam readiness uses the latest valid submitted mock
 as a proxy.
