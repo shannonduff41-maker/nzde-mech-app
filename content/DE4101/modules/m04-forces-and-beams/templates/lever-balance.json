@@ -1,0 +1,91 @@
+{
+  "id": "DE4101.m04.t.lever-balance",
+  "title": "Determine the clamp rod force",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s05"],
+  "difficulty": "core",
+  "params": {
+    "input": {
+      "kind": "choice",
+      "values": [178, 247, 316],
+      "unit": "N"
+    },
+    "handle": {
+      "kind": "choice",
+      "values": [0.64, 0.78, 0.92],
+      "unit": "m"
+    },
+    "arm": {
+      "kind": "choice",
+      "values": [0.12, 0.16, 0.22],
+      "unit": "m"
+    }
+  },
+  "stem": "A hand lever applies a load to a clamping rod on a workbench. The lever is held stationary and horizontal and both applied forces are vertical. Neglect lever weight and pivot friction. The hand force is {{input|N}}, with perpendicular arm {{handle|m}}, and turns the lever clockwise. The rod acts with perpendicular arm {{arm|m}} and opposes that rotation. Take anticlockwise moments as positive.",
+  "steps": [
+    {
+      "id": "rod",
+      "prompt": "Calculate the force magnitude at the rod.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "input*handle/arm",
+        "check": "input*(handle*cos(60 deg))/(arm*sin(30 deg))",
+        "unit": "N"
+      },
+      "workedSolution": "Balance moments about the pivot. The rod and hand forces are $F_r$ and $F_h$ in N, with arms $d_r$ and $d_h$ in m. The rod gives $+F_r d_r$ and the hand gives $-F_h d_h$. Use {{input|N}} × {{handle|m}} divided by {{arm|m}}. This gives {{rod|N|3sf}}.",
+      "hint": [
+        "Use the pivot to eliminate the reaction in the clamp.",
+        "The clamp rod has the shorter arm and needs the larger force.",
+        "Start with {{input|N}} × {{handle|m}} ÷ {{arm|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{input|N}}*{{handle|m}}/{{arm|m}}",
+          "result": "{{rod|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-rod",
+          "expr": "input*arm/handle",
+          "feedback": "Divide by the rod’s moment arm after finding the applied hand moment."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "22",
+      "pages": "234–242"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/lever-balance.golden.json",
+  "quick": true,
+  "derived": {
+    "rod": "input*handle/arm"
+  },
+  "diagram": {
+    "component": "mechanics/Lever",
+    "props": {
+      "loads": [
+        {
+          "at": "arm",
+          "direction": "\"up\"",
+          "label": "\"Rod\""
+        },
+        {
+          "at": "handle",
+          "direction": "\"down\"",
+          "label": "\"Hand\"",
+          "magnitude": "input"
+        }
+      ]
+    }
+  }
+}

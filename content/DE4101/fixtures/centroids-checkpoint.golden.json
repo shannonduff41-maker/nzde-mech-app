@@ -1,0 +1,62 @@
+[
+  {
+    "params": {
+      "wide": 142,
+      "high": 56,
+      "stemWidth": 94,
+      "stemHeight": 44,
+      "radius": 16,
+      "spread": 46,
+      "holeY": 36,
+      "thickness": 11
+    },
+    "expected": {
+      "axis": 71.0,
+      "holes": 1608.495438637974,
+      "area": 10479.504561362026,
+      "moment": 487358.16420903296,
+      "ordinate": 46.50584017167419,
+      "depth": 5.5
+    }
+  },
+  {
+    "params": {
+      "wide": 164,
+      "high": 72,
+      "stemWidth": 64,
+      "stemHeight": 58,
+      "radius": 9,
+      "spread": 28,
+      "holeY": 28,
+      "thickness": 25
+    },
+    "expected": {
+      "axis": 82.0,
+      "holes": 508.93800988154646,
+      "area": 15011.061990118453,
+      "moment": 785749.7357233167,
+      "ordinate": 52.3447132681594,
+      "depth": 12.5
+    }
+  },
+  {
+    "params": {
+      "wide": 188,
+      "high": 84,
+      "stemWidth": 76,
+      "stemHeight": 32,
+      "radius": 12,
+      "spread": 35,
+      "holeY": 31,
+      "thickness": 18
+    },
+    "expected": {
+      "axis": 94.0,
+      "holes": 904.7786842338604,
+      "area": 17319.22131576614,
+      "moment": 878415.8607887503,
+      "ordinate": 50.71913134969327,
+      "depth": 9.0
+    }
+  }
+]

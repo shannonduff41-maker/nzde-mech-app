@@ -1,0 +1,79 @@
+{
+  "id": "DE4101.m04.t.vertical-component",
+  "title": "Calculate the vertical component of the tether force",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s03"],
+  "difficulty": "core",
+  "params": {
+    "force": {
+      "kind": "choice",
+      "values": [125, 180, 235, 290],
+      "unit": "N"
+    },
+    "angle": {
+      "kind": "choice",
+      "values": [26, 123, 218, 310]
+    }
+  },
+  "stem": "A tether exerts {{force|N}} at {{angle}}° anticlockwise from the positive horizontal. Take rightwards and upwards as positive.",
+  "steps": [
+    {
+      "id": "component",
+      "prompt": "Calculate the signed vertical component of the tether force.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "force*sin(angle deg)",
+        "check": "force*cos((90-angle) deg)",
+        "unit": "N"
+      },
+      "workedSolution": "Project the force onto the vertical axis. Use {{force|N}} × sin({{angle}}°). This gives {{component|N|3sf}}.",
+      "hint": [
+        "Trace the tether arrow onto the vertical axis.",
+        "The vertical component of the tether force uses sin of the printed angle.",
+        "Start with {{force|N}} × sin({{angle}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{force|N}}*sin({{angle}})",
+          "result": "{{component|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-component",
+          "expr": "-component",
+          "feedback": "The vertical projection takes its sign from the direction of the force."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/vertical-component.golden.json",
+  "quick": true,
+  "diagram": {
+    "component": "mechanics/ParticleFBD",
+    "props": {
+      "forces": [
+        {
+          "label": "\"F\"",
+          "angle": "angle",
+          "magnitude": "force"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "component": "force*sin(angle deg)"
+  }
+}

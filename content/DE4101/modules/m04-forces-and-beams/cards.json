@@ -1,0 +1,160 @@
+[
+  {
+    "id": "DE4101.m04.c.resolve-force-practice",
+    "lesson": "DE4101.m04.l01",
+    "kind": "template",
+    "template": "DE4101.m04.t.resolve-force"
+  },
+  {
+    "id": "DE4101.m04.c.vertical-component-practice",
+    "lesson": "DE4101.m04.l01",
+    "kind": "template",
+    "template": "DE4101.m04.t.vertical-component"
+  },
+  {
+    "id": "DE4101.m04.c.points-drive-component-practice",
+    "lesson": "DE4101.m04.l01",
+    "kind": "template",
+    "template": "DE4101.m04.t.points-drive-component"
+  },
+  {
+    "id": "DE4101.m04.c.points-guide-component-practice",
+    "lesson": "DE4101.m04.l01",
+    "kind": "template",
+    "template": "DE4101.m04.t.points-guide-component"
+  },
+  {
+    "id": "DE4101.m04.c.three-force-resultant-practice",
+    "lesson": "DE4101.m04.l02",
+    "kind": "template",
+    "template": "DE4101.m04.t.three-force-resultant"
+  },
+  {
+    "id": "DE4101.m04.c.equilibrant-practice",
+    "lesson": "DE4101.m04.l02",
+    "kind": "template",
+    "template": "DE4101.m04.t.equilibrant"
+  },
+  {
+    "id": "DE4101.m04.c.polygon-closure-practice",
+    "lesson": "DE4101.m04.l02",
+    "kind": "template",
+    "template": "DE4101.m04.t.polygon-closure"
+  },
+  {
+    "id": "DE4101.m04.c.equilibrant-direction",
+    "lesson": "DE4101.m04.l02",
+    "kind": "concept",
+    "front": "How does the equilibrant relate to the resultant?",
+    "back": "It has the same magnitude and points 180° in the opposite direction."
+  },
+  {
+    "id": "DE4101.m04.c.rope-pulley-angle-practice",
+    "lesson": "DE4101.m04.l03",
+    "kind": "template",
+    "template": "DE4101.m04.t.rope-pulley-angle"
+  },
+  {
+    "id": "DE4101.m04.c.fbd-build-practice",
+    "lesson": "DE4101.m04.l03",
+    "kind": "template",
+    "template": "DE4101.m04.t.fbd-build"
+  },
+  {
+    "id": "DE4101.m04.c.lami-three-force-practice",
+    "lesson": "DE4101.m04.l03",
+    "kind": "template",
+    "template": "DE4101.m04.t.lami-three-force"
+  },
+  {
+    "id": "DE4101.m04.c.pulley-ideal-practice",
+    "lesson": "DE4101.m04.l03",
+    "kind": "template",
+    "template": "DE4101.m04.t.pulley-ideal"
+  },
+  {
+    "id": "DE4101.m04.c.pulley-tensions-weight-practice",
+    "lesson": "DE4101.m04.l04",
+    "kind": "template",
+    "template": "DE4101.m04.t.pulley-tensions-weight"
+  },
+  {
+    "id": "DE4101.m04.c.fixed-pulley-tension-practice",
+    "lesson": "DE4101.m04.l04",
+    "kind": "template",
+    "template": "DE4101.m04.t.fixed-pulley-tension"
+  },
+  {
+    "id": "DE4101.m04.c.moving-pulley-practice",
+    "lesson": "DE4101.m04.l04",
+    "kind": "template",
+    "template": "DE4101.m04.t.moving-pulley"
+  },
+  {
+    "id": "DE4101.m04.c.lever-balance-practice",
+    "lesson": "DE4101.m04.l05",
+    "kind": "template",
+    "template": "DE4101.m04.t.lever-balance"
+  },
+  {
+    "id": "DE4101.m04.c.moment-calc-practice",
+    "lesson": "DE4101.m04.l05",
+    "kind": "template",
+    "template": "DE4101.m04.t.moment-calc"
+  },
+  {
+    "id": "DE4101.m04.c.couple-moment-practice",
+    "lesson": "DE4101.m04.l05",
+    "kind": "template",
+    "template": "DE4101.m04.t.couple-moment"
+  },
+  {
+    "id": "DE4101.m04.c.points-lever-balance-practice",
+    "lesson": "DE4101.m04.l05",
+    "kind": "template",
+    "template": "DE4101.m04.t.points-lever-balance"
+  },
+  {
+    "id": "DE4101.m04.c.points-crank-torque-practice",
+    "lesson": "DE4101.m04.l05",
+    "kind": "template",
+    "template": "DE4101.m04.t.points-crank-torque"
+  },
+  {
+    "id": "DE4101.m04.c.moment-arm",
+    "lesson": "DE4101.m04.l05",
+    "kind": "concept",
+    "front": "What distance belongs in the moment of a force?",
+    "back": "The perpendicular distance from the pivot to the line of action, in metres."
+  },
+  {
+    "id": "DE4101.m04.c.beam-reactions-practice",
+    "lesson": "DE4101.m04.l06",
+    "kind": "template",
+    "template": "DE4101.m04.t.beam-reactions"
+  },
+  {
+    "id": "DE4101.m04.c.udl-equivalent-practice",
+    "lesson": "DE4101.m04.l06",
+    "kind": "template",
+    "template": "DE4101.m04.t.udl-equivalent"
+  },
+  {
+    "id": "DE4101.m04.c.beam-point-share-practice",
+    "lesson": "DE4101.m04.l06",
+    "kind": "template",
+    "template": "DE4101.m04.t.beam-point-share"
+  },
+  {
+    "id": "DE4101.m04.c.beam-overhang-practice",
+    "lesson": "DE4101.m04.l06",
+    "kind": "template",
+    "template": "DE4101.m04.t.beam-overhang"
+  },
+  {
+    "id": "DE4101.m04.c.fbd-identify-practice",
+    "lesson": "DE4101.m04.l03",
+    "kind": "template",
+    "template": "DE4101.m04.t.fbd-identify"
+  }
+]

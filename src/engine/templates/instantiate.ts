@@ -26,6 +26,27 @@ type Field = readonly (string | number)[];
 type Bindings = Record<string, Quantity | string>;
 type Scope = Readonly<Record<string, ExpressionValue>>;
 
+/** Transform expression leaves in a structured diagram prop, preserving its JSON shape. */
+export function mapDiagramExpressions(
+  value: z.infer<z.ZodJSONSchema>,
+  field: Field,
+  transform: (source: string, field: Field) => unknown,
+): unknown {
+  if (typeof value === 'string') return transform(value, field);
+  if (Array.isArray(value))
+    return value.map((entry, index) =>
+      mapDiagramExpressions(entry, [...field, index], transform),
+    );
+  if (value !== null && typeof value === 'object')
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [
+        key,
+        mapDiagramExpressions(entry, [...field, key], transform),
+      ]),
+    );
+  return value;
+}
+
 /** Catalogue metadata supplied with a loaded template. */
 export interface TemplateContext {
   contentVersion: string;
@@ -371,11 +392,12 @@ export function prepareTemplate(
     return { expression, field, code, prerequisites };
   });
   const remaining = [...outstanding];
-  const props =
-    template.diagram &&
-    Object.entries(template.diagram.props).map(([name, expression]) => {
-      const field = ['diagram', 'props', name];
-      return { name, field, code: compile(expression, field) };
+  const diagramCodes = new Map<string, ReturnType<typeof compile>>();
+  const props = template.diagram?.props;
+  if (props)
+    mapDiagramExpressions(props, ['diagram', 'props'], (expression, field) => {
+      const key = JSON.stringify(field);
+      diagramCodes.set(key, compile(expression, field));
     });
   const stem = at(['stem'], () =>
     compileTemplateText(template.stem, mathOutput),
@@ -494,20 +516,24 @@ export function prepareTemplate(
     const diagramProps =
       props &&
       Object.fromEntries(
-        props.map(({ name, field, code }) => {
-          const value = at(field, () => {
-            const result = code.evaluate(scope);
-            if (typeof result === 'string')
-              return result.includes('{{')
-                ? compileTemplateLiteral(result, 'plain')(textValues, givens)
-                : result;
-            if (typeof result === 'boolean') return result;
-            const q = finiteQuantity(result);
-            const amount = typeof q === 'number' ? q : q.toNumber();
-            return finiteQuantity(amount);
-          });
-          return [name, value];
-        }),
+        Object.entries(props).map(([name, prop]) => [
+          name,
+          mapDiagramExpressions(prop, ['diagram', 'props', name], (_, field) =>
+            at(field, () => {
+              const code = diagramCodes.get(JSON.stringify(field));
+              if (!code) throw new Error('Missing diagram expression.');
+              const result = code.evaluate(scope);
+              if (typeof result === 'string')
+                return result.includes('{{')
+                  ? compileTemplateLiteral(result, 'plain')(textValues, givens)
+                  : result;
+              if (typeof result === 'boolean') return result;
+              const q = finiteQuantity(result);
+              const amount = typeof q === 'number' ? q : q.toNumber();
+              return finiteQuantity(amount);
+            }),
+          ),
+        ]),
       );
     return {
       item: {

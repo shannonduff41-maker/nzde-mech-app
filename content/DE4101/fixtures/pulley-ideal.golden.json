@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A ceiling pulley turns the rope used to raise a small display. The rope is light and the pulley is frictionless."
+    },
+    "expected": {
+      "pulley-ideal": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fixed, frictionless guide redirects a single taut light cord from vertical to horizontal."
+    },
+    "expected": {
+      "pulley-ideal": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A freely hanging mass is balanced at the other end of a light rope drawn over a fixed frictionless wheel."
+    },
+    "expected": {
+      "pulley-ideal": ["model"]
+    }
+  }
+]

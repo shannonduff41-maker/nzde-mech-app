@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "force": 275,
+      "angle": 24
+    },
+    "expected": {
+      "component": 111.85257684584506
+    }
+  },
+  {
+    "params": {
+      "force": 350,
+      "angle": 38
+    },
+    "expected": {
+      "component": 215.4815163639804
+    }
+  },
+  {
+    "params": {
+      "force": 425,
+      "angle": 56
+    },
+    "expected": {
+      "component": 352.34096833589274
+    }
+  }
+]

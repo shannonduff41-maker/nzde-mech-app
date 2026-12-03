@@ -64,13 +64,15 @@ export function prepareWorkedExample(
   return {
     stemHtml: item.stemHtml,
     steps,
-    ...(template.diagram && item.diagramProps
-      ? {
-          diagram: {
-            component: template.diagram.component,
-            props: item.diagramProps,
-          },
-        }
-      : {}),
+    ...(item.generated?.diagram
+      ? { diagram: item.generated.diagram }
+      : template.diagram && item.diagramProps
+        ? {
+            diagram: {
+              component: template.diagram.component,
+              props: item.diagramProps,
+            },
+          }
+        : {}),
   };
 }

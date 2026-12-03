@@ -1,0 +1,60 @@
+{
+  "id": "DE4101.m04.t.pulley-ideal",
+  "title": "Identify the role of a fixed pulley",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s04"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A ceiling pulley turns the rope used to raise a small display. The rope is light and the pulley is frictionless.",
+        "A fixed, frictionless guide redirects a single taut light cord from vertical to horizontal.",
+        "A freely hanging mass is balanced at the other end of a light rope drawn over a fixed frictionless wheel."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "pulley-ideal",
+      "prompt": "What happens to the tension on either side of the wheel?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "error",
+            "text": "The falling segment always has twice the tension of the other segment.",
+            "misconception": "wrong-pulley-ideal"
+          },
+          {
+            "id": "model",
+            "text": "Both segments have the same tension."
+          },
+          {
+            "id": "other",
+            "text": "Both segments have zero tension because the pulley carries the load.",
+            "misconception": "wrong-pulley-ideal"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "In the ideal model, the wheel changes the rope direction and supplies no tangential resistance. The tension stays the same.",
+      "hint": [
+        "Follow one continuous rope across the wheel.",
+        "Look for friction or extra supporting strands before changing the tension."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "25",
+      "pages": "258–268"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/pulley-ideal.golden.json",
+  "quick": true,
+  "calculator": false
+}

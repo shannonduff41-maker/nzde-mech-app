@@ -1,0 +1,86 @@
+{
+  "id": "DE4101.m05.t.circle-centroid",
+  "title": "Locate the centroid of an offset disc",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "core",
+  "params": {
+    "radius": {
+      "kind": "choice",
+      "values": [26, 37, 48],
+      "unit": "mm"
+    },
+    "bottom": {
+      "kind": "choice",
+      "values": [12, 18, 27],
+      "unit": "mm"
+    }
+  },
+  "stem": "A circular sensor blank of radius {{radius|mm}} has its lowest point {{bottom|mm}} above the horizontal datum. Positive y points up.",
+  "steps": [
+    {
+      "id": "ordinate",
+      "prompt": "Determine the height of the centroid above the datum.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "bottom+radius",
+        "check": "(pi*radius^2/2*((bottom+radius)+(4*radius/(3*pi)))+pi*radius^2/2*((bottom+radius)-(4*radius/(3*pi))))/(pi*radius^2)",
+        "unit": "mm"
+      },
+      "workedSolution": "The centroid lies at the centre by symmetry. The centre is {{radius|mm}} above the lowest point, which is {{bottom|mm}} above the datum. This gives {{ordinate|mm|3sf}}.",
+      "hint": [
+        "Use the horizontal symmetry line through the disc centre.",
+        "Add one radius to the lowest point elevation.",
+        "Start with {{bottom|mm}}+{{radius|mm}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{bottom|mm}}+{{radius|mm}}",
+          "result": "{{ordinate|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-ordinate",
+          "expr": "bottom+2*radius",
+          "feedback": "A diameter reaches the top edge. Use one radius to reach the centre."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "12",
+      "pages": "123–135"
+    },
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/circle-centroid.golden.json",
+  "quick": true,
+  "diagram": {
+    "component": "mechanics/CompositeArea",
+    "props": {
+      "parts": [
+        {
+          "kind": "\"circle\"",
+          "x": "radius",
+          "y": "ordinate",
+          "radius": "radius"
+        }
+      ],
+      "showCentroid": "false"
+    }
+  },
+  "derived": {
+    "ordinate": "bottom+radius"
+  }
+}

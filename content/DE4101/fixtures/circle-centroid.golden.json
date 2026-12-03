@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "radius": 26,
+      "bottom": 27
+    },
+    "expected": {
+      "ordinate": 53
+    }
+  },
+  {
+    "params": {
+      "radius": 37,
+      "bottom": 18
+    },
+    "expected": {
+      "ordinate": 55
+    }
+  },
+  {
+    "params": {
+      "radius": 48,
+      "bottom": 12
+    },
+    "expected": {
+      "ordinate": 60
+    }
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "load": 108,
+      "alpha": 28
+    },
+    "expected": {
+      "tension": 115.02294128223367
+    }
+  },
+  {
+    "params": {
+      "load": 154,
+      "alpha": 39
+    },
+    "expected": {
+      "tension": 122.35421113806272
+    }
+  },
+  {
+    "params": {
+      "load": 198,
+      "alpha": 54
+    },
+    "expected": {
+      "tension": 122.37072977247918
+    }
+  }
+]

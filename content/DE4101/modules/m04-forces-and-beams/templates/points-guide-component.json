@@ -1,0 +1,80 @@
+{
+  "id": "DE4101.m04.t.points-guide-component",
+  "title": "Calculate the side force on the lock rod",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s03"],
+  "difficulty": "core",
+  "params": {
+    "force": {
+      "kind": "choice",
+      "values": [275, 350, 425],
+      "unit": "N"
+    },
+    "angle": {
+      "kind": "choice",
+      "values": [24, 38, 56]
+    }
+  },
+  "stem": "An electro-mechanical points machine is represented by a drive link at {{angle}}° to its lock rod. The link carries a {{force|N}} tensile force. All forces and geometry are assumed for this problem. The link pulls rightwards and upwards, and the lock rod points rightwards. Take rightwards and upwards as positive. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "steps": [
+    {
+      "id": "component",
+      "prompt": "Calculate the signed transverse component of the drive link force on the lock rod.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "force*sin(angle deg)",
+        "check": "force*cos((90-angle) deg)",
+        "unit": "N"
+      },
+      "workedSolution": "Project the force onto the vertical axis. Use {{force|N}} × sin({{angle}}°). This gives {{component|N|3sf}}.",
+      "hint": [
+        "Trace the link arrow onto the vertical axis.",
+        "The side force on the lock rod uses sin of the printed angle.",
+        "Start with {{force|N}} × sin({{angle}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{force|N}}*sin({{angle}})",
+          "result": "{{component|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-component",
+          "expr": "-component",
+          "feedback": "The vertical projection takes its sign from the direction of the force."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-guide-component.golden.json",
+  "quick": true,
+  "contexts": ["rail"],
+  "diagram": {
+    "component": "mechanics/ParticleFBD",
+    "props": {
+      "forces": [
+        {
+          "label": "\"Link\"",
+          "angle": "angle",
+          "magnitude": "force"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "component": "force*sin(angle deg)"
+  }
+}

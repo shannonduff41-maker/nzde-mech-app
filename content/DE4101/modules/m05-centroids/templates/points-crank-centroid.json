@@ -1,0 +1,111 @@
+{
+  "id": "DE4101.m05.t.points-crank-centroid",
+  "title": "Determine the crank plate centroid",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "core",
+  "params": {
+    "flange": {
+      "kind": "choice",
+      "values": [72, 96, 128],
+      "unit": "mm"
+    },
+    "thick": {
+      "kind": "choice",
+      "values": [12, 16, 20],
+      "unit": "mm"
+    },
+    "web": {
+      "kind": "choice",
+      "values": [8, 10, 14],
+      "unit": "mm"
+    },
+    "clear": {
+      "kind": "choice",
+      "values": [54, 72, 88],
+      "unit": "mm"
+    }
+  },
+  "stem": "An idealised counterweighted crank of an electro-mechanical points machine has a uniform T-shaped plate. The section dimensions are assumed for this problem. The centre of mass locates the weight’s line of action for the torque about the pivot. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise. The top flange is {{flange|mm}} wide and {{thick|mm}} thick. The centred web is {{web|mm}} wide and {{clear|mm}} high from the base to the underside of the flange. Measure height upwards from the bottom of the section.",
+  "steps": [
+    {
+      "id": "ordinate",
+      "prompt": "Determine the height of the section centroid above its base.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "ordinate",
+        "check": "(flange*(clear+thick)^2/2-(flange-web)*clear*(clear/2))/(flange*(clear+thick)-(flange-web)*clear)",
+        "unit": "mm"
+      },
+      "workedSolution": "Measure each strip from the same base. The web area is {{web|mm}} × {{clear|mm}}, centred at {{webY|mm}}. The top flange area is {{flange|mm}} × {{thick|mm}}, centred at {{topY|mm}}. Use $\\bar y=\\sum A_i y_i/\\sum A_i$. This gives {{ordinate|mm|3sf}}.",
+      "hint": [
+        "Divide the crank plate into non-overlapping strips.",
+        "Multiply each strip’s area by the height of its own centre before adding.",
+        "Start with the web area, {{web|mm}} × {{clear|mm}}, using the clear height given for this section."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{web|mm}}*{{clear|mm}}*({{clear|mm}}/2)+{{flange|mm}}*{{thick|mm}}*({{clear|mm}}+0.5*{{thick|mm}}))/({{web|mm}}*{{clear|mm}}+{{flange|mm}}*{{thick|mm}})",
+          "result": "{{ordinate|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-ordinate",
+          "expr": "clear+thick/2",
+          "feedback": "That height is the centroid of just the top flange. Include the web and any lower flange."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "12",
+      "pages": "123–135"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-crank-centroid.golden.json",
+  "contexts": ["rail"],
+  "diagram": {
+    "component": "mechanics/CompositeArea",
+    "props": {
+      "parts": [
+        {
+          "kind": "\"rectangle\"",
+          "x": "webX",
+          "y": "0",
+          "width": "web",
+          "height": "clear"
+        },
+        {
+          "kind": "\"rectangle\"",
+          "x": "0",
+          "y": "topAt",
+          "width": "flange",
+          "height": "thick"
+        }
+      ],
+      "showCentroid": "false",
+      "showDimensions": true
+    }
+  },
+  "derived": {
+    "webX": "(flange-web)/2",
+    "topAt": "clear",
+    "webA": "web*clear",
+    "topA": "flange*thick",
+    "topY": "topAt+thick/2",
+    "webY": "clear/2",
+    "ordinate": "(webA*webY+topA*topY)/(webA+topA)"
+  }
+}

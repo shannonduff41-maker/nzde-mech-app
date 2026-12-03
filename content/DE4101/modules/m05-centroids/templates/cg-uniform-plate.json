@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m05.t.cg-uniform-plate",
+  "title": "Locate the inspection plate’s mid-plane",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "core",
+  "params": {
+    "thickness": {
+      "kind": "choice",
+      "values": [9, 14, 23],
+      "unit": "mm"
+    }
+  },
+  "stem": "A flat inspection plate has the same outline on each face. The body is homogeneous and gravity is uniform. Its thickness is {{thickness|mm}}. Measure from the near face towards the opposite face.",
+  "steps": [
+    {
+      "id": "depth",
+      "prompt": "Determine how far the centre of gravity is from the near face along the thickness.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "thickness/2",
+        "check": "(thickness^2/2)/thickness",
+        "unit": "mm"
+      },
+      "workedSolution": "Equal slices have equal weight along the thickness, so the centre of gravity is halfway through {{thickness|mm}}. Its other two coordinates are those of the section’s area centroid. This gives {{depth|mm|3sf}}.",
+      "hint": [
+        "Imagine equal slices along the thickness.",
+        "For a uniform body take the midpoint of that distance.",
+        "Start with {{thickness|mm}} ÷ 2 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{thickness|mm}}/2",
+          "result": "{{depth|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-depth",
+          "expr": "thickness",
+          "feedback": "The far face is a boundary. The centre of gravity lies midway between the two faces."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/cg-uniform-plate.golden.json",
+  "quick": true,
+  "derived": {
+    "depth": "thickness/2"
+  }
+}

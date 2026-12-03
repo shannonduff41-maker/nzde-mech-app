@@ -1,0 +1,56 @@
+[
+  {
+    "params": {
+      "span": 8,
+      "point": 8.8,
+      "rateOne": 4.6,
+      "rateTwo": 1.3,
+      "rateWeight": 1.2
+    },
+    "expected": {
+      "udlOne": 18.4,
+      "udlTwo": 5.2,
+      "beamWeight": 9.6,
+      "armsTwo": 6.0,
+      "down": 42.0,
+      "reactionB": 19.0,
+      "reactionA": 23.0
+    }
+  },
+  {
+    "params": {
+      "span": 12,
+      "point": 18.4,
+      "rateOne": 2.2,
+      "rateTwo": 2.9,
+      "rateWeight": 0.9
+    },
+    "expected": {
+      "udlOne": 13.200000000000001,
+      "udlTwo": 17.4,
+      "beamWeight": 10.8,
+      "armsTwo": 9.0,
+      "down": 59.8,
+      "reactionB": 27.349999999999998,
+      "reactionA": 32.449999999999996
+    }
+  },
+  {
+    "params": {
+      "span": 16,
+      "point": 13.6,
+      "rateOne": 3.4,
+      "rateTwo": 2.1,
+      "rateWeight": 0.6
+    },
+    "expected": {
+      "udlOne": 27.2,
+      "udlTwo": 16.8,
+      "beamWeight": 9.6,
+      "armsTwo": 12.0,
+      "down": 67.19999999999999,
+      "reactionB": 32.699999999999996,
+      "reactionA": 34.5
+    }
+  }
+]

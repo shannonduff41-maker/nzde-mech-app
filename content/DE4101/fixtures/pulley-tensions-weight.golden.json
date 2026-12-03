@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "counter": 68,
+      "alpha": 25,
+      "beta": 57
+    },
+    "expected": {
+      "left": 68,
+      "right": 113.15554992636875,
+      "weight": 123.63827112129202
+    }
+  },
+  {
+    "params": {
+      "counter": 115,
+      "alpha": 48,
+      "beta": 33
+    },
+    "expected": {
+      "left": 115,
+      "right": 91.75237891056666,
+      "weight": 135.43358204008447
+    }
+  },
+  {
+    "params": {
+      "counter": 172,
+      "alpha": 36,
+      "beta": 46
+    },
+    "expected": {
+      "left": 172,
+      "right": 200.31562124637847,
+      "weight": 245.1940623863881
+    }
+  }
+]

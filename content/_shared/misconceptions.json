@@ -414,5 +414,173 @@
   "power-speed-divided": {
     "description": "At constant parallel force, increasing speed raises power because more work is done each second.",
     "fixLesson": "DE4101.m03.l05"
+  },
+  "wrong-component": {
+    "description": "The horizontal projection takes its sign from the direction of the force.",
+    "fixLesson": "DE4101.m04.l01"
+  },
+  "wrong-totalx": {
+    "description": "Use the positive axes stated in the question to assign the sign.",
+    "fixLesson": "DE4101.m04.l02"
+  },
+  "wrong-totaly": {
+    "description": "Use the positive axes stated in the question to assign the sign.",
+    "fixLesson": "DE4101.m04.l02"
+  },
+  "wrong-magnitude": {
+    "description": "The two components are perpendicular. Combine them with Pythagoras.",
+    "fixLesson": "DE4101.m04.l02"
+  },
+  "wrong-direction": {
+    "description": "That direction is opposite the component signs. Look for the ray in the same quadrant as the resultant.",
+    "fixLesson": "DE4101.m04.l02"
+  },
+  "wrong-angle": {
+    "description": "That is the direction of the original resultant. Reverse the horizontal and vertical components.",
+    "fixLesson": "DE4101.m04.l02"
+  },
+  "wrong-polygon-closure": {
+    "description": "Adding vectors places them head to tail. The arrow from the first tail to the last tip represents their sum. The opposite arrow closes the polygon and balances the sum.",
+    "fixLesson": "DE4101.m04.l02"
+  },
+  "wrong-stay": {
+    "description": "The two known forces act at right angles. Add the vectors.",
+    "fixLesson": "DE4101.m04.l03"
+  },
+  "wrong-incline": {
+    "description": "You found the angle from the vertical. Use the angle from the leftward horizontal.",
+    "fixLesson": "DE4101.m04.l03"
+  },
+  "wrong-fbd-build": {
+    "description": "Each taut rope pulls the junction away along its own segment. The hanging load acts through the lower rope, so that rope’s pull on the junction points down.",
+    "fixLesson": "DE4101.m04.l03"
+  },
+  "wrong-tension": {
+    "description": "Half the load is each vertical component. The tension follows the inclined stay.",
+    "fixLesson": "DE4101.m04.l03"
+  },
+  "wrong-pulley-ideal": {
+    "description": "In the ideal model, the wheel changes the rope direction and supplies no tangential resistance. The tension stays the same.",
+    "fixLesson": "DE4101.m04.l03"
+  },
+  "wrong-left": {
+    "description": "A single strand supports the counterweight. A fixed pulley does not halve its tension.",
+    "fixLesson": "DE4101.m04.l04"
+  },
+  "wrong-right": {
+    "description": "Divide by the cosine of the angle made by the unknown right-hand tension.",
+    "fixLesson": "DE4101.m04.l04"
+  },
+  "wrong-weight": {
+    "description": "The left rope also contributes to the upward force.",
+    "fixLesson": "DE4101.m04.l04"
+  },
+  "wrong-rod": {
+    "description": "Divide by the rod’s moment arm after finding the applied hand moment.",
+    "fixLesson": "DE4101.m04.l05"
+  },
+  "wrong-moment": {
+    "description": "This force turns the handle clockwise, which is negative.",
+    "fixLesson": "DE4101.m04.l05"
+  },
+  "wrong-couple": {
+    "description": "Half the gap gives the contribution of one force about the midpoint.",
+    "fixLesson": "DE4101.m04.l05"
+  },
+  "wrong-torque": {
+    "description": "With an upward force on the right, the torque is positive.",
+    "fixLesson": "DE4101.m04.l05"
+  },
+  "wrong-udlone": {
+    "description": "The equivalent force uses the full loaded length. The centre lies halfway along that length.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-udltwo": {
+    "description": "The equivalent force uses the full loaded length. The centre lies halfway along that length.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-beamweight": {
+    "description": "The equivalent force uses the full loaded length. The centre lies halfway along that length.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-armstwo": {
+    "description": "That distance starts at the patch edge. Add the offset from A.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-down": {
+    "description": "The second patch contributes additional load even where it overlaps the first.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-reactionb": {
+    "description": "The beam’s own weight also produces a clockwise moment about A.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-reactiona": {
+    "description": "That assigns the full load to A. Subtract the share carried by B.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-force": {
+    "description": "The unladen offset from A contributes no downward load.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-location": {
+    "description": "Add the offset so the distance uses A as its datum.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-reaction": {
+    "description": "The load is away from midspan, so the reactions are unequal.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-ata": {
+    "description": "The tip load turns clockwise about B.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-atb": {
+    "description": "The overhang increases reaction B above its share for a tip load directly over B.",
+    "fixLesson": "DE4101.m04.l06"
+  },
+  "wrong-centroid-concept": {
+    "description": "An area centroid depends on shape. With uniform gravity, the balance point follows the centre of mass. In these examples, mass shifts without changing the outline.",
+    "fixLesson": "DE4101.m05.l01"
+  },
+  "wrong-abscissa": {
+    "description": "That distance starts from the blank’s edge. Measure from the y-axis.",
+    "fixLesson": "DE4101.m05.l01"
+  },
+  "wrong-ordinate": {
+    "description": "A diameter reaches the top edge. Use one radius to reach the centre.",
+    "fixLesson": "DE4101.m05.l01"
+  },
+  "wrong-area": {
+    "description": "A drilled hole removes material. Subtract its area.",
+    "fixLesson": "DE4101.m05.l03"
+  },
+  "wrong-x": {
+    "description": "Dividing the signed first moment by half the net area, which doubles the centroid coordinate.",
+    "fixLesson": "DE4101.m05.l03"
+  },
+  "wrong-y": {
+    "description": "Dividing the signed first moment by half the net area, which doubles the centroid coordinate.",
+    "fixLesson": "DE4101.m05.l03"
+  },
+  "wrong-depth": {
+    "description": "The far face is a boundary. The centre of gravity lies midway between the two faces.",
+    "fixLesson": "DE4101.m05.l04"
+  },
+  "wrong-axis": {
+    "description": "That is the outside edge. Use the centreline.",
+    "fixLesson": "DE4101.m05.l03"
+  },
+  "wrong-holes": {
+    "description": "There are two holes to subtract.",
+    "fixLesson": "DE4101.m05.l03"
+  },
+  "fbd-inward-arrows": {
+    "description": "Drawing tension arrows towards the isolated knot instead of along the cords away from it.",
+    "fixLesson": "DE4101.m04.l03"
+  },
+  "equilibrant-repeats-resultant": {
+    "description": "Using the resultant direction for the balancing pull.",
+    "fixLesson": "DE4101.m04.l02"
   }
 }

@@ -1,0 +1,44 @@
+---
+id: DE4101.m05.l04
+title: Centre of gravity of uniform bodies
+skills: [DE4101.LO1.s07]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+When a uniform beam is lifted, both its length and the shape of its section affect where the weight acts.
+
+</Why>
+
+## A constant section has two different kinds of coordinate
+
+For a homogeneous body with a constant section and uniform gravity, each equal slice through the length has the same weight. The centre of gravity is halfway along the length. Across the section, both coordinates are those of its area centroid. For a flat plate, the same idea places the third coordinate in its mid-plane.
+
+## Check the assumptions before using the midpoint
+
+If the section or density varies along the length, the slices can have unequal mass. A mass-weighted average then replaces the midpoint. With uniform gravity $g$, weighting by mass in kg or by weight in N produces the same coordinate because the same $g$ multiplies every mass.
+
+<WorkedExample template="DE4101.m05.t.cg-uniform-plate" seed={410754} />
+
+<Check template="DE4101.m05.t.cg-uniform-beam" count={1} />
+
+<Check template="DE4101.m05.t.cg-points-lock-plate" count={1} />
+
+<Check template="DE4101.m05.t.centroid-concept" count={1} />
+
+<Video id="centre-of-gravity-video" />
+
+<FurtherReading>
+  <Cite book="bolton-es6" chapter="2" />
+  <Cite book="bird-sme" chapter="20" pages="203–217" />
+</FurtherReading>

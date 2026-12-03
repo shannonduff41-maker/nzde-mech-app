@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "input": 178,
+      "handle": 0.64,
+      "arm": 0.22
+    },
+    "expected": {
+      "rod": 517.8181818181819
+    }
+  },
+  {
+    "params": {
+      "input": 247,
+      "handle": 0.92,
+      "arm": 0.12
+    },
+    "expected": {
+      "rod": 1893.6666666666667
+    }
+  },
+  {
+    "params": {
+      "input": 316,
+      "handle": 0.78,
+      "arm": 0.16
+    },
+    "expected": {
+      "rod": 1540.5
+    }
+  }
+]

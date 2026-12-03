@@ -1,0 +1,58 @@
+[
+  {
+    "params": {
+      "fOne": 176,
+      "fTwo": 142,
+      "fThree": 54,
+      "turn": 0
+    },
+    "expected": {
+      "totalX": 137.81623381592644,
+      "totalY": 103.81623381592644,
+      "magnitude": 172.54310970574633,
+      "direction": 36.99051980144117
+    }
+  },
+  {
+    "params": {
+      "fOne": 214,
+      "fTwo": 196,
+      "fThree": 68,
+      "turn": 90
+    },
+    "expected": {
+      "totalX": -147.91673887931478,
+      "totalY": 165.91673887931478,
+      "magnitude": 222.2784872205093,
+      "direction": 131.71738217506373
+    }
+  },
+  {
+    "params": {
+      "fOne": 258,
+      "fTwo": 168,
+      "fThree": 86,
+      "turn": 180
+    },
+    "expected": {
+      "totalX": -197.18881681795693,
+      "totalY": -107.18881681795689,
+      "magnitude": 224.43901605759035,
+      "direction": 208.52782475889387
+    }
+  },
+  {
+    "params": {
+      "fOne": 176,
+      "fTwo": 196,
+      "fThree": 86,
+      "turn": 270
+    },
+    "expected": {
+      "totalX": 135.18881681795688,
+      "totalY": -115.1888168179569,
+      "magnitude": 177.60765668337592,
+      "direction": 319.5670518205386
+    }
+  }
+]

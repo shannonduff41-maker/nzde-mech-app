@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "force": 385,
+      "arm": 0.14
+    },
+    "expected": {
+      "torque": 53.900000000000006
+    }
+  },
+  {
+    "params": {
+      "force": 520,
+      "arm": 0.11
+    },
+    "expected": {
+      "torque": 57.2
+    }
+  },
+  {
+    "params": {
+      "force": 670,
+      "arm": 0.08
+    },
+    "expected": {
+      "torque": 53.6
+    }
+  }
+]

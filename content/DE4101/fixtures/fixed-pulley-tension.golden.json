@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "load": 86
+    },
+    "expected": {
+      "tension": 86.0
+    }
+  },
+  {
+    "params": {
+      "load": 136
+    },
+    "expected": {
+      "tension": 136.0
+    }
+  },
+  {
+    "params": {
+      "load": 214
+    },
+    "expected": {
+      "tension": 214.0
+    }
+  }
+]

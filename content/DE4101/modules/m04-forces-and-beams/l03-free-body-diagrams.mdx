@@ -1,0 +1,61 @@
+---
+id: DE4101.m04.l03
+title: Free-body diagrams and triangles of forces
+skills: [DE4101.LO1.s04]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A rope rig may look complicated until you choose one knot and draw only the forces acting on it.
+
+</Why>
+
+## Isolate the knot
+
+Draw the knot as a dot. Cut each rope mentally and replace the removed segment with its pulling force. A taut rope pulls away along its own line. Include each actual external force once. A reaction is a force from something outside the isolated object.
+
+## Use closure to solve an equilibrium triangle
+
+Three concurrent coplanar forces in equilibrium form a closed head-to-tail triangle. The sine rule relates each side to the sine of its opposite interior angle. Lami’s relation uses the angles between the other two force directions instead. Those angles are supplementary to the interior angles and have the same sine. Use components if the triangle is hard to read.
+
+<Figure
+  component="mechanics/ForcePolygon"
+  props={{
+    vectors: [
+      { x: 78, y: 0, label: 'H' },
+      { x: 0, y: -147, label: 'W' },
+      { x: -78, y: 147, label: 'T' },
+    ],
+  }}
+  caption="The worked example’s horizontal tension, weight and stay tension close the force triangle."
+  alt="Draw the 78 N horizontal tension to the right. From its tip draw the 147 N weight straight down. From that tip the stay force points back to the first tail, diagonally up and left."
+/>
+
+<WorkedExample template="DE4101.m04.t.rope-pulley-angle" seed={410743} />
+
+<Check template="DE4101.m04.t.fbd-identify" count={1} />
+
+<Check template="DE4101.m04.t.lami-three-force" count={1} />
+
+<Check template="DE4101.m04.t.pulley-ideal" count={1} />
+
+Try [sketching a fresh free-body diagram](/practice/DE4101.m04.l03?template=DE4101.m04.t.fbd-build).
+
+<Video id="fbd-video" />
+
+<FurtherReading>
+  <Cite book="bolton-es6" chapter="6" pages="59" />
+  <Cite book="bird-sme" chapter="20" pages="203–217" />
+  <Cite book="mott-asm" chapter="1" section="1–13" />
+</FurtherReading>

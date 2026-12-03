@@ -1,0 +1,131 @@
+{
+  "id": "DE4101.m04",
+  "title": "Forces, moments and beams",
+  "summary": "Resolve concurrent forces and find the reactions of simply supported beams under several loads.",
+  "outcomes": ["DE4101.LO1"],
+  "skills": [
+    "DE4101.LO1.s03",
+    "DE4101.LO1.s04",
+    "DE4101.LO1.s05",
+    "DE4101.LO1.s06"
+  ],
+  "prerequisites": ["DE4101.m03"],
+  "estimatedHours": 10,
+  "lessons": [
+    {
+      "id": "DE4101.m04.l01",
+      "file": "l01-vectors.mdx",
+      "title": "Vectors and signed components",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s03"],
+      "templates": [
+        "DE4101.m04.t.resolve-force",
+        "DE4101.m04.t.vertical-component",
+        "DE4101.m04.t.points-drive-component",
+        "DE4101.m04.t.points-guide-component"
+      ]
+    },
+    {
+      "id": "DE4101.m04.l02",
+      "file": "l02-resultant.mdx",
+      "title": "Resultant and equilibrant",
+      "minutes": 8,
+      "skills": ["DE4101.LO1.s03"],
+      "templates": [
+        "DE4101.m04.t.three-force-resultant",
+        "DE4101.m04.t.equilibrant",
+        "DE4101.m04.t.polygon-closure",
+        "DE4101.m04.t.vertical-component"
+      ]
+    },
+    {
+      "id": "DE4101.m04.l03",
+      "file": "l03-free-body-diagrams.mdx",
+      "title": "Free-body diagrams and triangles of forces",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s04"],
+      "templates": [
+        "DE4101.m04.t.rope-pulley-angle",
+        "DE4101.m04.t.fbd-build",
+        "DE4101.m04.t.fbd-identify",
+        "DE4101.m04.t.lami-three-force",
+        "DE4101.m04.t.pulley-ideal"
+      ]
+    },
+    {
+      "id": "DE4101.m04.l04",
+      "file": "l04-pulley-systems.mdx",
+      "title": "Fixed and moving pulleys",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s04"],
+      "templates": [
+        "DE4101.m04.t.pulley-tensions-weight",
+        "DE4101.m04.t.fixed-pulley-tension",
+        "DE4101.m04.t.moving-pulley",
+        "DE4101.m04.t.pulley-ideal"
+      ]
+    },
+    {
+      "id": "DE4101.m04.l05",
+      "file": "l05-moments.mdx",
+      "title": "Moments, levers and couples",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s05"],
+      "templates": [
+        "DE4101.m04.t.lever-balance",
+        "DE4101.m04.t.moment-calc",
+        "DE4101.m04.t.couple-moment",
+        "DE4101.m04.t.points-lever-balance",
+        "DE4101.m04.t.points-crank-torque"
+      ]
+    },
+    {
+      "id": "DE4101.m04.l06",
+      "file": "l06-beam-reactions.mdx",
+      "title": "Simply supported beams",
+      "minutes": 8,
+      "skills": ["DE4101.LO1.s06"],
+      "templates": [
+        "DE4101.m04.t.beam-reactions",
+        "DE4101.m04.t.udl-equivalent",
+        "DE4101.m04.t.beam-point-share",
+        "DE4101.m04.t.beam-overhang"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 30,
+    "items": [
+      {
+        "template": "DE4101.m04.t.forces-checkpoint",
+        "difficulty": "exam",
+        "marks": 15
+      },
+      {
+        "template": "DE4101.m04.t.equilibrant",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m04.t.fbd-build",
+        "difficulty": "exam",
+        "marks": 3
+      },
+      {
+        "template": "DE4101.m04.t.rope-pulley-angle",
+        "difficulty": "exam",
+        "marks": 4
+      },
+      {
+        "template": "DE4101.m04.t.moment-calc",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m04.t.beam-point-share",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "DE4101.m05",
+  "title": "Centroids and centres of gravity",
+  "summary": "Locate centroids of plates and sections and use them to find the centre of gravity of uniform bodies.",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "prerequisites": ["DE4101.m04"],
+  "estimatedHours": 5,
+  "lessons": [
+    {
+      "id": "DE4101.m05.l01",
+      "file": "l01-centroid-and-gravity.mdx",
+      "title": "Centroid, centre of mass and centre of gravity",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s07"],
+      "templates": [
+        "DE4101.m05.t.centroid-concept",
+        "DE4101.m05.t.rectangle-centroid",
+        "DE4101.m05.t.circle-centroid",
+        "DE4101.m05.t.centroid-standard"
+      ]
+    },
+    {
+      "id": "DE4101.m05.l02",
+      "file": "l02-standard-shapes.mdx",
+      "title": "Centroids of standard shapes",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s07"],
+      "templates": [
+        "DE4101.m05.t.centroid-standard",
+        "DE4101.m05.t.rectangle-centroid",
+        "DE4101.m05.t.circle-centroid",
+        "DE4101.m05.t.centroid-concept"
+      ]
+    },
+    {
+      "id": "DE4101.m05.l03",
+      "file": "l03-composite-areas.mdx",
+      "title": "Composite areas, holes and sections",
+      "minutes": 8,
+      "skills": ["DE4101.LO1.s07"],
+      "templates": [
+        "DE4101.m05.t.composite-centroid",
+        "DE4101.m05.t.i-section-centroid",
+        "DE4101.m05.t.tee-section-centroid",
+        "DE4101.m05.t.points-crank-centroid"
+      ]
+    },
+    {
+      "id": "DE4101.m05.l04",
+      "file": "l04-uniform-bodies.mdx",
+      "title": "Centre of gravity of uniform bodies",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s07"],
+      "templates": [
+        "DE4101.m05.t.cg-uniform-plate",
+        "DE4101.m05.t.cg-uniform-beam",
+        "DE4101.m05.t.cg-points-lock-plate",
+        "DE4101.m05.t.centroid-concept"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 20,
+    "items": [
+      {
+        "template": "DE4101.m05.t.centroids-checkpoint",
+        "difficulty": "exam",
+        "marks": 10
+      },
+      {
+        "template": "DE4101.m05.t.centroid-standard",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m05.t.tee-section-centroid",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m05.t.cg-uniform-beam",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  }
+}

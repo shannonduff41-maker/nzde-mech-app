@@ -1,0 +1,50 @@
+[
+  {
+    "params": {
+      "width": 110,
+      "height": 85,
+      "radius": 14,
+      "holeX": 43,
+      "holeY": 55,
+      "base": 42,
+      "rise": 34,
+      "triangle": -1
+    },
+    "expected": {
+      "x": 59.57130835020639,
+      "y": 44.31491872686232
+    }
+  },
+  {
+    "params": {
+      "width": 140,
+      "height": 110,
+      "radius": 12,
+      "holeX": 70,
+      "holeY": 62,
+      "base": 30,
+      "rise": 24,
+      "triangle": 0
+    },
+    "expected": {
+      "x": 70.0,
+      "y": 57.15589780622697
+    }
+  },
+  {
+    "params": {
+      "width": 180,
+      "height": 130,
+      "radius": 8,
+      "holeX": 32,
+      "holeY": 53,
+      "base": 36,
+      "rise": 30,
+      "triangle": 1
+    },
+    "expected": {
+      "x": 92.81148178291896,
+      "y": 63.85052748520661
+    }
+  }
+]

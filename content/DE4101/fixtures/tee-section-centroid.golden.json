@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "flange": 72,
+      "thick": 20,
+      "web": 10,
+      "clear": 54
+    },
+    "expected": {
+      "ordinate": 53.90909090909091
+    }
+  },
+  {
+    "params": {
+      "flange": 96,
+      "thick": 12,
+      "web": 14,
+      "clear": 88
+    },
+    "expected": {
+      "ordinate": 68.16107382550335
+    }
+  },
+  {
+    "params": {
+      "flange": 128,
+      "thick": 16,
+      "web": 8,
+      "clear": 72
+    },
+    "expected": {
+      "ordinate": 70.34146341463415
+    }
+  }
+]

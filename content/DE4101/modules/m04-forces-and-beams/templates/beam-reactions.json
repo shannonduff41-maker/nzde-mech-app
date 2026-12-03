@@ -1,0 +1,341 @@
+{
+  "id": "DE4101.m04.t.beam-reactions",
+  "title": "Determine reactions with overlapping loads and beam weight",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s05", "DE4101.LO1.s06"],
+  "difficulty": "exam",
+  "params": {
+    "span": {
+      "kind": "choice",
+      "values": [8, 12, 16],
+      "unit": "m"
+    },
+    "point": {
+      "kind": "choice",
+      "values": [8.8, 13.6, 18.4],
+      "unit": "kN"
+    },
+    "rateOne": {
+      "kind": "choice",
+      "values": [2.2, 3.4, 4.6],
+      "unit": "kN/m"
+    },
+    "rateTwo": {
+      "kind": "choice",
+      "values": [1.3, 2.1, 2.9],
+      "unit": "kN/m"
+    },
+    "rateWeight": {
+      "kind": "choice",
+      "values": [0.6, 0.9, 1.2],
+      "unit": "kN/m"
+    }
+  },
+  "stem": "A uniform access beam sits on a pin at A (the left end) and a roller at B, {{span|m}} to the right. A hoist applies {{point|kN}} at {{pointAt|m}} from A. The first distributed load is {{rateOne|kN/m}} from {{startOne|m}} to {{endOne|m}}, measured from A. The second adds {{rateTwo|kN/m}} from {{startTwo|m}} to B. The beam’s self-weight is {{rateWeight|kN/m}} over its whole length. All loads act vertically downwards. Take upward forces and anticlockwise moments as positive.",
+  "steps": [
+    {
+      "id": "udlOne",
+      "prompt": "Calculate the equivalent downward force from the first distributed load.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "udlOne",
+        "check": "rateOne*((3*span/4)^2-(span/4)^2)/(2*(span/2))",
+        "unit": "kN"
+      },
+      "workedSolution": "Use $W=wL$ for the first distributed load. Multiply {{rateOne|kN/m}} by ({{endOne|m}} − {{startOne|m}}). This gives {{udlOne|kN|3sf}}.",
+      "hint": [
+        "Use only the distance covered by the first distributed load.",
+        "The area under a constant line load is its rate times its length.",
+        "Start with {{rateOne|kN/m}} × ({{endOne|m}}-{{startOne|m}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rateOne|kN/m}}*({{endOne|m}}-{{startOne|m}}) STO D",
+          "result": "{{udlOne|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-udlone",
+          "expr": "udlOne/2",
+          "feedback": "The equivalent force uses the full loaded length. The centre lies halfway along that length."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "udlTwo",
+      "prompt": "Calculate the equivalent downward force from the second distributed load.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "udlTwo",
+        "check": "rateTwo*(span^2-(span/2)^2)/(2*(3*span/4))",
+        "unit": "kN"
+      },
+      "workedSolution": "Use $W=wL$ for the second distributed load. Multiply {{rateTwo|kN/m}} by ({{span|m}} − {{startTwo|m}}). This gives {{udlTwo|kN|3sf}}.",
+      "hint": [
+        "Use only the distance covered by the second distributed load.",
+        "The area under a constant line load is its rate times its length.",
+        "Start with {{rateTwo|kN/m}} × ({{span|m}}-{{startTwo|m}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rateTwo|kN/m}}*({{span|m}}-{{startTwo|m}}) STO E",
+          "result": "{{udlTwo|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-udltwo",
+          "expr": "udlTwo/2",
+          "feedback": "The equivalent force uses the full loaded length. The centre lies halfway along that length."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "beamWeight",
+      "prompt": "Calculate the equivalent downward force from the uniform self-weight.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "beamWeight",
+        "check": "rateWeight*span^2/(2*(span/2))",
+        "unit": "kN"
+      },
+      "workedSolution": "Use $W=wL$ for the uniform self-weight. Multiply {{rateWeight|kN/m}} by {{span|m}}. This gives {{beamWeight|kN|3sf}}.",
+      "hint": [
+        "Use only the distance covered by the uniform self-weight.",
+        "The area under a constant line load is its rate times its length.",
+        "Start with {{rateWeight|kN/m}} × {{span|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rateWeight|kN/m}}*{{span|m}} STO F",
+          "result": "{{beamWeight|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-beamweight",
+          "expr": "beamWeight/2",
+          "feedback": "The equivalent force uses the full loaded length. The centre lies halfway along that length."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "armsTwo",
+      "prompt": "Determine where the equivalent force from the second load acts, measured from A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "armsTwo",
+        "check": "span-(span-startTwo)/2",
+        "unit": "m"
+      },
+      "workedSolution": "The second patch runs from {{startTwo|m}} to {{span|m}}. Use $x_2=(x_\\mathrm{start}+x_\\mathrm{end})/2$ to find its midpoint from A. This gives {{armsTwo|m|3sf}}.",
+      "hint": [
+        "Stay within the second load patch when placing its equivalent force.",
+        "Average the two endpoints measured from A.",
+        "Start with ({{startTwo|m}}+{{span|m}}) ÷ 2 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{startTwo|m}}+{{span|m}})/2",
+          "result": "{{armsTwo|m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-armstwo",
+          "expr": "(span-startTwo)/2",
+          "feedback": "That distance starts at the patch edge. Add the offset from A."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "down",
+      "prompt": "Calculate the total downward force.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "point+$udlOne+$udlTwo+$beamWeight",
+        "check": "point+span*(rateWeight+(rateOne+rateTwo)/2)",
+        "unit": "kN"
+      },
+      "workedSolution": "Add the {{point|kN}} hoist load and the stored downward forces shown as {{udlOne|kN|3sf}}, {{udlTwo|kN|3sf}} and {{beamWeight|kN|3sf}}. This gives {{down|kN|3sf}}.",
+      "hint": [
+        "All four loads contribute to vertical equilibrium.",
+        "Count each overlapping distribution once over its own interval.",
+        "Start the vertical load sum with the hoist load {{point|kN}} and add the three stored equivalent forces."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{point|kN}}+D+E+F STO X",
+          "result": "{{down|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-down",
+          "expr": "point+udlOne+beamWeight",
+          "feedback": "The second patch contributes additional load even where it overlaps the first."
+        }
+      ],
+      "followThrough": ["udlOne", "udlTwo", "beamWeight"],
+      "examRole": "method"
+    },
+    {
+      "id": "reactionB",
+      "prompt": "Determine the upward reaction at B.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(point*pointAt+$udlOne*armsOne+$udlTwo*$armsTwo+$beamWeight*span/2)/span",
+        "check": "(point*(span/8)+rateOne*((3*span/4)^2-(span/4)^2)/2+rateTwo*(span^2-(span/2)^2)/2+rateWeight*span^2/2)/span",
+        "unit": "kN"
+      },
+      "workedSolution": "Take moments about A. The hoist force $P$, equivalent patch forces $W_1$ and $W_2$, beam weight $W_b$ and reaction $R_B$ are in kN. Their respective arms $x_P$, $x_1$, $x_2$ and $L/2$ are in m, with span $L$ also in m. Use $R_B L=P x_P+W_1x_1+W_2x_2+W_bL/2$. Substitute {{point|kN}} at {{pointAt|m}} and the stored loads shown as {{udlOne|kN|3sf}} at {{armsOne|m}}, {{udlTwo|kN|3sf}} at {{armsTwo|m|3sf}} and {{beamWeight|kN|3sf}} at {{armsOne|m}}. Divide by {{span|m}}. This gives {{reactionB|kN|3sf}}.",
+      "hint": [
+        "Take moments about A to remove its unknown reaction.",
+        "Multiply each load by its own distance from A before dividing by the span.",
+        "Start the moment sum about A with the hoist’s contribution, {{point|kN}} × {{pointAt|m}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{point|kN}}*{{pointAt|m}}+D*{{armsOne|m}}+E*(({{startTwo|m}}+{{span|m}})/2)+F*{{span|m}}/2)/{{span|m}} STO Y",
+          "result": "{{reactionB|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-reactionb",
+          "expr": "(point*pointAt+udlOne*armsOne+udlTwo*armsTwo)/span",
+          "feedback": "The beam’s own weight also produces a clockwise moment about A."
+        }
+      ],
+      "followThrough": ["udlOne", "udlTwo", "armsTwo", "beamWeight"],
+      "examRole": "result"
+    },
+    {
+      "id": "reactionA",
+      "prompt": "Determine the upward reaction at A.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$down-$reactionB",
+        "check": "(point*(span-span/8)+rateOne*((3*span/4)^2-(span/4)^2)/2+rateTwo*(span/2)^2/2+rateWeight*span^2/2)/span",
+        "unit": "kN"
+      },
+      "workedSolution": "Upward forces balance downward forces, so $R_A=W_\\mathrm{total}-R_B$. Subtract the stored values displayed as {{down|kN|3sf}} and {{reactionB|kN|3sf}} in that order. A separate check sums moments about B. This gives {{reactionA|kN|3sf}}.",
+      "hint": [
+        "Now sum the vertical forces.",
+        "Subtract the reaction at B from the total downward load.",
+        "Start by adding the downward force magnitudes. Keep the reaction you already found for the subtraction."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "X-Y",
+          "result": "{{reactionA|kN|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-reactiona",
+          "expr": "down",
+          "feedback": "That assigns the full load to A. Subtract the share carried by B."
+        }
+      ],
+      "followThrough": ["down", "reactionB"],
+      "examRole": "result"
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "22",
+      "pages": "234–242"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/beam-reactions.golden.json",
+  "diagram": {
+    "component": "mechanics/BeamLoads",
+    "props": {
+      "model": {
+        "length": "span",
+        "points": [
+          {
+            "at": "pointAt",
+            "force": "point"
+          }
+        ],
+        "distributed": [
+          {
+            "from": "startOne",
+            "to": "endOne",
+            "rate": "rateOne"
+          },
+          {
+            "from": "startTwo",
+            "to": "span",
+            "rate": "rateTwo"
+          }
+        ],
+        "selfWeight": "rateWeight"
+      },
+      "showReactions": "false",
+      "showLoadStations": true,
+      "pointLabelsAbove": true
+    }
+  },
+  "derived": {
+    "pointAt": "span/8",
+    "startOne": "span/4",
+    "endOne": "3*span/4",
+    "startTwo": "span/2",
+    "armsOne": "span/2",
+    "armsTwo": "3*span/4",
+    "udlOne": "rateOne*(endOne-startOne)",
+    "udlTwo": "rateTwo*(span-startTwo)",
+    "beamWeight": "rateWeight*span",
+    "down": "point+udlOne+udlTwo+beamWeight",
+    "reactionB": "(point*pointAt+udlOne*armsOne+udlTwo*armsTwo+beamWeight*span/2)/span",
+    "reactionA": "down-reactionB"
+  },
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 9
+  }
+}

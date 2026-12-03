@@ -1,0 +1,89 @@
+{
+  "id": "DE4101.m04.t.equilibrant",
+  "title": "Find the direction of a balancing pull",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s03"],
+  "difficulty": "core",
+  "params": {
+    "fx": {
+      "kind": "choice",
+      "values": [36, 48, 65],
+      "unit": "N"
+    },
+    "fy": {
+      "kind": "choice",
+      "values": [22, 39, 57],
+      "unit": "N"
+    }
+  },
+  "stem": "A fixture feels a resultant of {{fx|N}} rightwards and {{fy|N}} upwards. A new cable balances these two components. Angles are measured anticlockwise from +x.",
+  "steps": [
+    {
+      "id": "angle",
+      "prompt": "Determine the angle of the equilibrant in the interval [0°, 360°).",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "180 deg+(atan2(fy/(1 N),fx/(1 N)) rad)",
+        "check": "360 deg-(acos(-fx/sqrt(fx^2+fy^2)) rad)",
+        "unit": "deg"
+      },
+      "workedSolution": "Reverse the given components, $(-F_x,-F_y)$, with magnitudes {{fx|N}} and {{fy|N}}. The equilibrant lies in quadrant III. Add 180° to $\\tan^{-1}(F_y/F_x)$. This gives {{angle|deg|3sf}}.",
+      "hint": [
+        "A balancing force cancels both components.",
+        "Both components of the equilibrant are negative here.",
+        "Start with 180+atan({{fy|N}} ÷ {{fx|N}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "180+atan({{fy|N}}/{{fx|N}})",
+          "result": "{{angle|deg|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-angle",
+          "expr": "atan2(fy/(1 N),fx/(1 N)) rad",
+          "feedback": "That is the direction of the original resultant. Reverse the horizontal and vertical components."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/equilibrant.golden.json",
+  "quick": true,
+  "diagram": {
+    "component": "mechanics/ParticleFBD",
+    "props": {
+      "forces": [
+        {
+          "label": "\"Fₓ\"",
+          "angle": "0",
+          "magnitude": "fx"
+        },
+        {
+          "label": "\"Fᵧ\"",
+          "angle": "90",
+          "magnitude": "fy"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "angle": "180 deg+(atan2(fy/(1 N),fx/(1 N)) rad)"
+  },
+  "examStyle": {
+    "section": "Concurrent and Non-Concurrent Forces",
+    "typicalMarks": 1
+  }
+}

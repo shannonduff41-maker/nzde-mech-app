@@ -1,0 +1,86 @@
+{
+  "id": "DE4101.m04.t.moment-calc",
+  "title": "Calculate a signed moment",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s05"],
+  "difficulty": "core",
+  "params": {
+    "force": {
+      "kind": "choice",
+      "values": [72, 115, 185],
+      "unit": "N"
+    },
+    "arm": {
+      "kind": "choice",
+      "values": [0.24, 0.42, 0.56],
+      "unit": "m"
+    }
+  },
+  "stem": "A test handle extends to the right from its pivot. A vertical force of {{force|N}} acts downwards at {{arm|m}} from the pivot. Take anticlockwise moments as positive.",
+  "steps": [
+    {
+      "id": "moment",
+      "prompt": "Calculate the signed moment about the pivot.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "-force*arm",
+        "check": "force*arm*sin(270 deg)",
+        "unit": "N·m"
+      },
+      "workedSolution": "The perpendicular arm is {{arm|m}} and the force is {{force|N}}. It tends to turn the handle clockwise, so use $M=-Fd$. This gives {{moment|N·m|3sf}}.",
+      "hint": [
+        "Trace the vertical force’s line of action.",
+        "A force downwards to the right of the pivot makes the handle turn clockwise.",
+        "Start with -{{force|N}} × {{arm|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "-{{force|N}}*{{arm|m}}",
+          "result": "{{moment|N·m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-moment",
+          "expr": "-moment",
+          "feedback": "This force turns the handle clockwise, which is negative."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "22",
+      "pages": "234–242"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "10",
+      "section": "Moment, Torque—Force Acting at a Distance"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/moment-calc.golden.json",
+  "quick": true,
+  "derived": {
+    "moment": "-force*arm"
+  },
+  "diagram": {
+    "component": "mechanics/Lever",
+    "props": {
+      "loads": [
+        {
+          "at": "arm",
+          "direction": "\"down\"",
+          "label": "\"F\"",
+          "magnitude": "force"
+        }
+      ]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
@@ -211,4 +211,35 @@ describe('interactive reactions use the same model as the beam-reactions templat
       ),
     ).toBeCloseTo(b + a - wrongA, 12);
   });
+});
+
+it('labels the load stations and gives the physical right end zero bending moment', () => {
+  const { container } = render(
+    <BeamLoads
+      model={{
+        length: 12,
+        points: [{ at: 12, force: 8.8 }],
+        distributed: [
+          { from: 3, to: 9, rate: 3.4 },
+          { from: 6, to: 12, rate: 2.9 },
+        ],
+        selfWeight: 0.6,
+      }}
+      plots
+      showLoadStations
+      pointLabelsAbove
+      interactive={{ pointIndex: 0, step: 0.5 }}
+    />,
+  );
+  const view = within(container);
+  expect(view.getByText('3 m', { exact: true })).toBeTruthy();
+  expect(view.getByText('9 m', { exact: true })).toBeTruthy();
+  expect(view.getByText('8.8 kN', { exact: true })).toBeTruthy();
+  const plot = view.getByRole('img', { name: 'Simply supported beam' });
+  expect(plot.querySelector('desc')?.textContent).toContain(
+    'ranges from 0 kN·m',
+  );
+  expect(plot.textContent).not.toContain('0.000000');
+  fireEvent.click(view.getByText('Show data table', { exact: true }));
+  expect(view.getByRole('table').textContent).not.toContain('0.000000');
 });

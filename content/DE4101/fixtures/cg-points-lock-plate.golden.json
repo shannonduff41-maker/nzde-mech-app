@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "thickness": 9
+    },
+    "expected": {
+      "depth": 4.5
+    }
+  },
+  {
+    "params": {
+      "thickness": 14
+    },
+    "expected": {
+      "depth": 7.0
+    }
+  },
+  {
+    "params": {
+      "thickness": 23
+    },
+    "expected": {
+      "depth": 11.5
+    }
+  }
+]

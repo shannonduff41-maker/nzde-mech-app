@@ -137,7 +137,7 @@ test('explores the velocity graph and resumes and marks a sketch offline', async
     .toBe(320);
 });
 
-test('opens the three timed checkpoints with their question counts and budgets', async ({
+test('opens the five timed checkpoints with their question counts and budgets', async ({
   page,
 }) => {
   await allowStudyAhead(page);
@@ -146,6 +146,8 @@ test('opens the three timed checkpoints with their question counts and budgets',
     ['m01', '18:00', 10],
     ['m02', '15:00', 6],
     ['m03', '15:00', 6],
+    ['m04', '30:00', 6],
+    ['m05', '20:00', 4],
   ] as const) {
     await page.goto(`/checkpoint/DE4101.${module}`);
     await page
@@ -156,6 +158,130 @@ test('opens the three timed checkpoints with their question counts and budgets',
       page.getByRole('button', { name: /^Question \d/u }),
     ).toHaveCount(questions);
     await expect(page.getByRole('button', { name: /hint/iu })).toHaveCount(0);
+    if (module === 'm04') {
+      await expect(page.getByText(/· 15 marks$/u)).toBeVisible();
+      await expect(
+        page.getByRole('img', { name: 'Particle free-body diagram' }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole('img', { name: 'Simply supported beam' }),
+      ).toBeVisible();
+    }
+    if (module === 'm05') {
+      await expect(page.getByText(/· 10 marks$/u)).toBeVisible();
+      await expect(
+        page.getByRole('img', { name: 'Composite area' }),
+      ).toBeVisible();
+    }
     await axe(page);
   }
+});
+
+test('moves a beam load and opens the composite centroid example offline', async ({
+  page,
+  context,
+}, info) => {
+  await allowStudyAhead(page);
+  await page.goto('/p/DE4101/m/m04/l/l06');
+  await page
+    .getByRole('figure', { name: /^Move the hoist/u })
+    .scrollIntoViewIfNeeded();
+  const slider = page.getByRole('slider', { name: 'Point load position' });
+  await expect(slider).toHaveAttribute(
+    'aria-valuetext',
+    '1.5 m from the left end',
+  );
+  await slider.press('End');
+  await expect(slider).toHaveAttribute(
+    'aria-valuetext',
+    '12 m from the left end',
+  );
+  await page.getByText('Show data table', { exact: true }).click();
+  await expect(
+    page.getByRole('rowheader', { name: 'Point load 1', exact: true }),
+  ).toBeVisible();
+  await axe(page);
+  await slider.scrollIntoViewIfNeeded();
+  await info.attach('Beam load visual', {
+    body: await page.screenshot({ scale: 'css' }),
+    contentType: 'image/png',
+  });
+  await expect
+    .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state))
+    .toBe('activated');
+  await context.setOffline(true);
+  await page.goto('/p/DE4101/m/m05/l/l03');
+  await expect(
+    page.getByRole('heading', { name: 'Composite areas, holes and sections' }),
+  ).toBeVisible();
+  const example = page.getByRole('region', { name: 'Worked example' });
+  await example.getByRole('figure').scrollIntoViewIfNeeded();
+  const diagram = example.getByRole('img', {
+    name: 'Composite area',
+    exact: true,
+  });
+  await expect(diagram).toBeVisible();
+  await diagram.scrollIntoViewIfNeeded();
+  await axe(page);
+  await info.attach('Composite centroid example offline', {
+    body: await page.screenshot({ scale: 'css' }),
+    contentType: 'image/png',
+  });
+  await page.setViewportSize({ width: 320, height: 740 });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBe(320);
+});
+
+test('draws and marks a free-body diagram from the knot', async ({ page }) => {
+  await allowStudyAhead(page);
+  await page.goto('/p/DE4101/m/m04/l/l03');
+  await page
+    .getByRole('link', { name: 'sketching a fresh free-body diagram' })
+    .click();
+
+  const grid = page.getByRole('button', {
+    name: 'Draw on free-body sketch grid',
+  });
+  await expect(grid).toBeVisible();
+  const stem = await page
+    .getByText(/^Three taut cords hold a light knot/u)
+    .innerText();
+  const offsets = stem.includes('run right')
+    ? [
+        [1, 0],
+        [-1, 1],
+        [0, -1],
+      ]
+    : stem.includes('run straight up')
+      ? [
+          [0, 1],
+          [-1, -1],
+          [1, 0],
+        ]
+      : [
+          [-1, 0],
+          [1, -1],
+          [0, 1],
+        ];
+  async function translate(x: number, y: number) {
+    await move(grid, x < 0 ? 'ArrowLeft' : 'ArrowRight', Math.abs(x));
+    await move(grid, y < 0 ? 'ArrowDown' : 'ArrowUp', Math.abs(y));
+  }
+  for (const [x = 0, y = 0] of offsets) {
+    await grid.press('Enter');
+    await translate(x, y);
+    await grid.press('Enter');
+    await translate(-x, -y);
+  }
+  await expect(
+    page.getByRole('status').filter({ hasText: /3 segments\./u }),
+  ).toBeVisible();
+  await axe(page);
+  await page.getByRole('button', { name: 'Check answers' }).click();
+  await expect(page.getByText(/3 of 3 cord directions/u)).toBeVisible();
+  await page.getByText('View worked solution', { exact: true }).click();
+  await expect(
+    page.getByRole('img', { name: 'Particle free-body diagram' }),
+  ).toBeVisible();
 });

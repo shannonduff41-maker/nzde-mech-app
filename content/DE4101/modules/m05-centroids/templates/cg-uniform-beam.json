@@ -1,0 +1,71 @@
+{
+  "id": "DE4101.m05.t.cg-uniform-beam",
+  "title": "Locate the beam’s centre of gravity along its length",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "core",
+  "params": {
+    "length": {
+      "kind": "choice",
+      "values": [1.8, 2.6, 4.2],
+      "unit": "m"
+    }
+  },
+  "stem": "A uniform beam is made by extruding a constant cross-section. The body is homogeneous and gravity is uniform. Its length is {{length|m}}. Measure from the near end towards the opposite end.",
+  "steps": [
+    {
+      "id": "depth",
+      "prompt": "Determine how far the centre of gravity is from the near end along the length.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "length/2",
+        "check": "(length^2/2)/length",
+        "unit": "m"
+      },
+      "workedSolution": "Equal slices have equal weight along the length, so the centre of gravity is halfway through {{length|m}}. Its other two coordinates are those of the section’s area centroid. This gives {{depth|m|3sf}}.",
+      "hint": [
+        "Imagine equal slices along the length.",
+        "For a uniform body take the midpoint of that distance.",
+        "Start with {{length|m}} ÷ 2 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{length|m}}/2",
+          "result": "{{depth|m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-depth",
+          "expr": "length",
+          "feedback": "The far end is a boundary. The centre of gravity lies midway between the two faces."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/cg-uniform-beam.golden.json",
+  "quick": true,
+  "derived": {
+    "depth": "length/2"
+  },
+  "examStyle": {
+    "section": "Centroids and Centres of Gravity",
+    "typicalMarks": 1
+  }
+}

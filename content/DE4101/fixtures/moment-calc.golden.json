@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "force": 72,
+      "arm": 0.56
+    },
+    "expected": {
+      "moment": -40.32000000000001
+    }
+  },
+  {
+    "params": {
+      "force": 115,
+      "arm": 0.24
+    },
+    "expected": {
+      "moment": -27.599999999999998
+    }
+  },
+  {
+    "params": {
+      "force": 185,
+      "arm": 0.42
+    },
+    "expected": {
+      "moment": -77.7
+    }
+  }
+]

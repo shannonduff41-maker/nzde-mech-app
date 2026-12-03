@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "span": 6,
+      "position": 1.5,
+      "load": 12.8
+    },
+    "expected": {
+      "reaction": 3.2000000000000006
+    }
+  },
+  {
+    "params": {
+      "span": 8,
+      "position": 2.25,
+      "load": 17.6
+    },
+    "expected": {
+      "reaction": 4.95
+    }
+  },
+  {
+    "params": {
+      "span": 10,
+      "position": 3.5,
+      "load": 9.6
+    },
+    "expected": {
+      "reaction": 3.3600000000000003
+    }
+  }
+]

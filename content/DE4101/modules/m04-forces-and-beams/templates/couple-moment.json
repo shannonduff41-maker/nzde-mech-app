@@ -1,0 +1,93 @@
+{
+  "id": "DE4101.m04.t.couple-moment",
+  "title": "Calculate the moment of a couple",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s05"],
+  "difficulty": "core",
+  "params": {
+    "force": {
+      "kind": "choice",
+      "values": [65, 84, 102],
+      "unit": "N"
+    },
+    "gap": {
+      "kind": "choice",
+      "values": [0.14, 0.24, 0.36],
+      "unit": "m"
+    }
+  },
+  "stem": "Two vertical forces of {{force|N}} act on a test wheel. The left force points down and the right force up. Their lines of action are {{gap|m}} apart horizontally. Take anticlockwise as positive.",
+  "steps": [
+    {
+      "id": "couple",
+      "prompt": "Calculate the signed couple moment.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "force*gap",
+        "check": "force*(gap/2)-(-force)*(gap/2)",
+        "unit": "N·m"
+      },
+      "workedSolution": "The net force is zero, but the two moments add anticlockwise. The couple uses the full perpendicular distance between the forces. Apply $M=Fd$ with {{force|N}} and {{gap|m}}. This gives {{couple|N·m|3sf}}.",
+      "hint": [
+        "Find the perpendicular gap between the two vertical lines.",
+        "Both moments about the midpoint have the same sense.",
+        "Start with {{force|N}} × {{gap|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{force|N}}*{{gap|m}}",
+          "result": "{{couple|N·m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-couple",
+          "expr": "couple/2",
+          "feedback": "Half the gap gives the contribution of one force about the midpoint."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "28",
+      "pages": "290–299"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "10",
+      "section": "Moment, Torque—Force Acting at a Distance"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/couple-moment.golden.json",
+  "quick": true,
+  "derived": {
+    "couple": "force*gap"
+  },
+  "diagram": {
+    "component": "mechanics/Lever",
+    "props": {
+      "loads": [
+        {
+          "at": "0",
+          "direction": "\"down\"",
+          "label": "\"F\"",
+          "magnitude": "force"
+        },
+        {
+          "at": "gap",
+          "direction": "\"up\"",
+          "label": "\"F\"",
+          "magnitude": "force"
+        }
+      ],
+      "pivot": false
+    }
+  }
+}

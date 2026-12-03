@@ -1,0 +1,87 @@
+{
+  "id": "DE4101.m04.t.points-crank-torque",
+  "title": "Determine the torque on a lock crank",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s05"],
+  "difficulty": "core",
+  "params": {
+    "force": {
+      "kind": "choice",
+      "values": [385, 520, 670],
+      "unit": "N"
+    },
+    "arm": {
+      "kind": "choice",
+      "values": [0.08, 0.11, 0.14],
+      "unit": "m"
+    }
+  },
+  "stem": "A lock rod in a model of an electro-mechanical points machine pulls upwards on a crank pin. Its force is {{force|N}} and the pin is {{arm|m}} to the right of the shaft. The force and geometry are assumed for this problem. Take anticlockwise as positive. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "steps": [
+    {
+      "id": "torque",
+      "prompt": "Determine the signed torque on the shaft.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "force*arm",
+        "check": "force*arm*sin(90 deg)",
+        "unit": "N·m"
+      },
+      "workedSolution": "The upward rod force of {{force|N}} acts on the right at {{arm|m}}. It tends to turn the crank anticlockwise, so $M=+Fd$. This gives {{torque|N·m|3sf}}.",
+      "hint": [
+        "Measure the perpendicular arm from the shaft to the rod force.",
+        "The upward pull on the right gives an anticlockwise turn.",
+        "Start with {{force|N}} × {{arm|m}} in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{force|N}}*{{arm|m}}",
+          "result": "{{torque|N·m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-torque",
+          "expr": "-torque",
+          "feedback": "With an upward force on the right, the torque is positive."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "22",
+      "pages": "234–242"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "10",
+      "section": "Moment, Torque—Force Acting at a Distance"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-crank-torque.golden.json",
+  "quick": true,
+  "contexts": ["rail"],
+  "derived": {
+    "torque": "force*arm"
+  },
+  "diagram": {
+    "component": "mechanics/Lever",
+    "props": {
+      "loads": [
+        {
+          "at": "arm",
+          "direction": "\"up\"",
+          "label": "\"Lock rod\"",
+          "magnitude": "force"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+---
+id: DE4101.m04.l05
+title: Moments, levers and couples
+skills: [DE4101.LO1.s05]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A longer handle lets you turn a clamp with less force because it puts the force farther from the pivot.
+
+</Why>
+
+## Find the perpendicular distance
+
+In the plane, take anticlockwise as positive. Extend the force’s line of action and measure the shortest distance $d_\perp$ from the pivot. A force magnitude $F$ in N gives moment magnitude $Fd_\perp$ in N·m when the arm is in m. A force through the pivot has zero moment about it.
+
+## Balance turns or add a couple
+
+For a stationary rigid body, the signed moments sum to zero about any point. Use the pivot to remove the unknown reaction moment when solving a lever. A couple has two parallel, equal and opposite forces on separate lines. Its net force is zero and its moment magnitude is one force times the full gap between the lines.
+
+<WorkedExample template="DE4101.m04.t.lever-balance" seed={410745} />
+
+<Check template="DE4101.m04.t.moment-calc" count={1} />
+
+<Check template="DE4101.m04.t.couple-moment" count={1} />
+
+<Check template="DE4101.m04.t.points-lever-balance" count={1} />
+
+<Check template="DE4101.m04.t.points-crank-torque" count={1} />
+
+<Video id="moments-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="22" pages="234–242" />
+  <Cite book="bird-sme" chapter="28" pages="290–299" />
+  <Cite
+    book="moaveni-6e"
+    chapter="10"
+    section="Moment, Torque—Force Acting at a Distance"
+  />
+</FurtherReading>

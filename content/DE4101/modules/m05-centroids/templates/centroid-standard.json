@@ -1,0 +1,102 @@
+{
+  "id": "DE4101.m05.t.centroid-standard",
+  "title": "Locate the centroid of a right triangle",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s07"],
+  "difficulty": "core",
+  "params": {
+    "base": {
+      "kind": "choice",
+      "values": [69, 96, 138],
+      "unit": "mm"
+    },
+    "rise": {
+      "kind": "choice",
+      "values": [57, 84, 111],
+      "unit": "mm"
+    }
+  },
+  "stem": "A right-triangular gusset has its right angle at O. Its base extends {{base|mm}} rightwards, and its other leg rises {{rise|mm}}. Measure x rightwards and y upwards from O.",
+  "steps": [
+    {
+      "id": "ordinate",
+      "prompt": "Determine the centroid’s vertical coordinate.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "rise/3",
+        "check": "(base*rise^2/2-base*rise^2/3)/(base*rise/2)",
+        "unit": "mm"
+      },
+      "workedSolution": "Average the vertex heights $0$, $0$ and $h$. For a rise of {{rise|mm}}, that gives $h/3$ above the base. This gives {{ordinate|mm|3sf}}.",
+      "hint": [
+        "Start at the right-angle corner.",
+        "The centroid lies one-third of the vertical leg above the base.",
+        "Start with {{rise|mm}} ÷ 3 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rise|mm}}/3",
+          "result": "{{ordinate|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-ordinate",
+          "expr": "rise/2",
+          "feedback": "A triangle narrows with height, so its centroid sits below half-height."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "12",
+      "pages": "123–135"
+    },
+    {
+      "book": "bolton-es6",
+      "chapter": "2"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/centroid-standard.golden.json",
+  "quick": true,
+  "diagram": {
+    "component": "mechanics/CompositeArea",
+    "props": {
+      "parts": [
+        {
+          "kind": "\"triangle\"",
+          "vertices": [
+            {
+              "x": "0",
+              "y": "0"
+            },
+            {
+              "x": "(0 mm)+(base)",
+              "y": "0"
+            },
+            {
+              "x": "0",
+              "y": "(0 mm)+(rise)"
+            }
+          ]
+        }
+      ],
+      "showCentroid": "false",
+      "showDimensions": true
+    }
+  },
+  "derived": {
+    "ordinate": "rise/3"
+  },
+  "examStyle": {
+    "section": "Centroids and Centres of Gravity",
+    "typicalMarks": 1
+  }
+}

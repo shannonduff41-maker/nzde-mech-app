@@ -1,0 +1,73 @@
+---
+id: DE4101.m04.l02
+title: Resultant and equilibrant
+skills: [DE4101.LO1.s03]
+minutes: 8
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+Several ropes can pull a single eye in different directions. The eye feels their vector sum.
+
+</Why>
+
+## Add the horizontal and vertical parts separately
+
+Choose rightwards and upwards as positive. Sum the horizontal components to obtain $R_x$ in N, and sum the vertical components to obtain $R_y$ in N. The magnitude $R$ is non-negative. Locate the direction from the signs before working out the angle. A negative horizontal total and a positive vertical total place the arrow in quadrant II, up and left.
+
+<Formula
+  id="resultant-length"
+  tex="R=\sqrt{R_x^2+R_y^2}"
+  symbols={{
+    R: { meaning: 'Resultant magnitude', unit: 'N' },
+    R_x: { meaning: 'Signed horizontal sum', unit: 'N' },
+    R_y: { meaning: 'Signed vertical sum', unit: 'N' },
+  }}
+/>
+
+## Measure the direction in the correct quadrant
+
+Find the acute reference angle from the ratio of the absolute vertical to horizontal totals using inverse tangent. If $R_x$ is zero and $R_y$ is non-zero, the direction is vertical. In quadrant I, use the reference angle. In quadrant II, subtract it from a half turn. In quadrant III, add it to a half turn. In quadrant IV, subtract it from a full turn.
+
+## Close the polygon
+
+A head-to-tail diagram gives the same sum. Draw the resultant from the first tail to the last head. The equilibrant has the same magnitude and points back from the last head to the first tail. If both components are zero, the resultant has no unique direction.
+
+<Figure
+  component="mechanics/ForcePolygon"
+  props={{
+    vectors: [
+      { x: 120, y: 0, label: 'F₁' },
+      { x: 0, y: 100, label: 'F₂' },
+      { x: -40, y: -40, label: 'F₃' },
+    ],
+  }}
+  caption="Follow the force arrows head to tail, then compare the first tail and the last head."
+  alt="The first arrow goes right, the second up and the third diagonally down-left. Their combined displacement is up and right."
+/>
+
+<WorkedExample template="DE4101.m04.t.three-force-resultant" seed={410742} />
+
+<Check template="DE4101.m04.t.equilibrant" count={1} />
+
+<Check template="DE4101.m04.t.polygon-closure" count={1} />
+
+<Check template="DE4101.m04.t.vertical-component" count={1} />
+
+<Video id="resultant-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="20" pages="203–217" />
+  <Cite book="bolton-es6" chapter="2" />
+</FurtherReading>

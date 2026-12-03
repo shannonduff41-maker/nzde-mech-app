@@ -328,7 +328,13 @@
   ],
   "plannedStart": "2027-07",
   "plannedEnd": "2027-10",
-  "modules": ["DE4101.m01", "DE4101.m02", "DE4101.m03"],
+  "modules": [
+    "DE4101.m01",
+    "DE4101.m02",
+    "DE4101.m03",
+    "DE4101.m04",
+    "DE4101.m05"
+  ],
   "books": [
     "bird-sme",
     "bolton-es6",

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A cover plate has the same outline as a solid design, but the designer makes one edge thicker."
+    },
+    "expected": {
+      "centroid-concept": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "One side of a panel has a denser alloy bonded into the same original outline."
+    },
+    "expected": {
+      "centroid-concept": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A bracket is lightened by using less dense material on one side without changing its outline."
+    },
+    "expected": {
+      "centroid-concept": ["model"]
+    }
+  }
+]

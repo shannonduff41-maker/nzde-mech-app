@@ -1,0 +1,86 @@
+{
+  "id": "DE4101.m04.t.lami-three-force",
+  "title": "Determine tension using the triangle of forces",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s04"],
+  "difficulty": "core",
+  "params": {
+    "load": {
+      "kind": "choice",
+      "values": [108, 154, 198],
+      "unit": "N"
+    },
+    "alpha": {
+      "kind": "choice",
+      "values": [28, 39, 54]
+    }
+  },
+  "stem": "Two light stays support a {{load|N}} weight at a knot. Each stay rises at {{alpha}}° above horizontal, one to the left and one to the right. The system is in equilibrium.",
+  "steps": [
+    {
+      "id": "tension",
+      "prompt": "Calculate the tension in one stay.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "load*sin((90+alpha) deg)/sin((180-2*alpha) deg)",
+        "check": "load/(2*sin(alpha deg))",
+        "unit": "N"
+      },
+      "workedSolution": "In Lami’s relation each force is paired with the sine of the angle between the other two. For the {{load|N}} weight the opposite force-pair angle is $180^\\circ-2\\alpha$. For each stay it is $90^\\circ+\\alpha$. Insert {{alpha}}° and multiply the weight by the ratio of the two sines. This gives {{tension|N|3sf}}.",
+      "hint": [
+        "Mark the angle between the two upward stays first.",
+        "Pair that angle with the vertical weight in Lami’s relation.",
+        "Start with {{load|N}} × sin(90+{{alpha}}) ÷ sin(180-2 × {{alpha}}) in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{load|N}}*sin(90+{{alpha}})/sin(180-2*{{alpha}})",
+          "result": "{{tension|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-tension",
+          "expr": "load/2",
+          "feedback": "Half the load is each vertical component. The tension follows the inclined stay."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "20",
+      "pages": "203–217"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/lami-three-force.golden.json",
+  "derived": {
+    "tension": "load*sin((90+alpha) deg)/sin((180-2*alpha) deg)"
+  },
+  "diagram": {
+    "component": "mechanics/ParticleFBD",
+    "props": {
+      "forces": [
+        {
+          "label": "\"Left stay\"",
+          "angle": "180-alpha"
+        },
+        {
+          "label": "\"Right stay\"",
+          "angle": "alpha"
+        },
+        {
+          "label": "\"Weight\"",
+          "angle": "270",
+          "magnitude": "load"
+        }
+      ]
+    }
+  }
+}

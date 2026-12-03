@@ -110,7 +110,8 @@ export function analyseBeam(model: BeamModel) {
     if (zero > from && zero < to)
       record(zero, 0, beamSectionAt(section, zero).moment);
     ({ shear, moment } = beamSectionAt(section, to));
-    record(to, shear, moment);
+    // With no applied end couple, the free body cut at the physical end has zero moment.
+    record(to, shear, to === model.length ? 0 : moment);
   }
   return {
     reactions,

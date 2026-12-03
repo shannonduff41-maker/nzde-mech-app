@@ -1,0 +1,62 @@
+---
+id: DE4101.m04.l04
+title: Fixed and moving pulleys
+skills: [DE4101.LO1.s04]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+Changing the rope’s path can let someone pull down to lift a load. Moving the pulley with the load changes the supporting strand count.
+
+</Why>
+
+## Trace one rope
+
+A light rope over an ideal frictionless pulley has one tension along its length. For a fixed pulley and one vertical supporting strand, the load’s weight $W$ equals the tension $T$. Both are in N. At a knot joining separate ropes, each rope has its own tension.
+
+## Count strands at the moving assembly
+
+Isolate the load and its moving pulley together. With two vertical supporting legs of one rope, take upwards as positive and balance the two upward tensions against $W$. Use the total moving weight, including the pulley if its mass matters. Resolve inclined legs into components when the forces are angled.
+
+<Formula
+  id="two-supporting-strands"
+  tex="W=2T"
+  symbols={{
+    W: { meaning: 'Total moving weight', unit: 'N' },
+    T: { meaning: 'Tension in each supporting strand', unit: 'N' },
+  }}
+/>
+
+<Figure
+  component="mechanics/PulleySystem"
+  props={{ kind: 'moving', load: 136 }}
+  caption="The moving pulley shares the load between two rope legs."
+  alt="Two vertical strands of the same rope support a moving assembly weighing 136 N. Each strand supports 68 N."
+/>
+
+<WorkedExample template="DE4101.m04.t.pulley-tensions-weight" seed={410744} />
+
+<Check template="DE4101.m04.t.fixed-pulley-tension" count={1} />
+
+<Check template="DE4101.m04.t.moving-pulley" count={1} />
+
+<Check template="DE4101.m04.t.pulley-ideal" count={1} />
+
+<Video id="pulley-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="25" pages="258–268" />
+  <Cite book="bird-sme" chapter="20" pages="203–217" />
+</FurtherReading>

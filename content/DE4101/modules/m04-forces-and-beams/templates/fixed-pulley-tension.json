@@ -1,0 +1,71 @@
+{
+  "id": "DE4101.m04.t.fixed-pulley-tension",
+  "title": "Calculate the ideal fixed pulley tension",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s04"],
+  "difficulty": "core",
+  "params": {
+    "load": {
+      "kind": "choice",
+      "values": [86, 136, 214],
+      "unit": "N"
+    }
+  },
+  "stem": "An ideal fixed pulley redirects one light rope from a hanging load. The total suspended weight is {{load|N}}, including any moving hardware. Everything is stationary. Ignore rope mass and pulley friction and take upwards as positive.",
+  "steps": [
+    {
+      "id": "tension",
+      "prompt": "Calculate the tension in the rope.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "load/1",
+        "check": "load*(0.3 m)/(0.3 m)",
+        "unit": "N"
+      },
+      "workedSolution": "The 1 upward supporting strand carries the printed vertical weight of {{load|N}} equally. Use $T=W/1$. This gives {{tension|N|3sf}}.",
+      "hint": [
+        "Isolate the hanging load.",
+        "Count the 1 supporting strand at that assembly.",
+        "Start with {{load|N}} ÷ 1 in the calculator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{load|N}}/1",
+          "result": "{{tension|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wrong-tension",
+          "expr": "load/2",
+          "feedback": "Count strands pulling up on the moving load itself."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "25",
+      "pages": "258–268"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/fixed-pulley-tension.golden.json",
+  "quick": true,
+  "diagram": {
+    "component": "mechanics/PulleySystem",
+    "props": {
+      "kind": "\"fixed\"",
+      "load": "load",
+      "showTension": "false"
+    }
+  },
+  "derived": {
+    "tension": "load/1"
+  }
+}
