@@ -2,10 +2,10 @@ import { presentPractice } from '../../content/pipeline/practice';
 import {
   assembleExam,
   checkpointPlan,
-  countedSections,
+  countQuestions,
 } from '../../engine/exams/assembly';
 import { assessmentClock } from '../../engine/exams/clock';
-import { assessmentReport } from '../../engine/exams/report';
+import { assessmentReport, lostMarks } from '../../engine/exams/report';
 import { bindGenerator } from '../../engine/generators';
 import { calculateMasteryCredit, markItem } from '../../engine/marking';
 import { masteryConfig } from '../../engine/mastery/config';
@@ -29,11 +29,16 @@ export async function prepareAssessment(
 ) {
   const { checkpoint, exam, paper, fixed } = source;
   const generators = await paper.loadGenerators();
-  const plan = checkpoint
+  const assembled = checkpoint
     ? checkpointPlan(checkpoint, seed)
     : exam
       ? assembleExam(exam, seed, fixed)
       : [];
+  const plan = source.mini
+    ? assembled
+        .filter(({ id }) => id === source.mini?.id)
+        .map((section) => ({ ...section, compulsory: true }))
+    : assembled;
   const templates = new Map(
     paper.templates.map((template) => [template.id, template]),
   );
@@ -53,6 +58,8 @@ export async function prepareAssessment(
       return {
         key: `q${String(plan.indexOf(section) + 1)}-${String(part + 1)}`,
         section,
+        part,
+        partCount: section.items.length,
         max: marks,
         template,
         outcomeId:
@@ -92,6 +99,7 @@ export async function startAssessment(source: AssessmentSource, seed: number) {
     units: {},
     flags: [],
     selected: [],
+    answerOrder: [],
     ahead: source.access.ahead,
     rubric: {},
   };
@@ -129,10 +137,25 @@ export function responsesFor(
   draft: AssessmentDraft,
   question: AssessmentQuestion,
 ) {
-  return question.section.compulsory ||
-    draft.session.selected.includes(question.section.id)
-    ? (draft.responses[question.key] ?? [])
-    : [];
+  return draft.responses[question.key] ?? [];
+}
+
+export function countedFor(
+  source: AssessmentSource,
+  draft: AssessmentDraft,
+  prepared: PreparedAssessment,
+) {
+  const answered = new Set(
+    prepared.questions
+      .filter((question) =>
+        responsesFor(draft, question).some(({ raw }) => hasAnswer(raw)),
+      )
+      .map(({ section }) => section.id),
+  );
+  return countQuestions(prepared.plan, source.groups, draft.session.selected, [
+    ...(draft.session.answerOrder ?? []).filter((id) => answered.has(id)),
+    ...answered,
+  ]);
 }
 
 /** Any written response awaiting the learner's rubric judgement. */
@@ -158,12 +181,11 @@ export function markAssessment(
   const lockedAt = draft.session.lockedAt;
   if (lockedAt === undefined)
     throw new Error('Lock the assessment before marking.');
-  const counted = new Set(
-    countedSections(prepared.plan, draft.session.selected, source.chooseN),
-  );
+  const counted = new Set(countedFor(source, draft, prepared));
   const policy = source.paper.shared.mastery ?? masteryConfig;
   const at = new Date(lockedAt).toISOString();
   const attempts: AssessmentCompletion['attempts'] = [];
+  const mistakes: NonNullable<AssessmentCompletion['mistakes']> = [];
   const itemMarks = new Map<string, MarkResult>();
   const scored = prepared.questions
     .filter(({ section }) => counted.has(section.id))
@@ -200,12 +222,29 @@ export function markAssessment(
       const mark = {
         ...markItem(item, responses, {
           markGridSketch: prepared.generators.markGridSketch,
+          exam: !!source.exam,
         }),
         durationMs,
       };
       itemMarks.set(key, mark);
       const [skillId, ...additionalSkills] = template.skills;
       if (!skillId) throw new Error('The assessment template has no skill.');
+      if (source.exam && max > 0) {
+        for (const step of mark.steps)
+          for (const loss of lostMarks(step))
+            mistakes.push({
+              id: JSON.stringify([draft.uid, key, step.stepId, loss.cause]),
+              examUid: draft.uid,
+              questionId: section.id,
+              stepId: step.stepId,
+              skillId,
+              templateId: item.templateId,
+              seed: item.seed,
+              cause: loss.cause,
+              marks: (loss.marks / mark.max) * max,
+              at,
+            });
+      }
       const credit = (id: string) =>
         calculateMasteryCredit(mark, responses, {
           objectivePass: gates.objectiveSkills.has(id),
@@ -252,13 +291,38 @@ export function markAssessment(
         durationMs,
       };
     });
-  const report = assessmentReport(scored);
+  const totals = assessmentReport(scored);
+  const report = {
+    ...totals,
+    ...(source.pace === undefined
+      ? {}
+      : {
+          questions: prepared.plan.map(({ id, marks }) => {
+            const score = totals.sections.find((row) => row.id === id);
+            const keys = prepared.questions
+              .filter(({ section }) => section.id === id)
+              .map(({ key }) => key);
+            return {
+              id,
+              max: marks,
+              awarded: score?.awarded ?? 0,
+              counted: counted.has(id),
+              durationMs: keys.reduce(
+                (sum, key) => sum + (draft.session.itemTimes[key] ?? 0),
+                0,
+              ),
+              targetMs: Math.round(marks * (source.pace ?? 0) * 60_000),
+            };
+          }),
+          losses: mistakes.map(({ cause, marks }) => ({ cause, marks })),
+        }),
+  };
   const pass = policy.checkpointPassPercent;
   const percent = Math.min(
     100,
     (report.total.awarded / report.total.max) * 100,
   );
-  const completion: AssessmentCompletion = { attempts };
+  const completion: AssessmentCompletion = { attempts, mistakes };
   if (source.checkpoint)
     completion.checkpoint = {
       moduleId: source.checkpoint.id,

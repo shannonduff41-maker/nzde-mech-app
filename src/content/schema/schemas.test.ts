@@ -239,8 +239,8 @@ const examBlueprintFixtures = [
 const decimalChoiceBlueprint = {
   ...blueprint,
   rules: { ...blueprint.rules, answerAll: false, chooseN: 3 },
-  sections: examSections(code, [0.2], [0.1, 0.1, 0.1, 0.1]),
-  totalMarks: 0.5,
+  sections: examSections(code, [1], [0.5, 0.5, 0.5, 0.5]),
+  totalMarks: 2.5,
 };
 const bands = [80, 65, 50, 40, 0].map((minPercent) => ({
   minPercent,
@@ -401,7 +401,7 @@ describe('valid content fixture', () => {
     >().toEqualTypeOf<string>();
   });
 
-  it('accepts exact decimal assessment and blueprint totals', () => {
+  it('accepts exact decimal assessment and half-mark blueprint totals', () => {
     const assessment = [0.1, 0.2, 99.7].map((weightPercent) => ({
       ...assess,
       weightPercent,
@@ -411,15 +411,15 @@ describe('valid content fixture', () => {
     const sections = [
       {
         ...section,
-        marks: 0.3,
-        parts: [0.1, 0.2].map((marks) => ({ ...part, marks })),
+        marks: 1.5,
+        parts: [0.5, 1].map((marks) => ({ ...part, marks })),
       },
-      { ...section, id: 'Q2', marks: 0.6, parts: [{ ...part, marks: 0.6 }] },
+      { ...section, id: 'Q2', marks: 2.5, parts: [{ ...part, marks: 2.5 }] },
     ];
     expect(
-      ExamBlueprint.parse({ ...blueprint, sections, totalMarks: 0.9 }).sections,
+      ExamBlueprint.parse({ ...blueprint, sections, totalMarks: 4 }).sections,
     ).toEqual(sections.map((entry) => ({ ...entry, compulsory: true })));
-    expect(ExamBlueprint.parse(decimalChoiceBlueprint).totalMarks).toBe(0.5);
+    expect(ExamBlueprint.parse(decimalChoiceBlueprint).totalMarks).toBe(2.5);
   });
 
   it.each(examBlueprintFixtures)(
@@ -1063,17 +1063,17 @@ describe('document-level authoring rules', () => {
       ExamBlueprint,
       {
         ...blueprint,
-        totalMarks: 0.30000000000000004,
+        totalMarks: 1.5,
         sections: [
           {
             ...section,
-            marks: 0.30000000000000004,
-            parts: [0.1, 0.2].map((marks) => ({ ...section.parts[0], marks })),
+            marks: 1.5,
+            parts: [0.5, 0.25].map((marks) => ({ ...section.parts[0], marks })),
           },
         ],
       },
-      ['sections', 0, 'marks'],
-      'Part marks for section "Q1" must sum to its 0.30000000000000004 marks.',
+      ['sections', 0, 'parts', 1, 'marks'],
+      'Invalid number: must be a multiple of 0.5',
     ],
     [
       'section with zero parts',
@@ -1172,24 +1172,24 @@ describe('document-level authoring rules', () => {
       ExamBlueprint,
       {
         ...decimalChoiceBlueprint,
-        sections: examSections(code, [0.2], [0.1, 0.1, 0.15, 0.1]),
+        sections: examSections(code, [1], [0.5, 0.5, 1, 0.5]),
       },
       ['sections', 3, 'marks'],
-      `Optional section "Q4" in the "${code}" blueprint has 0.15 marks. It must match the 0.1 marks of optional section "Q2".`,
+      `Optional section "Q4" in the "${code}" blueprint has 1 marks. It must match the 0.5 marks of optional section "Q2".`,
     ],
     [
       'choice exam total counts all offered marks',
       ExamBlueprint,
-      { ...decimalChoiceBlueprint, totalMarks: 0.6 },
+      { ...decimalChoiceBlueprint, totalMarks: 3 },
       ['totalMarks'],
-      `The "${code}" blueprint lists totalMarks as 0.6, but compulsory section marks (0.2) plus 3 optional sections at 0.1 marks each must sum to that total.`,
+      `The "${code}" blueprint lists totalMarks as 3, but compulsory section marks (1) plus 3 optional sections at 0.5 marks each must sum to that total.`,
     ],
     [
       'choice exam total decimal near miss',
       ExamBlueprint,
-      { ...decimalChoiceBlueprint, totalMarks: 0.5000000000000001 },
+      { ...decimalChoiceBlueprint, totalMarks: 2.500000000000001 },
       ['totalMarks'],
-      `The "${code}" blueprint lists totalMarks as 0.5000000000000001, but compulsory section marks (0.2) plus 3 optional sections at 0.1 marks each must sum to that total.`,
+      `The "${code}" blueprint lists totalMarks as 2.500000000000001, but compulsory section marks (1) plus 3 optional sections at 0.5 marks each must sum to that total.`,
     ],
     [
       'reading time above duration',

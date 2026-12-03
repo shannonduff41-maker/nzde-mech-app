@@ -5,6 +5,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 import { createMemoryRouter, Outlet, RouterProvider } from 'react-router';
@@ -24,11 +25,12 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal');
   Reflect.deleteProperty(HTMLDialogElement.prototype, 'close');
 });
 
-test('locks written answers before exposing criteria and weights selected sections in the report', async () => {
+function installDialogShim() {
   Object.defineProperties(HTMLDialogElement.prototype, {
     showModal: {
       configurable: true,
@@ -43,6 +45,10 @@ test('locks written answers before exposing criteria and weights selected sectio
       },
     },
   });
+}
+
+test('locks written answers before exposing criteria and weights selected sections in the report', async () => {
+  installDialogShim();
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date('2026-11-27T00:01:00.000Z'));
   const paper = await loadExamplePaper('DE0000');
@@ -137,7 +143,11 @@ test('locks written answers before exposing criteria and weights selected sectio
     writingMinutes: 8,
     closedBook: true,
     calculator: true,
-    chooseN: 1,
+    groups: [{ id: 'options', chooseN: 1, sections: ['written', 'numeric'] }],
+    mini: undefined,
+    miniQuery: '',
+    pace: 8 / 7,
+    loadFormulaSheet: paper.loadFormulaSheet,
     returnTo: '/study',
   };
   const data = await startAssessment(source, 1);
@@ -169,11 +179,9 @@ test('locks written answers before exposing criteria and weights selected sectio
     name: 'Written answer',
   });
   expect(response.disabled || response.closest('fieldset')?.disabled).toBe(
-    true,
+    false,
   );
-  fireEvent.click(
-    screen.getByRole('button', { name: 'Choose Written option' }),
-  );
+  fireEvent.click(screen.getByRole('button', { name: 'Count this question' }));
   fireEvent.change(response, {
     target: { value: 'It measures the rate at which speed changes.' },
   });
@@ -238,4 +246,157 @@ test('starts a generated mock through the paper route and reopens the same sitti
   expect(
     await screen.findByText('This assessment is unavailable.'),
   ).toBeTruthy();
+});
+
+test('lists mini-mock slots and independently marks the cells in a multipart sitting', async () => {
+  installDialogShim();
+  vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+  vi.stubGlobal('matchMedia', (media: string) => ({
+    media,
+    matches: media === '(min-width: 66rem)',
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+  vi.useFakeTimers({ toFake: ['Date'] });
+  const reading = Date.parse('2026-11-27T00:00:00.000Z');
+  vi.setSystemTime(reading);
+  const router = createMemoryRouter(appRoutes, {
+    initialEntries: ['/exam/DE0000/seven-of-eight?mode=mini&question=q1'],
+  });
+  render(<RouterProvider router={router} />);
+
+  const slots = within(
+    await screen.findByRole('navigation', { name: 'Mini-mock questions' }),
+  );
+  expect(slots.getAllByRole('link')).toHaveLength(8);
+  expect(
+    slots.getByRole('link', {
+      name: /Question 1.*Selected|Selected.*Question 1/u,
+    }),
+  ).toBeTruthy();
+  expect(
+    slots.getByRole('link', { name: /Question 2/u }).getAttribute('href'),
+  ).toBe('/exam/DE0000/seven-of-eight?mode=mini&question=q2');
+  expect(
+    screen.getByText('10 min reading · 25.71 min writing · 10 marks'),
+  ).toBeTruthy();
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Start mini-mock' }),
+  );
+  const answerField = () =>
+    screen.getByRole<HTMLInputElement>('textbox', {
+      name: 'Answer',
+    });
+  await screen.findByText('Step 1 of 3');
+  expect(answerField().matches(':disabled')).toBe(true);
+  const nav = within(
+    screen.getByRole('navigation', { name: 'Question navigation' }),
+  );
+  expect(nav.getAllByRole('button')).toHaveLength(1);
+  fireEvent.click(nav.getByRole('button', { name: /^Question 1/u }));
+  expect(document.activeElement).toBe(
+    screen.getByRole('heading', { name: /^Question 1\. Part 1/u }),
+  );
+
+  const sheetButton = screen.getByRole('button', {
+    name: 'Formula and data sheet',
+  });
+  fireEvent.click(sheetButton);
+  const sheet = within(
+    await screen.findByRole('complementary', {
+      name: 'Formula and data sheet',
+    }),
+  );
+  expect(
+    sheet.getByRole('heading', { name: 'Constant acceleration' }),
+  ).toBeTruthy();
+  expect(sheet.queryByRole('link', { name: 'motion lesson' })).toBeNull();
+  fireEvent.click(sheet.getByRole('button', { name: 'Close sheet' }));
+  expect(document.activeElement).toBe(sheetButton);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Calculator' }));
+  const calculator = within(
+    await screen.findByRole('dialog', { name: 'Scientific calculator' }),
+  );
+  expect(
+    await calculator.findByRole('textbox', { name: 'Expression' }),
+  ).toBeTruthy();
+  fireEvent.click(calculator.getByRole('button', { name: 'Close' }));
+  expect(
+    screen.queryByRole('dialog', { name: 'Scientific calculator' }),
+  ).toBeNull();
+
+  vi.setSystemTime(reading + 600_000);
+  await waitFor(() => {
+    expect(answerField().matches(':disabled')).toBe(false);
+  });
+  fireEvent.change(answerField(), { target: { value: '12' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Unit' }), {
+    target: { value: 'm/s' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+  expect(screen.getByText('Step 2 of 3')).toBeTruthy();
+  expect(answerField().value).toBe('');
+  fireEvent.click(screen.getByRole('button', { name: 'Previous step' }));
+  expect(answerField().value).toBe('12');
+  expect(
+    screen.getByRole<HTMLInputElement>('textbox', { name: 'Unit' }).value,
+  ).toBe('m/s');
+  fireEvent.click(screen.getByRole('button', { name: 'Next part' }));
+  const table = within(
+    await screen.findByRole('table', { name: 'Trolley motion log' }),
+  );
+  expect(
+    table.getByRole('columnheader', { name: 'Direction of velocity' }),
+  ).toBeTruthy();
+  const outward = within(table.getByRole('row', { name: /Outward/u }));
+  const returning = within(table.getByRole('row', { name: /Return/u }));
+  expect(outward.getByRole('heading', { name: 'Cell 1' })).toBeTruthy();
+  expect(returning.getByRole('heading', { name: 'Cell 2' })).toBeTruthy();
+  fireEvent.change(outward.getByRole('textbox', { name: 'Answer' }), {
+    target: { value: 'positive' },
+  });
+  fireEvent.change(returning.getByRole('textbox', { name: 'Answer' }), {
+    target: { value: 'positive' },
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Previous part' }));
+  expect(answerField().value).toBe('12');
+  fireEvent.click(screen.getByRole('button', { name: 'Next part' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Submit exam' }));
+  const submit = within(
+    await screen.findByRole('dialog', { name: 'Submit answers?' }),
+  );
+  fireEvent.click(submit.getByRole('button', { name: 'Confirm submission' }));
+  const markedTable = within(
+    await screen.findByRole('table', { name: 'Trolley motion log' }),
+  );
+  expect(await markedTable.findByText('Correct answer.')).toBeTruthy();
+  expect(markedTable.getByText('Check the term or wording.')).toBeTruthy();
+  expect(
+    within(markedTable.getByRole('row', { name: /Outward/u })).getByText(
+      '2.75 / 2.75 marks',
+    ),
+  ).toBeTruthy();
+  expect(
+    within(markedTable.getByRole('row', { name: /Return/u })).getByText(
+      '0 / 2.75 marks',
+    ),
+  ).toBeTruthy();
+  const tableAttempt = (await studyRepositories.attempts.list()).find(
+    ({ templateId }) => templateId === 'DE0000.m01.t.sensor-table',
+  );
+  expect(tableAttempt?.mark.steps).toMatchObject([
+    { stepId: 'outward', awarded: 0.5, outcome: 'correct' },
+    { stepId: 'return', awarded: 0, outcome: 'wrong' },
+  ]);
+
+  const other = within(
+    screen.getByRole('navigation', { name: 'Mini-mock questions' }),
+  );
+  fireEvent.click(other.getByRole('link', { name: /Question 2/u }));
+  expect(
+    await screen.findByRole('button', { name: 'Start mini-mock' }),
+  ).toBeTruthy();
+  expect(router.state.location.search).toBe('?mode=mini&question=q2');
 });

@@ -1,6 +1,7 @@
 import styles from './exam.module.css';
 
 import type { Score } from '../../engine/exams/report';
+import type { LossCause } from '../../engine/marking';
 import type { AssessmentDraft } from '../../storage/assessment';
 
 const format = new Intl.NumberFormat('en-NZ', {
@@ -14,7 +15,7 @@ export function displayScore(value: number) {
 }
 
 function elapsed(ms: number) {
-  const seconds = Math.floor(ms / 1000);
+  const seconds = Math.round(ms / 1000);
   return `${String(Math.floor(seconds / 60))} min ${String(seconds % 60)} s`;
 }
 
@@ -55,6 +56,14 @@ function ScoreTable({
     </table>
   );
 }
+
+const causeLabels: Record<LossCause, string> = {
+  method: 'Method',
+  unit: 'Unit',
+  rounding: 'Rounding',
+  misread: 'Misread',
+  unattempted: 'Time / unattempted',
+};
 
 /** Describe the finished sitting's awarded marks and elapsed writing time. */
 export function ScoreReport({
@@ -103,6 +112,54 @@ export function ScoreReport({
         Counted writing time {elapsed(durationMs)}
         {uncounted > 0 && <> · Other sections {elapsed(uncounted)}</>}
       </p>
+      {report.losses && (
+        <div>
+          <h3>Marks lost by cause</h3>
+          <ul>
+            {Object.entries(causeLabels).map(([cause, label]) => (
+              <li key={cause}>
+                {label} ·{' '}
+                {displayScore(
+                  report.losses?.reduce(
+                    (total, loss) =>
+                      total + (loss.cause === cause ? loss.marks : 0),
+                    0,
+                  ) ?? 0,
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {report.questions && (
+        <table className={styles.scores}>
+          <caption>Time spent vs target by question</caption>
+          <thead>
+            <tr>
+              <th scope="col">Question</th>
+              <th scope="col">Marks</th>
+              <th scope="col">Time spent</th>
+              <th scope="col">Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            {report.questions.map(
+              ({ id, counted, awarded, max, durationMs, targetMs }) => (
+                <tr key={id}>
+                  <th scope="row">{sectionNames.get(id) ?? id}</th>
+                  <td>
+                    {counted
+                      ? `${displayScore(awarded)} / ${displayScore(max)}`
+                      : 'Excluded'}
+                  </td>
+                  <td>{elapsed(durationMs)}</td>
+                  <td>{elapsed(targetMs)}</td>
+                </tr>
+              ),
+            )}
+          </tbody>
+        </table>
+      )}
       <ScoreTable
         title="By section"
         rows={report.sections}

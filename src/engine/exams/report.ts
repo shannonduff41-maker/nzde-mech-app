@@ -1,3 +1,5 @@
+import type { MarkLoss, StepMark } from '../marking/index.ts';
+
 export interface Score {
   awarded: number;
   max: number;
@@ -35,4 +37,25 @@ export function assessmentReport(questions: readonly QuestionScore[]) {
     sections: group('sectionId'),
     outcomes: group('outcomeId'),
   };
+}
+
+/** Attribute only actually lost marks, using observable marking outcomes. */
+export function lostMarks({
+  max,
+  awarded,
+  deductions = [],
+  outcome,
+}: StepMark): MarkLoss[] {
+  const remainder =
+    max - awarded - deductions.reduce((sum, loss) => sum + loss.marks, 0);
+  if (remainder <= 0) return deductions;
+  const cause =
+    outcome === 'blank'
+      ? 'unattempted'
+      : outcome === 'unit-error'
+        ? 'unit'
+        : outcome === 'sigfig-error'
+          ? 'rounding'
+          : 'method';
+  return [...deductions, { cause, marks: remainder }];
 }

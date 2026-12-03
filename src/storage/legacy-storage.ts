@@ -13,12 +13,16 @@ import {
   rowId,
   tableRows,
   v2MetaRow,
+  v3MetaRow,
 } from './schema';
 
 import type { BackupTables } from './schema';
 import type { z } from 'zod';
 
-export const v2Tables = backupTables.omit({ watchLater: true }).extend({
+export const v3Tables = backupTables.omit({ mistakes: true }).extend({
+  meta: tableRows(v3MetaRow, 'key'),
+});
+export const v2Tables = v3Tables.omit({ watchLater: true }).extend({
   meta: tableRows(v2MetaRow, 'key'),
 });
 export const legacyTables = v2Tables.extend({
@@ -96,11 +100,23 @@ export async function migrateLegacyTables({
 export function migrateV2Tables(
   tables: z.infer<typeof v2Tables>,
 ): BackupTables {
-  return {
+  return migrateV3Tables({
     ...tables,
     meta: tables.meta.map((row) =>
       row.key === 'schemaVersion' ? { ...row, value: 3 } : row,
     ),
     watchLater: [],
+  });
+}
+
+export function migrateV3Tables(
+  tables: z.infer<typeof v3Tables>,
+): BackupTables {
+  return {
+    ...tables,
+    meta: tables.meta.map((row) =>
+      row.key === 'schemaVersion' ? { ...row, value: 4 } : row,
+    ),
+    mistakes: [],
   };
 }

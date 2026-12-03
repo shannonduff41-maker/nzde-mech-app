@@ -150,7 +150,7 @@
         "check": "au + (wa * (aa - au) + ws * (as - au)) / (wa + ws + wu)",
         "unit": "1",
         "tolerance": {
-          "abs": 1e-9,
+          "abs": 0.005,
           "rel": 0
         },
         "sigFigs": 3
@@ -179,7 +179,7 @@
         "check": "bu + (wa * (ba - bu) + ws * (bs - bu)) / (wa + ws + wu)",
         "unit": "1",
         "tolerance": {
-          "abs": 1e-9,
+          "abs": 0.005,
           "rel": 0
         },
         "sigFigs": 3
@@ -208,7 +208,7 @@
         "check": "cu + (wa * (ca - cu) + ws * (cs - cu)) / (wa + ws + wu)",
         "unit": "1",
         "tolerance": {
-          "abs": 1e-9,
+          "abs": 0.005,
           "rel": 0
         },
         "sigFigs": 3
@@ -237,7 +237,7 @@
         "check": "1 + 1 * (wa * (ba - aa) + ws * (bs - as) + wu * (bu - au) > 0 and wa * (ba - ca) + ws * (bs - cs) + wu * (bu - cu) >= 0) + 2 * (wa * (ca - aa) + ws * (cs - as) + wu * (cu - au) > 0 and wa * (ca - ba) + ws * (cs - bs) + wu * (cu - bu) > 0)",
         "unit": "1",
         "tolerance": {
-          "abs": 1e-9,
+          "abs": 0.005,
           "rel": 0
         }
       },

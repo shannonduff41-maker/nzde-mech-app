@@ -94,5 +94,6 @@ export function matchesRounded(
   expected: number,
   precision: number,
 ): boolean {
-  return actual === roundedValue(expected, precision);
+  const rounded = roundedValue(expected, precision);
+  return rounded !== undefined && roundedValue(actual, precision) === rounded;
 }

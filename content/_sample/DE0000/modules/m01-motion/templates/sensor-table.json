@@ -1,0 +1,68 @@
+{
+  "id": "DE0000.m01.t.sensor-table",
+  "title": "Motion log entries",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "exam",
+  "params": {
+    "duration": {
+      "kind": "choice",
+      "values": [12, 19, 26],
+      "unit": "s"
+    }
+  },
+  "stem": "A workshop trolley moves out along a guide, then reverses. Take the outward direction as positive. Complete the table with positive or negative. The logger records for {{duration|s}}.",
+  "table": {
+    "caption": "Trolley motion log",
+    "columns": ["Direction of velocity"],
+    "rows": [
+      {
+        "label": "Outward",
+        "cells": [
+          {
+            "step": "outward"
+          }
+        ]
+      },
+      {
+        "label": "Return",
+        "cells": [
+          {
+            "step": "return"
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "outward",
+      "prompt": "Outward motion",
+      "marks": 0.5,
+      "answer": {
+        "type": "blank",
+        "accept": ["positive"],
+        "normalise": ["case", "whitespace"]
+      },
+      "workedSolution": "Outward travel follows the positive direction."
+    },
+    {
+      "id": "return",
+      "prompt": "Return motion",
+      "marks": 0.5,
+      "answer": {
+        "type": "blank",
+        "accept": ["negative"],
+        "normalise": ["case", "whitespace"]
+      },
+      "workedSolution": "Return travel opposes the positive direction."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/sensor-table.golden.json"
+}

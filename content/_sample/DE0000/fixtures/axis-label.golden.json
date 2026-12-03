@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "duration": 12
+    },
+    "expected": {
+      "select": ["second"]
+    }
+  },
+  {
+    "params": {
+      "duration": 19
+    },
+    "expected": {
+      "select": ["second"]
+    }
+  },
+  {
+    "params": {
+      "duration": 26
+    },
+    "expected": {
+      "select": ["second"]
+    }
+  }
+]

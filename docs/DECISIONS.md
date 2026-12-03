@@ -190,3 +190,9 @@ studio after the lesson modules. Print a lazily loaded sheet with CSS and offer 
 the learner selects the PDF saved by the browser.
 **Consequences** Studio completion travels with existing backups. Recording audio stays in page
 memory. The print flow needs neither a PDF library nor a file upload.
+
+## ADR-0022 — Mock mark losses and targeted practice — 3 December 2026 — Accepted
+
+**Context** Marking can identify a blank, a deduction or an authored distractor. It cannot infer why the learner gave an arbitrary wrong answer.
+**Decision** Record blank losses as time / unattempted, the marker's deductions as unit or rounding, and authored misread distractors as misread. Attribute remaining lost marks to method. Count nominations first, then first answers, then blank questions in paper order within each group.
+**Consequences** Store each counted step loss with its template's primary skill in the same transaction as submission. Practice adds one fresh item per recent unresolved skill in scope. A later practice attempt covers that repeat and the original log remains in the backup.

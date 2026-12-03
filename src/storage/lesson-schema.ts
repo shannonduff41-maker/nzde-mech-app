@@ -18,6 +18,17 @@ export const identified = { id: rowId, uid: recordUid };
 export const nonnegative = z.number().nonnegative();
 export const mutable = { updatedAt: timestamp };
 
+export const lossCause = z.enum([
+  'method',
+  'unit',
+  'rounding',
+  'misread',
+  'unattempted',
+]);
+export const markLoss = z.strictObject({
+  cause: lossCause,
+  marks: z.number().positive(),
+});
 export const markResult = z
   .strictObject({
     awarded: nonnegative,
@@ -40,6 +51,7 @@ export const markResult = z
         ]),
         misconceptionId: text.optional(),
         feedback: z.array(z.string()),
+        deductions: z.array(markLoss).optional(),
       }),
     ),
     durationMs: count,
@@ -86,4 +98,5 @@ export const response = z.strictObject({
   usedHints: count.max(4),
   revealed: z.boolean(),
   ms: count,
+  optionOrder: z.array(text).optional(),
 });

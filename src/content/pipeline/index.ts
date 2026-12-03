@@ -14,6 +14,7 @@ export { writeCoverage } from './coverage.ts';
 /** Read, cross-check and verify the content tree, returning diagnostics and coverage together. */
 export async function validateContent(root: string) {
   const errors: string[] = [];
+  const warnings: string[] = [];
   const issue: Issue = (source, field, message, line = source.line(field)) => {
     const path = field.length ? field.map(String).join('.') : '<document>';
     errors.push(`content/${source.path}:${String(line)} [${path}] ${message}`);
@@ -32,6 +33,27 @@ export async function validateContent(root: string) {
   const coverage = [catalogue, sample].flatMap((collection) => {
     const registry = collection.sample ? sampleGenerators : generators;
     const seeds = checkReferences(collection, registry, issue);
+    const positions = new Map<string, number[]>();
+    for (const { data } of collection.templates.values()) {
+      const code = data.id.split('.')[0] ?? '';
+      const counts = positions.get(code) ?? [];
+      for (const { answer } of data.steps) {
+        if (answer.type !== 'choice' || answer.multiple) continue;
+        const index = answer.options.findIndex(
+          ({ id }) => id === answer.correct[0],
+        );
+        counts[index] = (counts[index] ?? 0) + 1;
+      }
+      positions.set(code, counts);
+    }
+    for (const [code, counts] of positions) {
+      const total = counts.reduce((sum, count) => sum + count, 0);
+      const index = counts.findIndex((count) => count / total > 0.4);
+      if (index >= 0)
+        warnings.push(
+          `${code}: ${String(counts[index])} of ${String(total)} single-answer choice steps have the correct option in authored position ${String(index + 1)} (more than 40%).`,
+        );
+    }
     if (checkConstantUnits(collection, issue)) {
       const constants = collection.constants?.data ?? {
         values: {},
@@ -107,6 +129,7 @@ export async function validateContent(root: string) {
     contentVersion,
     coverage,
     errors,
+    warnings,
     generatorFixtures,
     templates,
     files: [...sources.keys()],

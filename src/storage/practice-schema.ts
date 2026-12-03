@@ -4,6 +4,7 @@ import { z } from '../content/schema/zod-browser';
 
 export const practiceDraft = z.strictObject({
   templateId: TemplateId,
+  fixIt: z.string().min(1).optional(),
   seed: count.max(0xffffffff),
   responses: z.array(response),
   units: z.record(z.string(), z.string()),

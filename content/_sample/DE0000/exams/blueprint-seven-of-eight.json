@@ -1,0 +1,136 @@
+{
+  "paper": "DE0000",
+  "totalMarks": 70,
+  "rules": {
+    "answerAll": false,
+    "closedBook": true,
+    "calculator": "approved-scientific",
+    "choiceGroups": [
+      {
+        "id": "optional",
+        "chooseN": 7,
+        "sections": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "q1",
+      "title": "Question 1",
+      "compulsory": false,
+      "marks": 10.0,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": [
+            "DE0000.m01.t.acceleration-notation",
+            "DE0000.m01.t.trolley-run"
+          ],
+          "marks": 4.5
+        },
+        {
+          "pool": ["DE0000.m01.t.sensor-table", "DE0000.m01.t.axis-label"],
+          "marks": 5.5
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "Question 2",
+      "compulsory": false,
+      "marks": 10,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": ["DE0000.m01.t.axis-label", "DE0000.m01.t.speed-concept"],
+          "marks": 10
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Question 3",
+      "compulsory": false,
+      "marks": 10,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": ["DE0000.m01.t.speed-concept", "DE0000.m01.t.rest-trace"],
+          "marks": 10
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Question 4",
+      "compulsory": false,
+      "marks": 10,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": ["DE0000.m01.t.rest-trace", "DE0000.m01.t.speed-sign"],
+          "marks": 10
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Question 5",
+      "compulsory": false,
+      "marks": 10,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": ["DE0000.m01.t.speed-sign", "DE0000.m01.t.explain-trace"],
+          "marks": 10
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "Question 6",
+      "compulsory": false,
+      "marks": 10,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": ["DE0000.m01.t.explain-trace", "DE0000.m01.t.sketch-trace"],
+          "marks": 10
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Question 7",
+      "compulsory": false,
+      "marks": 10,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": [
+            "DE0000.m01.t.sketch-trace",
+            "DE0000.m01.t.speed-and-distance"
+          ],
+          "marks": 10
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Question 8",
+      "compulsory": false,
+      "marks": 10,
+      "outcomes": ["DE0000.LO1"],
+      "parts": [
+        {
+          "pool": [
+            "DE0000.m01.t.speed-and-distance",
+            "DE0000.m01.t.acceleration-notation"
+          ],
+          "marks": 10
+        }
+      ]
+    }
+  ],
+  "formulaSheet": "formula-sheet.mdx"
+}

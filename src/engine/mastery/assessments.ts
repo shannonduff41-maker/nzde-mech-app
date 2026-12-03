@@ -1,4 +1,4 @@
-import type { ExamBlueprint } from '../../content/schema/exam.ts';
+import type { ChoiceGroup, ExamBlueprint } from '../../content/schema/exam.ts';
 
 export interface MockAssessment {
   id: string;
@@ -12,6 +12,7 @@ export interface MockGate extends Pick<ExamBlueprint, 'totalMarks'> {
     'id' | 'marks' | 'compulsory'
   >[];
   chooseN: number;
+  choiceGroups?: ChoiceGroup[];
   fixedMocks: readonly string[];
 }
 
@@ -25,7 +26,12 @@ export function mockAssessment(
   },
   blueprint: MockGate,
 ): MockAssessment | undefined {
-  if (result.phase !== 'submitted' || !result.results) return;
+  if (
+    result.phase !== 'submitted' ||
+    !result.results ||
+    result.mockId.startsWith('mini:')
+  )
+    return;
   const entries = Object.entries(result.results);
   const sections = new Map(entries);
   let optional = 0;
@@ -42,7 +48,16 @@ export function mockAssessment(
     scores.push((mark.awarded / mark.max) * 100);
     awarded += mark.awarded;
   }
-  if (scores.length !== entries.length || optional !== blueprint.chooseN)
+  const groups = blueprint.choiceGroups;
+  if (
+    scores.length !== entries.length ||
+    (groups
+      ? groups.some(
+          ({ sections: ids, chooseN }) =>
+            ids.filter((id) => sections.has(id)).length !== chooseN,
+        )
+      : optional !== blueprint.chooseN)
+  )
     return;
   return {
     id: blueprint.fixedMocks.includes(result.mockId)

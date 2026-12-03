@@ -53,10 +53,12 @@ const overrides = z
 const templatePath =
   'DE0000/modules/m01-motion/templates/speed-and-distance.json';
 
-const copySample = (target: string) =>
+const copySample = (target: string, production = false) =>
   cp(sample, target, {
     recursive: true,
-    filter: (path) => path !== join(sample, 'generators'),
+    filter: (path) =>
+      path !== join(sample, 'generators') &&
+      !(production && /exams\/blueprint-/u.test(path)),
   });
 
 const registered = 'DE0000/generators/plate.ts';
@@ -78,7 +80,7 @@ async function workspace(production = false) {
   temp.push(dir);
   const root = join(dir, 'content');
   const fixture = production ? root : join(root, '_sample');
-  await copySample(fixture);
+  await copySample(fixture, production);
   if (production) {
     const templates = join(root, 'DE0000/modules/m01-motion/templates');
     await Promise.all(
@@ -114,6 +116,23 @@ describe('shared validator', () => {
       ),
     ]);
   });
+  it('rejects a zero-relative tolerance narrower than half the last requested place', async () => {
+    const { root, fixture } = await workspace();
+    const path = join(fixture, templatePath);
+    const template = QuestionTemplate.parse(JSON.parse(await read(path)));
+    const answer = template.steps[0]?.answer;
+    if (answer?.type !== 'numeric')
+      throw new Error('Expected a sample numeric answer.');
+    answer.sigFigs = 3;
+    answer.tolerance = { abs: 1e-9, rel: 0 };
+    await writeFile(path, JSON.stringify(template));
+    expect((await validateContent(root)).errors).toEqual([
+      contains(
+        '[steps.0.answer.tolerance.abs] DE0000.m01.t.speed-and-distance seed 2026: Absolute tolerance must be at least half a unit in the last requested figure',
+      ),
+    ]);
+  });
+
   it('discovers and verifies the standalone centroid generator in the real content tree', async () => {
     const result = await validateContent(join(repo, 'content'));
     expect(result.errors).toEqual([]);
@@ -210,14 +229,17 @@ describe('shared validator', () => {
     const { dir, root, fixture } = await workspace();
     const initial = await validateContent(root);
     expect(initial.errors).toEqual([]);
-    expect(initial.templates).toBe(4);
+    expect(initial.templates).toBe(10);
+    expect(initial.warnings).toEqual([
+      expect.stringContaining('more than 40%'),
+    ]);
     expect(initial.catalogue.papers.size).toBe(0);
     expect(initial.coverage).toMatchObject([
       {
         sample: true,
-        railShare: { rail: 1, total: 4, percent: 25 },
+        railShare: { rail: 1, total: 10, percent: 10 },
         modules: [
-          { id: 'DE0000.m01', railShare: { rail: 1, total: 4, percent: 25 } },
+          { id: 'DE0000.m01', railShare: { rail: 1, total: 10, percent: 10 } },
           { id: 'DE0000.m02', railShare: { rail: 0, total: 1, percent: 0 } },
         ],
         outcomes: [
@@ -226,8 +248,14 @@ describe('shared validator', () => {
             lessons: ['DE0000.m01.l01', 'DE0000.m01.l02', 'DE0000.m02.l01'],
             templates: [
               'DE0000.m01.t.acceleration-notation',
+              'DE0000.m01.t.axis-label',
+              'DE0000.m01.t.explain-trace',
+              'DE0000.m01.t.rest-trace',
+              'DE0000.m01.t.sensor-table',
+              'DE0000.m01.t.sketch-trace',
               'DE0000.m01.t.speed-and-distance',
               'DE0000.m01.t.speed-concept',
+              'DE0000.m01.t.speed-sign',
               'DE0000.m01.t.trolley-run',
             ],
             checkpoints: ['DE0000.m01', 'DE0000.m02'],
@@ -239,8 +267,8 @@ describe('shared validator', () => {
     ]);
     await writeCoverage(dir, initial.coverage, true);
     const report = await read(join(dir, 'coverage.md'));
-    expect(report).toContain('✔ 4');
-    expect(report).toContain('| `DE0000.m01` | 1/4 (25.0%) |');
+    expect(report).toContain('✔ 10');
+    expect(report).toContain('| `DE0000.m01` | 1/10 (10.0%) |');
     expect(JSON.parse(await read(join(dir, 'coverage.json')))).toEqual(
       initial.coverage,
     );
@@ -491,7 +519,7 @@ describe('shared validator', () => {
       const source = await read(join(fixture, templatePath));
       const directory = join(fixture, 'DE0000/modules/m01-motion/templates');
       await Promise.all(
-        Array.from({ length: 196 }, (__, i) => {
+        Array.from({ length: 190 }, (__, i) => {
           const id = `benchmark-${String(i)}`;
           return writeFile(
             join(directory, `${id}.json`),

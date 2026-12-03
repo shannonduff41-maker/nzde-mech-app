@@ -5,6 +5,9 @@ import { calculateMasteryCredit, markItem } from './index.ts';
 import sampleConstants from '../../../content/_sample/_shared/constants.json';
 import sampleMisconceptions from '../../../content/_sample/_shared/misconceptions.json';
 import notation from '../../../content/_sample/DE0000/modules/m01-motion/templates/acceleration-notation.json';
+import describeContent from '../../../content/_sample/DE0000/modules/m01-motion/templates/explain-trace.json';
+import tableContent from '../../../content/_sample/DE0000/modules/m01-motion/templates/sensor-table.json';
+import sketchContent from '../../../content/_sample/DE0000/modules/m01-motion/templates/sketch-trace.json';
 import motion from '../../../content/_sample/DE0000/modules/m01-motion/templates/speed-and-distance.json';
 import concept from '../../../content/_sample/DE0000/modules/m01-motion/templates/speed-concept.json';
 import misconceptions from '../../../content/_shared/misconceptions.json';
@@ -19,6 +22,7 @@ import {
   Step,
 } from '../../content/schema/index.ts';
 import { formatQuantity } from '../../units/index.ts';
+import { choiceOrder } from '../templates/choice-order.ts';
 import { instantiate, prepareTemplate } from '../templates/instantiate.ts';
 
 import type { Response, StepMark } from './index.ts';
@@ -583,13 +587,7 @@ describe('numeric and notation', () => {
       'sigfig-error',
       1.5,
     ],
-    [
-      'overstated precision',
-      { ...spec, sigFigs: 3 },
-      '10.00 m',
-      'sigfig-error',
-      1.5,
-    ],
+    ['overstated precision', { ...spec, sigFigs: 3 }, '10.00 m', 'correct', 2],
     [
       'decimal point makes zeros significant',
       { ...spec, sigFigs: 2 },
@@ -676,8 +674,8 @@ describe('numeric and notation', () => {
       'engineering mantissa five figures cannot fit with trailing zeros',
       { ...eng, expr: '720 pW', unit: 'W' },
       '720.00e-12 W',
-      'sigfig-error',
-      1.5,
+      'correct',
+      2,
     ],
     ['engineering wrong value', eng, '11.0e0 m', 'wrong', 0],
     ['engineering zero', { ...eng, expr: '0 m' }, '0.00e0 m', 'correct', 2],
@@ -693,7 +691,7 @@ describe('numeric and notation', () => {
     ['prefix wrong scale', prefix, '720 pW', 'wrong', 0],
     ['prefix exponent disallowed', prefix, '7.2e-1 nW', 'wrong', 0],
     ['prefix required', prefix, '0.72', 'wrong', 0],
-    ['prefix precision', prefix, '0.720 nW', 'sigfig-error', 1.5],
+    ['prefix extra precision', prefix, '0.720 nW', 'correct', 2],
   ])('%s', (_label, answer, raw, outcome, awarded) => {
     expect(grade(answer, raw)).toMatchObject(check(outcome, awarded));
   });
@@ -897,6 +895,31 @@ describe('consequential and mastery credit', () => {
     ]);
   });
 
+  it('preserves consequential method marks and limits a bad result unit to one mark in a mock', () => {
+    const firstThree = ['452.4 mm²', '39.79 MPa', '1.989e-4'];
+    const result = markItem(item, submit([...firstThree, '0.298 s']), {
+      exam: true,
+    });
+    expect(result.steps).toMatchObject([
+      check('misconception', 0),
+      check('follow-through', 2),
+      check('follow-through', 1),
+      { ...check('unit-error', 1), deductions: [{ cause: 'unit', marks: 1 }] },
+    ]);
+    const both = markItem(
+      item,
+      submit(['113.1 mm²', '159.2 MPa', '8e-4', '1.2']),
+      { exam: true },
+    );
+    expect(both.steps.at(-1)).toMatchObject({
+      awarded: 1,
+      deductions: [
+        { cause: 'rounding', marks: 0.5 },
+        { cause: 'unit', marks: 0.5 },
+      ],
+    });
+  });
+
   it.each([
     [
       'final unit omitted',
@@ -1042,11 +1065,15 @@ describe('consequential and mastery credit', () => {
     const step = {
       ...firstStep,
       marks: 0.75,
-      answerSpec: { ...firstStep.answerSpec, sigFigs: 3 },
+      answerSpec: {
+        ...firstStep.answerSpec,
+        sigFigs: 3,
+        tolerance: { rel: 0.05 },
+      },
     };
     const result = markItem(
       { ...item, steps: [step, { ...step, id: 'second' }] },
-      [response('area', '113.1'), response('second', '113.1')],
+      [response('area', '1.1e2'), response('second', '1.1e2')],
     );
     expect(
       result.steps.map(({ awarded, feedback }) => [awarded, feedback.length]),
@@ -1063,11 +1090,26 @@ describe('consequential and mastery credit', () => {
         ...item,
         steps: item.steps.map((step) =>
           step.answerSpec.type === 'numeric'
-            ? { ...step, answerSpec: { ...step.answerSpec, sigFigs: 3 } }
+            ? {
+                ...step,
+                answerSpec: {
+                  ...step.answerSpec,
+                  sigFigs: 3,
+                  tolerance: { rel: 0.05 },
+                },
+              }
             : step,
         ),
       },
-      submit(first.expected),
+      submit(first.expected).map((entry) => ({
+        ...entry,
+        raw:
+          typeof entry.raw === 'string'
+            ? entry.raw.replace(/^(\S+)/u, (value) =>
+                Number(value).toPrecision(2),
+              )
+            : entry.raw,
+      })),
     );
     expect(result.awarded).toBe(5.5);
     expect(result.steps.every((step) => step.outcome === 'sigfig-error')).toBe(
@@ -1200,4 +1242,151 @@ describe('correct answers on five parameterised templates', () => {
       );
     },
   );
+});
+
+describe('exam answer formats', () => {
+  it('marks each table cell and keeps half marks', () => {
+    const item = instantiate(QuestionTemplate.parse(tableContent), 3);
+    expect(
+      markItem(
+        item,
+        [response('outward', ' Positive '), response('return', 'positive')],
+        { exam: true },
+      ),
+    ).toMatchObject({
+      awarded: 0.5,
+      max: 1,
+      steps: [check('correct', 0.5), check('wrong', 0)],
+    });
+  });
+
+  it('caps alternative points and keeps self-marked evidence capped', () => {
+    const item = instantiate(QuestionTemplate.parse(describeContent), 2);
+    const responses = [response('explain', ['0', '1', '2'])];
+    const mark = markItem(item, responses, { exam: true });
+    expect(mark).toMatchObject({
+      awarded: 1,
+      max: 1,
+      steps: [check('self-marked', 1)],
+    });
+    expect(calculateMasteryCredit(mark, responses)).toBeLessThan(1);
+    expect(
+      calculateMasteryCredit(mark, responses, { objectivePass: true }),
+    ).toBe(1);
+    expect(markItem(item, [response('explain', ['2'])]).awarded).toBe(0.5);
+  });
+
+  it('awards a single sketch mark for each significant feature ticked', () => {
+    const item = instantiate(QuestionTemplate.parse(sketchContent), 2);
+    expect(
+      markItem(item, [response('sketch', ['1'])], { exam: true }),
+    ).toMatchObject({ awarded: 1, max: 2 });
+    expect(markItem(item, [response('sketch', ['1', '1'])]).awarded).toBe(0);
+  });
+
+  it('marks by ID in every shuffled order, fixes anchors and replays saved orders', () => {
+    const item = makeItem({
+      type: 'choice',
+      options: [
+        { id: 'a', text: 'One' },
+        { id: 'b', text: 'Two', misread: true },
+        { id: 'c', text: 'Three' },
+        { id: 'd', text: 'None', fixed: true },
+      ],
+      correct: ['a'],
+    });
+    const answer = item.steps[0]?.answerSpec;
+    if (answer?.type !== 'choice') throw new Error('Expected a choice item.');
+    const orders = new Set<string>();
+    for (let seed = 0; seed < 40; seed++) {
+      const order = choiceOrder(answer, seed).map(({ id }) => id);
+      expect(order.at(-1)).toBe('d');
+      orders.add(order.join(''));
+      expect(choiceOrder(answer, seed + 1, order).map(({ id }) => id)).toEqual(
+        order,
+      );
+      expect(
+        markItem(item, [response('a', 'a', { optionOrder: order })]).awarded,
+      ).toBe(2);
+    }
+    expect(orders.size).toBe(6);
+    expect(choiceOrder(answer, 0, ['a', 'b', 'c', 'unknown'])).toEqual(
+      choiceOrder(answer, 0, ['a', 'b', 'b', 'c']),
+    );
+    expect(markItem(item, [response('a', 'b')]).steps[0]?.deductions).toEqual([
+      { cause: 'misread', marks: 2 },
+    ]);
+  });
+
+  it('marks unrepresentable unit-bearing values without interrupting a mock', () => {
+    const item = makeItem({
+      type: 'numeric',
+      expr: '10 kN',
+      check: '10000 N',
+      unit: 'kN',
+    });
+    for (const raw of ['1e308', '1e308 s', '1e308 kN']) {
+      expect(markItem(item, [response('a', raw)], { exam: true }).awarded).toBe(
+        0,
+      );
+    }
+  });
+
+  it('combines the notation unit and precision deductions without a zero-mark event', () => {
+    const item = makeItem({
+      type: 'notation',
+      expr: '10 m',
+      check: '2 * (5 m)',
+      unit: 'm',
+      form: 'scientific',
+      sigFigs: 3,
+    });
+    expect(
+      markItem(item, [response('a', '1.0e1')], { exam: true }),
+    ).toMatchObject({
+      awarded: 1,
+      steps: [
+        {
+          deductions: [
+            { cause: 'rounding', marks: 0.5 },
+            { cause: 'unit', marks: 0.5 },
+          ],
+        },
+      ],
+    });
+  });
+
+  it('keeps method marks and takes only the result deduction with three figures by default', () => {
+    const item = instantiate(
+      { ...tie, context: { ...sample, misconceptions: catalogue } },
+      7,
+    );
+    const full = item.steps.map((step) =>
+      response(
+        step.id,
+        step.answerSpec.type === 'numeric' &&
+          step.expected !== null &&
+          !Array.isArray(step.expected)
+          ? formatQuantity(step.expected, {
+              unit: step.answerSpec.unit,
+              sigFigs: 5,
+            })
+          : null,
+      ),
+    );
+    const result = markItem(item, full, { exam: true });
+    expect(result.awarded).toBe(result.max);
+    const bare = full.map((entry) => ({
+      ...entry,
+      raw:
+        typeof entry.raw === 'string'
+          ? (entry.raw.split(' ')[0] ?? null)
+          : entry.raw,
+    }));
+    const marked = markItem(item, bare, { exam: true });
+    expect(marked.awarded).toBe(marked.max - 1);
+    expect(marked.steps.at(-1)?.deductions).toEqual([
+      { cause: 'unit', marks: 1 },
+    ]);
+  });
 });

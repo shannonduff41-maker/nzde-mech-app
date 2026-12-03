@@ -115,6 +115,7 @@ export function markNumeric(
   raw: unknown,
   scope: Scope,
   prior: ReadonlyMap<string, Quantity>,
+  examRole?: 'method' | 'result',
 ): QuantitativeGrade {
   if (typeof raw !== 'string') return { grade: wrong(numberFeedback) };
   const body = raw.trim().replace(/^delta\s+/iu, '');
@@ -129,7 +130,7 @@ export function markNumeric(
       `Missing expected quantity for ${item.templateId} step ${step.id}.`,
     );
   const expectedMagnitude = magnitude(expected, unit);
-  let submitted: Quantity;
+  let submitted: Quantity | undefined;
   let displayed: number;
   let written: number;
   try {
@@ -142,23 +143,38 @@ export function markNumeric(
     submitted = parseQuantity(missingUnit ? `${raw.trim()} ${unit}` : raw);
     displayed = magnitude(submitted, unit);
   } catch {
-    return {
-      grade: {
-        awarded: 0,
-        outcome: 'unit-error',
-        feedback: [
-          `Check the unit for this quantity. The requested unit is ${unit}.`,
-        ],
-      },
-    };
+    if (!examRole || answer.type === 'notation')
+      return {
+        grade: {
+          awarded: 0,
+          outcome: 'unit-error',
+          feedback: [
+            `Check the unit for this quantity. The requested unit is ${unit}.`,
+          ],
+        },
+      };
+    // Compare the written magnitude in the requested scale. Follow-through still needs a quantity.
+    submitted = undefined;
+    displayed = written;
   }
 
   function matches(candidate: Quantity, displayedExpected: number): boolean {
-    if (matchesValue(displayed, displayedExpected, answer, item.difficulty))
+    if (
+      matchesValue(
+        displayed,
+        displayedExpected,
+        answer,
+        examRole ? 'exam' : item.difficulty,
+      )
+    )
       return true;
     if (sigFigs === undefined) return false;
     const submittedUnit =
-      typeof submitted === 'number' ? '1' : submitted.formatUnits();
+      submitted === undefined
+        ? unit
+        : typeof submitted === 'number'
+          ? '1'
+          : submitted.formatUnits();
     try {
       return matchesRounded(
         written,
@@ -214,24 +230,27 @@ export function markNumeric(
           )
         ) {
           return {
-            submitted,
+            ...(submitted !== undefined && { submitted }),
             grade: {
               awarded: 0,
               outcome: 'misconception',
               misconceptionId: model.id,
               feedback: [model.feedback],
+              ...(model.misread && {
+                deductions: [{ cause: 'misread', marks: step.marks }],
+              }),
             },
           };
         }
       }
       return {
-        submitted,
+        ...(submitted !== undefined && { submitted }),
         grade: wrong('Check the value, sign and unit conversion.'),
       };
     }
   }
 
-  if (answer.type === 'notation') {
+  if (answer.type === 'notation' && submitted !== undefined) {
     const feedback = notationFeedback(
       answer,
       body,
@@ -243,7 +262,7 @@ export function markNumeric(
   }
 
   return {
-    submitted,
+    ...(submitted !== undefined && { submitted }),
     grade: {
       awarded: step.marks,
       outcome,
@@ -253,13 +272,19 @@ export function markNumeric(
           : 'Follow-through credit for using your earlier answer consistently.',
       ],
     },
-    ...(missingUnit
+    ...((missingUnit || submitted === undefined) && examRole !== 'method'
       ? {
           missingUnitPenalty:
-            answer.type === 'numeric' ? answer.unitPenalty : 0.5,
+            examRole === 'result' && answer.type === 'numeric'
+              ? 1
+              : answer.type === 'numeric'
+                ? answer.unitPenalty
+                : 0.5,
         }
       : {}),
-    ...(sigFigs !== undefined && significantFigures(parts) !== sigFigs
+    ...(sigFigs !== undefined &&
+    examRole !== 'method' &&
+    significantFigures(parts) < sigFigs
       ? { significantFigures: sigFigs }
       : {}),
   };

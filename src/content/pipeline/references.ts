@@ -422,6 +422,21 @@ export function checkReferences(
           const template = templates.get(id);
           if (
             template &&
+            !c.sample &&
+            marks > 0 &&
+            (template.data.steps.reduce((sum, step) => sum + step.marks, 0) !==
+              marks ||
+              template.data.steps.some(
+                (step) => !Number.isInteger(step.marks * 2),
+              ))
+          )
+            issue(
+              source,
+              [...path, k],
+              `Exam template "${id}" must total the part's ${String(marks)} marks in half-mark increments.`,
+            );
+          if (
+            template &&
             marks > 0 &&
             !template.data.outcomes.some((outcome) =>
               mappedOutcomes.includes(outcome),

@@ -80,6 +80,16 @@ function checkUsedParams(
     for (const name of compile(source, field).symbols) references.add(name);
   }
   text(template.stem);
+  if (template.table) {
+    text(template.table.caption);
+    template.table.columns.forEach(text);
+    template.table.rows.forEach(({ label, cells }) => {
+      text(label);
+      cells.forEach((cell) => {
+        if (typeof cell === 'string') text(cell);
+      });
+    });
+  }
   template.steps.forEach((step, index) => {
     const field = ['steps', index];
     text(step.prompt);
@@ -224,6 +234,24 @@ export function checkTemplate(
           const displayed = at([...field, 'expr'], () =>
             readMagnitude(expected),
           );
+          if (
+            answer.type === 'numeric' &&
+            answer.sigFigs !== undefined &&
+            answer.tolerance.rel === 0
+          ) {
+            const halfLastPlace =
+              5 *
+              10 **
+                ((displayed === 0
+                  ? 0
+                  : Math.floor(Math.log10(Math.abs(displayed)))) -
+                  answer.sigFigs);
+            if ((answer.tolerance.abs ?? 0) < halfLastPlace)
+              throw new TemplateIssue(
+                [...field, 'tolerance', 'abs'],
+                `Absolute tolerance must be at least half a unit in the last requested figure (${String(halfLastPlace)}).`,
+              );
+          }
           for (const misconception of wrong) {
             const q = quantityAt(misconception.code, misconception.field);
             const value = at(misconception.field, () => readMagnitude(q));

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "duration": 12
+    },
+    "expected": {
+      "sketch": null
+    }
+  },
+  {
+    "params": {
+      "duration": 19
+    },
+    "expected": {
+      "sketch": null
+    }
+  },
+  {
+    "params": {
+      "duration": 26
+    },
+    "expected": {
+      "sketch": null
+    }
+  }
+]

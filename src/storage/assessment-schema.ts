@@ -1,4 +1,4 @@
-import { count, markResult, text } from './lesson-schema';
+import { count, markLoss, markResult, text } from './lesson-schema';
 import { ModuleId } from '../content/schema/identifiers';
 import { z } from '../content/schema/zod-browser';
 
@@ -23,6 +23,7 @@ export const assessmentSession = z
     units: z.record(text, z.record(text, z.string())),
     flags: z.array(text),
     selected: z.array(text),
+    answerOrder: z.array(text).optional(),
     ahead: z.boolean(),
     lockedAt: count.optional(),
     autoSubmitted: z.boolean().optional(),
@@ -33,6 +34,10 @@ export const assessmentSession = z
         total: score,
         sections: z.array(scoreRow),
         outcomes: z.array(scoreRow),
+        questions: z
+          .array(scoreRow.extend({ counted: z.boolean(), targetMs: count }))
+          .optional(),
+        losses: z.array(markLoss).optional(),
       })
       .optional(),
     checkpointPass: z.number().min(0).max(100).optional(),

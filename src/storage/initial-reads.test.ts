@@ -1,6 +1,7 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto';
 
+import Dexie from 'dexie';
 import { afterEach, expect, test } from 'vitest';
 
 import { studyDatabaseName } from './database-info';
@@ -28,6 +29,7 @@ test('cold reads leave a new browser without a database until its first write', 
   expect(await readPracticeStart(lesson, version, false)).toEqual({
     saved: { text: undefined, draft: undefined },
     hasEvidence: false,
+    hasMistakes: false,
     showRailContext: true,
   });
   expect(await readPracticeStart('weak-spots', version, true)).toMatchObject({
@@ -106,4 +108,59 @@ test('cold reads see progress, notes and drafts written by the existing reposito
   expect(
     (await readPracticeStart(lesson, 'later-version', false)).saved.draft,
   ).toBeUndefined();
+});
+
+test('opening practice upgrades a v3 database and preserves the existing draft and preferences', async () => {
+  studyDatabase.close({ disableAutoOpen: false });
+  const previous = new Dexie(studyDatabaseName);
+  previous.version(3).stores({
+    profile: 'id',
+    attempts: '++id,&uid,[templateId+at],loId,skillId',
+    evidence: '++id,&uid,skillId,loId,at',
+    cards: 'cardId',
+    reviewLog: '++id,&uid,cardId',
+    lessonProgress: 'lessonId',
+    checkpoints: '++id,&uid,moduleId',
+    exams: '++id,&uid,paper',
+    notes: '++id,&uid,lessonId',
+    drafts: '++id,&uid',
+    meta: 'key',
+    watchLater: 'id',
+  });
+  const updatedAt = '2026-11-27T00:00:00.000Z';
+  const draft = {
+    templateId: 'DE0000.m01.t.speed-and-distance',
+    seed: 93,
+    units: {},
+    responses: [],
+  };
+  try {
+    await previous.table('profile').add({
+      id: 'me',
+      name: 'Learner',
+      officialResults: {},
+      settings: { showRailContext: false },
+      updatedAt,
+    });
+    await previous.table('drafts').add({
+      uid: '123e4567-e89b-42d3-a456-426614174000',
+      caseId: lesson,
+      artefactId: `practice:${version}`,
+      text: JSON.stringify(draft),
+      updatedAt,
+    });
+  } finally {
+    previous.close();
+  }
+
+  expect(await readPracticeStart(lesson, version, true)).toMatchObject({
+    saved: { draft },
+    hasEvidence: false,
+    hasMistakes: false,
+    showRailContext: false,
+  });
+  expect(await studyDatabase.meta.get('schemaVersion')).toMatchObject({
+    value: 4,
+  });
+  expect(await studyDatabase.mistakes.toArray()).toEqual([]);
 });

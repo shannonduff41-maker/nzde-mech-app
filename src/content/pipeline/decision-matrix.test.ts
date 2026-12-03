@@ -20,7 +20,7 @@ const template = {
   },
 };
 
-function answers(values: Record<string, number>): Response[] {
+function answers(values: Record<string, number | string>): Response[] {
   return Object.entries(values).map(([stepId, value]) => ({
     stepId,
     raw: String(value),
@@ -44,6 +44,39 @@ describe('decision matrix in the study player', () => {
       }
     }
   });
+
+  it.each([
+    ['2.692', '4.000', '3.308', 7],
+    ['2.69', '4.00', '3.31', 7],
+    ['2.69', '4', '3.31', 6.5],
+  ])(
+    'marks totals %s, %s and %s at the requested precision',
+    (a, b, c, awarded) => {
+      const item = Array.from({ length: 80 }, (_, i) =>
+        instantiate(template, i),
+      ).find(
+        ({ params, steps }) =>
+          params.wa === 2 &&
+          params.ws === 8 &&
+          params.wu === 3 &&
+          steps.find(({ id }) => id === 'winner')?.expected === 2,
+      );
+      if (!item) throw new Error('Expected the setup-priority matrix.');
+      const result = markItem(
+        item,
+        answers({
+          access: 2 / 13,
+          setup: 8 / 13,
+          upkeep: 3 / 13,
+          a,
+          b,
+          c,
+          winner: '2',
+        }),
+      );
+      expect(result.awarded).toBe(awarded);
+    },
+  );
 
   it('awards follow-through for a valid total based on an incorrect access share', () => {
     const question = generator.fromFixture({ priority: 'access', rotation: 0 });

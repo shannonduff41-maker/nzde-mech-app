@@ -1,7 +1,7 @@
 import { readAssessment } from './assessment-read';
 import { requestPersistence } from './browser-storage';
 import { parseRecord, StudyDraftConflict } from './record';
-import { checkpointRow, examRow } from './schema';
+import { checkpointRow, examRow, mistakeRow } from './schema';
 
 import type { AssessmentDraft } from './assessment-read';
 import type { StudyDatabase } from './db';
@@ -13,6 +13,7 @@ type Attempt = z.infer<typeof attemptInput>;
 export type AssessmentStart = Omit<AssessmentDraft, 'id' | 'uid'>;
 export type AssessmentCompletion = {
   attempts: Attempt[];
+  mistakes?: BackupTables['mistakes'];
   checkpoint?: Omit<BackupTables['checkpoints'][number], 'id' | 'uid'>;
 };
 
@@ -48,7 +49,7 @@ export function createAssessmentStorage(
       );
     const revision = await db.transaction(
       'rw',
-      [db.exams, db.checkpoints, db.attempts, db.evidence],
+      [db.exams, db.checkpoints, db.attempts, db.evidence, db.mistakes],
       async () => {
         const row = await db.exams.get(draft.id);
         if (
@@ -71,6 +72,10 @@ export function createAssessmentStorage(
               ...completion.checkpoint,
               uid: crypto.randomUUID(),
             }),
+          );
+        if (completion?.mistakes?.length)
+          await db.mistakes.bulkAdd(
+            completion.mistakes.map((row) => parseRecord(mistakeRow, row)),
           );
         for (const attempt of completion?.attempts ?? [])
           await addAttempt(attempt);

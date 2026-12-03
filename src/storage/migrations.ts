@@ -19,7 +19,10 @@ const v1Stores = {
   notes: '++id,lessonId',
   drafts: '++id',
   meta: 'key',
-} satisfies Record<Exclude<keyof BackupTables, 'watchLater'>, string>;
+} satisfies Record<
+  Exclude<keyof BackupTables, 'watchLater' | 'mistakes'>,
+  string
+>;
 
 const v2Stores = {
   ...v1Stores,
@@ -30,7 +33,10 @@ const v2Stores = {
   exams: '++id,&uid,paper',
   notes: '++id,&uid,lessonId',
   drafts: '++id,&uid',
-} satisfies Record<Exclude<keyof BackupTables, 'watchLater'>, string>;
+} satisfies Record<
+  Exclude<keyof BackupTables, 'watchLater' | 'mistakes'>,
+  string
+>;
 
 async function upgradeV1(transaction: Transaction) {
   const { legacyTables, migrateLegacyTables } = await Dexie.waitFor(
@@ -46,7 +52,10 @@ async function upgradeV1(transaction: Transaction) {
   const upgraded = await Dexie.waitFor(migrateLegacyTables(old));
   await Promise.all(
     Object.entries(upgraded)
-      .filter(([name]) => name !== 'meta' && name !== 'watchLater')
+      .filter(
+        ([name]) =>
+          name !== 'meta' && name !== 'watchLater' && name !== 'mistakes',
+      )
       .map(([name, rows]) => transaction.table(name).bulkPut(rows)),
   );
   await updateSchemaVersion(transaction, 2);
@@ -68,11 +77,17 @@ const migrations: readonly {
   { version: 1, stores: v1Stores },
   { version: 2, stores: v2Stores, upgrade: upgradeV1 },
   {
+    version: 3,
+    stores: { ...v2Stores, watchLater: 'id' },
+    upgrade: (transaction) => updateSchemaVersion(transaction, 3),
+  },
+  {
     version: databaseVersion,
-    stores: { ...v2Stores, watchLater: 'id' } satisfies Record<
-      keyof BackupTables,
-      string
-    >,
+    stores: {
+      ...v2Stores,
+      watchLater: 'id',
+      mistakes: 'id,skillId,at',
+    } satisfies Record<keyof BackupTables, string>,
     upgrade: (transaction) => updateSchemaVersion(transaction, databaseVersion),
   },
 ];

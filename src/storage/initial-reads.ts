@@ -92,16 +92,20 @@ export async function readPracticeStart(
   weak: boolean,
 ) {
   const lookup = await readExisting(
-    weak ? ['drafts', 'profile', 'evidence'] : ['drafts', 'profile'],
+    weak
+      ? ['drafts', 'profile', 'mistakes', 'evidence']
+      : ['drafts', 'profile', 'mistakes'],
     async (tx) => {
-      const [drafts, profile, count] = await Promise.all([
+      const [drafts, profile, count, mistakes] = await Promise.all([
         result<unknown[]>(tx.objectStore('drafts').getAll()),
         result<unknown>(tx.objectStore('profile').get('me')),
         weak ? result(tx.objectStore('evidence').count()) : 0,
+        result(tx.objectStore('mistakes').count()),
       ]);
       return {
         text: recent(drafts, scope, `practice:${version}`)?.text,
         hasEvidence: count > 0,
+        hasMistakes: mistakes > 0,
         showRailContext: !(
           profile &&
           typeof profile === 'object' &&
@@ -116,7 +120,7 @@ export async function readPracticeStart(
   );
   if (lookup.status === 'upgrade') {
     const { readPracticeDraft } = await import('./practice');
-    const [saved, hasEvidence, profile] = await Promise.all([
+    const [saved, hasEvidence, profile, hasMistakes] = await Promise.all([
       readPracticeDraft(scope, version),
       weak &&
         import('./mastery-snapshot').then(({ hasMasteryEvidence }) =>
@@ -125,10 +129,14 @@ export async function readPracticeStart(
       import('./repositories').then(({ studyRepositories }) =>
         studyRepositories.profile.get('me'),
       ),
+      import('./db').then(
+        async ({ studyDatabase }) => (await studyDatabase.mistakes.count()) > 0,
+      ),
     ]);
     return {
       saved,
       hasEvidence,
+      hasMistakes,
       showRailContext: profile?.settings.showRailContext !== false,
     };
   }
@@ -142,6 +150,7 @@ export async function readPracticeStart(
   return {
     saved: { text, draft },
     hasEvidence: lookup.value?.hasEvidence ?? false,
+    hasMistakes: lookup.value?.hasMistakes ?? false,
     showRailContext: lookup.value?.showRailContext ?? true,
   };
 }

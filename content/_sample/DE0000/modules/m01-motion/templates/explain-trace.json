@@ -1,0 +1,53 @@
+{
+  "id": "DE0000.m01.t.explain-trace",
+  "title": "Explain a straight trace",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "exam",
+  "params": {
+    "duration": {
+      "kind": "choice",
+      "values": [12, 19, 26],
+      "unit": "s"
+    }
+  },
+  "stem": "In a laboratory demonstration the speed trace is flat and lies above the time axis. The logger records for {{duration|s}}.",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Give any two valid observations about the motion.",
+      "marks": 1,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "The speed is constant and greater than zero. The gradient is zero, so there is no acceleration in straight-line motion.",
+        "rubric": {
+          "kind": "descriptive",
+          "count": 2,
+          "marksPerPoint": 0.5
+        },
+        "keyPoints": [
+          {
+            "text": "Constant speed",
+            "marks": 0.5
+          },
+          {
+            "text": "Speed greater than zero",
+            "marks": 0.5
+          },
+          {
+            "text": "Zero acceleration along the track",
+            "marks": 0.5
+          }
+        ]
+      },
+      "workedSolution": "Read the height for speed and the gradient for acceleration."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/explain-trace.golden.json"
+}

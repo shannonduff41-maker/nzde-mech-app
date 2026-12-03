@@ -55,6 +55,7 @@ export interface ItemInstance {
   params: Bindings;
   derived: Record<string, Quantity>;
   stemHtml: string;
+  table?: QuestionTemplate['table'];
   diagramProps?: Record<string, unknown>;
   generated?: GeneratorRender;
   steps: {
@@ -65,6 +66,7 @@ export interface ItemInstance {
     expected: Expected;
     followThrough: Step['followThrough'];
     misconceptions: Step['misconceptions'];
+    examRole?: Step['examRole'];
   }[];
 }
 
@@ -378,6 +380,29 @@ export function prepareTemplate(
   const stem = at(['stem'], () =>
     compileTemplateText(template.stem, mathOutput),
   );
+  const table = template.table;
+  const tableLayout = table && {
+    caption: at(['table', 'caption'], () =>
+      compileTemplateLiteral(table.caption, 'plain'),
+    ),
+    columns: table.columns.map((label, index) =>
+      at(['table', 'columns', index], () =>
+        compileTemplateLiteral(label, 'plain'),
+      ),
+    ),
+    rows: table.rows.map(({ label, cells }, index) => ({
+      label: at(['table', 'rows', index, 'label'], () =>
+        compileTemplateLiteral(label, 'plain'),
+      ),
+      cells: cells.map((cell, column) =>
+        typeof cell === 'string'
+          ? at(['table', 'rows', index, 'cells', column], () =>
+              compileTemplateLiteral(cell, 'plain'),
+            )
+          : cell,
+      ),
+    })),
+  };
   const steps = template.steps.map((step, index) => {
     const promptField = ['steps', index, 'prompt'];
     const prompt = at(promptField, () =>
@@ -451,6 +476,21 @@ export function prepareTemplate(
     const textValues = { ...fixed, ...params, ...derived };
     const givens = validateGivens ? params : undefined;
     const stemHtml = at(['stem'], () => stem(textValues, givens));
+    const renderedTable =
+      tableLayout &&
+      at(['table'], () => {
+        const render = (text: typeof stem) => text(textValues, givens);
+        return {
+          caption: render(tableLayout.caption),
+          columns: tableLayout.columns.map(render),
+          rows: tableLayout.rows.map(({ label, cells }) => ({
+            label: render(label),
+            cells: cells.map((cell) =>
+              typeof cell === 'function' ? render(cell) : cell,
+            ),
+          })),
+        };
+      });
     const diagramProps =
       props &&
       Object.fromEntries(
@@ -482,6 +522,7 @@ export function prepareTemplate(
         params,
         derived,
         stemHtml,
+        ...(renderedTable && { table: renderedTable }),
         ...(diagramProps === undefined ? {} : { diagramProps }),
         steps: steps.map(({ step, prompt, promptField, regions, expected }) => {
           const value = expected(scope, observe);
@@ -506,6 +547,7 @@ export function prepareTemplate(
             answerSpec,
             expected: value,
             followThrough: step.followThrough,
+            ...(step.examRole && { examRole: step.examRole }),
             misconceptions: step.misconceptions,
           };
         }),

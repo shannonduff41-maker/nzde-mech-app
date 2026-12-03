@@ -78,6 +78,9 @@ export function CheckAnswer({
             <summary>Compare with the model answer</summary>
             <p>{answer.modelAnswer}</p>
           </details>
+          {answer.rubric?.kind === 'descriptive' && (
+            <p>Count up to {answer.rubric.count} valid points.</p>
+          )}
           {options(
             answer.keyPoints.map(({ text }, i) => ({ id: String(i), text })),
             true,

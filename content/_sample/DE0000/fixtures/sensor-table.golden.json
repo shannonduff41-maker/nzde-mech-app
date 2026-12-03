@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "duration": 12
+    },
+    "expected": {
+      "outward": ["positive"],
+      "return": ["negative"]
+    }
+  },
+  {
+    "params": {
+      "duration": 19
+    },
+    "expected": {
+      "outward": ["positive"],
+      "return": ["negative"]
+    }
+  },
+  {
+    "params": {
+      "duration": 26
+    },
+    "expected": {
+      "outward": ["positive"],
+      "return": ["negative"]
+    }
+  }
+]

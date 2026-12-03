@@ -141,6 +141,14 @@ export function readCatalogue(
       collect(source, ExamBlueprint, blueprints, (data) => data.paper, [
         'paper',
       ]);
+    else if (sample && /^exams\/blueprint-[a-z0-9-]+\.json$/u.test(file))
+      collect(
+        source,
+        ExamBlueprint,
+        blueprints,
+        (data) => `${data.paper}/${file.slice(16, -5)}`,
+        ['paper'],
+      );
     else if (/^exams\/mock-[^/]+\.json$/u.test(file))
       collect(source, Mock, mocks, () => path);
     else if (/^studio\/cases\/[^/]+\.json$/u.test(file))

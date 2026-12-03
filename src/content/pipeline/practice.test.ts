@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { preparePractice } from './practice';
 import { markItem } from '../../engine/marking';
 import { instantiate } from '../../engine/templates/instantiate';
-import { loadExamplePaper } from '../load';
+import { loadExamplePaper, loadPaper } from '../load';
 
 const paper = await loadExamplePaper('DE0000');
 const template = paper?.templates.find(
@@ -72,4 +72,34 @@ test('credits both consequential steps and rejects leaving out the initial speed
       { outcome: 'follow-through' },
     ],
   });
+});
+
+test.each([
+  ['report-section-order', ' → '],
+  ['jargon-swap', ' ↔ '],
+  ['proof-hunt', ', '],
+])('formats the authored feedback for %s', async (name, separator) => {
+  const technicalLiteracy = await loadPaper('DE4103');
+  const authored = technicalLiteracy?.templates.find(({ id }) =>
+    id.endsWith(`.${name}`),
+  );
+  const answer = authored?.steps[0]?.answer;
+  if (!authored || !answer) throw new Error('Missing feedback fixture.');
+  const display = preparePractice(authored, 2026);
+  const model = display.steps[0]?.modelAnswer;
+  switch (answer.type) {
+    case 'order':
+      expect(model).toBe(answer.items.join(separator));
+      break;
+    case 'match':
+      expect(model?.split(', ')).toContain(answer.pairs[0]?.join(separator));
+      break;
+    case 'hotspot':
+      expect(model?.split(separator)).toEqual(
+        answer.targets.map(({ label }) => label),
+      );
+      break;
+    default:
+      throw new Error('Unexpected feedback fixture.');
+  }
 });
