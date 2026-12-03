@@ -133,17 +133,6 @@ describe('shared validator', () => {
     ]);
   });
 
-  it('discovers and verifies the standalone centroid generator in the real content tree', async () => {
-    const result = await validateContent(join(repo, 'content'));
-    expect(result.errors).toEqual([]);
-    expect(result.files).toContain('_sample/generators/rect-centroid.ts');
-    expect(
-      [...result.generators.values()].some((registry) =>
-        registry.has('rect-centroid'),
-      ),
-    ).toBe(false);
-  }, 30_000);
-
   it('requires valid modules and resolves a grid-sketch reference by exported ID in its paper', async () => {
     const { root, fixture } = await workspace();
     await addGenerator(fixture);

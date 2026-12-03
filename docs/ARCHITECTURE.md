@@ -1235,6 +1235,12 @@ The 200-template timing benchmark runs the production Node validator in a child
 process, including when Vitest is collecting coverage. It checks all 500 seeds per
 template and retains the 20-second limit.
 
+The real-content integration suite runs the full validator once in a single Vitest
+worker. Generator discovery, the generator property harness and Technical Literacy
+assertions use that result, including the live generator registrations. Tests that
+change content validate their own temporary fixture trees independently. The CLI
+and production build each validate their own inputs.
+
 CI (`.github/workflows/ci.yml`) runs on PRs into `main` and pushes to `main`. Superseded
 runs in the same PR or branch are cancelled. Static checks, unit coverage and the production
 build run in parallel. Four test-level Playwright shards and Lighthouse download that build.

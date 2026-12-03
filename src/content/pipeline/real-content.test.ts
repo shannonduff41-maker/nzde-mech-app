@@ -7,12 +7,35 @@ import { z } from 'zod';
 
 import { validateContent } from './index';
 import { createGeneratorRegistry } from '../../engine/generators';
+import { describeGenerator } from '../../engine/generators/harness.test-utils';
 import { markItem } from '../../engine/marking';
 import { displayAnswer } from '../../engine/templates/answer-display';
 import { instantiate } from '../../engine/templates/instantiate';
 
 import type { Response } from '../../engine/marking';
 import type { ItemInstance } from '../../engine/templates/instantiate';
+
+const content = await validateContent(
+  resolve(import.meta.dirname, '../../../content'),
+);
+if (content.errors.length) throw new Error(content.errors.join('\n'));
+
+it('discovers and verifies the standalone centroid generator in the real content tree', () => {
+  expect(content.errors).toEqual([]);
+  expect(content.files).toContain('_sample/generators/rect-centroid.ts');
+  expect(
+    [...content.generators.values()].some((registry) =>
+      registry.has('rect-centroid'),
+    ),
+  ).toBe(false);
+}, 30_000);
+
+for (const { source, data, golden } of content.generatorFixtures) {
+  describe(source.path, () => {
+    const gen = { ...data, golden };
+    describeGenerator(gen, { seeds: 1000 });
+  });
+}
 
 function perfect({
   answerSpec: answer,
@@ -46,10 +69,7 @@ function perfect({
 }
 
 describe('Technical Literacy content', () => {
-  let content: Awaited<ReturnType<typeof validateContent>>;
-
-  beforeAll(async () => {
-    content = await validateContent(resolve('content'));
+  beforeAll(() => {
     expect(content.errors).toEqual([]);
   }, 30_000);
 
