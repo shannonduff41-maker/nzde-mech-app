@@ -6,6 +6,7 @@ import { assessmentRevision } from './assessment';
 import { StudyDatabase } from './db';
 import { exportBackup } from './export';
 import { prepareImport } from './import';
+import { practiceMistakes } from './mistakes';
 import { StudyDraftConflict } from './record';
 import { createRepositories } from './repositories';
 
@@ -14,6 +15,7 @@ import type {
   AssessmentDraft,
   AssessmentStart,
 } from './assessment';
+import type { BackupTables } from './schema';
 
 const startedAt = Date.parse('2026-11-27T00:00:00.000Z');
 const at = new Date(startedAt + 60_000).toISOString();
@@ -80,6 +82,20 @@ it('serialises competing writes and atomically backs up the assessment, attempts
   try {
     const repo = createRepositories(db);
     const draft = await repo.assessment.start(start);
+    expect(await practiceMistakes(undefined, db)).toEqual([]);
+    const mistake: BackupTables['mistakes'][number] = {
+      id: `${draft.uid}:q1-1:velocity:unit`,
+      examUid: draft.uid,
+      questionId: 'q1-1',
+      stepId: 'velocity',
+      templateId: 'DE0000.m01.t.velocity',
+      skillId: 'DE0000.LO1.s01',
+      seed: 900,
+      cause: 'unit',
+      marks: 0.5,
+      at,
+    };
+    const completed = { ...completion, mistakes: [mistake] };
     const original = assessmentRevision(draft);
     await expect(repo.assessment.start(start)).rejects.toBeInstanceOf(
       StudyDraftConflict,
@@ -104,13 +120,14 @@ it('serialises competing writes and atomically backs up the assessment, attempts
     if (!attempt) throw new Error('Missing attempt fixture.');
     await expect(
       repo.assessment.save(revision, finished, {
-        ...completion,
+        ...completed,
         attempts: [attempt, { ...attempt, masteryCredit: 2 }],
       }),
     ).rejects.toThrow();
     expect(await repo.attempts.list()).toEqual([]);
     expect(await repo.evidence.list()).toEqual([]);
     expect(await repo.checkpoints.list()).toEqual([]);
+    expect(await practiceMistakes(undefined, db)).toEqual([]);
     expect(
       await repo.assessment.load(
         start.paper,
@@ -119,16 +136,21 @@ it('serialises competing writes and atomically backs up the assessment, attempts
       ),
     ).toMatchObject({ phase: 'writing', session: { flags: ['q1-1'] } });
 
-    await repo.assessment.save(revision, finished, completion);
+    await repo.assessment.save(revision, finished, completed);
     await expect(
-      repo.assessment.save(revision, finished, completion),
+      repo.assessment.save(revision, finished, completed),
     ).rejects.toBeInstanceOf(StudyDraftConflict);
+    expect(await practiceMistakes(undefined, db)).toEqual([mistake]);
     const { json } = await exportBackup(start.contentVersion, db, new Date(at));
     const backup = await prepareImport(json, db);
     await db.transaction('rw', db.tables, async () => {
       await Promise.all(db.tables.map((table) => table.clear()));
     });
+    expect(await practiceMistakes(undefined, db)).toEqual([]);
     await backup.apply('replace');
+    expect(await practiceMistakes(undefined, db)).toEqual([mistake]);
+    await backup.apply('merge');
+    expect(await db.mistakes.toArray()).toEqual([mistake]);
     expect(
       await repo.assessment.load(
         start.paper,
@@ -151,6 +173,50 @@ it('serialises competing writes and atomically backs up the assessment, attempts
     expect(await repo.evidence.list()).toMatchObject([
       { scoreFraction: 1, masteryCredit: 1, timed: true },
     ]);
+  } finally {
+    await db.delete();
+  }
+});
+
+it('offers the latest outstanding mistake per skill and retains a resumed fix-it', async () => {
+  const db = new StudyDatabase('mistake-practice-test', {
+    indexedDB: new IDBFactory(),
+    IDBKeyRange,
+  });
+  try {
+    const repo = createRepositories(db);
+    const draft = await repo.assessment.start(start);
+    const attempt = completion.attempts[0];
+    if (!attempt) throw new Error('Missing attempt fixture.');
+    const mistake = {
+      id: 'first',
+      examUid: draft.uid,
+      questionId: 'q1-1',
+      stepId: 'velocity',
+      templateId: attempt.templateId,
+      skillId: attempt.skillId,
+      seed: 900,
+      cause: 'method',
+      marks: 0.5,
+      at,
+    } satisfies BackupTables['mistakes'][number];
+    const newerAt = new Date(startedAt + 65_000).toISOString();
+    const lateMistake = { ...mistake, id: 'newer', at: newerAt };
+    const other = { ...mistake, id: 'other-skill', skillId: 'DE0000.LO1.s02' };
+    await db.mistakes.bulkAdd([mistake, lateMistake, other]);
+    await repo.attempts.add({ ...attempt, at: newerAt, context: 'review' });
+    expect(await practiceMistakes(undefined, db)).toEqual([lateMistake, other]);
+    expect(await practiceMistakes(mistake.id, db)).toEqual([mistake, other]);
+
+    await repo.attempts.add({
+      ...attempt,
+      at: newerAt,
+      context: 'practice',
+      additionalSkills: [other.skillId],
+    });
+    await repo.attempts.add({ ...attempt, context: 'practice' });
+    expect(await practiceMistakes(undefined, db)).toEqual([]);
+    expect(await practiceMistakes(mistake.id, db)).toEqual([mistake]);
   } finally {
     await db.delete();
   }
