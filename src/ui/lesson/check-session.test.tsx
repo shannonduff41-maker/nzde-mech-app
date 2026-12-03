@@ -55,7 +55,9 @@ test('marks a consequential numeric answer, reveals the solution, advances and r
   const heading = await screen.findByRole('heading', {
     name: 'Question 1 of 2',
   });
-  expect(document.activeElement).toBe(heading);
+  await waitFor(() => {
+    expect(document.activeElement).toBe(heading);
+  });
   const stem = screen.getByText(/On a straight, level test track/u).textContent;
   const u = Number(/([\d.]+) m\/s\./u.exec(stem)?.[1]);
   const a = Number(/uniformly at ([\d.]+) m\/s/u.exec(stem)?.[1]);
