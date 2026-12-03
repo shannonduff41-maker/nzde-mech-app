@@ -6,6 +6,7 @@
   "difficulty": "exam",
   "params": {},
   "stem": "The stepped training block sits flat on its base. Use the isometric picture and cube heights to trace the surfaces from the three directions.",
+  "printPrompt": "Draw the front, top and right views in third-angle arrangement, including hidden edges.",
   "steps": [
     {
       "id": "response",

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional training group is discussing an electro-mechanical points machine demonstration online. One participant declines recording and offers to check the minutes."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional bench review compares lock rod movement diagrams. A remote attendee declines capture of their voice and can share written comments."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional rail workshop discusses a drawing of detector rod travel. The team wants a record of the comments and someone asks to keep their voice off the recording."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

@@ -181,3 +181,12 @@ are saved, show a chosen weekly pace based on 10 NZQA notional hours per program
 and the full inclusive date range. Offer editable date suggestions during first-run setup.
 **Consequences** The pace stays constant as time passes and credits are earned. Clearing
 either date hides the pace. The dashboard shows neither plan dates nor schedule comparisons.
+
+## ADR-0021 — Studio evidence and browser-generated PDFs — 3 December 2026 — Accepted
+
+**Context** The studio has no timed final sitting. Browser print does not return the PDF to the app.
+**Decision** Derive studio completion from draft and rehearsal records after backup merge. Present the
+studio after the lesson modules. Print a lazily loaded sheet with CSS and offer file sharing after
+the learner selects the PDF saved by the browser.
+**Consequences** Studio completion travels with existing backups. Recording audio stays in page
+memory. The print flow needs neither a PDF library nor a file upload.

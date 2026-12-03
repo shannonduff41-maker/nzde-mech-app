@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s05"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "At a fictional rail depot returned work lights occupy the shared packing bench, delaying the next shift. The usable floor area is fixed.",
+        "A fictional rail workshop tracks a handover delay while the shared packing bench fills with returned work lights. The next shift must use the same floor area.",
+        "A fictional rail store considers a different returns process. For the workshop briefing, describe the delay from work lights occupying the bench while keeping the floor footprint fixed."
+      ]
     }
   },
-  "stem": "{{team}}. At a fictional rail depot returned work lights occupy the shared packing bench, delaying the next shift. The usable floor area is fixed.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Identify the affected work and the fixed boundary while keeping multiple solutions open.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Describe how returned lights affect the next shift and preserve the stated floor boundary."
+      ]
     }
   ],
   "cite": [

@@ -98,6 +98,7 @@ export const Paper = z
     plannedStart: plannedMonth.optional(),
     plannedEnd: plannedMonth.optional(),
     modules: z.array(ModuleId),
+    studio: z.strictObject({ rehearsal: z.boolean() }).optional(),
     books: z.array(Slug),
   })
   .superRefine(

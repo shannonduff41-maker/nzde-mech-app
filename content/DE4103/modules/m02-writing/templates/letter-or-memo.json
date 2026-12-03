@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s04"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "You need a signed external record asking a supplier to verify the parts shipped under a particular order.",
+        "The buyer needs a signed record from an outside supplier confirming which parts were shipped against a named order.",
+        "An incorrect delivery is suspected. Choose a format that can name the supplier and order and create a signed, traceable request for confirmation."
+      ]
     }
   },
-  "stem": "{{team}}. You need a signed external record asking a supplier to verify the parts shipped under a particular order.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "A formal letter supplies the named recipient, traceable context and precise request needed for an external record.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "The supplier is an external reader and the signed record must identify a particular order."
+      ]
     }
   ],
   "cite": [

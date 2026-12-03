@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A result is twenty-five kilonewtons."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A force gauge result is twenty-five kilonewtons. Choose the correct form for the findings paragraph."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A test report spells out a force of twenty-five kilonewtons in its notes. The data table needs the numerical value followed by the SI unit symbol."
     },
     "expected": {
       "response": ["c"]

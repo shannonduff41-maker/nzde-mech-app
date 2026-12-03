@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "The title block has space for one projection symbol."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A workshop receives a third-angle sheet with its projection symbol accidentally omitted. Choose the correct symbol for the replacement title block."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A drafter is assembling a drawing set with top above front and right beside front. Identify the projection symbol to ensure the title block matches the layout."
     },
     "expected": {
       "response": ["b"]

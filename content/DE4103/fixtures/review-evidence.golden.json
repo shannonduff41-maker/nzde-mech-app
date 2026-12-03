@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Your recording has one point where you name a result before explaining the axes."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Your rehearsal partner notes that you use technical terms before explaining them."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A timing log shows the second section took far longer than expected."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

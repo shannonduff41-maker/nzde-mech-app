@@ -1,5 +1,6 @@
 import { Diagram } from '../diagram';
 import { isometricEdges, isometricPoint } from './voxel-projection';
+import { DimensionLine } from '../primitives/dimension-line';
 import { WorldPath } from '../primitives/world-path';
 
 import type { Bounds } from '../geometry';
@@ -13,6 +14,8 @@ export function IsoView({
   title = 'Isometric view',
   extraDash = false,
   showHeights = false,
+  heightTableOpen = false,
+  millimetresPerUnit,
   compact = false,
   world,
 }: {
@@ -21,6 +24,8 @@ export function IsoView({
   title?: string;
   extraDash?: boolean;
   showHeights?: boolean;
+  heightTableOpen?: boolean;
+  millimetresPerUnit?: number | undefined;
   compact?: boolean;
   world?: Bounds;
 }) {
@@ -32,24 +37,29 @@ export function IsoView({
   const y = Math.min(...ys);
   const width = Math.max(...voxels.map((voxel) => voxel.x + 1));
   const depth = Math.max(...voxels.map((voxel) => voxel.y + 1));
+  const height = Math.max(...voxels.map((voxel) => voxel.z + 1));
+  const dimensioned = millimetresPerUnit !== undefined && voxels.length > 0;
   const columns = (count: number) =>
     Array.from({ length: count }, (_, index) => index);
   const description = voxels.length
     ? `Equal-scale view from front, right and above. Occupied cubes at (right, back, up) coordinates ${voxels.map((voxel) => `(${String(voxel.x)}, ${String(voxel.y)}, ${String(voxel.z)})`).join(', ')}.`
     : 'Empty model.';
+  const dimensions = dimensioned
+    ? ` Overall width ${String(width * millimetresPerUnit)} mm, depth ${String(depth * millimetresPerUnit)} mm and height ${String(height * millimetresPerUnit)} mm.`
+    : '';
   return (
     <>
       <Diagram
         title={title}
         description={
           extraDash
-            ? `${description} A short dashed line crosses the lower front face.`
-            : description
+            ? `${description}${dimensions} A short dashed line crosses the lower front face.`
+            : description + dimensions
         }
         mode={mode}
         width={compact ? 320 : 600}
         height={compact ? 235 : 260}
-        padding={compact ? 12 : 24}
+        padding={dimensioned ? 47 : compact ? 12 : 24}
         world={
           world ?? {
             x,
@@ -62,6 +72,35 @@ export function IsoView({
         {edges.map(({ from, to }, index) => (
           <WorldPath key={index} points={[from, to]} />
         ))}
+        {dimensioned &&
+          [
+            {
+              from: { x: 0, y: 0, z: 0 },
+              to: { x: width, y: 0, z: 0 },
+              offset: -0.48,
+              value: width,
+            },
+            {
+              from: { x: width, y: 0, z: 0 },
+              to: { x: width, y: depth, z: 0 },
+              offset: -0.48,
+              value: depth,
+            },
+            {
+              from: { x: width, y: depth, z: 0 },
+              to: { x: width, y: depth, z: height },
+              offset: -0.65,
+              value: height,
+            },
+          ].map(({ from, to, offset, value }) => (
+            <DimensionLine
+              key={`${String(to.x)}/${String(to.y)}/${String(to.z)}`}
+              from={isometricPoint(from)}
+              to={isometricPoint(to)}
+              offset={offset}
+              label={{ text: String(value * millimetresPerUnit) }}
+            />
+          ))}
         {extraDash && (
           <WorldPath
             points={[0.3, 1.8].map((x) => isometricPoint({ x, y: 0, z: 0.45 }))}
@@ -76,7 +115,7 @@ export function IsoView({
             The front is the left-facing side in the picture. The right is the
             right-facing side. Each column of cubes starts at the base.
           </p>
-          <details>
+          <details open={heightTableOpen ? true : undefined}>
             <summary>Read cube heights from front to back</summary>
             <table>
               <caption>

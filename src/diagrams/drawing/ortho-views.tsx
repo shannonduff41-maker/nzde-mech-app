@@ -1,6 +1,7 @@
 import { Diagram } from '../diagram';
 import { WorldLabel } from '../drawing';
 import { orthographicEdges } from './voxel-projection';
+import { DimensionLine } from '../primitives/dimension-line';
 import { WorldPath } from '../primitives/world-path';
 
 import type { DiagramMode } from '../theme';
@@ -56,11 +57,13 @@ export function OrthoViews({
   mode,
   showHidden = true,
   compact = false,
+  millimetresPerUnit,
 }: {
   voxels: readonly Voxel[];
   mode: DiagramMode;
   showHidden?: boolean;
   compact?: boolean;
+  millimetresPerUnit?: number | undefined;
 }) {
   const x = Math.min(...voxels.map((voxel) => voxel.x), Infinity);
   const y = Math.min(...voxels.map((voxel) => voxel.y), Infinity);
@@ -85,6 +88,10 @@ export function OrthoViews({
       ({ hidden }) => showHidden || !hidden,
     ),
   }));
+  const dimensioned = millimetresPerUnit !== undefined && model.length > 0;
+  const dimensions = dimensioned
+    ? ` Overall width ${String(width * millimetresPerUnit)} mm, depth ${String(depth * millimetresPerUnit)} mm and height ${String(height * millimetresPerUnit)} mm.`
+    : '';
   const description = model.length
     ? `Top above front and right alongside front. ${String(width)} units wide, ${String(depth)} deep and ${String(height)} high. ${projections
         .map(({ view, edges }) => {
@@ -104,11 +111,11 @@ export function OrthoViews({
   return (
     <Diagram
       title="Third-angle orthographic views"
-      description={description}
+      description={description + dimensions}
       mode={mode}
       width={compact ? 400 : 600}
       height={compact ? 300 : 360}
-      padding={30}
+      padding={dimensioned ? 53 : 30}
       world={{
         x: 0,
         y: 0,
@@ -116,6 +123,35 @@ export function OrthoViews({
         height: height + gap + depth,
       }}
     >
+      {dimensioned &&
+        [
+          {
+            from: { x: 0, y: 0 },
+            to: { x: width, y: 0 },
+            offset: -0.5,
+            value: width,
+          },
+          {
+            from: { x: width, y: 0 },
+            to: { x: width, y: height },
+            offset: -0.5,
+            value: height,
+          },
+          {
+            from: { x: width, y: offsets.top.y },
+            to: { x: width, y: offsets.top.y + depth },
+            offset: -0.5,
+            value: depth,
+          },
+        ].map(({ from, to, offset, value }) => (
+          <DimensionLine
+            key={`${String(to.x)}/${String(to.y)}`}
+            from={from}
+            to={to}
+            offset={offset}
+            label={{ text: String(value * millimetresPerUnit) }}
+          />
+        ))}
       {projections.map(({ view, edges }) => {
         const offset = offsets[view];
         return (
@@ -137,7 +173,7 @@ export function OrthoViews({
                 y: offset.y,
               }}
               text={names[view]}
-              dy={17}
+              dy={dimensioned && view === 'front' ? 38 : 17}
             />
           </g>
         );

@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s07"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A fictional depot ran a label trial. One column contains the duration to retrieve a box, measured in seconds.",
+        "A fictional rail store times how many seconds each person takes to find a label box. Decide how to name that column in the table.",
+        "A fictional rail workshop reviews the time to retrieve a boxed item under a new label layout. Every observation in the selected column uses seconds."
+      ]
     }
   },
-  "stem": "{{team}}. A fictional depot ran a label trial. One column contains the duration to retrieve a box, measured in seconds.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Label the measurement and its unit.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Name what the duration measures, followed by the second symbol in the heading."
+      ]
     }
   ],
   "cite": [

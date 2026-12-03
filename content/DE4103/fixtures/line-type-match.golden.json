@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "A bore runs through a rectangular plate, perpendicular to the end faces."
     },
     "expected": {
       "response": [
@@ -14,7 +14,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "An inspector studies the side and end views of a plate with a through-bore. Match each line style to what it communicates."
     },
     "expected": {
       "response": [
@@ -27,7 +27,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A team compares a plate drawing with a physical sample. The bore is perpendicular to the end faces. Label the linework for outline, obscured detail and bore centre."
     },
     "expected": {
       "response": [

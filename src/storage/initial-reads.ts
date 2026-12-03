@@ -1,4 +1,5 @@
 import { databaseVersion, studyDatabaseName } from './database-info';
+import { isStudioDraft } from './studio-keys';
 
 import type { BackupTables } from './schema';
 
@@ -210,6 +211,7 @@ type MasteryStart = {
   evidence: BackupTables['evidence'];
   checkpoints: BackupTables['checkpoints'];
   exams: BackupTables['exams'];
+  studioDrafts?: BackupTables['drafts'];
   progress: Pick<
     BackupTables['lessonProgress'][number],
     'lessonId' | 'opened' | 'completed'
@@ -228,7 +230,7 @@ function hasNoEntries(value: unknown) {
 /** Read the records used by study gates. Older stores still open through Dexie. */
 export async function readMasteryStart(): Promise<MasteryStart> {
   const lookup = await readExisting(
-    ['profile', 'evidence', 'checkpoints', 'lessonProgress', 'exams'],
+    ['profile', 'evidence', 'checkpoints', 'lessonProgress', 'exams', 'drafts'],
     async (transaction) => {
       const [profile, evidence, checkpoints, progress, exams] =
         await Promise.all([
@@ -238,7 +240,12 @@ export async function readMasteryStart(): Promise<MasteryStart> {
           result<unknown[]>(transaction.objectStore('lessonProgress').getAll()),
           result<unknown[]>(transaction.objectStore('exams').getAll()),
         ]);
-      return { profile, evidence, checkpoints, progress, exams };
+      const studioDrafts = evidence.length
+        ? (
+            await result<unknown[]>(transaction.objectStore('drafts').getAll())
+          ).filter(isStudioDraft)
+        : [];
+      return { profile, evidence, checkpoints, progress, exams, studioDrafts };
     },
   );
   if (lookup.status === 'upgrade') {
@@ -253,7 +260,8 @@ export async function readMasteryStart(): Promise<MasteryStart> {
     exams: [],
   };
   if (!lookup.value) return empty;
-  const { profile, evidence, checkpoints, progress, exams } = lookup.value;
+  const { profile, evidence, checkpoints, progress, exams, studioDrafts } =
+    lookup.value;
 
   // Visiting lessons and changing a preference does not require the assessment schema.
   // Keep every visit's completion and preserve the full validation path for scored records.
@@ -309,13 +317,22 @@ export async function readMasteryStart(): Promise<MasteryStart> {
       };
     }
   }
-  const { profileRow, evidenceRow, checkpointRow, lessonProgressRow, examRow } =
-    await import('./schema');
+  const {
+    profileRow,
+    evidenceRow,
+    checkpointRow,
+    lessonProgressRow,
+    examRow,
+    draftRow,
+  } = await import('./schema');
   return {
     profile: profileRow.optional().parse(profile),
     evidence: evidenceRow.array().parse(evidence),
     checkpoints: checkpointRow.array().parse(checkpoints),
     progress: lessonProgressRow.array().parse(progress),
     exams: examRow.array().parse(exams),
+    ...(studioDrafts.length
+      ? { studioDrafts: draftRow.array().parse(studioDrafts) }
+      : {}),
   };
 }

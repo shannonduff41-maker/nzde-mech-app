@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s09"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The maintenance note says “The sample will be checked.” The shift lead owns the check.",
+        "The next shift reads “The sample will be checked” and does not know whom to ask. The shift lead agreed to make the check. Identify the clearer wording.",
+        "A line for the action register says only that the sample will be checked. The assigned person is the shift lead. Pick the version that records responsibility directly."
+      ]
     }
   },
-  "stem": "{{team}}. The maintenance note says “The sample will be checked.” The shift lead owns the check.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Put the shift lead before the verb so the reader knows who will act.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "The next shift needs to see the actual owner before the action verb."
+      ]
     }
   ],
   "cite": [

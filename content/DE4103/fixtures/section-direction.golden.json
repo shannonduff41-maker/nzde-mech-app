@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "A line labelled A at each end crosses a drawing. Arrows at the ends point down the sheet."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "An inspection trainee has to place section A on a drawing. The arrows at the ends point towards the bottom of the sheet. Work out the intended viewing direction."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A colleague proposes looking at section A from above the arrowheads. The cutting plane crosses the sheet, and the two arrows both point down it. Interpret the notation."
     },
     "expected": {
       "response": ["b"]

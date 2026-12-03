@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The report draft now has all its sections and evidence tables."
     },
     "expected": {
       "response": [
@@ -13,7 +13,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A report has complete-looking prose and tables. The editor has time for several passes and wants to uncover problems in the argument before detailed edits."
     },
     "expected": {
       "response": [
@@ -25,7 +25,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A colleague asks whether to start reviewing a complete report by fixing spaces and commas. Put the passes in an order that establishes evidence and structure first."
     },
     "expected": {
       "response": [

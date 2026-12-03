@@ -256,6 +256,32 @@ export function contentPlugin(): Plugin {
           exampleGateModules: gateModules(sample),
           examplePapers: [...sample.papers.values()].map(({ data }) => data),
           mockGates: Object.fromEntries(mockGates),
+          studioGates: Object.fromEntries(
+            [...c.papers.values()].flatMap(({ data }) =>
+              data.studio
+                ? [
+                    [
+                      data.code,
+                      {
+                        rehearsal: data.studio.rehearsal,
+                        cases: records(c.cases.values(), data.code).map(
+                          ({ id, artefacts }) => ({
+                            id,
+                            artefacts: artefacts.map(({ id }) => id),
+                          }),
+                        ),
+                      },
+                    ],
+                  ]
+                : [],
+            ),
+          ),
+          selfMarkedTemplates: [...c.templates.values()].flatMap(({ data }) =>
+            c.papers.get(data.id.split('.')[0] ?? '')?.data.studio &&
+            data.steps.some(({ answer }) => answer.type === 'self-marked')
+              ? [data.id]
+              : [],
+          ),
         };
         return `export const gateContent = ${encode(metadata)};`;
       }
@@ -411,6 +437,7 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
               difficulty,
               skills,
               calculator,
+              printPrompt,
               contexts,
               quick,
               steps,
@@ -420,6 +447,7 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
               difficulty,
               skills,
               calculator,
+              printPrompt,
               contexts,
               quick,
               steps: steps.map(({ id, marks, answer }) => ({

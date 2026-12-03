@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "total": 240,
+      "reserve": 90,
+      "slides": 5
+    },
+    "expected": {
+      "response": 30
+    }
+  },
+  {
+    "params": {
+      "total": 300,
+      "reserve": 60,
+      "slides": 3
+    },
+    "expected": {
+      "response": 80
+    }
+  },
+  {
+    "params": {
+      "total": 360,
+      "reserve": 60,
+      "slides": 2
+    },
+    "expected": {
+      "response": 150
+    }
+  }
+]

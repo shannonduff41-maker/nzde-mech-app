@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A procedure summary lists three steps."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A new staff member needs to scan three instructions during a workshop check. Choose the list whose entries have the same grammatical form."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "An editor turns a paragraph about observations into a short procedure. Select the list where each entry starts by telling the reader what to do."
     },
     "expected": {
       "response": ["b"]

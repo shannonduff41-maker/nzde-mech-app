@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s09"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "You are editing “The crew carried out an inspection of the latch.”",
+        "A report says “The crew carried out an inspection of the latch.” Shorten the findings line while preserving who performed the check.",
+        "An editor is moving the latch check into a short handover. Find the version that keeps the same actor and action in fewer words."
+      ]
     }
   },
-  "stem": "{{team}}. You are editing “The crew carried out an inspection of the latch.”",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Replace the noun phrase with the action verb “inspected”. The actor and object stay the same.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Look for the verb hidden inside the phrase “carried out an inspection”."
+      ]
     }
   ],
   "cite": [

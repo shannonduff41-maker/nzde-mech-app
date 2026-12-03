@@ -6,6 +6,7 @@
   "difficulty": "exam",
   "params": {},
   "stem": "The views show the same stepped training block from three directions. Width is shared by Front and Top. Height is shared by Front and Right.",
+  "printPrompt": "Sketch the visible isometric edges of the solid shown in the three source views.",
   "steps": [
     {
       "id": "response",

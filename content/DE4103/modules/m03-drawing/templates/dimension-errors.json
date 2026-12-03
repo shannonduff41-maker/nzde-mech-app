@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s07"],
   "difficulty": "exam",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "This deliberately flawed drawing states that dimensions are in millimetres. The workshop must be able to make the part from the sheet.",
+        "A trial bracket drawing has a millimetre note but some dimensions conflict or omit a required value. Check the sheet before sending it to the shop.",
+        "A second reader plans to make a bracket from this intentionally flawed print. Using the millimetre convention and keeping the lower overall width, locate the places that need correction."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. This deliberately flawed drawing states that dimensions are in millimetres. The workshop must be able to make the part from the sheet.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

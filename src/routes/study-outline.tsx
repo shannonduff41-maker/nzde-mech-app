@@ -47,6 +47,7 @@ export async function outlineLoader({ params }: LoaderFunctionArgs) {
             module.lessons.some(({ templates }) => templates.includes(id))),
       ),
 
+    studio: !module ? paper.paper.studio : undefined,
     hasCheckpoint: !!module?.checkpoint.items.length,
     mocks:
       !module && paper.blueprint
@@ -70,6 +71,7 @@ export function StudyOutline() {
     official,
     hasPractice,
     hasQuick,
+    studio,
     hasCheckpoint,
     mocks,
   } = useLoaderData<typeof outlineLoader>();
@@ -127,6 +129,25 @@ export function StudyOutline() {
         <StudyLink to={`/checkpoint/${id}`} status="Timed">
           {example ? 'Example checkpoint' : 'Checkpoint'}
         </StudyLink>
+      )}
+      {!access.blocked && studio && (
+        <section aria-labelledby="paper-studio">
+          <h2 id="paper-studio">Assessment studio</h2>
+          <ul className={styles.routeLinks}>
+            <li>
+              <StudyLink to={`/p/${code}/studio`} status="Fictional practice">
+                Case files and completion
+              </StudyLink>
+            </li>
+            {studio.rehearsal && (
+              <li>
+                <StudyLink to={`/p/${code}/rehearsal`} status="Practice">
+                  Rehearsal timer and self-review
+                </StudyLink>
+              </li>
+            )}
+          </ul>
+        </section>
       )}
       {!access.blocked && mocks.length > 0 && (
         <section aria-labelledby="paper-mocks">

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "DE4103.m05.c.sjt-listening",
+    "lesson": "DE4103.m05.l01",
+    "kind": "concept",
+    "front": "Check your understanding at handover — What principle would you apply?",
+    "back": "A short paraphrase makes your current understanding visible. A focused question gives the person a chance to correct or complete it."
+  },
+  {
+    "id": "DE4103.m05.c.feedback-rewrite",
+    "lesson": "DE4103.m05.l02",
+    "kind": "concept",
+    "front": "Give specific, workable feedback — What principle would you apply?",
+    "back": "Feedback tied to observable evidence makes the consequence and remedy clear. Verification avoids replacing one guess with another."
+  },
+  {
+    "id": "DE4103.m05.c.minutes-actions",
+    "lesson": "DE4103.m05.l03",
+    "kind": "concept",
+    "front": "Extract an action from minutes — What principle would you apply?",
+    "back": "The action line records who does what and when the team expects the result. Discussion and completion are separate from acceptance of the action."
+  },
+  {
+    "id": "DE4103.m05.c.sjt-conflict",
+    "lesson": "DE4103.m05.l04",
+    "kind": "concept",
+    "front": "Use disagreement to clarify criteria — What principle would you apply?",
+    "back": "A shared purpose makes it easier to turn competing preferences into criteria or hard constraints. Evidence can then test options against both."
+  },
+  {
+    "id": "DE4103.m05.c.sjt-culture",
+    "lesson": "DE4103.m05.l05",
+    "kind": "concept",
+    "front": "Invite input before the design is fixed — What principle would you apply?",
+    "back": "Early engagement lets mana whenua contribute while meaningful choices remain open. Representation and tikanga depend on the people and place involved."
+  }
+]

@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s03"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A short trial found a bench mat reduced the number of dropped parts on a clean surface. No other surfaces were tested.",
+        "An owner wants to know whether to trial a benchtop mat. The only observation was fewer dropped pieces on a clean test surface.",
+        "A handover note describes a bench mat that helped with dropped parts. The team only tested a clean surface and the note is for someone outside the technical group."
+      ]
     }
   },
-  "stem": "{{team}}. A short trial found a bench mat reduced the number of dropped parts on a clean surface. No other surfaces were tested.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "State what changed and under which conditions. Keep uncertainty explicit.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Make the clean-surface condition visible in the sentence so the reader can judge its reach."
+      ]
     }
   ],
   "cite": [

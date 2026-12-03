@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fabrication team has two diagrams showing how to read a fixture’s travel trace."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A workshop has two illustrations showing how to interpret a sample location drawing."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An induction class compares two diagrams for reading a dial indicator during a fictional demonstration."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

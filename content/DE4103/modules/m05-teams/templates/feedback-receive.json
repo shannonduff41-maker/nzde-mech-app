@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m05.t.feedback-receive",
+  "title": "Turn received feedback into an edit",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s02"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Someone says your notes are hard to follow.",
+        "A colleague says your diagram lacks context.",
+        "A supervisor says your report is too technical for the intended reader."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What reply turns this into a useful revision?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "b",
+            "text": "Explain that the whole document already follows a template."
+          },
+          {
+            "id": "c",
+            "text": "Ignore the comment until it comes from a second person."
+          },
+          {
+            "id": "d",
+            "text": "Rewrite every section immediately."
+          },
+          {
+            "id": "a",
+            "text": "Ask for a specific example, repeat back what the reader needed and agree on one edit to try."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Find where the reader first got stuck.",
+        "Confirm a change the two of you can check afterwards."
+      ],
+      "workedSolution": "An example reveals the problem the reader had. Confirm a targeted revision before spending time on a full rewrite."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3",
+      "section": "3.3"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/feedback-receive.golden.json",
+  "quick": true
+}

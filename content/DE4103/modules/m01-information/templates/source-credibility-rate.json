@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s03"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A supplier says its storage bin opens faster than a competitor’s, without showing a method.",
+        "A procurement note repeats a vendor claim that a bin opens faster than its rival. The exact revisions and test procedure are absent.",
+        "A workshop proposes paying more for a product after reading a supplier’s speed claim. The supervisor wants a suitable, reproducible comparison before deciding."
+      ]
     }
   },
-  "stem": "{{team}}. A supplier says its storage bin opens faster than a competitor’s, without showing a method.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": true
       },
       "workedSolution": "Check relevance and currency, then find evidence with an inspectable method. A republished claim is still one source.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Look for a recent source for the same models and independent evidence that shows how it tested the claim."
+      ]
     }
   ],
   "cite": [

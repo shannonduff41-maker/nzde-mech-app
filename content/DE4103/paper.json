@@ -3,7 +3,7 @@
   "title": "Technical Literacy",
   "level": 4,
   "credits": 15,
-  "status": "in-development",
+  "status": "complete",
   "order": 2,
   "prerequisites": [],
   "hasLab": false,
@@ -270,6 +270,13 @@
   ],
   "plannedStart": "2026-11",
   "plannedEnd": "2027-02",
-  "modules": ["DE4103.m01", "DE4103.m02", "DE4103.m03"],
+  "modules": [
+    "DE4103.m01",
+    "DE4103.m02",
+    "DE4103.m03",
+    "DE4103.m04",
+    "DE4103.m05"
+  ],
+  "studio": { "rehearsal": true },
   "books": ["silyn-roberts", "boundy-ed", "moaveni-6e", "as1100"]
 }

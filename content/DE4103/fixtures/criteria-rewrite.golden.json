@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A fictional stores team wants a “quick” layout for checking returned tools."
     },
     "expected": {
       "response": null
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A workshop wants to reduce the wait while returned tool kits are checked at shift change. Write a repeatable criterion to compare two layouts."
     },
     "expected": {
       "response": null
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "Two stores layouts both look easy to use. The supervisor wants a criterion about the time to check a returned tool kit that any observer could apply."
     },
     "expected": {
       "response": null

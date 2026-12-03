@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "You are comparing portable parts carts."
     },
     "expected": {
       "response": [
@@ -14,7 +14,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A purchaser needs a shortlist of carts and a tester needs the agreed test method. The compliance note also needs the model rating and a published study with results."
     },
     "expected": {
       "response": [
@@ -27,7 +27,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A project handover has a shortlist to build, a procedure to verify, a rating to check and an experiment to review. Match the requests to sources someone could retrieve."
     },
     "expected": {
       "response": [

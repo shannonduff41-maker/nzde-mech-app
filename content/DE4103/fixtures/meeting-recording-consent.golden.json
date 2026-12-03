@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A remote participant is willing to contribute but declines audio recording."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A supplier joins a short video call and declines recording after hearing how it would be used."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A shift worker declines recording but offers to review written notes."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

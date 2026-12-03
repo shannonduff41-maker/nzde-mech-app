@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s02"],
   "difficulty": "intro",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A circular recess sits on the top face of a spacer.",
+        "A milling fixture sketch has a round recess cut into its upper face. Choose the ellipse oriented for a circle lying on that isometric plane.",
+        "A parts guide shows a spacer from above and to one side. Its circular recess lies on the top face. Identify the isometric representation that keeps it in that plane."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. A circular recess sits on the top face of a spacer.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

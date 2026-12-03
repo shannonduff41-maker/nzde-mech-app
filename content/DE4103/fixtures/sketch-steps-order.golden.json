@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "You are sketching a stepped holder before the team agrees on dimensions."
     },
     "expected": {
       "response": [
@@ -14,7 +14,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A technician wants to explain a stepped storage holder at a huddle before the size has been finalised. Put the quick sketch steps in order."
     },
     "expected": {
       "response": [
@@ -27,7 +27,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A team needs a proportioned first sketch of a stepped holder for comparison with another idea. Arrange the construction and finishing steps before dimensions are approved."
     },
     "expected": {
       "response": [

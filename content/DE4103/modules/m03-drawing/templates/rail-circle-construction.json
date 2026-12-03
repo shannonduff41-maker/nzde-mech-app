@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s01"],
   "difficulty": "intro",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "At a fictional rail training workshop, sketch a round port in the flat face of a tool case.",
+        "A fictional rail apprentice draws a bench fixture with a circular recess on its front. The centre has been marked with a cross.",
+        "In a fictional rail workshop, a circle represents an inspection window viewed face-on. The window should stay centred on the marked point."
       ]
     }
   },
-  "stem": "Fictional rail maintenance workshop. A circular port must sit centrally in the flat face of a tool case.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

@@ -1,0 +1,63 @@
+{
+  "id": "DE4103.m05.t.rail-trial-decision",
+  "title": "Agree the evidence for a rail training trial",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s07"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fictional depot compares two bench illustrations of the detector rod stroke on an electro-mechanical points machine. Responses are assumed for this problem.",
+        "A fictional training team is choosing a diagram to help newcomers interpret a lock rod movement trace. Responses are assumed for this problem.",
+        "A fictional rail training group has two captioned pictures of lock rod travel. Learner responses are assumed for this problem. The facilitator needs a repeatable comparison."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which contribution would help the team choose an illustration?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "c",
+            "text": "Ask only the person who drew each illustration."
+          },
+          {
+            "id": "d",
+            "text": "Pick an option by colour without checking understanding."
+          },
+          {
+            "id": "a",
+            "text": "Agree what learners should be able to explain, compare their explanations after each illustration and report the result."
+          },
+          {
+            "id": "b",
+            "text": "Choose the illustration that implies a field setting."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Describe what someone should be able to explain after seeing the figure.",
+        "Compare the same learning task for both illustrations."
+      ],
+      "workedSolution": "The criterion concerns a learner’s ability to explain the trace. Matching that criterion to comparable learner evidence helps the group decide."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3",
+      "section": "3.3"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/rail-trial-decision.golden.json",
+  "quick": true,
+  "contexts": ["rail"]
+}

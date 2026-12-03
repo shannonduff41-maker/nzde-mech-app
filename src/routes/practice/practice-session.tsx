@@ -20,6 +20,11 @@ import type { ThemeContext } from '../../ui/theme';
 import type { ReactNode } from 'react';
 import type { z } from 'zod';
 
+const PracticeSheet = lazy(() =>
+  import('../../ui/print/practice-sheet').then(({ PracticeSheet }) => ({
+    default: PracticeSheet,
+  })),
+);
 const Calculator = lazy(() =>
   import('../../ui/practice/calculator').then((module) => ({
     default: module.Calculator,
@@ -102,6 +107,8 @@ export function PracticeSession({
   const [pending, setPending] = useState(false);
   const [operationError, setOperationError] = useState('');
   const busy = useRef(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const sheetTrigger = useRef<HTMLButtonElement>(null);
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [calculatorLoaded, setCalculatorLoaded] = useState(false);
   const clock = useRef<{ stepId: string; at: number } | null>(null);
@@ -318,6 +325,38 @@ export function PracticeSession({
             </Button>
           )}
         </header>
+        {!review &&
+          question.paper.modules.some(
+            ({ id, printPractice }) =>
+              printPractice && template.id.startsWith(`${id}.t.`),
+          ) && (
+            <div className={styles.tools}>
+              <Button
+                ref={sheetTrigger}
+                variant="secondary"
+                onClick={() => {
+                  setSheetOpen(true);
+                }}
+              >
+                Print / save as PDF
+              </Button>
+            </div>
+          )}
+        {sheetOpen && (
+          <Suspense fallback={<p role="status">Opening print view…</p>}>
+            <PracticeSheet
+              paper={`${question.paper.paper.code} · ${question.paper.paper.title}`}
+              template={template}
+              item={item}
+              onClose={() => {
+                setSheetOpen(false);
+                requestAnimationFrame(() => {
+                  sheetTrigger.current?.focus();
+                });
+              }}
+            />
+          </Suspense>
+        )}
         {question.access?.ahead ? (
           <GateNotice access={question.access} />
         ) : (

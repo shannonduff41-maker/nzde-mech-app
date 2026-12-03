@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "Fictional case. A one-shift trial compared open trays and shallow drawers for returned gauges. Open trays made retrieval faster. Neither option was tested during the evening shift. The supervisor can run another shift before buying anything."
     },
     "expected": {
       "response": null
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "Prepare a decision summary for a supervisor after the day-shift trial. Open trays were faster than shallow drawers for returned gauges, but neither was checked during the evening."
     },
     "expected": {
       "response": null
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A purchasing lead wants a brief account before ordering trays. A one-shift comparison found faster retrieval from open trays. Evening use has yet to be tested and the team can run it first."
     },
     "expected": {
       "response": null

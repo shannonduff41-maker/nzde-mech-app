@@ -51,6 +51,7 @@ export const Module = z
         .min(3, 'A checkpoint needs at least three items.'),
     }),
     labCompanion: Text.optional(),
+    printPractice: z.boolean().optional(),
   })
   .superRefine((module, ctx) => {
     checkSkillOutcomes(module, `module "${module.id}"`, ctx);

@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A shared bench is frequently occupied by returns."
     },
     "expected": {
       "response": [
@@ -13,7 +13,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "Three people attend an options meeting about returns taking up a shared bench. The operator needs space to work, the record keeper needs traceability and the scheduler needs a predictable handover."
     },
     "expected": {
       "response": [
@@ -25,7 +25,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A review finds the returns process has different effects for the next operator, the staff member recording returns and the person planning shifts. Identify which issue affects which role."
     },
     "expected": {
       "response": [

@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s01"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A colleague will repeat your bench test using spare drawers.",
+        "A technician on the evening shift will replicate a drawer test on a spare bench. Decide how much method detail they need in the written handover.",
+        "A training workshop wants to repeat a bench comparison made by a different crew. Choose the particulars that would let staff reproduce it."
+      ]
     }
   },
-  "stem": "{{team}}. A colleague will repeat your bench test using spare drawers.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Report enough about the method and conditions for the colleague to reproduce the comparison.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "A colleague must be able to run the same test without asking how the original setup worked."
+      ]
     }
   ],
   "cite": [

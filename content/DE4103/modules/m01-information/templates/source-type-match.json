@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s01"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "You are comparing portable parts carts.",
+        "A purchaser needs a shortlist of carts and a tester needs the agreed test method. The compliance note also needs the model rating and a published study with results.",
+        "A project handover has a shortlist to build, a procedure to verify, a rating to check and an experiment to review. Match the requests to sources someone could retrieve."
+      ]
     }
   },
-  "stem": "{{team}}. You are comparing portable parts carts.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -26,7 +30,9 @@
         ]
       },
       "workedSolution": "Start with the information needed. A catalogue identifies options, a standard defines a method, a spec states a rating and a paper documents research.",
-      "hint": ["Start with the role that has the most specific clue."]
+      "hint": [
+        "Start with the evidence needed. A test method and a product rating usually come from different documents."
+      ]
     }
   ],
   "cite": [

@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m05.t.recording-agreement",
+  "title": "Agree how to handle an optional recording",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s04"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "The chair plans to record a supplier call so the team can check its notes.",
+        "A project group asks to record a training review for an absent colleague.",
+        "The note-taker suggests recording a hybrid workshop discussion for accuracy."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "What should be agreed before the recording starts?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "d",
+            "text": "Record first so the explanation appears on the file."
+          },
+          {
+            "id": "a",
+            "text": "Explain its purpose, who can access it and when it will be removed, then ask everyone to consent."
+          },
+          {
+            "id": "b",
+            "text": "Say the file can be used for any future purpose."
+          },
+          {
+            "id": "c",
+            "text": "Treat participation as consent."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Give people enough information to make a choice.",
+        "Ask for that choice before turning the recorder on."
+      ],
+      "workedSolution": "People can make an informed choice after hearing the purpose, access and retention. Obtain agreement before capture."
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "11",
+      "pages": "134–140"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/recording-agreement.golden.json",
+  "quick": true
+}

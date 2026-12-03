@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A fictional rail depot colleague will repeat your trial of removable drawer labels."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "The second shift at a fictional rail depot wants to repeat a label trial. Give them the facts needed to compare the results with the first shift."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A fictional rail training store is preparing a handover about removable drawer labels. Choose the detail the next technician needs to run the same comparison."
     },
     "expected": {
       "response": ["b"]

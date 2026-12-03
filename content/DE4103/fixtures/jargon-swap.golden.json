@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A facilities owner needs to understand a bench trial without workshop training."
     },
     "expected": {
       "response": [
@@ -13,7 +13,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A procurement manager needs to read a bench-test summary without learning the department’s abbreviations. Match the jargon to plain alternatives."
     },
     "expected": {
       "response": [
@@ -25,7 +25,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A colleague prepares a quick handover for someone new to the workshop. Preserve the technical meanings but use words familiar to the reader."
     },
     "expected": {
       "response": [

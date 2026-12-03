@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m05.t.confirm-question",
+  "title": "Confirm an action in a handover",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s01"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "The testing lead and the maintenance lead both discussed a repeat measurement.",
+        "The morning crew and the design team both offered to recheck a clearance.",
+        "Two colleagues each offered to circulate revised workshop labels."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "How should you end the conversation?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "d",
+            "text": "Assume whoever spoke first will do it."
+          },
+          {
+            "id": "a",
+            "text": "Read back the agreed action, name the owner and ask them to confirm it."
+          },
+          {
+            "id": "b",
+            "text": "Ask the group whether everyone understands in general."
+          },
+          {
+            "id": "c",
+            "text": "List both people as jointly accountable without checking."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Name the actual task, then check who accepted it.",
+        "A yes or no can confirm one precise statement."
+      ],
+      "workedSolution": "A closed confirmation is useful once the detail has been discussed. It prevents a shared conversation from being mistaken for an assigned action."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3",
+      "section": "3.3"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/confirm-question.golden.json",
+  "quick": true
+}

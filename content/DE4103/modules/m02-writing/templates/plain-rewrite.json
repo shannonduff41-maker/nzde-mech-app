@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s03"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "Fictional finding: “Ingress was observed at the join during the spray check. Performance in dust was not assessed.”",
+        "The owner asks what the spray check found. Water got in through the join and the team did not assess airborne dust. State both facts for a general reader.",
+        "A plain-language panel must summarise an “ingress at the join” result from a spray test, with dust performance recorded as untested. Write the short result."
+      ]
     }
   },
-  "stem": "{{team}}. Fictional finding: “Ingress was observed at the join during the spray check. Performance in dust was not assessed.”",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -37,8 +41,8 @@
       },
       "workedSolution": "Make the finding concrete and preserve what the test did and did not establish.",
       "hint": [
-        "Underline the facts your reader needs before you start.",
-        "Draft the smallest complete response and then reread it for the decision or action."
+        "Replace “ingress” with what actually got through, and say where.",
+        "Retain the untested dust condition when you shorten the finding."
       ]
     }
   ],

@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s05"],
   "difficulty": "intro",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A fictional rail workshop needs a label plate with two different holes through its broad face. The plate has uniform thickness and both holes appear circular from the front.",
+        "A fictional rail training rig needs a flat legend plate with two different holes through its broad face. Thickness is constant.",
+        "A fictional rail store needs a replacement identification plate of uniform thickness. Its outline and two different through-holes are all visible in one face-on view."
       ]
     }
   },
-  "stem": "Fictional rail maintenance workbench example. A rectangular label plate has two different through-holes normal to the large face and a uniform thickness. The large face shows both holes clearly.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

@@ -1,0 +1,63 @@
+{
+  "id": "DE4103.m04.t.points-talk-close",
+  "title": "Close a rail maintenance briefing",
+  "outcomes": ["DE4103.LO2"],
+  "skills": ["DE4103.LO2.s01"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Your fictional depot briefing explains two roles in a set of points: a lock holds the moving rail in position and a detector indicates its position. The team must decide whether to test a new training illustration.",
+        "Your fictional depot briefing compares two ways to explain the same points equipment to newcomers. The team has heard how the lock holds the rail and the detector indicates its position.",
+        "A fictional simulator briefing shows separately how moving rails are held and how their position is reported. The audience can approve a trial of an illustrated explanation."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which closing line makes the next action clear?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "b",
+            "text": "That is how the equipment works. Thanks."
+          },
+          {
+            "id": "c",
+            "text": "Here is another page of hardware terminology."
+          },
+          {
+            "id": "d",
+            "text": "I’ll assume we agree and replace the training material today."
+          },
+          {
+            "id": "a",
+            "text": "Please approve a trial of the labelled illustration in the next practice briefing. I’ll collect comments and report back."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "The decision is about an illustration for learners.",
+        "Give the audience one action and explain how you will follow it up."
+      ],
+      "workedSolution": "A close connects the briefing to a concrete request, names the next step and leaves approval with the audience."
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "18",
+      "pages": "235–262"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/points-talk-close.golden.json",
+  "quick": true,
+  "contexts": ["rail"]
+}

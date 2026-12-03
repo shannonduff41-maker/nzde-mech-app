@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s01"],
   "difficulty": "intro",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "You are sketching a stepped holder before the team agrees on dimensions.",
+        "A technician wants to explain a stepped storage holder at a huddle before the size has been finalised. Put the quick sketch steps in order.",
+        "A team needs a proportioned first sketch of a stepped holder for comparison with another idea. Arrange the construction and finishing steps before dimensions are approved."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. You are sketching a stepped holder before the team agrees on dimensions.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "An operator says a new layout makes inspection “awkward”."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A storeperson says the proposed trolley is “hard to handle”."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A technician says a data sheet revision is “harder to read”."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

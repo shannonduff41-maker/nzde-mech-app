@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s07"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "Option A wins at the agreed weights. A small, plausible shift in the access weight puts B first.",
+        "A manager expects the matrix to give one clear winner. Option A leads on the agreed scores, but a reasonable change to the access weight puts B ahead.",
+        "The evening shift values access more than the original workshop group. Option A led originally and B leads if access receives that higher weight."
+      ]
     }
   },
-  "stem": "{{team}}. Option A wins at the agreed weights. A small, plausible shift in the access weight puts B first.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Report the sensitivity and identify whose judgement or what evidence would help settle the choice.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Ask whether a reasonable person could choose the other option using a defensible access weight."
+      ]
     }
   ],
   "cite": [

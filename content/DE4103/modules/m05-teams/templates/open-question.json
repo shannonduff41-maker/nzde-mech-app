@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m05.t.open-question",
+  "title": "Ask for observations",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s01"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A painter says a coating problem is difficult to explain.",
+        "A machinist says a new checklist misses something that happens between runs.",
+        "A technician says the noise in a shared test area has changed."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which first question invites an account without suggesting a cause?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "d",
+            "text": "Why did you do it incorrectly?"
+          },
+          {
+            "id": "a",
+            "text": "What did you notice, and when did you first notice it?"
+          },
+          {
+            "id": "b",
+            "text": "Was it obviously the new equipment?"
+          },
+          {
+            "id": "c",
+            "text": "Can we agree it is not worth investigating?"
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Choose the wording that makes room for an unexpected answer.",
+        "A timing question can gather evidence without assigning blame."
+      ],
+      "workedSolution": "An open question gives room for observations you did not anticipate. Probe for detail once you have heard the account."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3",
+      "section": "3.3"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/open-question.golden.json",
+  "quick": true
+}

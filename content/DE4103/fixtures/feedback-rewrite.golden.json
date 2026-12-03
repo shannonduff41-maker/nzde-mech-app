@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A colleague’s drawing labels a dimension twice and the labels differ."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A draft table gives two names for the same sample and the reader cannot trace the test."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A briefing slide describes one aisle width in its title and a different one in its label."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

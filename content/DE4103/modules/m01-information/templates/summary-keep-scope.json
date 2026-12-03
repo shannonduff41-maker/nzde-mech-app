@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s09"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "In a fictional study of morning shifts, two crews found labelled drawers faster to search.",
+        "A stores lead is preparing one sentence for the evening team. Only two morning crews have tested the labelled drawers and both found the search faster.",
+        "The owner asks if labelled drawers will help every shift. The available study covered two crews on morning shifts and both retrieved the tools faster."
+      ]
     }
   },
-  "stem": "{{team}}. In a fictional study of morning shifts, two crews found labelled drawers faster to search.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "A compact summary keeps the tested group, time and finding. It leaves future generalisation to further evidence.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Preserve the two crews and the time of day for which the evidence applies."
+      ]
     }
   ],
   "cite": [

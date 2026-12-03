@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A trial compared three carts against agreed access and cleaning criteria."
     },
     "expected": {
       "response": ["d"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A team reports a matched trial of three workshop carts. A supervisor has asked which sentence asks for action after the findings."
     },
     "expected": {
       "response": ["d"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "An editor is moving sentences into a clear comparison of three carts. Identify the one that belongs with recommendations about what to do next."
     },
     "expected": {
       "response": ["d"]

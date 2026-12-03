@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "A manager needs to recognise a circular access opening and see how much space a short cover projects into a work area."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A supervisor reviewing a cover beside a narrow aisle needs a clear circular opening and a useful impression of the cover’s depth."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A team prepares a picture for an owner. The owner needs to recognise a full circular opening on the near face and judge how far the shallow cover projects."
     },
     "expected": {
       "response": ["b"]

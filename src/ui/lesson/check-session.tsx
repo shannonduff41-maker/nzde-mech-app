@@ -26,6 +26,8 @@ import type {
 
 const draftSchema = z.strictObject({
   index: z.int().nonnegative(),
+  retry: z.int().nonnegative().optional(),
+  revealed: z.literal(true).optional(),
   answers: z.record(
     z.string(),
     z.union([
@@ -68,6 +70,7 @@ export function CheckSession({
   const [makeItem, setMakeItem] =
     useState<ReturnType<typeof prepareTemplate>>();
   const index = draft?.index;
+  const retry = draft?.retry;
   const [item, setItem] = useState<ItemInstance>();
 
   useEffect(() => {
@@ -95,7 +98,9 @@ export function CheckSession({
       const restored = value.index < count ? value : start;
       const create = prepareTemplate(template, 'mathml');
       setSource({ template, draftId, policy: full.shared.mastery });
-      setItem(create((seed + restored.index) >>> 0));
+      setItem(
+        create((seed + restored.index + count * (restored.retry ?? 0)) >>> 0),
+      );
       setMakeItem(() => create);
       setDraft(restored);
       setError(failed);
@@ -110,7 +115,7 @@ export function CheckSession({
 
   useEffect(() => {
     if (index !== undefined) place.current?.focus();
-  }, [index]);
+  }, [index, retry]);
 
   async function save(next: Draft) {
     if (!source) return false;
@@ -158,7 +163,7 @@ export function CheckSession({
                 ? raw.filter(Boolean)
                 : raw,
             usedHints: current.hints[stepId] ?? 0,
-            revealed: false,
+            revealed: current.revealed === true,
             ms: 0,
           };
         },
@@ -214,12 +219,12 @@ export function CheckSession({
     }
   }
 
-  async function nextQuestion(nextIndex: number) {
+  async function nextQuestion(nextIndex: number, retryCount = 0) {
     if (busy) return;
     setBusy(true);
-    const next = { ...start, index: nextIndex };
+    const next = { ...start, index: nextIndex, retry: retryCount };
     if (await save(next)) {
-      setItem(makeItem?.((seed + nextIndex) >>> 0));
+      setItem(makeItem?.((seed + nextIndex + count * retryCount) >>> 0));
       setDraft(next);
     }
     setBusy(false);
@@ -273,7 +278,7 @@ export function CheckSession({
                 ))}
               </ol>
             )}
-            {visible < hints.length && (
+            {!result && visible < hints.length && (
               <Button
                 variant="secondary"
                 onClick={() => {
@@ -309,10 +314,45 @@ export function CheckSession({
         )}
         {error && <p>A change could not be saved. Try again to save it.</p>}
       </div>
+      {draft.revealed ? (
+        <ol aria-label="Worked solution">
+          {template.steps.map(({ id, workedSolution }) => (
+            <li key={id}>
+              <TemplateText
+                html={renderTemplateText(workedSolution, values, 'mathml')}
+              />
+            </li>
+          ))}
+        </ol>
+      ) : (
+        result && (
+          <div className={styles.actions}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                change({ ...draft, revealed: true });
+              }}
+            >
+              View worked solution
+            </Button>
+          </div>
+        )
+      )}
       <div className={styles.actions}>
         <Button type="submit" aria-disabled={busy || !!result}>
           Mark answer
         </Button>
+        {result && (
+          <Button
+            variant="secondary"
+            disabled={busy}
+            onClick={() => {
+              void nextQuestion(draft.index, (draft.retry ?? 0) + 1);
+            }}
+          >
+            Try a similar question
+          </Button>
+        )}
         {result && draft.index + 1 < count && (
           <Button
             variant="secondary"

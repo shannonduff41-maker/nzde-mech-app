@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s10"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The report draft now has all its sections and evidence tables.",
+        "A report has complete-looking prose and tables. The editor has time for several passes and wants to uncover problems in the argument before detailed edits.",
+        "A colleague asks whether to start reviewing a complete report by fixing spaces and commas. Put the passes in an order that establishes evidence and structure first."
+      ]
     }
   },
-  "stem": "{{team}}. The report draft now has all its sections and evidence tables.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -27,8 +31,8 @@
       },
       "workedSolution": "Check the argument first, clarify expression, then check the polished document and the exact values.",
       "hint": [
-        "Identify the first field.",
-        "Pair the remaining fields with their jobs before placing them."
+        "Confirm the report answers its brief before correcting individual sentences.",
+        "Leave final punctuation and exact-value checking until the main argument and expression are stable."
       ]
     }
   ],

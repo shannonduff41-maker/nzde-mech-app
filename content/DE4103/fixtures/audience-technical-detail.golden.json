@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A colleague will repeat your bench test using spare drawers."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A technician on the evening shift will replicate a drawer test on a spare bench. Decide how much method detail they need in the written handover."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A training workshop wants to repeat a bench comparison made by a different crew. Choose the particulars that would let staff reproduce it."
     },
     "expected": {
       "response": ["b"]

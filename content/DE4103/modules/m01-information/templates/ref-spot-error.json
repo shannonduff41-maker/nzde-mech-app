@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s08"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A draft puts every consulted source in the list but does not cite the borrowed results in the text.",
+        "The report has a reference list with four plausible sources. A reader cannot tell which one reported the trial result because the findings paragraph has no citations.",
+        "A reviewer tries to trace a quoted design figure. The author can name the source, but the document only lists it among other reading at the end."
+      ]
     }
   },
-  "stem": "{{team}}. A draft puts every consulted source in the list but does not cite the borrowed results in the text.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Connect claims to their sources as you use them. List complete details at the end.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "A reader needs to trace a particular borrowed result even when several sources are listed."
+      ]
     }
   ],
   "cite": [

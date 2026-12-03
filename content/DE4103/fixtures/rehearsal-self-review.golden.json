@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Think of a short rehearsal in which you explained a handover improvement to a supervisor."
+    },
+    "expected": {
+      "response": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "Think of a rehearsal about sharing workshop space with another team."
+    },
+    "expected": {
+      "response": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "Think of a rehearsal presenting an equipment-layout comparison to a small committee."
+    },
+    "expected": {
+      "response": null
+    }
+  }
+]

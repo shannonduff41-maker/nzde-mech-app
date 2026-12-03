@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s01", "DE4103.LO4.s02"],
   "difficulty": "exam",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A step begins halfway across a tray. The sketch shows the step close to the left edge, with its receding line nearly horizontal.",
+        "The shop lead marks up a sketch of a stepped tray. The real step begins at mid-width, but the drawing shifts it left and flattens the receding edge.",
+        "A draft tray picture is meant to communicate its halfway step. A second reader sees a small step near the left edge and a depth line that looks almost horizontal. Decide what to correct."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. A step begins halfway across a tray. The sketch shows the step close to the left edge, with its receding line nearly horizontal.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

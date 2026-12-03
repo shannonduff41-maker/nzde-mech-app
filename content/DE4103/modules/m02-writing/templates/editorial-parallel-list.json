@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s08"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A procedure summary lists three steps.",
+        "A new staff member needs to scan three instructions during a workshop check. Choose the list whose entries have the same grammatical form.",
+        "An editor turns a paragraph about observations into a short procedure. Select the list where each entry starts by telling the reader what to do."
+      ]
     }
   },
-  "stem": "{{team}}. A procedure summary lists three steps.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Parallel wording helps the reader recognise that each item is an action.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Read the first word of each entry. It should tell you an action to take."
+      ]
     }
   ],
   "cite": [

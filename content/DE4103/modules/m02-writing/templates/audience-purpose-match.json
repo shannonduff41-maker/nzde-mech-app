@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s01"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A workshop team has three readers for its cart trial.",
+        "Three people review a cart trial. One approves bench time, another runs the test and a third needs to know the outcome. Pair each role with a useful document.",
+        "A workshop lead is preparing separate messages for a decision-maker, a participating technician and the staff affected by a cart trial. Match the purpose to what they read."
+      ]
     }
   },
-  "stem": "{{team}}. A workshop team has three readers for its cart trial.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -34,7 +38,9 @@
         ]
       },
       "workedSolution": "Choose a format and level of detail that help each person do their next task.",
-      "hint": ["Start with the role that has the most specific clue."]
+      "hint": [
+        "Start with the reader who can approve the trial. Which document puts their decision first?"
+      ]
     }
   ],
   "cite": [

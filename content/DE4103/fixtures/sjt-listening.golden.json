@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A colleague says a gauge behaved differently after the lunch break. It is unclear whether the gauge or test conditions changed."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "During handover someone says the issue appeared after the fixture moved. Two fixtures were moved."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An operator says the printout was wrong after a changeover. You need to know which reading it affected."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

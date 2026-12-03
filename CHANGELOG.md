@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Practise DE4103 technical talks, feedback and team decisions through ten lessons and two
+  checkpoints. Time a rehearsal, record optional audio for local playback and save a written
+  self-review.
+- Work through three fictional DE4103 studio cases, from the problem statement to a technical
+  briefing. Drafts autosave and travel with your study backup. Submit a draft to compare it
+  with a top-band exemplar and save your own rubric assessment.
+- Print or save DE4103 drawing practice as a PDF, with the source figure and your choice of
+  square, isometric or lined working space.
+
 - The dashboard shows your 16 papers in the official study order, earned credits, learning
   outcomes, Quick 5, today's review queue and the percentage of programme credits complete.
   Optional plan dates add a neutral weekly pace. Edit your plan, official passes and daily

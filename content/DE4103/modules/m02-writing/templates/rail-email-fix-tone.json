@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s02"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A fictional rail stores colleague has sample labels for a shelf-location trial.",
+        "A fictional rail store is preparing a label comparison. The colleague who owns the samples needs to know which ones to put aside and when.",
+        "A fictional rail workshop can borrow sample labels for a trial. Select the line that tells the stores contact what the writer needs for the shelf-location test."
+      ]
     }
   },
-  "stem": "{{team}}. A fictional rail stores colleague has sample labels for a shelf-location trial.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Name what to set aside and when it is needed. Avoid guessing what the reader already knows.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Tell the stores colleague which samples to keep aside and when you need them for the fictional trial."
+      ]
     }
   ],
   "cite": [

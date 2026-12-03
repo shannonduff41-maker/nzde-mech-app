@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s03"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A facilities owner needs to understand a bench trial without workshop training.",
+        "A procurement manager needs to read a bench-test summary without learning the department’s abbreviations. Match the jargon to plain alternatives.",
+        "A colleague prepares a quick handover for someone new to the workshop. Preserve the technical meanings but use words familiar to the reader."
+      ]
     }
   },
-  "stem": "{{team}}. A facilities owner needs to understand a bench trial without workshop training.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -25,7 +29,9 @@
         ]
       },
       "workedSolution": "Use plain words while keeping the engineering idea intact.",
-      "hint": ["Start with the role that has the most specific clue."]
+      "hint": [
+        "Match the plain wording to the physical event. Pay particular attention to what gets in and what stops work."
+      ]
     }
   ],
   "cite": [

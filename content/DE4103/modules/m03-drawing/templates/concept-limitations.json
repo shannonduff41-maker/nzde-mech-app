@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s11"],
   "difficulty": "exam",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A page shows two ideas for storing jigs. The shapes are proportioned by eye and clearances have yet to be checked.",
+        "Two concept drawings show how to store workshop jigs. The shapes are drawn by eye and the next meeting will check whether either fits.",
+        "A team sends a concept sketch to a manager deciding which storage idea to investigate. No measured clearance is available, so choose a caption that preserves that limit."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. A page shows two ideas for storing jigs. The shapes are proportioned by eye and clearances have yet to be checked.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A fictional depot ran a label trial. One column contains the duration to retrieve a box, measured in seconds."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A fictional rail store times how many seconds each person takes to find a label box. Decide how to name that column in the table."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A fictional rail workshop reviews the time to retrieve a boxed item under a new label layout. Every observation in the selected column uses seconds."
     },
     "expected": {
       "response": ["c"]

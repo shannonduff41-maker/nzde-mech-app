@@ -60,6 +60,72 @@ function signature(
   return expr.signature(bindings);
 }
 
+function checkUsedParams(
+  template: QuestionTemplate,
+  compile: (expression: string, field: Field) => Compiled,
+) {
+  const entries = Object.entries(template.params);
+  if (!entries.length) return;
+  const references = new Set<string>();
+  function text(source: string) {
+    for (const match of source.matchAll(
+      /\{\{\s*([\p{L}_][\p{L}\p{N}\p{M}_]*)/gu,
+    )) {
+      const name = match[1];
+      if (name) references.add(name);
+    }
+  }
+  function expression(source: string, field: Field) {
+    text(source);
+    for (const name of compile(source, field).symbols) references.add(name);
+  }
+  text(template.stem);
+  template.steps.forEach((step, index) => {
+    const field = ['steps', index];
+    text(step.prompt);
+    text(step.workedSolution);
+    step.hint.forEach(text);
+    step.calc?.forEach(({ keys, result }) => {
+      text(keys);
+      text(result);
+    });
+    if (step.answer.type === 'numeric' || step.answer.type === 'notation') {
+      expression(step.answer.expr, [...field, 'answer', 'expr']);
+      expression(step.answer.check, [...field, 'answer', 'check']);
+    }
+    if (step.answer.type === 'hotspot')
+      step.answer.regions?.forEach(({ label }) => {
+        text(label);
+      });
+    step.misconceptions.forEach(({ expr, feedback }, i) => {
+      expression(expr, [...field, 'misconceptions', i, 'expr']);
+      text(feedback);
+    });
+  });
+  template.constraints.forEach((source, i) => {
+    expression(source, ['constraints', i]);
+  });
+  for (const [name, source] of Object.entries(template.diagram?.props ?? {}))
+    expression(source, ['diagram', 'props', name]);
+  // Expanding only reachable intermediates keeps unused derived values from hiding dead params.
+  for (const name of references) {
+    const derived = template.derived[name];
+    if (derived !== undefined) expression(derived, ['derived', name]);
+  }
+  for (const [name, spec] of entries)
+    if (
+      !references.has(name) &&
+      !(
+        spec.kind === 'table' &&
+        [...references].some((symbol) => symbol.startsWith(`${name}_`))
+      )
+    )
+      throw new TemplateIssue(
+        ['params', name],
+        'Unused parameter. Use it in the rendered question, marking or constraints.',
+      );
+}
+
 /** Verify every seeded correct-answer chain, together with any seeds rendered in authored content. */
 export function checkTemplate(
   { source, data: template }: Located<QuestionTemplate>,
@@ -211,6 +277,8 @@ export function checkTemplate(
       verifyDiagram(item.diagramProps);
       calculatorEntries?.(item, true);
     }
+    seed = undefined;
+    checkUsedParams(template, compile);
     if (golden) {
       for (const [caseIndex, fixture] of golden.data.entries()) {
         const prefix = `${template.id} golden case ${String(caseIndex + 1)}`;

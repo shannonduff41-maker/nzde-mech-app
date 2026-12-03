@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s05"],
   "difficulty": "intro",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A rectangular plate has two different through-holes normal to its large face and a uniform thickness. The large face shows both holes clearly.",
+        "A shop needs a rectangular cover with two unequal holes through its main face. The stock has uniform thickness. Choose the smallest drawing that still defines it.",
+        "An inspection label plate has constant thickness and two round through-holes visible face-on. Avoid an extra view unless it adds necessary information."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. A rectangular plate has two different through-holes normal to its large face and a uniform thickness. The large face shows both holes clearly.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

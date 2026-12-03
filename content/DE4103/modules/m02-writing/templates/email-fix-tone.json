@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s02"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A colleague has the spare latches needed for a bench check.",
+        "You need the stores colleague to bring the spare latches to a bench check. The message must identify the requested help and its purpose.",
+        "A colleague offers to help with a latch comparison after handover. Draft the request that tells them what to bring and when you will need it."
+      ]
     }
   },
-  "stem": "{{team}}. A colleague has the spare latches needed for a bench check.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Name the action, purpose and timing. A direct question can remain courteous.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Name the latches, the job they are for and when your colleague needs to set them aside."
+      ]
     }
   ],
   "cite": [

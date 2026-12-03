@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s04"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The tools team is circulating an internal memo about a trial.",
+        "A decision about a storage trial needs a traceable internal message. Identify what each memo header records.",
+        "An incoming maintenance shift finds two versions of a trial memo. Match each header to the detail they can use to check who sent it and what it concerns."
+      ]
     }
   },
-  "stem": "{{team}}. The tools team is circulating an internal memo about a trial.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -26,7 +30,9 @@
         ]
       },
       "workedSolution": "Use memo headers so the record is easy to route, identify and retrieve.",
-      "hint": ["Start with the role that has the most specific clue."]
+      "hint": [
+        "Work out the difference between the person receiving the memo and the person who sends it."
+      ]
     }
   ],
   "cite": [

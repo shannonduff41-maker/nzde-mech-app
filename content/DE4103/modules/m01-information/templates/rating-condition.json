@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s04"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A fictional shelf is rated for a uniformly distributed load. You plan a heavy item on a small footprint.",
+        "A technician wants to place a compact motor on a storage shelf. The supplier only rated the shelf with its load spread evenly over the deck.",
+        "A heavy box with narrow feet is proposed for a shelf rated for evenly spread stock. The team has no test result for that footprint."
+      ]
     }
   },
-  "stem": "{{team}}. A fictional shelf is rated for a uniformly distributed load. You plan a heavy item on a small footprint.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Compare the actual loading with the rating conditions. Seek a verified limit for a concentrated load before relying on the shelf.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Check whether the supplier’s load test spreads force the same way as the small footprint."
+      ]
     }
   ],
   "cite": [

@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s09"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The draft says “Tell the supervisor to label the bin after lunch.” The instruction must be given after lunch. Labelling can happen later.",
+        "A work instruction must be passed to the supervisor after lunch. The bin itself can be labelled later. Choose the wording that places the time against the right action.",
+        "The note “Tell the supervisor to label the bin after lunch” caused a reader to wait before labelling. Only the message had to wait until after lunch. Revise the note."
+      ]
     }
   },
-  "stem": "{{team}}. The draft says “Tell the supervisor to label the bin after lunch.” The instruction must be given after lunch. Labelling can happen later.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Move the time phrase to the start so it modifies “tell”.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Decide whether the time belongs to the instruction or to the work it requests."
+      ]
     }
   ],
   "cite": [

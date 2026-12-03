@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "On the front view of a bracket, a hole axis is 18 mm above the base and 24 mm from the left edge."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A drafter copies a bracket hole into the right view. Its front position is 18 mm above the base and 24 mm from the left edge. Decide which location must align."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "An inspection guide notes the hole axis is 18 mm up and 24 mm across from the left datum in front view. Work out the shared coordinate when projecting sideways."
     },
     "expected": {
       "response": ["b"]

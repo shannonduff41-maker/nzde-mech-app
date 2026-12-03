@@ -1,0 +1,61 @@
+{
+  "id": "DE4103.m05.t.culture-follow-up",
+  "title": "Follow through on engagement",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s06"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "After an options meeting, a project team can incorporate one recommendation and needs to discuss why a second remains unresolved.",
+        "A community representative shared information for the design team’s discussion and asks how it will appear in the report.",
+        "The team agreed to take revised drawings back to mana whenua before choosing the final layout."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which follow-up best respects the relationship?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "c",
+            "text": "Send a generic thank-you without describing the decision or keeping the agreement."
+          },
+          {
+            "id": "d",
+            "text": "Mark consultation complete and continue with the original proposal."
+          },
+          {
+            "id": "a",
+            "text": "Report how the input affected the proposal and check what can be shared, following the agreed next steps."
+          },
+          {
+            "id": "b",
+            "text": "Publish all meeting information immediately."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Check the agreement about using what people shared.",
+        "Make the link between input and design choices explicit."
+      ],
+      "workedSolution": "Follow-up makes the effect of participation visible, including unresolved questions. Respect the agreed use of information and next contact."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "5"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/culture-follow-up.golden.json",
+  "quick": true
+}

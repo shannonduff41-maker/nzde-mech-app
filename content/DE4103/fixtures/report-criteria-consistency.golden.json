@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A three-option report measures loading time for two options and uses marketing claims for the other."
     },
     "expected": {
       "response": ["a"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A purchase report times loading for two products and relies on a third supplier’s speed claim for the remaining option. Improve how the evaluation treats the three products."
     },
     "expected": {
       "response": ["a"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A team says option C is quickest because its brochure is positive, while options A and B were timed under a shared method. Decide what must change in the report."
     },
     "expected": {
       "response": ["a"]

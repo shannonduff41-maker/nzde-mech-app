@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "In a fictional study of morning shifts, two crews found labelled drawers faster to search."
     },
     "expected": {
       "response": ["a"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A stores lead is preparing one sentence for the evening team. Only two morning crews have tested the labelled drawers and both found the search faster."
     },
     "expected": {
       "response": ["a"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "The owner asks if labelled drawers will help every shift. The available study covered two crews on morning shifts and both retrieved the tools faster."
     },
     "expected": {
       "response": ["a"]

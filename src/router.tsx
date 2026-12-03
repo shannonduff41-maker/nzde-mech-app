@@ -84,6 +84,24 @@ const routes: RouteObject[] = [
     children: [
       { index: true, lazy: outline },
       {
+        path: 'studio/:caseId?/:artefactId?',
+        handle: { title: 'Assessment studio' },
+        lazy: async () => {
+          const { default: Component, loader } =
+            await import('./routes/studio/studio');
+          return { Component, loader };
+        },
+      },
+      {
+        path: 'rehearsal',
+        handle: { title: 'Oral rehearsal' },
+        lazy: async () => {
+          const { default: Component, loader } =
+            await import('./routes/studio/rehearsal');
+          return { Component, loader };
+        },
+      },
+      {
         path: 'm/:module',
         handle: { title: 'Module' },
         children: [

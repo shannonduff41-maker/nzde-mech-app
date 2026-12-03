@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s11"],
   "difficulty": "core",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A supervisor needs to know where to grip a fold-down shelf and which part pivots at the wall.",
+        "A workshop wants an instruction sketch for a wall-mounted fold-down shelf. A new user needs to identify the pivot and where to lift the outer edge.",
+        "An owner tests the shelf concept by asking two readers what part moves and where they would grip it. Select the labels that answer both questions."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. A supervisor needs to know where to grip a fold-down shelf and which part pivots at the wall.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

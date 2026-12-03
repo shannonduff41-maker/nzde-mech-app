@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s11"],
   "difficulty": "core",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A fictional rail workshop sketches a fold-down shelf. The supervisor needs to see the pivot and where to grip it.",
+        "A fictional rail training group draws a fold-up display board. The instructor needs to know what pivots and where to lift.",
+        "A fictional rail store prepares a concept sketch of a hinged counting surface. The new user needs to locate the pivot and the lifting edge."
       ]
     }
   },
-  "stem": "Fictional rail staff breakroom. The supervisor needs to know where to grip a fold-down shelf and which part pivots at the wall.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

@@ -70,6 +70,7 @@ export interface StudyEvidence<
   progress: readonly Progress[];
   officialPasses: ReadonlySet<string>;
   assessments?: ReadonlyMap<string, PaperAssessment>;
+  objectiveOutcomeEvidence?: (event: Event) => boolean;
 }
 
 /** Find the first cycle and return only its closed path, in traversal order. */
@@ -278,7 +279,7 @@ export function unlockState<Event extends StudyAttemptEvidence>(
   // Each pass adds an award, an evidence event or an eligible checkpoint.
   for (;;) {
     const previousAwards = passed.size;
-    const byOutcome = new Map<string, StudyAttemptEvidence[]>();
+    const byOutcome = new Map<string, Event[]>();
     for (const event of evidence) {
       const entries = byOutcome.get(event.loId);
       if (entries) entries.push(event);
@@ -289,11 +290,15 @@ export function unlockState<Event extends StudyAttemptEvidence>(
       string,
       { current: boolean; past: boolean; worked: boolean }
     >();
-    function result(lo: Outcome, scope: string) {
+    function result(lo: Outcome, scope: string, paperOutcome = false) {
       const key = `${scope}:${lo.id}`;
       const cached = scoreCache.get(key);
       if (cached) return cached;
-      const relevant = byOutcome.get(lo.id) ?? [];
+      const events = byOutcome.get(lo.id) ?? [];
+      const relevant =
+        paperOutcome && study.objectiveOutcomeEvidence
+          ? events.filter(study.objectiveOutcomeEvidence)
+          : events;
       const checks = checkpoints.filter(({ moduleId }) =>
         lo.checkpointModules?.includes(moduleId),
       );
@@ -325,7 +330,7 @@ export function unlockState<Event extends StudyAttemptEvidence>(
               lo.id,
             );
           });
-          const score = result({ ...lo, checkpointModules }, paper.code);
+          const score = result({ ...lo, checkpointModules }, paper.code, true);
           outcomes.set(
             lo.id,
             status([], score.current, score.past, byOutcome.has(lo.id)).status,

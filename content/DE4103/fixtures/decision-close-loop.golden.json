@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "The project team accepts the lab’s suggestion to change a test plan."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The design group changes its choice after feedback from the store team."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A workshop group adopts an idea from a contractor who was absent at the final meeting."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

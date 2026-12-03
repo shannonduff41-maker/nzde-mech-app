@@ -25,7 +25,14 @@ export interface PracticePresentation {
 
 export type PracticeTemplate = Pick<
   RuntimeQuestionTemplate,
-  'id' | 'title' | 'difficulty' | 'skills' | 'calculator' | 'contexts' | 'quick'
+  | 'id'
+  | 'title'
+  | 'difficulty'
+  | 'skills'
+  | 'calculator'
+  | 'contexts'
+  | 'quick'
+  | 'printPrompt'
 > & {
   steps: Pick<
     RuntimeQuestionTemplate['steps'][number],

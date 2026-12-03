@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "A page shows two ideas for storing jigs. The shapes are proportioned by eye and clearances have yet to be checked."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "Two concept drawings show how to store workshop jigs. The shapes are drawn by eye and the next meeting will check whether either fits."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A team sends a concept sketch to a manager deciding which storage idea to investigate. No measured clearance is available, so choose a caption that preserves that limit."
     },
     "expected": {
       "response": ["b"]
