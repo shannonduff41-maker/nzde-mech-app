@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Link, useLoaderData } from 'react-router';
+import { useLoaderData } from 'react-router';
 
 import styles from './exam.module.css';
 import { useUpdateGuard } from '../../pwa/update-guard';
 import { Button } from '../../ui/components/button';
 import { GateNotice } from '../../ui/components/gate-notice';
+import { StudyLink } from '../../ui/components/study-link';
 
 import type { PreparedAssessment } from './assessment-data';
 import type { assessmentLoader, AssessmentSource } from './loader';
@@ -186,11 +187,9 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
           )}
         </>
       )}
-      <p>
-        <Link to={source.returnTo}>
-          Return to {source.checkpoint ? 'module' : 'paper'}
-        </Link>
-      </p>
+      <StudyLink to={source.returnTo} status="Study">
+        Return to {source.checkpoint ? 'module' : 'paper'}
+      </StudyLink>
     </section>
   );
 }
@@ -203,7 +202,9 @@ export default function Assessment() {
         <h1>{source.pageTitle}</h1>
         <GateNotice access={source.access} />
         {!source.available && <p>This assessment is unavailable.</p>}
-        <Link to="/study">Browse study material</Link>
+        <StudyLink to="/study" status="Study">
+          Browse study material
+        </StudyLink>
       </>
     );
   }

@@ -29,7 +29,15 @@ export function Formula({
       className={styles.formula}
       aria-label="Formula and symbols"
     >
-      <div className={styles.equation}>{children}</div>
+      <div
+        className={styles.equation}
+        role="region"
+        aria-label="Equation, scrolls sideways"
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keyboard users need to reach the horizontal scroll region.
+        tabIndex={0}
+      >
+        {children}
+      </div>
       <table>
         <caption>Symbols and units</caption>
         <thead>

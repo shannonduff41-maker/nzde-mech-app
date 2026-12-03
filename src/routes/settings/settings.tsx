@@ -1,5 +1,6 @@
 import { useLoaderData, useOutletContext } from 'react-router';
 
+import { ProfileForm } from './profile-form';
 import styles from './settings.module.css';
 import { StorageSettings } from './storage-settings';
 import { StudySettings } from './study-settings';
@@ -52,6 +53,10 @@ export default function Settings() {
           </label>
         ))}
       </fieldset>
+      <section aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Study profile and plan</h2>
+        <ProfileForm profile={profile} />
+      </section>
       <StudySettings profile={profile} />
       {watchLater.length > 0 && (
         <section aria-labelledby="watch-later-heading">

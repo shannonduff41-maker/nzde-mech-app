@@ -11,7 +11,6 @@ import { seedFrom } from '../../engine/random';
 import { readPracticeStart } from '../../storage/initial-reads';
 
 import type { PracticePaper, PracticeTemplate } from '../../content/practice';
-import type { Evidence } from '../../storage/schema';
 import type { loadStudyGates } from '../study-gates';
 import type { LoaderFunctionArgs } from 'react-router';
 
@@ -45,17 +44,6 @@ function questions(paper: PracticePaper, scope: string): PracticeQuestion[] {
     const template = templates.get(id);
     return template ? [{ template, paper }] : [];
   });
-}
-
-function weaknesses(evidence: Evidence[]) {
-  const latest = new Map<string, number>();
-  for (const event of evidence.sort(
-    (a, b) => b.at.localeCompare(a.at) || b.id - a.id,
-  )) {
-    if (!latest.has(event.skillId))
-      latest.set(event.skillId, event.masteryCredit);
-  }
-  return latest;
 }
 
 /** Load the authored template and its marking catalogue when they are needed. */
@@ -116,10 +104,14 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
   const readGates = () =>
     import('../study-gates').then(({ loadStudyGates }) => loadStudyGates());
   const weakGates = hasEvidence ? await readGates() : undefined;
-  const credits = weaknesses(weakGates?.evidence ?? []);
+  const missedTemplates = new Set(
+    weakGates?.evidence
+      .filter(({ scoreFraction }) => scoreFraction < 1)
+      .map(({ templateId }) => templateId),
+  );
   const gateScope = weak ? undefined : scope;
   const codes = new Set(
-    [...credits.keys()].map((id) => id.split('.')[0] ?? ''),
+    [...missedTemplates].map((id) => id.split('.')[0] ?? ''),
   );
   if (original.draft) codes.add(original.draft.templateId.split('.')[0] ?? '');
   const papers = weak
@@ -176,19 +168,16 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       : available.length
         ? []
         : [...new Set(candidates.flatMap(({ access }) => access.reasons))]);
-  const score = ({ template }: PracticeQuestion) =>
-    Math.min(...template.skills.map((id) => credits.get(id) ?? 1));
   const queue = weak
-    ? available
-        .filter(
-          (question) =>
-            score(question) * 100 < (weakGates?.masteredPercent ?? 0),
-        )
-        .sort((a, b) => score(a) - score(b))
+    ? available.filter(
+        ({ template }) =>
+          missedTemplates.has(template.id) ||
+          template.id === saved.draft?.templateId,
+      )
     : quick
       ? seedFrom(draftScope, initialPracticeSeed).shuffle(available).slice(0, 5)
       : available;
-  const resumed = (quick ? queue : available).find(
+  const resumed = queue.find(
     ({ template }) => template.id === saved.draft?.templateId,
   );
   const initial = resumed ?? queue[0];
@@ -210,7 +199,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
           : initialPracticeSeed,
       )),
     sourceTitle: weak
-      ? 'Weak spots'
+      ? 'Fix my mistakes'
       : (papers[0]?.modules
           .flatMap(({ lessons }) => lessons)
           .find(({ id }) => id === scope)?.title ??

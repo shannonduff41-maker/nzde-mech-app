@@ -105,3 +105,62 @@
 .feedback:empty {
   margin-block-start: calc(-1 * var(--space-4));
 }
+
+.profileForm,
+.profileFields {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.profileFields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.profileFields label {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.profileFields input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--target-size);
+  padding: var(--space-2);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.profileFields small {
+  font-weight: 400;
+}
+
+.profileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.profileForm summary {
+  align-content: center;
+  min-block-size: var(--target-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dateField {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.dateControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}

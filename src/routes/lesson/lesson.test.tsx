@@ -46,7 +46,13 @@ test('compiled lesson maths retains the math role and the authored equation has 
   const formula = await screen.findByRole('region', {
     name: 'Formula and symbols',
   });
-  const equation = within(formula).getByRole('math');
+  const scrollRegion = within(formula).getByRole('region', {
+    name: 'Equation, scrolls sideways',
+  });
+  expect(scrollRegion.tabIndex).toBe(0);
+  scrollRegion.focus();
+  expect(document.activeElement).toBe(scrollRegion);
+  const equation = within(scrollRegion).getByRole('math');
   expect(equation.namespaceURI).toBe('http://www.w3.org/1998/Math/MathML');
   expect(equation.querySelector('annotation')?.textContent).toBe('v = u + at');
   expect(formula.querySelector('.katex-html')).toBeNull();

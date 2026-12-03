@@ -17,13 +17,13 @@
       "prerequisites": []
     },
     {
-      "code": "DE3301",
+      "code": "DE4101",
       "order": 3,
       "credits": 15,
       "prerequisites": []
     },
     {
-      "code": "DE4101",
+      "code": "DE3301",
       "order": 4,
       "credits": 15,
       "prerequisites": []
@@ -108,5 +108,7 @@
         "minimumLevel": 5
       }
     }
-  ]
+  ],
+  "planStart": "2026-07-01",
+  "planEnd": "2029-12-31"
 }

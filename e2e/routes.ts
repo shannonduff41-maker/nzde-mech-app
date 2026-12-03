@@ -1,5 +1,6 @@
 export const routes = [
   { path: '/', heading: 'Diploma Mech' },
+  { path: '/onboarding', heading: 'Set up your study plan' },
   { path: '/study', heading: 'Study' },
   { path: '/p/DE0000', heading: 'Sample mechanics' },
   { path: '/p/DE4103', heading: 'Technical Literacy' },

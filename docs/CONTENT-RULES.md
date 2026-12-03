@@ -37,13 +37,23 @@ learner completes any real assessment in her own words and outside the app.
   in Ans or named registers. Check the physical key path against the Casio guide. Identify
   hand calculations and table lookups, and give the table value and source. DE4103 and
   other non-numeric papers omit the keystroke blocks.
+- Interpolate each numeric worked solution with that instance’s own givens and result.
+  Write hints for the specific item and reuse an identical hint string on at most three
+  templates.
+- Accept extra significant figures when the numerical answer is within tolerance. The
+  marking policy change is scheduled for P1-17b.
 
 ## Rail examples
 
 - Tag each rail problem with `contexts: ["rail"]` and give it a generic twin that
-  assesses the same skill. Keep rail scenarios to at most about 25–30% on numeric papers
-  with a natural rail application, 10–15% on DE4103, and one in five in mocks and
-  checkpoints. Make every problem solvable using its printed information.
+  assesses the same skill. On numeric papers, target 15–20% of practice and review items
+  and cap rail items at 25% per module. Keep DE4103 at 10–15%. Include at most one rail item
+  in every five items in mocks and checkpoints. Make every problem solvable using its
+  printed information.
+- Use a mechanical quantity that matters to the points or signalling mechanism, such as
+  crank or lever throw, lock or detector rod movement, motor and gearbox torque, stroke
+  and time, or friction. Call the equipment an “electro-mechanical points machine” and
+  omit brands and model names.
 - Mark invented values “assumed for this problem”. Explain hazards and controls at a high
   level and omit operating, isolation and adjustment procedures. If an exercise refers
   to a safety-critical adjustment, include this reminder. “Real settings come from the

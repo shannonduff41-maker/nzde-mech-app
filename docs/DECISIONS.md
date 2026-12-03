@@ -172,3 +172,12 @@ Lighthouse. Keep the aggregate `Verify` check and give every job 20 minutes.
 **Consequences** The same tests and budgets run locally in `pnpm verify` and across CI jobs.
 The coverage run includes the unit suite and its timing benchmark. Production deployment
 still requires a successful CI run for a push to `main`.
+
+## ADR-0020 — Neutral dashboard study progress — 28 November 2026 — Accepted
+
+**Context** The learner wants an overview of progress without deadline pressure.
+**Decision** Show the percentage of programme credits completed. If both optional plan dates
+are saved, show a chosen weekly pace based on 10 NZQA notional hours per programme credit
+and the full inclusive date range. Offer editable date suggestions during first-run setup.
+**Consequences** The pace stays constant as time passes and credits are earned. Clearing
+either date hides the pace. The dashboard shows neither plan dates nor schedule comparisons.

@@ -1,6 +1,7 @@
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 
 import { EmptyState } from '../ui/components/empty-state';
+import { StudyLink } from '../ui/components/study-link';
 import styles from '../ui/shell.module.css';
 
 import type { Params } from 'react-router';
@@ -29,7 +30,9 @@ export function Placeholder({ title, description, links }: PlaceholderContent) {
           <ul className={styles.routeLinks}>
             {destinations.map(({ to, label }) => (
               <li key={to}>
-                <Link to={to}>{label}</Link>
+                <StudyLink to={to} status="Open">
+                  {label}
+                </StudyLink>
               </li>
             ))}
           </ul>

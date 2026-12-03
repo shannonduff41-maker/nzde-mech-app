@@ -1,3 +1,5 @@
+import 'fake-indexeddb/auto';
+
 import { act, screen, within } from '@testing-library/react';
 import { beforeEach, expect, test, vi } from 'vitest';
 
@@ -23,6 +25,7 @@ test('the application entry point renders the dashboard in the shell', async () 
   expect(
     within(screen.getByRole('main')).getByRole('heading', { level: 1 }),
   ).toBe(heading);
+  expect(screen.getByText('0 of 240 credits')).toBeTruthy();
 });
 
 test('the application entry point reports a missing root', async () => {

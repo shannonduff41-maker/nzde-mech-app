@@ -50,9 +50,24 @@ const routes: RouteObject[] = [
   {
     index: true,
     handle: { title: 'Diploma Mech', section: 'home' },
-    lazy: async () => ({
-      Component: (await import('./routes/dashboard/dashboard')).default,
-    }),
+    lazy: async () => {
+      const [{ default: Component }, { loadDashboard }] = await Promise.all([
+        import('./routes/dashboard/dashboard'),
+        import('./routes/dashboard/loader'),
+      ]);
+      return { Component, loader: () => loadDashboard() };
+    },
+  },
+  {
+    path: 'onboarding',
+    handle: { title: 'Set up your study plan', section: 'home' },
+    action: async (args) =>
+      (await import('./routes/settings/profile-action')).profileAction(args),
+    lazy: async () => {
+      const { default: Component, loader } =
+        await import('./routes/settings/onboarding');
+      return { Component, loader };
+    },
   },
   {
     path: 'study',
@@ -143,6 +158,8 @@ const routes: RouteObject[] = [
   {
     path: 'settings',
     handle: { title: 'Settings', section: 'more' },
+    action: async (args) =>
+      (await import('./routes/settings/profile-action')).profileAction(args),
     lazy: async () => {
       const { default: Component, loader } =
         await import('./routes/settings/settings');

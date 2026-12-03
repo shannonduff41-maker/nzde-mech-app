@@ -1,7 +1,9 @@
-import { Link, useLoaderData } from 'react-router';
+import { useLoaderData } from 'react-router';
 
 import { loadStudyGates, studyStatusLabels } from './study-gates';
 import { contentIndex } from '../content/load';
+import { StudyLink } from '../ui/components/study-link';
+import styles from '../ui/shell.module.css';
 
 /** Load the programme in study order with each paper's current status. */
 export async function loader() {
@@ -19,22 +21,27 @@ export default function StudyIndex() {
   return (
     <>
       <h1>Study</h1>
-      <ul>
+      <ul className={styles.routeLinks}>
         {papers.map(({ code, title, access, official }) => (
           <li key={code}>
-            <Link to={`/p/${code}`}>
+            <StudyLink
+              to={`/p/${code}`}
+              status={
+                official
+                  ? 'Passed officially'
+                  : access.ahead
+                    ? 'Study ahead'
+                    : studyStatusLabels[access.status]
+              }
+            >
               {code} {title}
-            </Link>
-            {' · '}
-            {official
-              ? 'Passed officially'
-              : access.ahead
-                ? 'Study ahead'
-                : studyStatusLabels[access.status]}
+            </StudyLink>
           </li>
         ))}
       </ul>
-      <Link to="/p/DE0000">Example paper</Link>
+      <StudyLink to="/p/DE0000" status="Example">
+        Example paper
+      </StudyLink>
     </>
   );
 }

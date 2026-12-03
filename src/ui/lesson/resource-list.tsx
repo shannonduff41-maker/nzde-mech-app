@@ -1,7 +1,7 @@
 import { useLesson } from './lesson-context';
 import styles from './lesson.module.css';
 import { useOnline } from './use-online';
-import { Badge } from '../components/badge';
+import { StudyLink } from '../components/study-link';
 
 /** List the MIT resources aligned with this lesson’s skills or outcomes. */
 export function ResourceList() {
@@ -34,34 +34,44 @@ export function ResourceList() {
             level,
             attribution,
             resourceKind,
-          }) => (
-            <li key={id}>
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${section}, MIT OpenCourseWare (opens in a new tab)`}
-              >
-                {section}
-              </a>{' '}
-              {level === 'extension' && <Badge>Extension</Badge>}
-              <small className={styles.resourceCredit}>
-                {courseNumber} {courseTitle} · {attribution.term} ·{' '}
-                {resourceKind.replace('-', ' ')}
-                <br />
-                {attribution.publisher}, {attribution.source}, licensed under{' '}
-                <a
-                  href={attribution.licenceUrl}
+          }) => {
+            const status = !online
+              ? 'Needs internet'
+              : level === 'extension'
+                ? 'Extension'
+                : 'Online';
+            return (
+              <li key={id}>
+                <StudyLink
+                  href={url}
+                  status={status}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${attribution.licence} (opens in a new tab)`}
                 >
-                  {attribution.licence}
-                </a>
-                .
-              </small>
-            </li>
-          ),
+                  {section}
+                  <span className={styles.srOnly}>
+                    {' '}
+                    MIT OpenCourseWare (opens in a new tab)
+                  </span>
+                </StudyLink>
+                <small className={styles.resourceCredit}>
+                  {courseNumber} {courseTitle} · {attribution.term} ·{' '}
+                  {resourceKind.replace('-', ' ')}
+                  <br />
+                  {attribution.publisher}, {attribution.source}, licensed under{' '}
+                  <a
+                    href={attribution.licenceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${attribution.licence} (opens in a new tab)`}
+                  >
+                    {attribution.licence}
+                  </a>
+                  .
+                </small>
+              </li>
+            );
+          },
         )}
       </ul>
     </div>

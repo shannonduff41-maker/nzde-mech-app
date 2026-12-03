@@ -74,6 +74,8 @@ export const Programme = z
     title: Text,
     provider: Text,
     credits: z.int().positive(),
+    planStart: z.iso.date().optional(),
+    planEnd: z.iso.date().optional(),
     papers: z
       .array(
         z.strictObject({
@@ -91,7 +93,14 @@ export const Programme = z
       )
       .min(1),
   })
-  .superRefine(({ code, credits, papers }, ctx) => {
+  .superRefine(({ code, credits, papers, planStart, planEnd }, ctx) => {
+    if (planStart && planEnd && planEnd < planStart) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['planEnd'],
+        message: 'Planned end must be on or after the planned start.',
+      });
+    }
     reportDuplicates(
       papers,
       (paper) => paper.code,

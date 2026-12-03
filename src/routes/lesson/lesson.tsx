@@ -1,15 +1,11 @@
 import { lazy, memo, Suspense, useEffect, useRef, useState } from 'react';
-import {
-  Link,
-  useLoaderData,
-  useLocation,
-  useOutletContext,
-} from 'react-router';
+import { useLoaderData, useLocation, useOutletContext } from 'react-router';
 
 import { useLessonStudy } from './use-lesson-study';
 import { Button } from '../../ui/components/button';
 import { Disclosure } from '../../ui/components/disclosure';
 import { GateNotice } from '../../ui/components/gate-notice';
+import { StudyLink } from '../../ui/components/study-link';
 import { LessonContext } from '../../ui/lesson/lesson-context';
 import { LessonLink } from '../../ui/lesson/lesson-link';
 import styles from '../../ui/lesson/lesson.module.css';
@@ -147,23 +143,28 @@ function LessonContent({
         {(previous || next) && (
           <nav className={styles.lessonNav} aria-label="Lesson navigation">
             {previous && (
-              <Link to={canonicalLesson(previous.id)} rel="prev">
+              <StudyLink
+                to={canonicalLesson(previous.id)}
+                rel="prev"
+                status="Lesson"
+              >
                 Previous: {previous.title}
-              </Link>
+              </StudyLink>
             )}
             {next && (
-              <Link to={canonicalLesson(next.id)} rel="next">
+              <StudyLink
+                to={canonicalLesson(next.id)}
+                rel="next"
+                status="Lesson"
+              >
                 Next: {next.title}
-              </Link>
+              </StudyLink>
             )}
           </nav>
         )}
-        <Link
-          className={styles.practiceLink}
-          to={`/practice/${frontmatter.id}`}
-        >
+        <StudyLink to={`/practice/${frontmatter.id}`} status="Practice">
           Practice this lesson
-        </Link>
+        </StudyLink>
       </footer>
       {reportLoaded && (
         <Suspense fallback={<p role="status">Opening problem report…</p>}>

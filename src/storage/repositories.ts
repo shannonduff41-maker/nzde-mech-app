@@ -97,6 +97,31 @@ export function createRepositories(db: StudyDatabase) {
     void requestPersistence();
     return id;
   }
+  type ProfileDraft = Omit<BackupTables['profile'][number], 'updatedAt'>;
+
+  async function patchProfile(
+    update: (draft: ProfileDraft) => ProfileDraft,
+    now: Date,
+  ) {
+    const next = await db.transaction('rw', db.profile, async () => {
+      const current = await db.profile.get('me');
+      const draft = current ?? {
+        id: 'me',
+        name: '',
+        settings: {},
+        officialResults: {},
+      };
+      const profile = parseRecord(profileRow, {
+        ...update(draft),
+        updatedAt: now.toISOString(),
+      });
+      await db.profile.put(profile);
+      return profile;
+    });
+    void requestPersistence();
+    return next;
+  }
+
   return {
     watchLater: writableRepository(db.watchLater, watchLaterRow),
     profile: {
@@ -108,38 +133,65 @@ export function createRepositories(db: StudyDatabase) {
           | { paper: string; passed: boolean },
         now = new Date(),
       ) {
-        const next = await db.transaction('rw', db.profile, async () => {
-          const current = await db.profile.get('me');
-          const draft: Omit<BackupTables['profile'][number], 'updatedAt'> =
-            current ?? {
-              id: 'me',
-              name: '',
-              settings: {},
-              officialResults: {},
-            };
-          const profile = parseRecord(profileRow, {
-            ...draft,
-            updatedAt: now.toISOString(),
-            settings:
-              'paper' in change
-                ? draft.settings
-                : { ...draft.settings, ...change },
-            officialResults:
-              'paper' in change
-                ? {
+        return patchProfile(
+          (draft) =>
+            'paper' in change
+              ? {
+                  ...draft,
+                  officialResults: {
                     ...draft.officialResults,
                     [change.paper]: {
                       ...draft.officialResults[change.paper],
                       passed: change.passed,
                     },
-                  }
-                : draft.officialResults,
-          });
-          await db.profile.put(profile);
-          return profile;
-        });
-        void requestPersistence();
-        return next;
+                  },
+                }
+              : { ...draft, settings: { ...draft.settings, ...change } },
+          now,
+        );
+      },
+      async savePlan(
+        change: {
+          name: string;
+          planStart: string | undefined;
+          planEnd: string | undefined;
+          reviewCap: number;
+        },
+        officialPasses?: ReadonlyMap<string, boolean>,
+        now = new Date(),
+      ) {
+        const { reviewCap, ...plan } = change;
+        return patchProfile(
+          (draft) => ({
+            ...draft,
+            ...plan,
+            settings: {
+              ...draft.settings,
+              reviewCap,
+              onboardingComplete: true,
+            },
+            officialResults: {
+              ...draft.officialResults,
+              ...Object.fromEntries(
+                [...(officialPasses ?? [])].flatMap(([code, passed]) =>
+                  passed || draft.officialResults[code]
+                    ? [[code, { ...draft.officialResults[code], passed }]]
+                    : [],
+                ),
+              ),
+            },
+          }),
+          now,
+        );
+      },
+      async skipOnboarding(now = new Date()) {
+        return patchProfile(
+          (draft) => ({
+            ...draft,
+            settings: { ...draft.settings, onboardingComplete: true },
+          }),
+          now,
+        );
       },
     },
     attempts: {

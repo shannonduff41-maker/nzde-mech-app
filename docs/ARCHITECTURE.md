@@ -1052,6 +1052,24 @@ verified in their original formats and upgraded with an empty list. Export, prev
 merge and replace include the list. Saved entries store the video ID, title, and optional
 start time so they remain usable if the authored catalogue changes.
 
+### 10.1 Dashboard profile and progress
+
+The dashboard evaluates one mastery snapshot and shares that evaluation with the daily
+review count. The programme index supplies credit values and plan defaults. A paper counts
+once towards the total if mastered (including later refresh) or officially passed. The LO
+heatmap shows current mastery states. Exam readiness uses the latest valid submitted mock
+as a proxy.
+
+Settings and onboarding patch the same profile transactionally. Setup completion is an
+optional `onboardingComplete` setting, so existing backups need no migration. Both plan dates
+are optional and clearing either removes it from the profile. Programme progress is the
+fraction of credits completed. When both dates are saved, the study plan shows a weekly
+pace based on the full programme and selected interval. The dashboard uses Pacific/Auckland
+calendar days for streaks and a 14-day rolling window for misconception counts.
+Each misconception counts once per saved attempt.
+Quick 5 uses the ordinary module question pool and review uses the existing FSRS queue.
+Fix my mistakes revisits previously missed templates as a separate, explicit entry point.
+
 ## 11. PWA
 
 - `vite-plugin-pwa` with `injectManifest` and a custom `sw.ts`: precache the app shell, the
@@ -1089,7 +1107,7 @@ from the build and CI.
 
 ## 12. Routing and UI
 
-Routes: `/` dashboard · `/p/:paper` · `/p/:paper/m/:module` · `/p/:paper/m/:module/l/:lesson` ·
+Routes: `/` dashboard · `/onboarding` optional setup · `/p/:paper` · `/p/:paper/m/:module` · `/p/:paper/m/:module/l/:lesson` ·
 `/practice/:scope` (lesson/module/paper/weak-spots) · `/review` · `/checkpoint/:module` ·
 `/exam/:paper/:mock` · `/formulas/:paper` · `/search` · `/settings` · `/dev/*` (excluded from
 production nav, still built for tests).

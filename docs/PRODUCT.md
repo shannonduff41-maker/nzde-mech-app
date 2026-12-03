@@ -134,13 +134,13 @@ Thresholds are configuration (`content/_shared/mastery.json`), not code.
 
 - **240-credit tracker**: 16 tiles in Shannon's study order, each showing status (locked /
   available / in progress / mastered / official pass), credits, and LO completion.
-- Current paper card: next lesson, % of LOs mastered, predicted exam readiness, and days to
-  the planned end date.
+- Current paper card: next lesson, % of LOs mastered and predicted exam readiness.
 - Review queue count and estimated minutes.
 - LO heatmap for the current paper.
 - Weak spots: the top five misconceptions detected in the last 14 days, with "fix it"
   mini-lessons.
-- Study plan: hours per week needed to finish on the planned dates.
+- Study plan: percentage of programme credits complete and a neutral weekly pace when
+  both optional plan dates are saved.
 - Streak and time-studied stats, kept low-key and with no guilt mechanics.
 
 ### 3.6 Other features

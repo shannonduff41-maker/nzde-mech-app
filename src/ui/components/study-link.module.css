@@ -1,0 +1,45 @@
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  inline-size: 100%;
+  min-block-size: var(--target-size);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  background: var(--paper);
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 0.15em;
+}
+
+.label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.link > :not(.label) {
+  flex-shrink: 0;
+  max-inline-size: 50%;
+}
+
+.link:hover {
+  background: var(--surface);
+}
+
+.emphasis {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.emphasis:hover {
+  background: var(--accent);
+  text-decoration-thickness: 0.15em;
+}
+
+.emphasis > :not(.label) {
+  color: inherit;
+  border-color: currentcolor;
+}

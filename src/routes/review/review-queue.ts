@@ -7,11 +7,14 @@ import { buildReviewQueue } from '../../engine/srs/queue';
 import { reviewRepository } from '../../storage/review';
 import { loadStudyGates } from '../study-gates';
 
-export async function loadReviewQueue(now: Date) {
+export async function loadReviewQueue(
+  now: Date,
+  studyGates = loadStudyGates(now),
+) {
   const { contentVersion } = contentIndex;
   const [snapshot, gates] = await Promise.all([
     reviewRepository.snapshot(now, contentVersion),
-    loadStudyGates(now),
+    studyGates,
   ]);
   const codes = new Set(
     [...snapshot.studied].map((id) => id.split('.')[0] ?? ''),
@@ -75,6 +78,9 @@ export async function loadReviewQueue(now: Date) {
 }
 
 /** Count the cards the dashboard can offer now, including new cards within the daily limit. */
-export async function loadDailyReviewCount(now = new Date()) {
-  return (await loadReviewQueue(now)).queue.length;
+export async function loadDailyReviewCount(
+  now = new Date(),
+  studyGates?: ReturnType<typeof loadStudyGates>,
+) {
+  return (await loadReviewQueue(now, studyGates)).queue.length;
 }
