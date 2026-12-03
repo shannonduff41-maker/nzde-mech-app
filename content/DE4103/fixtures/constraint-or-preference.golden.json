@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The team may use a storage alcove. The brief requires the existing access width to remain clear. It also prefers green equipment."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A new store cart must leave the specified aisle width clear. The staff also like the supplier’s green finish. Decide which statement disqualifies an option."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "At a trial review, one option comes in the preferred colour but blocks part of the required clear width. Decide which requirement must be treated as a pass or fail."
     },
     "expected": {
       "response": ["c"]

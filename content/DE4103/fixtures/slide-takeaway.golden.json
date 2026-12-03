@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "The only finding on a slide is that operators could locate the correct gauge faster after the labels were moved."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A talk slide shows that fewer sample labels peeled after a new surface was used."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A slide compares looking up torque records before and after a log was reorganised. The new layout was quicker."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

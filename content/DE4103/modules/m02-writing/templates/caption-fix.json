@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s07"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A chart shows median retrieval time for three tool layouts tested with the same returned kit. Both axes already have names and applicable units.",
+        "A report editor separates a retrieval chart from its main text. The chart shows three tool layouts tested with the same returned kit. Preserve the condition that made the comparison fair.",
+        "A workshop supervisor will use one chart during a short briefing. Axes for median retrieval time and layout are already labelled. Choose a caption that tells them what the team kept the same."
+      ]
     }
   },
-  "stem": "{{team}}. A chart shows median retrieval time for three tool layouts tested with the same returned kit. Both axes already have names and applicable units.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "A caption identifies what varies and the condition necessary for a fair comparison.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "The axes already give the quantities. Add the test condition needed to judge the comparison."
+      ]
     }
   ],
   "cite": [

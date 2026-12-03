@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s02"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A brief asks for New Zealand government documents about maintenance records. The search engine supports site restrictions.",
+        "A review of equipment logs needs records guidance issued by a New Zealand government body. General websites dominate the results.",
+        "A team needs to find New Zealand government maintenance-record documents in a search engine that can restrict the domain. Refine the search to the relevant sites."
+      ]
     }
   },
-  "stem": "{{team}}. A brief asks for New Zealand government documents about maintenance records. The search engine supports site restrictions.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

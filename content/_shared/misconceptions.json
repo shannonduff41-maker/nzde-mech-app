@@ -290,5 +290,37 @@
   "scale-ratio-reversed": {
     "description": "Applying the drawing scale in the opposite direction to the one requested.",
     "fixLesson": "DE4103.m03.l08"
+  },
+  "truncated-bar-baseline": {
+    "description": "A truncated baseline distorts how the bar lengths represent the quantities.",
+    "fixLesson": "DE4103.m04.l03"
+  },
+  "generalise-untested-result": {
+    "description": "Evidence from one set of conditions does not establish the outcome in an untested condition.",
+    "fixLesson": "DE4103.m04.l05"
+  },
+  "slide-number-as-signpost": {
+    "description": "A slide number gives a location but leaves the purpose of the next section unclear.",
+    "fixLesson": "DE4103.m04.l01"
+  },
+  "race-through-rehearsal": {
+    "description": "Speaking faster reduces the time available for the audience to process your evidence.",
+    "fixLesson": "DE4103.m04.l04"
+  },
+  "private-storage-as-consent": {
+    "description": "Keeping a recording private still requires agreement from the people being recorded.",
+    "fixLesson": "DE4103.m05.l03"
+  },
+  "assume-mana-whenua-representation": {
+    "description": "Verify who can speak for the relevant iwi or hapū. A colleague’s identity does not confer authority to represent them.",
+    "fixLesson": "DE4103.m05.l05"
+  },
+  "infer-before-listening": {
+    "description": "An inference about the cause needs checking against the person’s original observation.",
+    "fixLesson": "DE4103.m05.l01"
+  },
+  "rehearsal-time-all-available": {
+    "description": "Allow for the opening, close and questions before sharing the remaining seconds across evidence slides.",
+    "fixLesson": "DE4103.m04.l04"
   }
 }

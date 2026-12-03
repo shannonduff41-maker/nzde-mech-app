@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The fourth figure shows a fall in median retrieval time after the label trial."
     },
     "expected": {
       "response": ["Figure 4"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "The layout-trial chart appears fourth in a series of report figures and shows retrieval time falling. Cross-reference that chart in the findings text."
     },
     "expected": {
       "response": ["Figure 4"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A reviewer wants the evidence for a drop in retrieval time. The report’s fourth numbered illustration shows the result. Give the in-text reference."
     },
     "expected": {
       "response": ["Figure 4"]

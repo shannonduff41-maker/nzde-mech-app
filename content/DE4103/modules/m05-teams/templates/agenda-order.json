@@ -1,0 +1,49 @@
+{
+  "id": "DE4103.m05.t.agenda-order",
+  "title": "Order a decision meeting",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s03"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A short meeting will decide which workshop bench to trial first.",
+        "A team has to choose a measurement plan before collecting new data.",
+        "A facility group must select a temporary store layout for a pilot."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Put these contributions in the most useful order.",
+      "marks": 1,
+      "answer": {
+        "type": "order",
+        "items": [
+          "Confirm the decision and available time",
+          "Review the evidence and invite concerns",
+          "Compare options using the criteria",
+          "Confirm the action, owner and check-in"
+        ],
+        "scoring": "lcs"
+      },
+      "hint": [
+        "Frame the decision before comparing options.",
+        "Close the loop after the decision."
+      ],
+      "workedSolution": "State the purpose, hear the evidence, compare options and close with commitments. The minutes should preserve the outcome."
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "11",
+      "pages": "134–140"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/agenda-order.golden.json"
+}

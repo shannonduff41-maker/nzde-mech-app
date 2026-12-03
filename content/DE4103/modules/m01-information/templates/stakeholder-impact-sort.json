@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s05"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A shared bench is frequently occupied by returns.",
+        "Three people attend an options meeting about returns taking up a shared bench. The operator needs space to work, the record keeper needs traceability and the scheduler needs a predictable handover.",
+        "A review finds the returns process has different effects for the next operator, the staff member recording returns and the person planning shifts. Identify which issue affects which role."
+      ]
     }
   },
-  "stem": "{{team}}. A shared bench is frequently occupied by returns.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -25,7 +29,9 @@
         ]
       },
       "workedSolution": "Separate direct users, the people who manage records and those who schedule work. Each may experience a different consequence.",
-      "hint": ["Start with the role that has the most specific clue."]
+      "hint": [
+        "Separate the effect on those using the bench, the record keeper and the person planning the next shift."
+      ]
     }
   ],
   "cite": [

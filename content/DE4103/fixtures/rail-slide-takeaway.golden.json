@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional training slide shows a lock rod displacement trace from an electro-mechanical points machine. The values are assumed for this problem. The main point is that the trace contains a pause."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional points machine bench demonstration produced a trace with a short pause in movement. The values are assumed for this problem and the audience is new to the graph."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The recorded classroom demonstration of a points machine shows a pause in lock rod travel. The trace values are assumed for this problem. Pick the message for the title."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

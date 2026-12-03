@@ -1,0 +1,63 @@
+{
+  "id": "DE4103.m04.t.rail-chart-trend",
+  "title": "Show movement over a test run",
+  "outcomes": ["DE4103.LO2"],
+  "skills": ["DE4103.LO2.s03"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fictional bench test logged movement of an electro-mechanical points machine at regular intervals. The measurements are assumed for this problem. You want to explain when the movement paused.",
+        "A fictional training rig logged lock rod movement in order. The measurements are assumed for this problem and will be used to discuss the shape of the trace.",
+        "A fictional training sample gives detector rod displacement as a bench model moves. The readings are assumed for this problem and the task is to locate a pause in the training trace."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which figure would show the pause most clearly?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "b",
+            "text": "A bar chart grouped by the person who collected the data."
+          },
+          {
+            "id": "c",
+            "text": "A pie chart with a slice for each displacement."
+          },
+          {
+            "id": "d",
+            "text": "A table sorted by largest displacement first."
+          },
+          {
+            "id": "a",
+            "text": "A line chart of displacement (mm) against elapsed time (s)."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Find a display that preserves when each observation was made.",
+        "A pause looks like a flat part of a time trace."
+      ],
+      "workedSolution": "Ordered elapsed time preserves the position of any flat part of the displacement trace. A plateau has little or no displacement change during that interval."
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "18",
+      "pages": "235–262"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/rail-chart-trend.golden.json",
+  "quick": true,
+  "contexts": ["rail"]
+}

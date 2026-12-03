@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional bench test logged movement of an electro-mechanical points machine at regular intervals. The measurements are assumed for this problem. You want to explain when the movement paused."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional training rig logged lock rod movement in order. The measurements are assumed for this problem and will be used to discuss the shape of the trace."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional training sample gives detector rod displacement as a bench model moves. The readings are assumed for this problem and the task is to locate a pause in the training trace."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

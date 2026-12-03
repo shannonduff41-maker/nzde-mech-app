@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The draft has the usual front matter and separates its main discussion into four sections."
     },
     "expected": {
       "response": [
@@ -14,7 +14,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A team has assembled four main sections for a recommendation report. Put the sections in the order a decision-maker needs after reading the summary."
     },
     "expected": {
       "response": [
@@ -27,7 +27,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A report draft moves directly to the recommendation before the comparison. Arrange the four main sections so the evidence supports the action."
     },
     "expected": {
       "response": [

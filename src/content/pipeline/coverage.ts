@@ -36,6 +36,10 @@ export function measureCoverage(c: Catalogue, issue: Issue) {
       const modules = paper.modules.flatMap(
         (id) => c.modules.get(id)?.data ?? [],
       );
+      const cases = [...c.cases.values()].filter(({ source }) =>
+        source.path.startsWith(`${paper.code}/studio/cases/`),
+      );
+      const studioRequired = paper.studio !== undefined;
       const blueprint = c.blueprints.get(paper.code)?.data;
       const examRequired = paper.assessment.some(
         ({ kind, weightPercent }) => kind === 'exam' && weightPercent > 0,
@@ -104,7 +108,14 @@ export function measureCoverage(c: Catalogue, issue: Issue) {
           skills.flatMap((skill) => skill.checkpoints),
         );
         const exam = examSections();
+        const studioArtefacts = cases.flatMap(({ data }) =>
+          data.artefacts.flatMap(({ id, outcomes }) =>
+            outcomes.includes(outcome.id) ? [`${data.id}/${id}`] : [],
+          ),
+        );
         const gaps: string[] = [];
+        if (studioRequired && !studioArtefacts.length)
+          gaps.push('needs a studio artefact');
         if (!lessons.length) gaps.push('needs at least 1 lesson');
         if (practice.length < minimumTemplates)
           gaps.push(
@@ -134,6 +145,7 @@ export function measureCoverage(c: Catalogue, issue: Issue) {
           templates: practice,
           checkpoints,
           examSections: exam,
+          ...(studioRequired ? { studioArtefacts } : {}),
           gaps,
         };
       });
@@ -143,6 +155,7 @@ export function measureCoverage(c: Catalogue, issue: Issue) {
         status: paper.status,
         sample: c.sample,
         examRequired,
+        studioRequired,
         outcomes,
         railShare: railShare(templates),
         modules: modules.map(({ id, lessons }) => ({
@@ -218,7 +231,7 @@ export async function writeCoverage(
           ({ id, railShare }) => `| \`${id}\` | ${renderRail(railShare)} |`,
         ),
         '',
-        '| Outcome / skill | Lessons | Practice templates | Checkpoints | Exam sections |',
+        `| Outcome / skill | Lessons | Practice templates | Checkpoints | ${paper.studioRequired ? 'Studio artefacts' : 'Exam sections'} |`,
         '| --- | --- | --- | --- | --- |',
       );
       for (const outcome of paper.outcomes) {
@@ -226,10 +239,13 @@ export async function writeCoverage(
         lines.push(
           renderRow(
             `${outcome.gaps.length ? '✖' : '✔'} \`${outcome.id}\` (${String(skillCount)} ${skillCount === 1 ? 'skill' : 'skills'})`,
-            outcome,
+            {
+              ...outcome,
+              examSections: outcome.studioArtefacts ?? outcome.examSections,
+            },
             minimumTemplates,
             true,
-            paper.examRequired,
+            paper.examRequired || paper.studioRequired,
           ),
         );
         for (const skill of outcome.skills) {

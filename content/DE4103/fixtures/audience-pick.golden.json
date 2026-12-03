@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A facilities manager must decide whether to reserve a bench for a trial. A technician will plan the trial separately."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A shift lead needs their manager to approve the spare bench for a comparison. The operator running the trial will receive a separate method sheet."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A manager has time to make one decision about a bench trial before leaving the site. The technical plan can be written later for the staff running it."
     },
     "expected": {
       "response": ["b"]

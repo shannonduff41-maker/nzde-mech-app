@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "You are editing “The crew carried out an inspection of the latch.”"
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A report says “The crew carried out an inspection of the latch.” Shorten the findings line while preserving who performed the check."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "An editor is moving the latch check into a short handover. Find the version that keeps the same actor and action in fewer words."
     },
     "expected": {
       "response": ["c"]

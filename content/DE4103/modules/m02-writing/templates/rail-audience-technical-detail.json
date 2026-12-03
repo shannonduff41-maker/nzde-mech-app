@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s01"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A fictional rail depot colleague will repeat your trial of removable drawer labels.",
+        "The second shift at a fictional rail depot wants to repeat a label trial. Give them the facts needed to compare the results with the first shift.",
+        "A fictional rail training store is preparing a handover about removable drawer labels. Choose the detail the next technician needs to run the same comparison."
+      ]
     }
   },
-  "stem": "{{team}}. A fictional rail depot colleague will repeat your trial of removable drawer labels.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Include the conditions and measures needed to repeat the same trial.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "A colleague repeating the label trial needs to place labels and measure retrieval consistently."
+      ]
     }
   ],
   "cite": [

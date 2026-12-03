@@ -354,6 +354,7 @@ export const QuestionTemplate = z
     calculator: z.boolean().default(true),
     contexts: Contexts.optional(),
     quick: z.boolean().optional(),
+    printPrompt: Text.optional(),
   })
   .superRefine((template, ctx) => {
     checkSkillOutcomes(template, `template "${template.id}"`, ctx);

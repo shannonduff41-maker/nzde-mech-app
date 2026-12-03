@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A painter says a coating problem is difficult to explain."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A machinist says a new checklist misses something that happens between runs."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A technician says the noise in a shared test area has changed."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

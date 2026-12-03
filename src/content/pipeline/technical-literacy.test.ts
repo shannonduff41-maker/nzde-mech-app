@@ -45,7 +45,7 @@ function perfect({
   }
 }
 
-describe('Technical Literacy information, writing and drawing modules', () => {
+describe('Technical Literacy content', () => {
   let content: Awaited<ReturnType<typeof validateContent>>;
 
   beforeAll(async () => {
@@ -53,12 +53,14 @@ describe('Technical Literacy information, writing and drawing modules', () => {
     expect(content.errors).toEqual([]);
   }, 30_000);
 
-  it('teaches and objectively checks every LO1, LO3 and LO4 skill', () => {
+  it('teaches and objectively checks every skill across the five outcomes', () => {
     const coverage = content.coverage.find(({ code }) => code === 'DE4103');
     for (const [outcome, count, minutes, items] of [
       [1, 9, 15, 10],
+      [2, 6, 12, 7],
       [3, 10, 20, 12],
       [4, 11, 25, 8],
+      [5, 7, 12, 8],
     ]) {
       const row = coverage?.outcomes.find(
         ({ id }) => id === `DE4103.LO${String(outcome)}`,
@@ -85,6 +87,39 @@ describe('Technical Literacy information, writing and drawing modules', () => {
         checkpoint?.items.every(({ difficulty }) => difficulty === 'exam'),
       ).toBe(true);
     }
+  });
+
+  it('uses substantive variants and limits repeated hints throughout the DE4103 question bank', () => {
+    const hints = new Map<string, Set<string>>();
+    for (const { data } of content.catalogue.templates.values()) {
+      if (!data.id.startsWith('DE4103.')) continue;
+      const conceptual = data.steps.every(
+        ({ answer }) =>
+          answer.type !== 'numeric' &&
+          answer.type !== 'notation' &&
+          answer.type !== 'grid-sketch',
+      );
+      if (conceptual) {
+        expect(data.params, data.id).not.toHaveProperty('team');
+        expect(data.params, data.id).not.toHaveProperty('site');
+        const scenario = data.params.scenario;
+        if (scenario?.kind === 'choice') {
+          expect(new Set(scenario.values).size, data.id).toBeGreaterThanOrEqual(
+            2,
+          );
+          expect(scenario.values.length, data.id).toBeLessThanOrEqual(3);
+        }
+      }
+      for (const { hint } of data.steps) {
+        for (const text of hint) {
+          const owners = hints.get(text) ?? new Set<string>();
+          owners.add(data.id);
+          hints.set(text, owners);
+        }
+      }
+    }
+    for (const [hint, templates] of hints)
+      expect(templates.size, hint).toBeLessThanOrEqual(3);
   });
 
   it('marks all authored model responses and leaves empty responses at zero', () => {

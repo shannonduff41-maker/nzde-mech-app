@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The reviewer is checking a reference to a fictional print book. Ana Keane, 2021, Cart Trials for Small Workshops, 2nd edition, Kōwhai Press, Dunedin, New Zealand. This is the second cited source. The title fragment would be italic."
     },
     "expected": {
       "response": [
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "An illustrated handout cites a second source. It is the print book Cart Trials for Small Workshops by Ana Keane, second edition, Kōwhai Press, Dunedin, New Zealand, 2021. Form the reference to accompany the handout."
     },
     "expected": {
       "response": [
@@ -33,7 +33,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "During a bibliography review, a colleague forgot to list Ana Keane’s print book cited as [2]. The title is Cart Trials for Small Workshops, second edition, published by Kōwhai Press in Dunedin, New Zealand, in 2021. Reconstruct the entry."
     },
     "expected": {
       "response": [

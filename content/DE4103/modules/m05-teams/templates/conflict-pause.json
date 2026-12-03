@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m05.t.conflict-pause",
+  "title": "Respond when a discussion gets personal",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s05"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "An option review turns into criticism of the person who proposed an option.",
+        "People begin citing old unrelated mistakes during a decision about a new workflow.",
+        "A disagreement about a test result becomes a debate about which shift works harder."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which contribution brings the discussion back to the project?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pause, identify the decision still to make and invite each person to name the relevant evidence or concern."
+          },
+          {
+            "id": "b",
+            "text": "Ask the person with more experience to settle the personal dispute."
+          },
+          {
+            "id": "c",
+            "text": "Repeat the strongest accusation for the minutes."
+          },
+          {
+            "id": "d",
+            "text": "Close the meeting without a decision or a follow-up."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Restate the issue in terms both sides can act on.",
+        "Bring the next contribution back to evidence."
+      ],
+      "workedSolution": "A pause protects participation. A neutral restatement brings the group back to what it can decide or check."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3",
+      "section": "3.3"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/conflict-pause.golden.json",
+  "quick": true
+}

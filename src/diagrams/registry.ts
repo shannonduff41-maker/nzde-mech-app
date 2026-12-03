@@ -124,6 +124,10 @@ const entries = {
     () => import('./thermal/wall-conduction').then((m) => m.WallConduction),
     diagramSchemas['thermal/WallConduction'],
   ),
+  'presentation/SlidePreviews': register(
+    () => import('./presentation/slide-previews').then((m) => m.SlidePreviews),
+    diagramSchemas['presentation/SlidePreviews'],
+  ),
   'drawing/DrawingStudy': register(
     () => import('./drawing/drawing-study').then((m) => m.DrawingStudy),
     diagramSchemas['drawing/DrawingStudy'],

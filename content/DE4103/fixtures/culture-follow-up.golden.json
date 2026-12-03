@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "After an options meeting, a project team can incorporate one recommendation and needs to discuss why a second remains unresolved."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A community representative shared information for the design team’s discussion and asks how it will appear in the report."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The team agreed to take revised drawings back to mana whenua before choosing the final layout."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

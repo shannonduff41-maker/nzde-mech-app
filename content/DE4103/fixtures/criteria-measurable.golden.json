@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A workshop compares bin access in a timed trial."
     },
     "expected": {
       "response": ["d"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "The morning and evening shifts will each try the same storage options. The comparison needs a measure of how quickly users retrieve a named kit."
     },
     "expected": {
       "response": ["d"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A workshop has three proposed bin layouts and wants a repeatable figure for access. The time to retrieve the same kit can be measured under shared conditions."
     },
     "expected": {
       "response": ["d"]

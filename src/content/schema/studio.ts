@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { reportDuplicates, Text } from './fields.ts';
 import { OutcomeId, SkillId, Slug } from './identifiers.ts';
+import { diagramSchemas } from '../../diagrams/diagram-props.ts';
 
 const maxBandPercent = 100;
 const band = z
@@ -105,6 +106,22 @@ export const CaseFile = z.strictObject({
         autoChecks: z.array(autoCheck),
         rubric: SelfAssessmentRubric,
         exemplar: Text,
+        exemplarDrawings: z
+          .array(
+            z.discriminatedUnion('component', [
+              z.strictObject({
+                component: z.literal('drawing/IsoView'),
+                props: diagramSchemas['drawing/IsoView'],
+                caption: Text,
+              }),
+              z.strictObject({
+                component: z.literal('drawing/OrthoViews'),
+                props: diagramSchemas['drawing/OrthoViews'],
+                caption: Text,
+              }),
+            ]),
+          )
+          .optional(),
       }),
     )
     .min(1),

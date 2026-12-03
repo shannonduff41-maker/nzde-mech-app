@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A supplier says its storage bin opens faster than a competitor’s, without showing a method."
     },
     "expected": {
       "response": ["b", "c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A procurement note repeats a vendor claim that a bin opens faster than its rival. The exact revisions and test procedure are absent."
     },
     "expected": {
       "response": ["b", "c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A workshop proposes paying more for a product after reading a supplier’s speed claim. The supervisor wants a suitable, reproducible comparison before deciding."
     },
     "expected": {
       "response": ["b", "c"]

@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s08"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The reviewer is checking a reference to a fictional print book. Ana Keane, 2021, Cart Trials for Small Workshops, 2nd edition, Kōwhai Press, Dunedin, New Zealand. This is the second cited source. The title fragment would be italic.",
+        "An illustrated handout cites a second source. It is the print book Cart Trials for Small Workshops by Ana Keane, second edition, Kōwhai Press, Dunedin, New Zealand, 2021. Form the reference to accompany the handout.",
+        "During a bibliography review, a colleague forgot to list Ana Keane’s print book cited as [2]. The title is Cart Trials for Small Workshops, second edition, published by Kōwhai Press in Dunedin, New Zealand, in 2021. Reconstruct the entry."
+      ]
     }
   },
-  "stem": "The {{team}} is checking a reference to a fictional print book. Ana Keane, 2021, Cart Trials for Small Workshops, 2nd edition, Kōwhai Press, Dunedin, New Zealand. This is the second cited source. The title fragment would be italic.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -31,8 +35,8 @@
       },
       "workedSolution": "Assign the source [2]. Write A. Keane, then the italic title and edition. The publishing details read Dunedin, New Zealand: Kōwhai Press, 2021.",
       "hint": [
-        "Identify the first field.",
-        "Pair the remaining fields with their jobs before placing them."
+        "Start with the bracketed number assigned at first mention.",
+        "Keep the initial before Keane’s family name and leave the year with the publishing details."
       ]
     }
   ],

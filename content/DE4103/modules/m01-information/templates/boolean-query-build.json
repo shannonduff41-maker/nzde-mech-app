@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s02"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The catalogue accepts AND, OR and parentheses. Start with the equipment group and finish with the problem group.",
+        "Two equipment words describe the same object in different records. You only want results that mention the problem as well. Keep the synonyms in one group first.",
+        "An initial search returned the problem in unrelated equipment. In the catalogue query, require one of the equipment names and combine that group with the problem at the end."
+      ]
     }
   },
-  "stem": "{{team}}. The catalogue accepts AND, OR and parentheses. Start with the equipment group and finish with the problem group.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -23,8 +27,8 @@
       },
       "workedSolution": "OR broadens a concept group. AND requires both the equipment and problem concepts.",
       "hint": [
-        "Identify the first field.",
-        "Pair the remaining fields with their jobs before placing them."
+        "Keep the two equipment synonyms inside one group.",
+        "Put OR inside the equipment group and join the whole group to the problem term."
       ]
     }
   ],

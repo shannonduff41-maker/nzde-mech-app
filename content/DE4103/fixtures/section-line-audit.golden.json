@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "The block was cut lengthwise through the axis of a straight bore."
     },
     "expected": {
       "response": [
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "An inspection sheet shows a longitudinal section along a straight bore. The drafter needs to distinguish the cut face and the opening from other edges."
     },
     "expected": {
       "response": [
@@ -33,7 +33,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A workshop sees the cutaway of a bored block and asks whether the opening and the bore axis should use the same line. The cutting plane passes along the bore."
     },
     "expected": {
       "response": [

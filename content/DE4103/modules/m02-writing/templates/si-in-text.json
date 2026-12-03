@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s08"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A result is twenty-five kilonewtons.",
+        "A force gauge result is twenty-five kilonewtons. Choose the correct form for the findings paragraph.",
+        "A test report spells out a force of twenty-five kilonewtons in its notes. The data table needs the numerical value followed by the SI unit symbol."
+      ]
     }
   },
-  "stem": "{{team}}. A result is twenty-five kilonewtons.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "The prefix k is lower case and the newton symbol N is upper case. Put a space between the value and unit symbol.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Separate the value and unit. In kilonewton the prefix and force symbol use different capitalisation."
+      ]
     }
   ],
   "cite": [

@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s01"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "Two product brochures both call their castors “durable”. You need a common test method.",
+        "Two suppliers use incompatible endurance claims for cart wheels. The test lead needs a source that specifies one procedure everyone can apply.",
+        "For a castor comparison, a buyer has two glossy sheets but no defined endurance test. Find the type of source that could supply common conditions."
+      ]
     }
   },
-  "stem": "{{team}}. Two product brochures both call their castors “durable”. You need a common test method.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "A standard can specify how to run and report a test. Check that its scope includes the products and conditions you are comparing.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "You need a common test procedure, not another description of how long a castor lasts."
+      ]
     }
   ],
   "cite": [

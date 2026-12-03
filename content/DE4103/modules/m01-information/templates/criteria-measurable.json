@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s06"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A workshop compares bin access in a timed trial.",
+        "The morning and evening shifts will each try the same storage options. The comparison needs a measure of how quickly users retrieve a named kit.",
+        "A workshop has three proposed bin layouts and wants a repeatable figure for access. The time to retrieve the same kit can be measured under shared conditions."
+      ]
     }
   },
-  "stem": "{{team}}. A workshop compares bin access in a timed trial.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Specify the statistic, units, conditions and direction. Someone else could repeat the procedure and score another option.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Look for a retrieval statistic, its unit and a task you could repeat under the same conditions."
+      ]
     }
   ],
   "cite": [

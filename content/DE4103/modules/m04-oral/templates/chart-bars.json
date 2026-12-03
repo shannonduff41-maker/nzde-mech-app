@@ -1,0 +1,63 @@
+{
+  "id": "DE4103.m04.t.chart-bars",
+  "title": "Compare categories without a false trend",
+  "outcomes": ["DE4103.LO2"],
+  "skills": ["DE4103.LO2.s03"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A comparison slide shows the number of damaged boxes for each of four packaging types in equal-sized trials.",
+        "A presentation compares the measured mass of three separate prototype brackets.",
+        "A committee wants a quick comparison of median retrieval time across three workshop layouts."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which chart makes the intended comparison clearest?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "b",
+            "text": "A line connecting categories to show change over time."
+          },
+          {
+            "id": "c",
+            "text": "A bar chart with the baseline just below the shortest bar.",
+            "misconception": "truncated-bar-baseline"
+          },
+          {
+            "id": "d",
+            "text": "A pie chart treating each measurement as a share of a meaningful whole."
+          },
+          {
+            "id": "a",
+            "text": "A bar chart with separate named categories and a zero baseline."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "The categories have no inherent time order.",
+        "On a bar chart, the length itself is the visual measure."
+      ],
+      "workedSolution": "These are distinct categories. A zero baseline keeps bar length proportional to the quantity and avoids exaggerating differences."
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "18",
+      "pages": "235–262"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/chart-bars.golden.json",
+  "quick": true
+}

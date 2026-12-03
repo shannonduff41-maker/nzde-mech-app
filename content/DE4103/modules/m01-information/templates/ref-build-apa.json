@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s08"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The reviewer is checking a reference to a fictional print book. Hana Te Rito, 2022, Workshop Storage Trials, 2nd edition, Fern Press, Nelson, New Zealand. The title fragment would be italic in the reference.",
+        "A catalogue note paraphrases Hana Te Rito’s print book Workshop Storage Trials. The copy is the second edition, published in 2022 by Fern Press in Nelson, New Zealand. Prepare its APA 7 reference.",
+        "In an APA 7 editing exercise, replace a rough note reading “Hana Te Rito, Workshop Storage Trials, 2nd edition, Nelson, New Zealand, Fern Press, 2022” with the corresponding reference fields."
+      ]
     }
   },
-  "stem": "The {{team}} is checking a reference to a fictional print book. Hana Te Rito, 2022, Workshop Storage Trials, 2nd edition, Fern Press, Nelson, New Zealand. The title fragment would be italic in the reference.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -29,8 +33,8 @@
       },
       "workedSolution": "Use Te Rito, H. (2022). Then italicise Workshop storage trials in sentence case, put the edition in non-italic parentheses and finish with Fern Press. Omit Nelson, New Zealand.",
       "hint": [
-        "Identify the first field.",
-        "Pair the remaining fields with their jobs before placing them."
+        "Begin with Te Rito’s family name and initial.",
+        "The title follows the year. The edition is outside the title and APA 7 omits the city."
       ]
     }
   ],

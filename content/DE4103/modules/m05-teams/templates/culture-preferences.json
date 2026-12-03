@@ -1,0 +1,61 @@
+{
+  "id": "DE4103.m05.t.culture-preferences",
+  "title": "Ask about local preferences respectfully",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s06"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Your team has been invited to meet mana whenua in a setting new to you.",
+        "A project lead asks how to organise a conversation with local hapū.",
+        "A colleague is preparing a first visit with representatives from an iwi organisation."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "How should the team prepare?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "d",
+            "text": "Avoid names and treat the visit as a formality."
+          },
+          {
+            "id": "a",
+            "text": "Ask the appropriate contact about local tikanga, how to address people and the preferred way to share information."
+          },
+          {
+            "id": "b",
+            "text": "Assume every group follows the same protocol."
+          },
+          {
+            "id": "c",
+            "text": "Ask a colleague to invent an opening for the visit."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Use the contact who can speak to the visit and setting.",
+        "Check what matters locally before the meeting."
+      ],
+      "workedSolution": "Local practice and preferences should come from the people involved. Asking early shows respect and improves participation."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "5"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/culture-preferences.golden.json",
+  "quick": true
+}

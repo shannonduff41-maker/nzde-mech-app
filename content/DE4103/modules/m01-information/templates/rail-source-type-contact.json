@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s01"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A fictional rail depot’s cart sheet lists deck width and mass but no lead time for replacement handles.",
+        "In a fictional rail store, a cart needs a replacement handle. The illustrated catalogue confirms the model number, but its dispatch date is unknown.",
+        "A fictional depot needs replacement handles before a planned trial. A supplier sheet confirms dimensions while providing no inventory or lead-time estimate."
+      ]
     }
   },
-  "stem": "{{team}}. A fictional rail depot’s cart sheet lists deck width and mass but no lead time for replacement handles.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Ask the supplier about the specific model and record when the estimate was provided.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "The missing fact is current supply information for a replacement handle. Who can check it today?"
+      ]
     }
   ],
   "cite": [

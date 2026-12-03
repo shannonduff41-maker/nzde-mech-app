@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The tools team is circulating an internal memo about a trial."
     },
     "expected": {
       "response": [
@@ -14,7 +14,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A decision about a storage trial needs a traceable internal message. Identify what each memo header records."
     },
     "expected": {
       "response": [
@@ -27,7 +27,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "An incoming maintenance shift finds two versions of a trial memo. Match each header to the detail they can use to check who sent it and what it concerns."
     },
     "expected": {
       "response": [

@@ -1,0 +1,67 @@
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 68ch;
+}
+
+.stack > * {
+  margin-block: 0;
+}
+
+.panel {
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.field textarea {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 6rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  padding: var(--space-2);
+}
+
+.editor textarea {
+  min-block-size: 18rem;
+}
+
+.prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.band {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding-block: var(--space-2);
+}
+
+.band input {
+  flex: none;
+}
+
+.audio {
+  max-inline-size: 100%;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+}

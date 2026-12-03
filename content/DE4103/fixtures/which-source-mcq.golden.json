@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "Two product brochures both call their castors “durable”. You need a common test method."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "Two suppliers use incompatible endurance claims for cart wheels. The test lead needs a source that specifies one procedure everyone can apply."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "For a castor comparison, a buyer has two glossy sheets but no defined endurance test. Find the type of source that could supply common conditions."
     },
     "expected": {
       "response": ["b"]

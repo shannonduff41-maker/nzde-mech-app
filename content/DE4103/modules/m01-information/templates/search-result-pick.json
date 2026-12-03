@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s02"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A bench trial compares removable markers on powder-coated steel.",
+        "The workshop plans to remove temporary labels from powder-coated steel. Search results include suppliers’ claims, steel cleaning notes and a documented marker trial on painted steel.",
+        "A planned marking trial uses powder-coated steel. The technician needs a source describing how tested markers come off a comparable coated surface, with enough detail to assess the method."
+      ]
     }
   },
-  "stem": "{{team}}. A bench trial compares removable markers on powder-coated steel.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Prioritise an article with a relevant surface and a method you can inspect. Check how closely its coating matches yours.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Look for a study that tested a similar coated surface and explains how it assessed marker removal."
+      ]
     }
   ],
   "cite": [

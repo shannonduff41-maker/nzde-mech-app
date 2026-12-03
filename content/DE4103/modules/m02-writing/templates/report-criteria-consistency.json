@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s05"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A three-option report measures loading time for two options and uses marketing claims for the other.",
+        "A purchase report times loading for two products and relies on a third supplier’s speed claim for the remaining option. Improve how the evaluation treats the three products.",
+        "A team says option C is quickest because its brochure is positive, while options A and B were timed under a shared method. Decide what must change in the report."
+      ]
     }
   },
-  "stem": "{{team}}. A three-option report measures loading time for two options and uses marketing claims for the other.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Use a consistent method and criteria. Where evidence is missing, explain the gap and its effect on the recommendation.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Find the option without a comparable loading-time measurement and decide what evidence is missing."
+      ]
     }
   ],
   "cite": [

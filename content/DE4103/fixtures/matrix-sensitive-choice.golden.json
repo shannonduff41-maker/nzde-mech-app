@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "Option A wins at the agreed weights. A small, plausible shift in the access weight puts B first."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A manager expects the matrix to give one clear winner. Option A leads on the agreed scores, but a reasonable change to the access weight puts B ahead."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "The evening shift values access more than the original workshop group. Option A led originally and B leads if access receives that higher weight."
     },
     "expected": {
       "response": ["c"]

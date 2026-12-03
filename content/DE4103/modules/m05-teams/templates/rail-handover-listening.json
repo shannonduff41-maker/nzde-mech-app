@@ -1,0 +1,63 @@
+{
+  "id": "DE4103.m05.t.rail-handover-listening",
+  "title": "Clarify a rail training handover",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s01"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fictional handover mentions two workshop training rigs. One logged an unusual lock rod displacement and the record omits the rig identifier. The readings are assumed for this problem.",
+        "In a fictional training workshop, a colleague says an electro-mechanical points machine rehearsal produced a different stroke reading. Two rigs were demonstrated. The readings are assumed for this problem.",
+        "At a fictional training depot the handover cites a movement check, but both trial records have the same file title. The readings are assumed for this problem."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which reply keeps an observation tied to its source?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "b",
+            "text": "Treat the unusual record as a setting instruction."
+          },
+          {
+            "id": "c",
+            "text": "Assume it came from the last trial you saw."
+          },
+          {
+            "id": "d",
+            "text": "Label both rigs as producing the same result."
+          },
+          {
+            "id": "a",
+            "text": "Repeat the recorded observation and ask which training rig and trial the record refers to."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Find the missing identifier before drawing conclusions.",
+        "Check the specific rig and trial against the record."
+      ],
+      "workedSolution": "A clear source lets the team check what was observed. A training observation gives no authority for a real equipment setting."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3",
+      "section": "3.3"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/rail-handover-listening.golden.json",
+  "quick": true,
+  "contexts": ["rail"]
+}

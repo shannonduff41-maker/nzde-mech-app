@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "All eligible options meet the same requirements and higher overall grades are better. The cost criterion rewards lower cost."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "An evaluation board wants a single score for eligible workstations. It agrees that spending less deserves a better cost score and that all criteria are scored in the same direction."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A team has eligible quotes priced in dollars and condition measures already on a high-is-good scale. It needs to compare cost with those measures."
     },
     "expected": {
       "response": ["b"]

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional bench figure for an electro-mechanical points machine gives one lock rod displacement in the caption and another at the diagram label. Values are assumed for this problem."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional rail workshop training figure identifies two different detector rod movement values for the same plotted point. Values are assumed for this problem."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional rail workshop handout assigns two travel values to the same bench trace feature. Values are assumed for this problem. A learner asks which label to trust."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s06"],
   "difficulty": "core",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A bore runs through a rectangular plate, perpendicular to the end faces.",
+        "An inspector studies the side and end views of a plate with a through-bore. Match each line style to what it communicates.",
+        "A team compares a plate drawing with a physical sample. The bore is perpendicular to the end faces. Label the linework for outline, obscured detail and bore centre."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. A bore runs through a rectangular plate, perpendicular to the end faces.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

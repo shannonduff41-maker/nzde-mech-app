@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "A step begins halfway across a tray. The sketch shows the step close to the left edge, with its receding line nearly horizontal."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "The shop lead marks up a sketch of a stepped tray. The real step begins at mid-width, but the drawing shifts it left and flattens the receding edge."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A draft tray picture is meant to communicate its halfway step. A second reader sees a small step near the left edge and a depth line that looks almost horizontal. Decide what to correct."
     },
     "expected": {
       "response": ["c"]

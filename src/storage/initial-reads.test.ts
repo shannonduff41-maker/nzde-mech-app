@@ -6,6 +6,7 @@ import { afterEach, expect, test } from 'vitest';
 import { studyDatabaseName } from './database-info';
 import { studyDatabase } from './db';
 import {
+  hasDashboardRecords,
   hasStoredAssessment,
   readLessonStart,
   readMasteryStart,
@@ -23,6 +24,7 @@ afterEach(async () => {
 });
 
 test('cold reads leave a new browser without a database until its first write', async () => {
+  expect(await hasDashboardRecords()).toBe(false);
   expect(await readPracticeStart(lesson, version, false)).toEqual({
     saved: { text: undefined, draft: undefined },
     hasEvidence: false,
@@ -48,6 +50,7 @@ test('cold reads leave a new browser without a database until its first write', 
     studyDatabaseName,
   );
   await recordLessonOpened(lesson);
+  expect(await hasDashboardRecords()).toBe(true);
   expect(await readLessonStart(lesson, reportId)).toMatchObject({
     opened: true,
     completed: false,

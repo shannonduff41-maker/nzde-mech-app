@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A fictional rail depot’s cart sheet lists deck width and mass but no lead time for replacement handles."
     },
     "expected": {
       "response": ["d"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "In a fictional rail store, a cart needs a replacement handle. The illustrated catalogue confirms the model number, but its dispatch date is unknown."
     },
     "expected": {
       "response": ["d"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A fictional depot needs replacement handles before a planned trial. A supplier sheet confirms dimensions while providing no inventory or lead-time estimate."
     },
     "expected": {
       "response": ["d"]

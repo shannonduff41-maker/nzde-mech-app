@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "Fictional practice case. A community workshop wants a small shelf that folds against a wall when staff move a trolley past it. A non-technical reader needs to see where the shelf hinges and what changes when it folds. Work on paper, then compare your sketch with the checklist."
     },
     "expected": {
       "response": null
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A shared workshop needs an illustrated shelf concept so an owner can see how it folds to give a trolley more room. Sketch it on paper with labels before reviewing the criteria."
     },
     "expected": {
       "response": null
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A technician describes a shelf that hinges at the wall and folds clear of the trolley path. Draw the use and folded positions for a reader unfamiliar with the workshop."
     },
     "expected": {
       "response": null

@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A chart shows median retrieval time for three tool layouts tested with the same returned kit. Both axes already have names and applicable units."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A report editor separates a retrieval chart from its main text. The chart shows three tool layouts tested with the same returned kit. Preserve the condition that made the comparison fair."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A workshop supervisor will use one chart during a short briefing. Axes for median retrieval time and layout are already labelled. Choose a caption that tells them what the team kept the same."
     },
     "expected": {
       "response": ["b"]

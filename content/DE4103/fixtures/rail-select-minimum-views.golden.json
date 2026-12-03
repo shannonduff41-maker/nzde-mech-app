@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "A fictional rail workshop needs a label plate with two different holes through its broad face. The plate has uniform thickness and both holes appear circular from the front."
     },
     "expected": {
       "response": ["a"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A fictional rail training rig needs a flat legend plate with two different holes through its broad face. Thickness is constant."
     },
     "expected": {
       "response": ["a"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A fictional rail store needs a replacement identification plate of uniform thickness. Its outline and two different through-holes are all visible in one face-on view."
     },
     "expected": {
       "response": ["a"]

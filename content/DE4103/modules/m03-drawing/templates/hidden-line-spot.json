@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s06"],
   "difficulty": "exam",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "This side view looks across a bore whose axis runs left to right.",
+        "A guide block contains a through-bore running left to right. From this side the bore sits behind solid material. Identify the lines that represent it.",
+        "Someone tracing a side view wants to see where the straight bore runs inside the block. Its axis is horizontal and the bore walls are obscured."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. This side view looks across a bore whose axis runs left to right.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

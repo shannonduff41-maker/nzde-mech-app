@@ -1,19 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { allowStudyAhead } from './study-ahead';
+
 import type { Locator, Page, TestInfo } from '@playwright/test';
 
 const lesson = '/p/DE4103/m/m03/l/l05';
 const drill = (number: string, template: string) =>
   `/practice/DE4103.m03.l${number}?template=DE4103.m03.t.${template}`;
-
-async function allowStudyAhead(page: Page) {
-  await page.goto('/settings');
-  const control = page.getByRole('checkbox', { name: 'Allow study ahead' });
-  await control.press('Space');
-  await expect(control).toBeChecked();
-  await expect(page.getByText('Study settings saved.')).toBeVisible();
-}
 
 async function accessibility(page: Page) {
   const { violations } = await new AxeBuilder({ page })

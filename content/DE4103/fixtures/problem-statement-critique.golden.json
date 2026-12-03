@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "In a fictional tool store the morning crew often queues for shared gauges. A new cupboard has been suggested."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "The next shift cannot begin gauge checks while people queue at the morning issue point. A proposal suggests a scanner before the team has agreed on the problem."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A room change is ruled out for a fictional shared gauge store. The morning issue process causes delays and the supervisor wants a statement that leaves alternatives open."
     },
     "expected": {
       "response": ["b"]

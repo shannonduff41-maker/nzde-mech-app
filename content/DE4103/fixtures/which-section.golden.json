@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A line reads: “Under identical trial conditions, the shallow tray took less time to check than the deep one.”"
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A reviewer finds “The shallow tray took less time to check than the deep one under identical conditions” in a report’s conclusion. Where should the measured result first be presented?"
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "While drafting a report, an author compares two trays using the same trial conditions and observes that the shallow one is faster to check. Decide which section first records the evidence."
     },
     "expected": {
       "response": ["c"]

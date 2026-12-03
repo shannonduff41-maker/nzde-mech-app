@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s01"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A supplier’s sheet lists deck width and mass but no lead time for replacement wheels.",
+        "A wheel cracked on a workshop cart and the inventory team needs to know how soon a replacement for this model can arrive. The data sheet gives only installation information.",
+        "An illustrated parts sheet identifies the spare wheel, but the team needs a delivery estimate for its planned maintenance window. The price and stock information are absent."
+      ]
     }
   },
-  "stem": "{{team}}. A supplier’s sheet lists deck width and mass but no lead time for replacement wheels.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "The supplier can confirm stock and current lead time for the model. Note the date because availability can change.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Stock and dispatch times for a wheel can change between editions of a product sheet."
+      ]
     }
   ],
   "cite": [

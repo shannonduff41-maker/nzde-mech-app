@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A bench trial compares removable markers on powder-coated steel."
     },
     "expected": {
       "response": ["a"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "The workshop plans to remove temporary labels from powder-coated steel. Search results include suppliers’ claims, steel cleaning notes and a documented marker trial on painted steel."
     },
     "expected": {
       "response": ["a"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A planned marking trial uses powder-coated steel. The technician needs a source describing how tested markers come off a comparable coated surface, with enough detail to assess the method."
     },
     "expected": {
       "response": ["a"]

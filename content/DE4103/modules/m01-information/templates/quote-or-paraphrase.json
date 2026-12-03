@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s09"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A report reproduces a distinctive phrase word for word from a paginated source.",
+        "An engineer includes one striking phrase exactly as written in a printed technical report. A reader should be able to find it again.",
+        "A draft borrows a short phrase unchanged from a page in a fictional handbook. Choose the conventions to show where the author's wording begins and ends."
+      ]
     }
   },
-  "stem": "{{team}}. A report reproduces a distinctive phrase word for word from a paginated source.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "Quotation marks distinguish exact words and the page locator lets a reader find them.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "The words are copied exactly. Give the reader a clear boundary and a way to find the passage."
+      ]
     }
   ],
   "cite": [

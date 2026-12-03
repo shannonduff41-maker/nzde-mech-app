@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m04.t.review-evidence",
+  "title": "Anchor your self-review in evidence",
+  "outcomes": ["DE4103.LO2"],
+  "skills": ["DE4103.LO2.s06"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Your recording has one point where you name a result before explaining the axes.",
+        "Your rehearsal partner notes that you use technical terms before explaining them.",
+        "A timing log shows the second section took far longer than expected."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which review note is most useful for a second rehearsal?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "b",
+            "text": "Write that the whole talk felt poor and start again."
+          },
+          {
+            "id": "c",
+            "text": "Rate the slides without checking what you said."
+          },
+          {
+            "id": "d",
+            "text": "Record your satisfaction with no example."
+          },
+          {
+            "id": "a",
+            "text": "Identify the moment and its effect on a listener, then name one change to test."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "A useful review can point back to a specific slide or moment.",
+        "Make the next run test the change."
+      ],
+      "workedSolution": "Tie your judgement to an actual moment so you can repeat the comparison after making a change."
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "19",
+      "pages": "263–267"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/review-evidence.golden.json",
+  "quick": true
+}

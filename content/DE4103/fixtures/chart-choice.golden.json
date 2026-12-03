@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "You measured a drying tray’s mass at regular times and want to show when the mass stopped falling quickly."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A noise meter logged readings in order through an equipment cycle. You want to show when noise increased."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "You took temperature readings at even intervals during a test and want to show when the readings levelled off."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

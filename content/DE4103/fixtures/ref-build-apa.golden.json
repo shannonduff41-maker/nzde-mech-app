@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The reviewer is checking a reference to a fictional print book. Hana Te Rito, 2022, Workshop Storage Trials, 2nd edition, Fern Press, Nelson, New Zealand. The title fragment would be italic in the reference."
     },
     "expected": {
       "response": [
@@ -15,7 +15,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A catalogue note paraphrases Hana Te Rito’s print book Workshop Storage Trials. The copy is the second edition, published in 2022 by Fern Press in Nelson, New Zealand. Prepare its APA 7 reference."
     },
     "expected": {
       "response": [
@@ -29,7 +29,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "In an APA 7 editing exercise, replace a rough note reading “Hana Te Rito, Workshop Storage Trials, 2nd edition, Nelson, New Zealand, Fern Press, 2022” with the corresponding reference fields."
     },
     "expected": {
       "response": [

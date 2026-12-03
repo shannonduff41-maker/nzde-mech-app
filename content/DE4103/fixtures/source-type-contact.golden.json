@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A supplier’s sheet lists deck width and mass but no lead time for replacement wheels."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A wheel cracked on a workshop cart and the inventory team needs to know how soon a replacement for this model can arrive. The data sheet gives only installation information."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "An illustrated parts sheet identifies the spare wheel, but the team needs a delivery estimate for its planned maintenance window. The price and stock information are absent."
     },
     "expected": {
       "response": ["c"]

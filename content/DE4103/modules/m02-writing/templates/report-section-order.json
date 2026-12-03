@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s05"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The draft has the usual front matter and separates its main discussion into four sections.",
+        "A team has assembled four main sections for a recommendation report. Put the sections in the order a decision-maker needs after reading the summary.",
+        "A report draft moves directly to the recommendation before the comparison. Arrange the four main sections so the evidence supports the action."
+      ]
     }
   },
-  "stem": "{{team}}. The draft has the usual front matter and separates its main discussion into four sections.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -28,8 +32,8 @@
       },
       "workedSolution": "Set up the question and method, compare the options, interpret the evidence and then state the action it supports.",
       "hint": [
-        "Identify the first field.",
-        "Pair the remaining fields with their jobs before placing them."
+        "Set up the purpose and method before displaying the comparisons.",
+        "Explain what the findings mean before asking for a next step."
       ]
     }
   ],

@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The workshop crew wants approval for a short layout trial."
     },
     "expected": {
       "response": [
@@ -15,7 +15,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A crew is asking for approval before trying a different bench layout. Arrange the proposed email in the order the manager reads it."
     },
     "expected": {
       "response": [
@@ -29,7 +29,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A supervisor has promised to consider a short label trial. Put the draft approval request in order from the inbox subject to the final sign-off."
     },
     "expected": {
       "response": [

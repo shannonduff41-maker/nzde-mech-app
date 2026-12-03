@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A brief asks for New Zealand government documents about maintenance records. The search engine supports site restrictions."
     },
     "expected": {
       "response": ["site:govt.nz"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A review of equipment logs needs records guidance issued by a New Zealand government body. General websites dominate the results."
     },
     "expected": {
       "response": ["site:govt.nz"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A team needs to find New Zealand government maintenance-record documents in a search engine that can restrict the domain. Refine the search to the relevant sites."
     },
     "expected": {
       "response": ["site:govt.nz"]

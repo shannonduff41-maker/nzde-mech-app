@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m05.t.feedback-private",
+  "title": "Choose the setting for feedback",
+  "outcomes": ["DE4103.LO5"],
+  "skills": ["DE4103.LO5.s02"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A teammate missed a handover detail and colleagues start blaming them in a group chat.",
+        "A colleague used an older revision and appears embarrassed in front of the project team.",
+        "During a review a person misreads an instruction and others laugh."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "How can you repair the work and preserve a respectful relationship?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Clarify the immediate issue for the group and discuss the person’s experience privately."
+          },
+          {
+            "id": "b",
+            "text": "Post a public summary of the person’s past errors."
+          },
+          {
+            "id": "c",
+            "text": "Wait until the next reporting cycle to address the issue."
+          },
+          {
+            "id": "d",
+            "text": "Ask a different colleague to intervene without explaining the evidence."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Separate the information everyone needs from a personal conversation.",
+        "Give the colleague an opportunity to describe what happened."
+      ],
+      "workedSolution": "The group needs the corrected work. A private conversation leaves room to understand contributing factors and agree a practical change."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "3",
+      "section": "3.3"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/feedback-private.golden.json",
+  "quick": true
+}

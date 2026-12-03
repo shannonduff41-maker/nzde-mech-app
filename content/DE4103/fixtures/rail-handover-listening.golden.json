@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional handover mentions two workshop training rigs. One logged an unusual lock rod displacement and the record omits the rig identifier. The readings are assumed for this problem."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "In a fictional training workshop, a colleague says an electro-mechanical points machine rehearsal produced a different stroke reading. Two rigs were demonstrated. The readings are assumed for this problem."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "At a fictional training depot the handover cites a movement check, but both trial records have the same file title. The readings are assumed for this problem."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "You need a signed external record asking a supplier to verify the parts shipped under a particular order."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "The buyer needs a signed record from an outside supplier confirming which parts were shipped against a named order."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "An incorrect delivery is suspected. Choose a format that can name the supplier and order and create a signed, traceable request for confirmation."
     },
     "expected": {
       "response": ["c"]

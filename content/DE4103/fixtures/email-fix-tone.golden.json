@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A colleague has the spare latches needed for a bench check."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "You need the stores colleague to bring the spare latches to a bench check. The message must identify the requested help and its purpose."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A colleague offers to help with a latch comparison after handover. Draft the request that tells them what to bring and when you will need it."
     },
     "expected": {
       "response": ["c"]

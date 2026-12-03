@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "Fictional finding: “Ingress was observed at the join during the spray check. Performance in dust was not assessed.”"
     },
     "expected": {
       "response": null
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "The owner asks what the spray check found. Water got in through the join and the team did not assess airborne dust. State both facts for a general reader."
     },
     "expected": {
       "response": null
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A plain-language panel must summarise an “ingress at the join” result from a spray test, with dust performance recorded as untested. Write the short result."
     },
     "expected": {
       "response": null

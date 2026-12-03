@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A short trial found a bench mat reduced the number of dropped parts on a clean surface. No other surfaces were tested."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "An owner wants to know whether to trial a benchtop mat. The only observation was fewer dropped pieces on a clean test surface."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A handover note describes a bench mat that helped with dropped parts. The team only tested a clean surface and the note is for someone outside the technical group."
     },
     "expected": {
       "response": ["b"]

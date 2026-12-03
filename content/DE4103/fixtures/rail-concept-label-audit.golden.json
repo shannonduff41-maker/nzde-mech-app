@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "A fictional rail workshop sketches a fold-down shelf. The supervisor needs to see the pivot and where to grip it."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A fictional rail training group draws a fold-up display board. The instructor needs to know what pivots and where to lift."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A fictional rail store prepares a concept sketch of a hinged counting surface. The new user needs to locate the pivot and the lifting edge."
     },
     "expected": {
       "response": ["b"]

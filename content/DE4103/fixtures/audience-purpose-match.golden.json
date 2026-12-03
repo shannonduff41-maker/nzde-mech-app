@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A workshop team has three readers for its cart trial."
     },
     "expected": {
       "response": [
@@ -22,7 +22,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "Three people review a cart trial. One approves bench time, another runs the test and a third needs to know the outcome. Pair each role with a useful document."
     },
     "expected": {
       "response": [
@@ -43,7 +43,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A workshop lead is preparing separate messages for a decision-maker, a participating technician and the staff affected by a cart trial. Match the purpose to what they read."
     },
     "expected": {
       "response": [

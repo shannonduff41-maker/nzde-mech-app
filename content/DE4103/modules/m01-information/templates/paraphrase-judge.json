@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s09"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "Fictional source: “The lid resisted spray from the front during the bench trial, but the rear seam was outside the test area.”",
+        "The owner wants one cited line for a purchase note. Rangi (2021) found the lid resisted front spray in the bench test. The procedure excluded the rear seam. Which restatement would the owner be able to rely on?",
+        "A review slide needs to attribute Rangi’s 2021 result without repeating the source wording. Spray applied from the front did not get through. The test gave no result for the rear seam."
+      ]
     }
   },
-  "stem": "{{team}}. Fictional source: “The lid resisted spray from the front during the bench trial, but the rear seam was outside the test area.”",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "The second version states the finding and the gap in evidence in a new structure, then identifies the source.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Keep where the lid was tested and what remained untested. Look for an independently phrased sentence."
+      ]
     }
   ],
   "cite": [

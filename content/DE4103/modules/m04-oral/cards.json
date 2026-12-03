@@ -1,0 +1,37 @@
+[
+  {
+    "id": "DE4103.m04.c.signpost-pick",
+    "lesson": "DE4103.m04.l01",
+    "kind": "concept",
+    "front": "Signpost a transition — What principle would you apply?",
+    "back": "A useful signpost identifies the next piece of reasoning. It gives the listener a way to organise the evidence they will hear."
+  },
+  {
+    "id": "DE4103.m04.c.slide-takeaway",
+    "lesson": "DE4103.m04.l02",
+    "kind": "concept",
+    "front": "Write a takeaway title — What principle would you apply?",
+    "back": "A takeaway title gives the comparison meaning as the audience looks at the supporting figure."
+  },
+  {
+    "id": "DE4103.m04.c.chart-choice",
+    "lesson": "DE4103.m04.l03",
+    "kind": "concept",
+    "front": "Choose a time-series chart — What principle would you apply?",
+    "back": "The measurements have a meaningful time order. A line makes the rise, fall or plateau visible when the intervals are plotted correctly."
+  },
+  {
+    "id": "DE4103.m04.c.delivery-cues",
+    "lesson": "DE4103.m04.l04",
+    "kind": "concept",
+    "front": "Use cues while speaking — What principle would you apply?",
+    "back": "Cues help you remember the sequence while keeping attention on the audience. A pause gives listeners time to interpret the finding."
+  },
+  {
+    "id": "DE4103.m04.c.question-clarify",
+    "lesson": "DE4103.m04.l05",
+    "kind": "concept",
+    "front": "Clarify a question before answering — What principle would you apply?",
+    "back": "Brief clarification identifies the uncertainty and lets you give a short, relevant answer."
+  }
+]

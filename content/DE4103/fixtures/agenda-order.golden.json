@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "scenario": "A short meeting will decide which workshop bench to trial first."
+    },
+    "expected": {
+      "response": [
+        "Confirm the decision and available time",
+        "Review the evidence and invite concerns",
+        "Compare options using the criteria",
+        "Confirm the action, owner and check-in"
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A team has to choose a measurement plan before collecting new data."
+    },
+    "expected": {
+      "response": [
+        "Confirm the decision and available time",
+        "Review the evidence and invite concerns",
+        "Compare options using the criteria",
+        "Confirm the action, owner and check-in"
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A facility group must select a temporary store layout for a pilot."
+    },
+    "expected": {
+      "response": [
+        "Confirm the decision and available time",
+        "Review the evidence and invite concerns",
+        "Compare options using the criteria",
+        "Confirm the action, owner and check-in"
+      ]
+    }
+  }
+]

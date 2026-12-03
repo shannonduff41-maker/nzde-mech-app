@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s09"],
   "difficulty": "core",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "The cutting plane passes through a metal spacer and its empty through-hole.",
+        "A machinist prepares the section of a bored spacer for an instruction sheet. At the cutting plane there is metal around an open through-hole.",
+        "A drafting student shades the whole cut view of a hollow spacer. The section passes through solid material and the through-hole. Identify which areas are hatched."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. The cutting plane passes through a metal spacer and its empty through-hole.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

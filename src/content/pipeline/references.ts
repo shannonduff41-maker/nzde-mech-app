@@ -722,6 +722,12 @@ function checkLink(
       );
     }
     if (href.startsWith('/p/')) {
+      const [, studioPaper, tool] =
+        /^p\/([^/]+)\/(studio|rehearsal)$/u.exec(path) ?? [];
+      const studio = studioPaper
+        ? c.papers.get(studioPaper)?.data.studio
+        : undefined;
+      if (studio && (tool === 'studio' || studio.rehearsal)) return;
       const [, code, module, lesson] =
         /^p\/([^/]+)(?:\/m\/([^/]+)(?:\/l\/([^/]+))?)?\/?$/u.exec(path) ?? [];
       if (code && c.papers.has(code)) {

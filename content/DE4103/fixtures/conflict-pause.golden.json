@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "An option review turns into criticism of the person who proposed an option."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "People begin citing old unrelated mistakes during a decision about a new workflow."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A disagreement about a test result becomes a debate about which shift works harder."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

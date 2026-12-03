@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "An operations group will hear your recommendation about changing how replacement parts are stored."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A makerspace committee will hear your recommendation about how to reduce dust near the assembly table."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A site coordinator will hear your recommendation about how to label shared measuring equipment."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

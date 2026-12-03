@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s08"],
   "difficulty": "core",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "A fictional supplier sends a print marked Revision C, 1:5, mm and third angle.",
+        "A technician is about to check a component against a replacement print. The title block reads Revision C, 1:5, mm and third angle. Interpret each field before measuring.",
+        "A team receives two copies of a supplier print. The current copy is marked Revision C, 1:5, mm and third angle. Match the markings to the checks the team should make."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. A fictional supplier sends a print marked Revision C, 1:5, mm and third angle.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

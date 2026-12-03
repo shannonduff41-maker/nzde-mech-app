@@ -15,6 +15,16 @@ export const routes = [
   { path: '/p/DE4103/m/m03/l/l05', heading: 'Choosing and drawing views' },
   { path: '/practice/DE4103.m03.l05', heading: 'Practice' },
   { path: '/checkpoint/DE4103.m03', heading: 'Checkpoint' },
+  { path: '/p/DE4103/studio', heading: 'Assessment studio' },
+  {
+    path: '/p/DE4103/studio/shared-gauge-rack',
+    heading: 'A rack for shared gauges',
+  },
+  {
+    path: '/p/DE4103/studio/shared-gauge-rack/manager-email',
+    heading: 'Email to the workshop manager',
+  },
+  { path: '/p/DE4103/rehearsal', heading: 'Oral rehearsal' },
   { path: '/p/DE5304', heading: 'Electrical Fundamentals' },
   { path: '/p/DE0000/m/m02', heading: 'Motion review' },
   { path: '/p/DE0000/m/m02/l/l01', heading: 'Checking a change in speed' },

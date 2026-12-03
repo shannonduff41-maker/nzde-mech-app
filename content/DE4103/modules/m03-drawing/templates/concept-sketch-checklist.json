@@ -5,16 +5,16 @@
   "skills": ["DE4103.LO4.s11"],
   "difficulty": "stretch",
   "params": {
-    "site": {
+    "scenario": {
       "kind": "choice",
       "values": [
-        "small repair workshop",
-        "community tool library",
-        "training workshop"
+        "Fictional practice case. A community workshop wants a small shelf that folds against a wall when staff move a trolley past it. A non-technical reader needs to see where the shelf hinges and what changes when it folds. Work on paper, then compare your sketch with the checklist.",
+        "A shared workshop needs an illustrated shelf concept so an owner can see how it folds to give a trolley more room. Sketch it on paper with labels before reviewing the criteria.",
+        "A technician describes a shelf that hinges at the wall and folds clear of the trolley path. Draw the use and folded positions for a reader unfamiliar with the workshop."
       ]
     }
   },
-  "stem": "Fictional case at a {{site}}. Fictional practice case. A community workshop wants a small shelf that folds against a wall when staff move a trolley past it. A non-technical reader needs to see where the shelf hinges and what changes when it folds. Work on paper, then compare your sketch with the checklist.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",

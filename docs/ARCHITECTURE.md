@@ -457,7 +457,11 @@ skill IDs, `autoChecks`, a self-assessment `rubric` and an `exemplar`. Auto-chec
 word-count bounds, a required section heading, subject line, greeting, request sentence,
 sign-off, citations or figure captions. Each rubric has exactly five `bands`, each with a
 unique `label`, `minPercent` and `descriptor`. Minimum percentages decrease from the top
-band (at most 100%) to the bottom band (0%).
+band (at most 100%) to the bottom band (0%). Optional exemplar drawings reuse the
+validated isometric and third-angle diagram props. A paper with `studio` metadata
+exposes a fictional practice workspace after its lesson modules. The studio does not
+add another timed checkpoint. All configured studios must map their artefacts to the
+paper's outcomes in the coverage report.
 
 ## 4. Content build pipeline
 
@@ -1047,6 +1051,15 @@ locks answers and starts marking when the sitting next runs. Self-marked answers
 prose and collect rubric selections on the review screen before the transaction completes
 (ADR-0018). Retakes of fixed mocks keep their authored question seeds.
 
+Studio text, submission status and selected rubric band share one draft row per artefact
+under a paper-qualified case key. The editor saves each edit in order and checks for competing
+writes. Submission freezes the current text and opens model comparison. Revising the text
+opens a new draft and clears its band. The existing export and import include these rows and
+the written rehearsal review. Completion is recalculated from the latest rows after a merge
+or restore. All artefacts must qualify within the same case. Papers can also require a
+rehearsal review. Paper outcomes for studios use objective evidence, with self-marked items
+available for feedback and module practice.
+
 Version 3 adds a Watch later table keyed by paper and resource ID. V0–v2 backups are
 verified in their original formats and upgraded with an empty list. Export, preview,
 merge and replace include the list. Saved entries store the video ID, title, and optional
@@ -1055,7 +1068,8 @@ start time so they remain usable if the authored catalogue changes.
 ### 10.1 Dashboard profile and progress
 
 The dashboard evaluates one mastery snapshot and shares that evaluation with the daily
-review count. The programme index supplies credit values and plan defaults. A paper counts
+review count. A native IndexedDB check lets an empty dashboard open without loading
+the full repositories. Existing or older study records still use the repository path. The programme index supplies credit values and plan defaults. A paper counts
 once towards the total if mastered (including later refresh) or officially passed. The LO
 heatmap shows current mastery states. Exam readiness uses the latest valid submitted mock
 as a proxy.
@@ -1102,7 +1116,10 @@ The YouTube facade uses local text and creates an iframe only after activation w
 online. Offline, it offers the direct Watch later link and a local save action. Runtime
 navigation fallback is same-origin. OCW links and video media stay on their own origins,
 outside the service-worker precache. Production permits only the privacy-enhanced YouTube
-origin in `frame-src`. The network-dependent `pnpm resources:verify` command runs separately
+origin in `frame-src`. The rehearsal route uses an audio-only MediaRecorder after explicit
+consent. Microphone tracks stop on completion or exit. Audio lives in page memory and plays
+from a revocable object URL permitted by `media-src 'self' blob:`. The timer and written
+self-review work without microphone or MediaRecorder access. The network-dependent `pnpm resources:verify` command runs separately
 from the build and CI.
 
 ## 12. Routing and UI
@@ -1176,6 +1193,18 @@ hidden. The formula and data sheet remains available for mocks and uses an inlin
 panel or a native modal bottom sheet on phones. The timer updates visually and announces
 phase transitions and the 30-, 10- and 5-minute warning thresholds through a polite live
 region. The question grid identifies answered, flagged and reviewed questions in text.
+
+The paper outline links to `/p/:paper/studio` and, where enabled, `/p/:paper/rehearsal`.
+A studio case and artefact extend the studio path. Completion shows objective learning
+outcomes, qualifying artefacts per case and any required rehearsal review. Studio drafts
+accept headings on their own line and show structural checks alongside a word count.
+
+A module can opt into printable practice sheets with `printPractice`. The practice player
+opens the reusable sheet on demand with its current question and source diagram. A template
+can provide a paper-specific instruction via `printPrompt`. Print CSS strips the app chrome
+and uses the selected grid, question marks and Pacific/Auckland print date. The browser
+produces any saved PDF. If file sharing is available, the learner can select that PDF and
+share it through the platform's file share sheet.
 
 Performance: route-level code splitting and self-hosted fonts with `font-display: swap`.
 Lessons render native MathML without a KaTeX font download. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks

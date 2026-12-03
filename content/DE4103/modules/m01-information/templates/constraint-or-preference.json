@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s05"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The team may use a storage alcove. The brief requires the existing access width to remain clear. It also prefers green equipment.",
+        "A new store cart must leave the specified aisle width clear. The staff also like the supplier’s green finish. Decide which statement disqualifies an option.",
+        "At a trial review, one option comes in the preferred colour but blocks part of the required clear width. Decide which requirement must be treated as a pass or fail."
+      ]
     }
   },
-  "stem": "{{team}}. The team may use a storage alcove. The brief requires the existing access width to remain clear. It also prefers green equipment.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -40,7 +44,9 @@
         "multiple": false
       },
       "workedSolution": "An acceptable option must retain the access width. Colour is a preference unless the brief makes it mandatory.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Imagine a product that meets one statement but misses the other. Which miss makes it ineligible?"
+      ]
     }
   ],
   "cite": [

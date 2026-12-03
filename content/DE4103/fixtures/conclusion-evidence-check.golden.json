@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The conclusion of a cart report introduces a wet-floor test never described in the evaluation."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "The final section says a cart handled a wet floor well, but the option comparison includes no such test. Decide how to restore the link between claim and evidence."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A reviewer cannot find the procedure behind a wet-floor finding mentioned only in the conclusion. Choose what the author should revise first."
     },
     "expected": {
       "response": ["b"]

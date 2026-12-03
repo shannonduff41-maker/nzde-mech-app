@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s06"],
   "difficulty": "core",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "A fictional stores team wants a “quick” layout for checking returned tools.",
+        "A workshop wants to reduce the wait while returned tool kits are checked at shift change. Write a repeatable criterion to compare two layouts.",
+        "Two stores layouts both look easy to use. The supervisor wants a criterion about the time to check a returned tool kit that any observer could apply."
+      ]
     }
   },
-  "stem": "{{team}}. A fictional stores team wants a “quick” layout for checking returned tools.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -37,8 +41,8 @@
       },
       "workedSolution": "Choose a repeatable observation and a direction. Agree on the same task and conditions before scoring.",
       "hint": [
-        "Underline the facts your reader needs before you start.",
-        "Draft the smallest complete response and then reread it for the decision or action."
+        "Agree on what starts and ends the tool check.",
+        "Name the measure and unit, and state whether a higher or lower reading is better."
       ]
     }
   ],

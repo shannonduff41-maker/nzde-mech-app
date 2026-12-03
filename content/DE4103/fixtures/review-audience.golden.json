@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Your rehearsal audio sounds fluent, but the listener could not tell which comparison mattered."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A listener remembers all three options but cannot remember the action you asked for."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A recording has a strong opening, but the speaker covered the findings without a pause."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s07"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "All eligible options meet the same requirements and higher overall grades are better. The cost criterion rewards lower cost.",
+        "An evaluation board wants a single score for eligible workstations. It agrees that spending less deserves a better cost score and that all criteria are scored in the same direction.",
+        "A team has eligible quotes priced in dollars and condition measures already on a high-is-good scale. It needs to compare cost with those measures."
+      ]
     }
   },
-  "stem": "{{team}}. All eligible options meet the same requirements and higher overall grades are better. The cost criterion rewards lower cost.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Convert each cost to a rating using agreed anchors so less cost earns more points. Keep the currency values in the evidence table.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "A lower dollar amount must turn into a higher desirability score before adding the weighted ratings."
+      ]
     }
   ],
   "cite": [

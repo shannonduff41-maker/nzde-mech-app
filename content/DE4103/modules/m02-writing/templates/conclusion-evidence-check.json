@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s06"],
   "difficulty": "intro",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "The conclusion of a cart report introduces a wet-floor test never described in the evaluation.",
+        "The final section says a cart handled a wet floor well, but the option comparison includes no such test. Decide how to restore the link between claim and evidence.",
+        "A reviewer cannot find the procedure behind a wet-floor finding mentioned only in the conclusion. Choose what the author should revise first."
+      ]
     }
   },
-  "stem": "{{team}}. The conclusion of a cart report introduces a wet-floor test never described in the evaluation.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "Give readers the result and method before asking them to accept a conclusion based on it.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Look for the earlier section where the reader can check the wet-floor evidence."
+      ]
     }
   ],
   "cite": [

@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "At a fictional rail depot returned work lights occupy the shared packing bench, delaying the next shift. The usable floor area is fixed."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A fictional rail workshop tracks a handover delay while the shared packing bench fills with returned work lights. The next shift must use the same floor area."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A fictional rail store considers a different returns process. For the workshop briefing, describe the delay from work lights occupying the bench while keeping the floor footprint fixed."
     },
     "expected": {
       "response": ["b"]

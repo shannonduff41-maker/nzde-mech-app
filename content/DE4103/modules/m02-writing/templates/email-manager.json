@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO3.s02"],
   "difficulty": "stretch",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "Fictional case. Returned gauges are being put in whichever drawer has space. Manager Maia can reserve the spare bench and approve a one-shift trial of numbered trays. Compare retrieval times with the current layout using the same gauges.",
+        "Incoming inspection is delayed when the next shift searches drawers for returned gauges. Maia can set aside the spare bench and approve a one-shift numbered-tray comparison using the same gauges. Ask for that approval.",
+        "In a fictional workshop, operators report gauges reappearing in different drawers after lunch. You want Maia to reserve the spare bench for a one-shift numbered-tray check. Compare retrieval times for the same gauges in both arrangements."
+      ]
     }
   },
-  "stem": "{{team}}. Fictional case. Returned gauges are being put in whichever drawer has space. Manager Maia can reserve the spare bench and approve a one-shift trial of numbered trays. Compare retrieval times with the current layout using the same gauges.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -54,8 +58,8 @@
       },
       "workedSolution": "Put the decision first. Explain the observed impact and exactly what the comparison will give the manager. Use the checklist to judge your writing.",
       "hint": [
-        "Underline the facts your reader needs before you start.",
-        "Draft the smallest complete response and then reread it for the decision or action."
+        "Name the specific use of the spare bench in your opening request.",
+        "Explain how retrieval times from the same gauges will help Maia decide whether to keep the layout."
       ]
     }
   ],

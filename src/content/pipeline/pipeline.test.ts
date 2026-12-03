@@ -101,6 +101,19 @@ afterEach(async () => {
 });
 
 describe('shared validator', () => {
+  it('rejects a sampled parameter that affects neither the question nor the answer', async () => {
+    const { root, fixture } = await workspace();
+    const path = join(fixture, templatePath);
+    const template = QuestionTemplate.parse(JSON.parse(await read(path)));
+    template.params.unused = { kind: 'choice', values: [1, 2] };
+    template.derived.unusedAlso = 'unused * 2';
+    await writeFile(path, JSON.stringify(template));
+    expect((await validateContent(root)).errors).toEqual([
+      contains(
+        '[params.unused] DE0000.m01.t.speed-and-distance: Unused parameter.',
+      ),
+    ]);
+  });
   it('discovers and verifies the standalone centroid generator in the real content tree', async () => {
     const result = await validateContent(join(repo, 'content'));
     expect(result.errors).toEqual([]);

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "The chair plans to record a supplier call so the team can check its notes."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A project group asks to record a training review for an absent colleague."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The note-taker suggests recording a hybrid workshop discussion for accuracy."
+    },
+    "expected": {
+      "response": ["a"]
+    }
+  }
+]

@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "At a fictional rail training workshop, sketch a round port in the flat face of a tool case."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A fictional rail apprentice draws a bench fixture with a circular recess on its front. The centre has been marked with a cross."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "In a fictional rail workshop, a circle represents an inspection window viewed face-on. The window should stay centred on the marked point."
     },
     "expected": {
       "response": ["b"]

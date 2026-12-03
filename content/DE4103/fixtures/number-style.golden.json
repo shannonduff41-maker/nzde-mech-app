@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The measured gap is eight tenths of a millimetre."
     },
     "expected": {
       "response": ["c"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A drawing note gives a gap smaller than one millimetre. Write eight tenths of a millimetre with a clearly visible decimal point."
     },
     "expected": {
       "response": ["c"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "An inspection worksheet needs to record a gap of eight tenths of one millimetre. Select the version that follows SI spacing and good decimal notation."
     },
     "expected": {
       "response": ["c"]

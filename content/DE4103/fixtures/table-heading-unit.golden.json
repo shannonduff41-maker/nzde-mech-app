@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "One column contains retrieval durations measured in seconds."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A bench-trial worksheet collects elapsed retrieval times in seconds. Choose the heading that avoids repeating the unit in every row."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A manager compares several retrieval trials in a table. One column shows the elapsed time in seconds. Name the column so a reader can interpret each number."
     },
     "expected": {
       "response": ["b"]

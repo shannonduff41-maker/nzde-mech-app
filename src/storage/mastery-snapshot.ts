@@ -1,20 +1,29 @@
 import { studyDatabase as db } from './db';
+import { studioStorage } from './studio';
 
 /** Read a consistent snapshot of the records that affect study gates. */
 export function readMasterySnapshot() {
   return db.transaction(
     'r',
-    [db.profile, db.evidence, db.checkpoints, db.lessonProgress, db.exams],
+    [
+      db.profile,
+      db.evidence,
+      db.checkpoints,
+      db.lessonProgress,
+      db.exams,
+      db.drafts,
+    ],
     async () => {
-      const [profile, evidence, checkpoints, progress, exams] =
+      const [profile, evidence, checkpoints, progress, exams, studioDrafts] =
         await Promise.all([
           db.profile.get('me'),
           db.evidence.toArray(),
           db.checkpoints.toArray(),
           db.lessonProgress.toArray(),
           db.exams.toArray(),
+          studioStorage.list(),
         ]);
-      return { profile, evidence, checkpoints, progress, exams };
+      return { profile, evidence, checkpoints, progress, exams, studioDrafts };
     },
   );
 }

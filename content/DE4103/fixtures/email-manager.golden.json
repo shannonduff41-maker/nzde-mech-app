@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "Fictional case. Returned gauges are being put in whichever drawer has space. Manager Maia can reserve the spare bench and approve a one-shift trial of numbered trays. Compare retrieval times with the current layout using the same gauges."
     },
     "expected": {
       "response": null
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "Incoming inspection is delayed when the next shift searches drawers for returned gauges. Maia can set aside the spare bench and approve a one-shift numbered-tray comparison using the same gauges. Ask for that approval."
     },
     "expected": {
       "response": null
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "In a fictional workshop, operators report gauges reappearing in different drawers after lunch. You want Maia to reserve the spare bench for a one-shift numbered-tray check. Compare retrieval times for the same gauges in both arrangements."
     },
     "expected": {
       "response": null

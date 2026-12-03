@@ -5,12 +5,16 @@
   "skills": ["DE4103.LO1.s05"],
   "difficulty": "exam",
   "params": {
-    "team": {
+    "scenario": {
       "kind": "choice",
-      "values": ["Harbour team", "Valley team", "Ridge team"]
+      "values": [
+        "In a fictional tool store the morning crew often queues for shared gauges. A new cupboard has been suggested.",
+        "The next shift cannot begin gauge checks while people queue at the morning issue point. A proposal suggests a scanner before the team has agreed on the problem.",
+        "A room change is ruled out for a fictional shared gauge store. The morning issue process causes delays and the supervisor wants a statement that leaves alternatives open."
+      ]
     }
   },
-  "stem": "{{team}}. In a fictional tool store the morning crew often queues for shared gauges. A new cupboard has been suggested.",
+  "stem": "{{scenario}}",
   "steps": [
     {
       "id": "response",
@@ -41,7 +45,9 @@
         "multiple": false
       },
       "workedSolution": "State who waits, what that affects and the space constraint. A cupboard and scanner are possible responses to evaluate.",
-      "hint": ["Read the task in the scenario before inspecting the options."]
+      "hint": [
+        "Describe the morning queue and its effect before committing to a cupboard or any other fix."
+      ]
     }
   ],
   "cite": [

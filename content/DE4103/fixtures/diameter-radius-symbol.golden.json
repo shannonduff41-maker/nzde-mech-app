@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "A cover plate has a full circular hole and a rounded outer corner."
     },
     "expected": {
       "response": [
@@ -12,7 +12,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A cover has both a circular fixing hole and a rounded outside corner. Choose the conventions that distinguish the whole circular feature from the curved corner."
     },
     "expected": {
       "response": [
@@ -23,7 +23,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A supplier requests a clearer drawing of a plate with a round cut-out and a rounded edge. Match each feature to the symbol used before its dimension."
     },
     "expected": {
       "response": [

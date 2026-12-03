@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "site": "small repair workshop"
+      "scenario": "Three sketches show the same drawer opening."
     },
     "expected": {
       "response": [
@@ -13,7 +13,7 @@
   },
   {
     "params": {
-      "site": "community tool library"
+      "scenario": "A training handout puts three drawer drawings side by side. Use the way their edges recede to identify each projection type."
     },
     "expected": {
       "response": [
@@ -25,7 +25,7 @@
   },
   {
     "params": {
-      "site": "training workshop"
+      "scenario": "A supervisor wants to explain why the same drawer looks different in three illustrations. Classify the drawings by their depth construction."
     },
     "expected": {
       "response": [

@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "The draft says “Tell the supervisor to label the bin after lunch.” The instruction must be given after lunch. Labelling can happen later."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "A work instruction must be passed to the supervisor after lunch. The bin itself can be labelled later. Choose the wording that places the time against the right action."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "The note “Tell the supervisor to label the bin after lunch” caused a reader to wait before labelling. Only the message had to wait until after lunch. Revise the note."
     },
     "expected": {
       "response": ["b"]

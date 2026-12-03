@@ -1,7 +1,7 @@
 [
   {
     "params": {
-      "team": "Harbour team"
+      "scenario": "A report reproduces a distinctive phrase word for word from a paginated source."
     },
     "expected": {
       "response": ["b"]
@@ -9,7 +9,7 @@
   },
   {
     "params": {
-      "team": "Valley team"
+      "scenario": "An engineer includes one striking phrase exactly as written in a printed technical report. A reader should be able to find it again."
     },
     "expected": {
       "response": ["b"]
@@ -17,7 +17,7 @@
   },
   {
     "params": {
-      "team": "Ridge team"
+      "scenario": "A draft borrows a short phrase unchanged from a page in a fictional handbook. Choose the conventions to show where the author's wording begins and ends."
     },
     "expected": {
       "response": ["b"]

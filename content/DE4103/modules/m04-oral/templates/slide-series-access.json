@@ -1,0 +1,62 @@
+{
+  "id": "DE4103.m04.t.slide-series-access",
+  "title": "Make slide series distinguishable",
+  "outcomes": ["DE4103.LO2"],
+  "skills": ["DE4103.LO2.s02"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Two test runs appear as green and red lines on a chart.",
+        "Two routes on a diagram use colours that look alike on a projected slide.",
+        "An acceptance diagram uses two similar colours to mark components inspected by different teams."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "response",
+      "prompt": "Which revision makes the meaning survive a monochrome copy?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "a",
+            "text": "Use direct labels and distinct line patterns or symbols."
+          },
+          {
+            "id": "b",
+            "text": "Use a wider range of shades without labels."
+          },
+          {
+            "id": "c",
+            "text": "Remove the legend and explain it once aloud."
+          },
+          {
+            "id": "d",
+            "text": "Switch the order of the colours."
+          }
+        ],
+        "correct": ["a"]
+      },
+      "hint": [
+        "Imagine the diagram printed in greyscale.",
+        "Give each series or group a visible identifier besides colour."
+      ],
+      "workedSolution": "Direct labels and distinguishing patterns preserve the meaning when colours are difficult to tell apart."
+    }
+  ],
+  "cite": [
+    {
+      "book": "silyn-roberts",
+      "chapter": "18",
+      "pages": "235–262"
+    }
+  ],
+  "calculator": false,
+  "goldenCases": "content/DE4103/fixtures/slide-series-access.golden.json",
+  "quick": true
+}
