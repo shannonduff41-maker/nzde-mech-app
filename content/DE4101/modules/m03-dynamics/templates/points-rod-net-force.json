@@ -1,0 +1,106 @@
+{
+  "id": "DE4101.m03.t.points-rod-net-force",
+  "title": "Find the acceleration of a loaded drive rod",
+  "skills": ["DE4101.LO1.s10"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 2
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [18, 24, 32, 45],
+      "unit": "kg"
+    },
+    "drive": {
+      "kind": "choice",
+      "values": [78, 96, 112, 145],
+      "unit": "N"
+    },
+    "dragIn": {
+      "kind": "choice",
+      "values": [18, 24, 32, 40],
+      "unit": "N"
+    }
+  },
+  "stem": "An idealised electro-mechanical points machine moves its drive rod outward. For the interval of interest, the equivalent translating mass is {{massIn|kg}}, the outward drive force {{drive|N}} and the inward sliding resistance {{dragIn|N}}. All values are assumed for this problem. Ignore other axial forces and take outward as positive.",
+  "steps": [
+    {
+      "id": "net",
+      "prompt": "Determine the signed net horizontal force.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "net",
+        "check": "massIn*(drive/massIn-dragIn/massIn)",
+        "unit": "N"
+      },
+      "workedSolution": "Take outward as positive. Subtract the inward sliding resistance, {{dragIn|N}}, from the outward drive, {{drive|N}}. The net outward force is {{net|N|3sf}}.",
+      "hint": [
+        "Separate the outward drive from the inward resistance.",
+        "Add the forces with their stated signs.",
+        "The model net force is {{net|N|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{drive|N}}-{{dragIn|N}} STO A",
+          "result": "{{net|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "applied-force-as-net",
+          "expr": "drive",
+          "feedback": "The drive is only one of the two horizontal forces."
+        }
+      ]
+    },
+    {
+      "id": "acc",
+      "prompt": "Calculate the acceleration.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$net/massIn",
+        "check": "drive/massIn-dragIn/massIn",
+        "unit": "m/s²"
+      },
+      "workedSolution": "Use Newton’s second law. Divide the unrounded net force (shown as {{net|N|3sf}}) by the equivalent translating mass {{massIn|kg}}. The signed acceleration is {{acc|m/s²|3sf}}.",
+      "hint": [
+        "The equivalent mass translates along the rod axis.",
+        "Use the force after accounting for sliding resistance.",
+        "The outward acceleration is {{acc|m/s²|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A/{{massIn|kg}}",
+          "result": "{{acc|m/s²|10sf}}"
+        }
+      ],
+      "followThrough": ["net"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "19",
+      "pages": "195–202"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-rod-net-force.golden.json",
+  "derived": {
+    "net": "drive-dragIn",
+    "acc": "net/massIn"
+  },
+  "contexts": ["rail"]
+}

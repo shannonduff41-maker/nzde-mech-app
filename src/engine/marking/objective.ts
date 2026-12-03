@@ -22,6 +22,20 @@ export function scored(
   };
 }
 
+function detectedMistake(
+  id: string,
+  catalogue: Misconceptions,
+): StepGrade | undefined {
+  return Object.hasOwn(catalogue, id)
+    ? {
+        awarded: 0,
+        outcome: 'misconception',
+        misconceptionId: id,
+        feedback: [catalogue[id]?.description ?? 'Check your answer.'],
+      }
+    : undefined;
+}
+
 function selection(raw: Exclude<Response['raw'], null>) {
   return typeof raw === 'string' ? [raw] : Array.isArray(raw) ? raw : [];
 }
@@ -115,9 +129,15 @@ export function markObjective(
       const correct = answer.accept.some(
         (text) => normaliseBlank(text, answer.normalise) === value,
       );
-      return correct
-        ? scored(max, max, ['Correct answer.'])
-        : wrong('Check the term or wording.');
+      if (correct) return scored(max, max, ['Correct answer.']);
+      if (
+        answer.mistake &&
+        normaliseBlank(answer.mistake.text, answer.normalise) === value
+      ) {
+        const mistake = detectedMistake(answer.mistake.id, catalogue);
+        if (mistake) return mistake;
+      }
+      return wrong('Check the term or wording.');
     }
     case 'order': {
       if (!Array.isArray(raw))
@@ -180,9 +200,22 @@ export function markObjective(
       const count = answer.pairs.filter(
         ([key, value]) => entries.get(key) === value,
       ).length;
-      return scored(max * (count / answer.pairs.length), max, [
+      const grade = scored(max * (count / answer.pairs.length), max, [
         `${String(count)} of ${String(answer.pairs.length)} pairs matched correctly.`,
       ]);
+      const wrongPair = answer.mistake;
+      if (wrongPair && entries.get(wrongPair.left) === wrongPair.right) {
+        const mistake = detectedMistake(wrongPair.id, catalogue);
+        if (mistake)
+          return count
+            ? {
+                ...grade,
+                misconceptionId: wrongPair.id,
+                feedback: [...grade.feedback, ...mistake.feedback],
+              }
+            : mistake;
+      }
+      return grade;
     }
     case 'hotspot': {
       const picked = selection(raw);

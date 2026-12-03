@@ -1,0 +1,77 @@
+{
+  "id": "DE4101.m03.t.points-drive-energy",
+  "title": "Find input energy for a points-machine stroke",
+  "skills": ["DE4101.LO1.s12"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "force": {
+      "kind": "choice",
+      "values": [360, 460, 580, 620],
+      "unit": "N"
+    },
+    "stroke": {
+      "kind": "choice",
+      "values": [110, 130, 150, 170],
+      "unit": "mm"
+    },
+    "eff": {
+      "kind": "choice",
+      "values": [0.62, 0.74, 0.82]
+    }
+  },
+  "stem": "A fictional electro-mechanical points machine delivers work through a drive rod. The force, stroke and efficiency are assumed for this problem. Delivery is at constant force {{force|N}} parallel to the {{stroke|mm}} stroke. The fraction of input energy delivered as mechanical work at the rod is {{eff}}.",
+  "steps": [
+    {
+      "id": "input",
+      "prompt": "Calculate the input energy over the stroke.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "input",
+        "check": "(force/eff)*stroke",
+        "unit": "J"
+      },
+      "workedSolution": "Work at the rod is force times displacement. Use {{force|N}} and {{stroke|mm}}, converting the stroke to metres. Divide useful work by {{eff}} to find the electrical input {{input|J|3sf}}.",
+      "hint": [
+        "Convert the stroke to metres before calculating work in joules.",
+        "Divide the useful work by the fractional efficiency.",
+        "The model result is {{input|J|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{force|N}}*{{stroke|m}}/{{eff}}",
+          "result": "{{input|J|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "power-ignores-efficiency",
+          "expr": "force*stroke",
+          "feedback": "This is only the useful mechanical work."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "21",
+      "pages": "218–233"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-drive-energy.golden.json",
+  "derived": {
+    "input": "force*stroke/eff"
+  },
+  "quick": true,
+  "contexts": ["rail"]
+}

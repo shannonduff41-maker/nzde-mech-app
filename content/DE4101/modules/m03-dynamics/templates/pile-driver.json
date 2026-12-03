@@ -1,0 +1,173 @@
+{
+  "id": "DE4101.m03.t.pile-driver",
+  "title": "Analyse impact and soil resistance of a falling hammer",
+  "skills": ["DE4101.LO1.s11"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 5
+  },
+  "params": {
+    "hammer": {
+      "kind": "choice",
+      "values": [280, 360, 440, 520],
+      "unit": "kg"
+    },
+    "pile": {
+      "kind": "choice",
+      "values": [160, 240, 320],
+      "unit": "kg"
+    },
+    "heightIn": {
+      "kind": "choice",
+      "values": [0.8, 1.2, 1.6],
+      "unit": "m"
+    },
+    "depth": {
+      "kind": "choice",
+      "values": [65, 85, 125, 145],
+      "unit": "mm"
+    }
+  },
+  "stem": "A guided {{hammer|kg}} hammer falls from rest through {{heightIn|m}} onto a stationary {{pile|kg}} pile. The hammer stays on the pile. Neglect air resistance during the fall and external impulse during the short impact. The pair then moves {{depth|mm}} into the soil before stopping. Take downwards as positive. Find the mean upward soil resistance over that penetration. Use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "impact",
+      "prompt": "Calculate the velocity just before impact.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "impact",
+        "check": "g*sqrt(2 heightIn/g)",
+        "unit": "m/s"
+      },
+      "workedSolution": "Only gravity does significant work before impact. Using $v^2=2gh$, take the downward root with {{g|m/s²}} and {{heightIn|m}} to get {{impact|m/s|3sf}}.",
+      "hint": [
+        "Use a free-fall model from rest.",
+        "Select the positive square root because down is positive.",
+        "The model result is {{impact|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2*{{g|m/s^2}}*{{heightIn|m}}) STO A",
+          "result": "{{impact|m/s|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "mom",
+      "prompt": "Calculate the total momentum just before impact.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "hammer*$impact",
+        "check": "sqrt(2 hammer*(hammer*g*heightIn))",
+        "unit": "kg·m/s"
+      },
+      "workedSolution": "The pile is initially stationary. Multiply {{hammer|kg}} by the unrounded hammer velocity (shown as {{impact|m/s|3sf}}). The downward momentum is {{mom|kg·m/s|3sf}}.",
+      "hint": [
+        "Only the hammer carries momentum before impact.",
+        "Use the impact velocity in p = mv.",
+        "The model result is {{mom|kg·m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{hammer|kg}}*A STO B",
+          "result": "{{mom|kg·m/s|10sf}}"
+        }
+      ],
+      "followThrough": ["impact"]
+    },
+    {
+      "id": "common",
+      "prompt": "Determine the common velocity immediately after impact.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$mom/(hammer+pile)",
+        "check": "sqrt(2 g heightIn)/(1+pile/hammer)",
+        "unit": "m/s"
+      },
+      "workedSolution": "During impact conserve momentum while using the new combined mass, {{hammer|kg}} + {{pile|kg}}. Divide the unrounded pre-impact momentum (shown as {{mom|kg·m/s|3sf}}) by that mass to get {{common|m/s|3sf}}.",
+      "hint": [
+        "The bodies share one velocity just after impact.",
+        "Use the total momentum and both masses.",
+        "The model result is {{common|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "B/({{hammer|kg}}+{{pile|kg}}) STO C",
+          "result": "{{common|m/s|10sf}}"
+        }
+      ],
+      "followThrough": ["mom"]
+    },
+    {
+      "id": "resist",
+      "prompt": "Calculate the magnitude of the mean soil resistance.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(hammer+pile)*(g+$common^2/(2 depth))",
+        "check": "((hammer+pile)*g*depth + (hammer^2/(hammer+pile))*g*heightIn)/depth",
+        "unit": "N"
+      },
+      "workedSolution": "During penetration the combined mass loses its kinetic energy while gravity still does positive work. From $R=(m_h+m_p)(g+v^2/(2d))$, use masses {{hammer|kg}} and {{pile|kg}}, {{g|m/s²}}, the unrounded common velocity (shown as {{common|m/s|3sf}}), and {{depth|mm}} converted to metres. Mean resistance is {{resist|N|3sf}}.",
+      "hint": [
+        "Draw an upward resistance and downward weight during penetration.",
+        "Use the combined kinetic energy at the start of penetration plus gravity’s work.",
+        "The model result is {{resist|N|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{hammer|kg}}+{{pile|kg}})*({{g|m/s^2}}+C^2/(2*{{depth|m}}))",
+          "result": "{{resist|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "penetration-weight-omitted",
+          "expr": "(hammer+pile)*$common^2/(2 depth)",
+          "feedback": "Include downward gravity during penetration."
+        }
+      ],
+      "followThrough": ["common"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "27",
+      "pages": "282–289"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "21",
+      "pages": "218–233"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/pile-driver.golden.json",
+  "derived": {
+    "impact": "sqrt(2 g heightIn)",
+    "mom": "hammer*impact",
+    "common": "mom/(hammer+pile)",
+    "resist": "(hammer+pile)*(g+common^2/(2 depth))"
+  }
+}

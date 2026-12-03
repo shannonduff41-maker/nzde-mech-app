@@ -1,0 +1,55 @@
+{
+  "id": "DE4101.m01.t.definition-latent",
+  "title": "Specific latent heat",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "During ideal melting at fixed pressure, a pure substance gains latent energy at ___.",
+        "For a pure material at fixed pressure, latent heat drives the change of phase while the material stays at ___.",
+        "When a pure liquid boils at fixed pressure, energy continues entering at ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": [
+          "constant temperature",
+          "a constant temperature",
+          "fixed temperature",
+          "the same temperature"
+        ],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "rising temperature"
+        }
+      },
+      "workedSolution": "Specific latent heat is energy per kilogram for a phase change at constant temperature.",
+      "hint": [
+        "The supplied energy changes the phase while the pure material is melting or boiling.",
+        "Complete it using “constant temperature”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "8"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-latent.golden.json",
+  "calculator": false
+}

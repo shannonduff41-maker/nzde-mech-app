@@ -1,0 +1,74 @@
+{
+  "id": "DE4101.m01.t.convert-stress",
+  "title": "Convert a stress to newtons per square millimetre",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "stress": {
+      "kind": "choice",
+      "values": [0.18, 0.42, 1.25, 1.85],
+      "unit": "GPa"
+    }
+  },
+  "stem": "A material test reports a compressive stress magnitude of {{stress|GPa}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in N/mm². Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(stress / (1 GPa)) * (10^9 N)/(1000 mm)^2",
+        "unit": "N/mm²"
+      },
+      "workedSolution": "Expand the prefix to pascals and convert both factors of length in the area. One GPa is 1000 N/mm², so multiply the numerical value {{stress|GPa}} by 1000. {{value|N/mm²|3sf}}.",
+      "hint": [
+        "Express the pascal in newtons and square metres.",
+        "One square metre is one million square millimetres. Divide the number in pascals by one million.",
+        "Expand the prefix to pascals and convert both factors of length in the area. One GPa is 1000 N/mm², so multiply the numerical value {{stress|GPa}} by 1000. {{value|N/mm²|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{stress|GPa}}*1000",
+          "result": "{{value|N/mm²|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "area-prefix-once",
+          "expr": "stress * 1000",
+          "feedback": "Each side of a square metre is 1000 mm. The area factor is one million."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-stress.golden.json",
+  "derived": {
+    "value": "stress to N/mm^2"
+  },
+  "quick": true
+}

@@ -1,0 +1,128 @@
+{
+  "id": "DE4101.m02.t.vertical-projectile",
+  "title": "Find the height and flight time of a vertical launch",
+  "skills": ["DE4101.LO1.s09"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "launch": {
+      "kind": "choice",
+      "values": [5, 7, 9, 12, 16],
+      "unit": "m/s"
+    }
+  },
+  "stem": "An instrumented test ball leaves a spring platform vertically upwards at {{launch|m/s}} and is caught at the launch level. Neglect air resistance. Take upwards as positive and use $g = {{g|m/s²}}$ downwards.",
+  "steps": [
+    {
+      "id": "up",
+      "prompt": "Calculate the time to the highest point.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "up",
+        "check": "sqrt(2*(launch^2/(2 g))/g)",
+        "unit": "s"
+      },
+      "workedSolution": "At the top the vertical velocity is zero. From $v=u-gt$, divide {{launch|m/s}} by {{g|m/s²}} to get {{up|s|3sf}}.",
+      "hint": [
+        "At the highest point, which quantity is zero?",
+        "Use zero final vertical velocity in v = u − gt.",
+        "The model result is {{up|s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{launch|m/s}}/{{g|m/s^2}} STO A",
+          "result": "{{up|s|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "height",
+      "prompt": "Determine the maximum height above the platform.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "launch*$up/2",
+        "check": "launch^2/(2 g)",
+        "unit": "m"
+      },
+      "workedSolution": "Average upward velocity is half of {{launch|m/s}}. Multiply by the unrounded ascent time (shown as {{up|s|3sf}}) to get {{height|m|3sf}}.",
+      "hint": [
+        "The graph of upward velocity is a triangle.",
+        "Use the ascent time as the base and initial velocity as the height.",
+        "The model result is {{height|m|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{launch|m/s}}*A/2",
+          "result": "{{height|m|10sf}}"
+        }
+      ],
+      "followThrough": ["up"]
+    },
+    {
+      "id": "flight",
+      "prompt": "Calculate the total time before the ball is caught.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "2 $up",
+        "check": "sqrt(2*(launch^2/(2 g))/g) + launch/g",
+        "unit": "s"
+      },
+      "workedSolution": "The ball returns to the launch level with the same speed after a symmetric descent. Double the ascent time (shown as {{up|s|3sf}}) to get {{flight|s|3sf}}.",
+      "hint": [
+        "The ball comes back to the level where it started.",
+        "The descent time equals the ascent time.",
+        "The model result is {{flight|s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "2*A",
+          "result": "{{flight|s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "half-flight-time",
+          "expr": "up",
+          "feedback": "This is the ascent time. Include the descent."
+        }
+      ],
+      "followThrough": ["up"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "17–18",
+      "pages": "181–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/vertical-projectile.golden.json",
+  "derived": {
+    "up": "launch/g",
+    "height": "launch*up/2",
+    "flight": "2 up"
+  }
+}

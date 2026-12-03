@@ -1,0 +1,105 @@
+{
+  "id": "DE4101.m02.t.stopping-distance",
+  "title": "Combine reaction and braking distance",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "speed": {
+      "kind": "choice",
+      "values": [9, 12, 15, 18],
+      "unit": "m/s"
+    },
+    "reaction": {
+      "kind": "choice",
+      "values": [0.45, 0.65, 0.85],
+      "unit": "s"
+    },
+    "decel": {
+      "kind": "choice",
+      "values": [2.5, 3, 4, 5],
+      "unit": "m/s²"
+    }
+  },
+  "stem": "A supervised track test uses an electric site vehicle moving at {{speed|m/s}}. It holds that speed for {{reaction|s}} after a signal, then brakes uniformly with acceleration magnitude {{decel|m/s²}} until it stops. Take forwards as positive.",
+  "steps": [
+    {
+      "id": "coast",
+      "prompt": "Calculate the distance covered before the brakes act.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "coast",
+        "check": "(2 speed)*reaction/2",
+        "unit": "m"
+      },
+      "workedSolution": "Velocity is constant during the response interval. Multiply {{speed|m/s}} by {{reaction|s}} to get {{coast|m|3sf}}.",
+      "hint": [
+        "Find the distance while speed is unchanged.",
+        "Multiply the initial speed by the reaction time.",
+        "The model result is {{coast|m|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{speed|m/s}}*{{reaction|s}} STO A",
+          "result": "{{coast|m|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "total",
+      "prompt": "Determine the total stopping distance.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$coast+speed^2/(2 decel)",
+        "check": "speed*(reaction+(speed/decel)/2)",
+        "unit": "m"
+      },
+      "workedSolution": "Add reaction distance (shown as {{coast|m|3sf}}) and braking distance $u^2/(2|a|)$. Use {{speed|m/s}} and {{decel|m/s²}} for the braking part. The total is {{total|m|3sf}}.",
+      "hint": [
+        "Split from the moment of the signal to the full stop.",
+        "Use v² = u² + 2as for the braking part with v = 0.",
+        "The model result is {{total|m|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A+{{speed|m/s}}^2/(2*{{decel|m/s^2}})",
+          "result": "{{total|m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "reaction-distance-omitted",
+          "expr": "speed^2/(2 decel)",
+          "feedback": "This only includes braking. Add the distance travelled before the brakes act."
+        }
+      ],
+      "followThrough": ["coast"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "18",
+      "pages": "187–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/stopping-distance.golden.json",
+  "derived": {
+    "coast": "speed reaction",
+    "total": "coast+speed^2/(2 decel)"
+  }
+}

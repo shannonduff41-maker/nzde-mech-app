@@ -1,0 +1,110 @@
+{
+  "id": "DE4101.m03.t.impulse-force-time",
+  "title": "Find impulse and final velocity",
+  "skills": ["DE4101.LO1.s11"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 2
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [1.5, 2.5, 3.5, 4.5],
+      "unit": "kg"
+    },
+    "start": {
+      "kind": "choice",
+      "values": [1.2, 1.8, 2.4],
+      "unit": "m/s"
+    },
+    "peak": {
+      "kind": "choice",
+      "values": [34, 42, 56, 68],
+      "unit": "N"
+    },
+    "contact": {
+      "kind": "choice",
+      "values": [0.2, 0.3, 0.4],
+      "unit": "s"
+    }
+  },
+  "stem": "A buffer applies a pulse to a test trolley of mass {{massIn|kg}} along a guide. The trolley approaches to the right at {{start|m/s}}. The net force points left throughout contact, rising linearly from zero to magnitude {{peak|N}}, at the midpoint of contact, then falling linearly to zero. The full contact time is {{contact|s}}. Take rightwards as positive.",
+  "steps": [
+    {
+      "id": "kick",
+      "prompt": "Calculate the signed impulse.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "kick",
+        "check": "((-peak * (contact/2))/2) + ((-peak * (contact/2))/2)",
+        "unit": "N·s"
+      },
+      "workedSolution": "Integrate the triangular force pulse by taking its signed area. $J=-F_{\\mathrm{peak}}\\Delta t/2$ with peak magnitude {{peak|N}} and time {{contact|s}}, giving {{kick|N·s|3sf}}.",
+      "hint": [
+        "The graph is a triangle below the time axis.",
+        "Half the peak force is the mean magnitude across the full interval.",
+        "The model result is {{kick|N·s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "-{{peak|N}}*{{contact|s}}/2 STO A",
+          "result": "{{kick|N·s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "impulse-as-peak-force-times-time",
+          "expr": "-peak*contact",
+          "feedback": "A pulse with a linear rise and fall has half the area of the peak-force rectangle."
+        }
+      ]
+    },
+    {
+      "id": "finalVelocity",
+      "prompt": "Calculate the signed velocity just after the pulse.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "start+$kick/massIn",
+        "check": "(2 massIn*start-peak*contact)/(2 massIn)",
+        "unit": "m/s"
+      },
+      "workedSolution": "Use $v=u+J/m$. Add {{start|m/s}} to signed impulse (shown as {{kick|N·s|3sf}}) divided by {{massIn|kg}}. The signed result is {{finalVelocity|m/s|3sf}}.",
+      "hint": [
+        "Impulse changes the trolley’s momentum.",
+        "Divide the signed impulse by mass to find its velocity change.",
+        "The model result is {{finalVelocity|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{start|m/s}}+A/{{massIn|kg}}",
+          "result": "{{finalVelocity|m/s|10sf}}"
+        }
+      ],
+      "followThrough": ["kick"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "27",
+      "pages": "282–289"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/impulse-force-time.golden.json",
+  "derived": {
+    "kick": "-peak*contact/2",
+    "finalVelocity": "start+kick/massIn"
+  }
+}

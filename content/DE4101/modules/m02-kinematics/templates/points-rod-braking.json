@@ -1,0 +1,73 @@
+{
+  "id": "DE4101.m02.t.points-rod-braking",
+  "title": "Find drive-rod travel during braking",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "speed": {
+      "kind": "choice",
+      "values": [24, 36, 48, 56],
+      "unit": "mm/s"
+    },
+    "decel": {
+      "kind": "choice",
+      "values": [60, 80, 96, 120],
+      "unit": "mm/s²"
+    }
+  },
+  "stem": "In a fictional electro-mechanical points machine, a drive rod moves outward at {{speed|mm/s}} before being brought to rest at uniform acceleration of magnitude {{decel|mm/s²}}. Both values are assumed for this problem. Take outward as positive.",
+  "steps": [
+    {
+      "id": "distance",
+      "prompt": "Calculate the outward displacement during braking.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "unit": "mm",
+        "expr": "distance",
+        "check": "(speed/2)*(speed/decel)"
+      },
+      "workedSolution": "Take outward as positive, so $a=-b$. With $v=0$, rearrange $v^2=u^2+2as$ to give $s=u^2/(2b)$. Use {{speed|mm/s}} and {{decel|mm/s²}} to obtain {{distance|mm|3sf}}.",
+      "hint": [
+        "Only the braking segment is included. The drive rod ends at rest.",
+        "Use zero for final velocity and a negative sign for acceleration.",
+        "The braking displacement is {{distance|mm|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{speed|mm/s}}^2/(2*{{decel|mm/s^2}})",
+          "result": "{{distance|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "travel-from-peak-speed",
+          "expr": "speed^2/decel",
+          "feedback": "The speed falls uniformly to zero. Use half the initial speed if you calculate the distance from braking time."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "18",
+      "pages": "187–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-rod-braking.golden.json",
+  "derived": {
+    "distance": "speed^2/(2 decel)"
+  },
+  "quick": true,
+  "contexts": ["rail"]
+}

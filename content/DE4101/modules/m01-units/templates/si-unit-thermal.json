@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m01.t.si-unit-thermal",
+  "title": "Thermal quantities",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Check the quantities on a study sheet for thermal quantities.",
+        "A data table for thermal quantities gives the quantities but leaves the units blank.",
+        "Choose the unit labels for a measurement log covering thermal quantities."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "units",
+      "prompt": "Match each quantity to the full SI unit name and its symbol.",
+      "marks": 1,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Thermal energy transferred as heat", "joule (J)"],
+          ["Thermal conductivity", "watt per metre kelvin (W/(m·K))"],
+          ["Specific heat capacity", "joule per kilogram kelvin (J/(kg·K))"],
+          ["Specific latent heat", "joule per kilogram (J/kg)"],
+          ["Heat flux", "watt per square metre (W/m²)"]
+        ],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "left": "Thermal energy transferred as heat",
+          "right": "watt per metre kelvin (W/(m·K))"
+        }
+      },
+      "workedSolution": "Read the unit from the definition. Thermal energy transferred as heat uses joule (J). Thermal conductivity uses watt per metre kelvin (W/(m·K)). Specific heat capacity uses joule per kilogram kelvin (J/(kg·K)). Specific latent heat uses joule per kilogram (J/kg). Heat flux uses watt per square metre (W/m²).",
+      "hint": [
+        "Compare thermal energy transferred as heat and thermal conductivity. Do they measure the same kind of quantity?",
+        "Thermal energy transferred as heat uses joule (J). Work through the other rows by their definitions."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "gu-units",
+      "section": "3.1 Fundamental and Derived Units",
+      "chapter": "3"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/si-unit-thermal.golden.json",
+  "calculator": false
+}

@@ -1,0 +1,381 @@
+// @vitest-environment node
+import { resolve } from 'node:path';
+
+import { beforeAll, expect, test } from 'vitest';
+import { z } from 'zod';
+
+import { readCatalogue } from './catalogue';
+import { measureCoverage } from './coverage';
+import { readSources } from './source';
+import { generator as sketch } from '../../../content/DE4101/generators/vt-sketch';
+import golden from '../../../content/DE4101/generators/vt-sketch.golden.json';
+import { compileExpression } from '../../engine/expr';
+import { createGeneratorRegistry } from '../../engine/generators';
+import { markItem } from '../../engine/marking';
+import { displayAnswer } from '../../engine/templates/answer-display';
+import { instantiate } from '../../engine/templates/instantiate';
+import { convertQuantity, formatQuantity, parseQuantity } from '../../units';
+
+import type { Issue } from './source';
+import type { Response } from '../../engine/marking';
+import type {
+  ItemInstance,
+  RuntimeQuestionTemplate,
+} from '../../engine/templates/instantiate';
+import type { Quantity } from '../../units';
+
+let catalogue: ReturnType<typeof readCatalogue>;
+let coverage: ReturnType<typeof measureCoverage>;
+let contentVersion: string;
+const gridRegistry = createGeneratorRegistry([sketch]);
+const gridResponse = z.record(z.string(), z.json());
+
+function response(stepId: string, raw: Response['raw']): Response {
+  return { stepId, raw, usedHints: 0, revealed: false, ms: 0 };
+}
+
+function models(item: ItemInstance) {
+  return item.steps.map(({ id, answerSpec: answer, expected }) => {
+    switch (answer.type) {
+      case 'numeric':
+      case 'notation':
+        if (expected === null || Array.isArray(expected))
+          throw new Error('Missing model.');
+        return response(id, displayAnswer(expected, answer));
+      case 'choice':
+        return response(id, answer.correct[0] ?? null);
+      case 'match':
+        return response(id, Object.fromEntries(answer.pairs));
+      case 'blank':
+        return response(id, answer.accept[0] ?? null);
+      case 'grid-sketch':
+        return response(
+          id,
+          gridResponse.parse(
+            sketch.sample(item.seed, item.difficulty).answers().primary,
+          ),
+        );
+      default:
+        throw new Error('Unexpected DE4101 answer type.');
+    }
+  });
+}
+
+function present(data: RuntimeQuestionTemplate, seed: number) {
+  return instantiate(
+    {
+      ...data,
+      context: {
+        contentVersion,
+        constants: catalogue.constants?.data ?? {
+          values: {},
+          tables: {},
+        },
+        misconceptions: catalogue.misconceptions?.data ?? {},
+        ...(data.generator && { generator: sketch }),
+      },
+    },
+    seed,
+  );
+}
+
+function diagnose(item: ItemInstance) {
+  const scope: Record<string, Quantity | string> = {
+    ...item.constants,
+    ...item.params,
+    ...item.derived,
+  };
+  const model = models(item);
+  for (const step of item.steps) {
+    const { id, answerSpec: answer, expected, misconceptions } = step;
+    let wrong: Response['raw'] = null;
+    let mistake: string | undefined;
+    if (answer.type === 'choice') {
+      const option = answer.options.find(({ misconception }) => misconception);
+      wrong = option?.id ?? null;
+      mistake = option?.misconception;
+    } else if (answer.type === 'blank' && answer.mistake) {
+      wrong = answer.mistake.text;
+      mistake = answer.mistake.id;
+    } else if (answer.type === 'match' && answer.mistake) {
+      wrong = { [answer.mistake.left]: answer.mistake.right };
+      mistake = answer.mistake.id;
+    } else if (
+      (answer.type === 'numeric' || answer.type === 'notation') &&
+      expected !== null &&
+      !Array.isArray(expected)
+    ) {
+      const modelled = misconceptions[0];
+      if (modelled) {
+        const quantity = compileExpression(modelled.expr).evaluate(scope);
+        if (typeof quantity === 'boolean' || typeof quantity === 'string')
+          throw new Error('Invalid modelled quantity.');
+        wrong =
+          answer.type === 'notation'
+            ? displayAnswer(quantity, answer)
+            : formatQuantity(quantity, { unit: answer.unit, sigFigs: 8 });
+        mistake = modelled.id;
+      }
+      scope[`$${id}`] = expected;
+    }
+    if (mistake && wrong !== null) {
+      const grade = markItem(
+        item,
+        model.map((r) => (r.stepId === id ? response(id, wrong) : r)),
+        gridRegistry,
+      );
+      expect(
+        grade.steps.find(({ stepId }) => stepId === id),
+        item.templateId,
+      ).toMatchObject({ awarded: 0, misconceptionId: mistake });
+      return;
+    }
+  }
+  expect(item.steps[0]?.answerSpec.type, item.templateId).toBe('grid-sketch');
+}
+
+beforeAll(async () => {
+  const issue: Issue = (source, field, message) => {
+    throw new Error(`${source.path} ${field.join('.')}: ${message}`);
+  };
+  const sources = await readSources(resolve('content'), issue);
+  contentVersion = sources.contentVersion;
+  catalogue = readCatalogue(sources.sources, false, issue);
+  coverage = measureCoverage(catalogue, issue);
+});
+
+test('covers all seven skills, with worked examples, checkpoints and Quick 5 banks', () => {
+  const modules = [...catalogue.modules.values()]
+    .map(({ data }) => data)
+    .filter(({ id }) => id.startsWith('DE4101.'));
+  expect(
+    modules.map(({ lessons, checkpoint }) => [
+      lessons.length,
+      checkpoint.minutes,
+      checkpoint.items.length,
+      checkpoint.items.reduce((total, { marks }) => total + marks, 0),
+    ]),
+  ).toEqual([
+    [4, 18, 10, 10],
+    [5, 15, 6, 8],
+    [6, 15, 6, 7],
+  ]);
+  const paper = coverage.find(({ code }) => code === 'DE4101');
+  const skills = paper?.outcomes[0]?.skills ?? [];
+  for (const number of ['01', '02', '08', '09', '10', '11', '12']) {
+    const skill = skills.find(({ id }) => id.endsWith(`s${number}`));
+    expect(skill?.lessons.length).toBeGreaterThan(0);
+    expect(skill?.templates.length).toBeGreaterThanOrEqual(3);
+    expect(skill?.checkpoints).toHaveLength(1);
+  }
+  for (const { id, lessons } of modules) {
+    const templates = [...catalogue.templates.values()]
+      .map(({ data }) => data)
+      .filter((data) => data.id.startsWith(`${id}.t.`));
+    expect(
+      templates.filter(({ quick }) => quick).length,
+    ).toBeGreaterThanOrEqual(5);
+    const rail = templates.filter(({ contexts }) => contexts?.includes('rail'));
+    expect(rail.length / templates.length).toBeGreaterThanOrEqual(0.15);
+    expect(rail.length / templates.length).toBeLessThanOrEqual(0.2);
+    const cards = [...catalogue.cards.values()]
+      .flatMap(({ data }) => data)
+      .filter((card) => card.id.startsWith(`${id}.c.`));
+    expect(rail.length / cards.length).toBeGreaterThanOrEqual(0.15);
+    expect(
+      rail.every(
+        ({ stem }) =>
+          stem.includes('electro-mechanical points machine') &&
+          stem.includes('assumed for this problem'),
+      ),
+    ).toBe(true);
+    for (const { id: lessonId } of lessons) {
+      expect(catalogue.lessons.get(lessonId)?.source.text).toContain(
+        '<WorkedExample',
+      );
+    }
+  }
+});
+
+test('keeps hints specific to a small set of related questions', () => {
+  const owners = new Map<string, Set<string>>();
+  for (const { data } of catalogue.templates.values()) {
+    if (!data.id.startsWith('DE4101.')) continue;
+    for (const { hint } of data.steps)
+      for (const text of hint) {
+        const ids = owners.get(text) ?? new Set<string>();
+        ids.add(data.id);
+        owners.set(text, ids);
+      }
+  }
+  for (const [hint, templates] of owners) {
+    expect(templates.size, hint).toBeLessThanOrEqual(3);
+  }
+});
+
+test('awards full marks for models and detects a specific wrong answer in every declarative drill', () => {
+  for (const { data } of catalogue.templates.values()) {
+    if (!data.id.startsWith('DE4101.')) continue;
+    const item = present(data, 2026);
+    const grade = markItem(item, models(item), gridRegistry);
+    expect(grade.awarded, item.templateId).toBe(grade.max);
+    expect(markItem(item, [], gridRegistry).awarded, item.templateId).toBe(0);
+    diagnose(item);
+  }
+});
+
+test('carries a signed momentum error while losing the momentum mark', () => {
+  const data = catalogue.templates.get(
+    'DE4101.m03.t.collision-head-on-coalesce',
+  )?.data;
+  if (!data) throw new Error('Missing collision template.');
+  const item = present(data, 120);
+  const wrongMomentum = compileExpression('massA*uA+massB*speedB').evaluate(
+    item.params,
+  );
+  if (typeof wrongMomentum !== 'object')
+    throw new Error('Missing wrong momentum.');
+  const wrongVelocity = compileExpression(
+    '(massA*uA+massB*speedB)/(massA+massB)',
+  ).evaluate(item.params);
+  if (typeof wrongVelocity !== 'object')
+    throw new Error('Missing consequential velocity.');
+  const grade = markItem(item, [
+    response(
+      'mom',
+      formatQuantity(wrongMomentum, { unit: 'kg·m/s', sigFigs: 8 }),
+    ),
+    response(
+      'common',
+      formatQuantity(wrongVelocity, { unit: 'm/s', sigFigs: 8 }),
+    ),
+  ]);
+  expect(grade.steps.map(({ outcome }) => outcome)).toEqual([
+    'misconception',
+    'follow-through',
+  ]);
+  expect(grade.awarded).toBe(2);
+});
+
+test('awards consequential credit at each authored numeric dependency', () => {
+  for (const { data } of catalogue.templates.values()) {
+    if (!data.id.startsWith('DE4101.') || data.steps.length < 2) continue;
+    const item = present(data, 2026);
+    const original = models(item);
+    const scope: Record<string, Quantity | string> = {
+      ...item.constants,
+      ...item.params,
+      ...item.derived,
+    };
+    for (const { id, answerSpec, expected, followThrough } of item.steps) {
+      if (
+        answerSpec.type !== 'numeric' ||
+        expected === null ||
+        Array.isArray(expected)
+      )
+        continue;
+      scope[`$${id}`] = expected;
+      if (!followThrough.length) continue;
+      const altered = { ...scope };
+      const responses = original.map((model) => {
+        if (
+          !followThrough.includes(model.stepId) ||
+          typeof model.raw !== 'string'
+        )
+          return model;
+        const quantity = parseQuantity(model.raw);
+        const dependency = item.steps.find(
+          (step) => step.id === model.stepId,
+        )?.answerSpec;
+        if (dependency?.type !== 'numeric')
+          throw new Error('Missing dependency unit.');
+        const converted = convertQuantity(quantity, dependency.unit);
+        const magnitude =
+          typeof converted === 'number' ? converted : converted.toNumber();
+        const raw = `${String(magnitude === 0 ? 2 : 1.15 * magnitude)} ${dependency.unit}`;
+        altered[`$${model.stepId}`] = parseQuantity(raw);
+        return response(model.stepId, raw);
+      });
+      const consequential = compileExpression(answerSpec.expr).evaluate(
+        altered,
+      );
+      if (
+        typeof consequential === 'boolean' ||
+        typeof consequential === 'string'
+      )
+        throw new Error('Invalid follow-through solution.');
+      const result = formatQuantity(consequential, {
+        unit: answerSpec.unit,
+        sigFigs: 8,
+      });
+      const grade = markItem(
+        item,
+        responses.map((r) => (r.stepId === id ? response(id, result) : r)),
+      );
+      expect(
+        grade.steps.find(({ stepId }) => stepId === id)?.outcome,
+        `${item.templateId} ${id}`,
+      ).toBe('follow-through');
+    }
+  }
+});
+
+test('marks sketch phases, accepts equivalent strokes and diagnoses a zero-velocity trace', () => {
+  const first = golden[0];
+  const second = golden[1];
+  if (!first || !second) throw new Error('Missing graph fixtures.');
+  const question = sketch.fromFixture(first.params);
+  const { segments } = first.expected;
+  expect(question.mark({ segments: segments.slice(0, 2) }).awarded).toBe(1);
+  expect(
+    question.mark({
+      segments: [
+        {
+          from: { column: 0, row: 0 },
+          to: { column: 9, row: 0 },
+          line: 'visible',
+        },
+      ],
+    }).steps[0],
+  ).toMatchObject({ awarded: 0, misconceptionId: 'vt-zero-plateau' });
+  const [rise, cruise, fall] = second.expected.segments;
+  if (!rise || !cruise || !fall) throw new Error('Missing graph segment.');
+  const midpoint = { column: 2, row: 4 };
+  const split = [
+    { ...rise, from: midpoint, to: rise.from },
+    { ...rise, from: midpoint },
+    cruise,
+    fall,
+  ];
+  const other = sketch.fromFixture(second.params);
+  expect(other.mark({ segments: split }).awarded).toBe(2);
+  const extra = { ...rise, to: { column: 0, row: 4 } };
+  expect(other.mark({ segments: [...split, extra] }).awarded).toBe(1.5);
+  expect(other.mark({ segments: [extra] }).steps[0]?.outcome).toBe('wrong');
+  expect(other.mark({ segments: [] }).steps[0]?.outcome).toBe('blank');
+  expect(other.mark({ segments: [{ ...rise, line: 'hidden' }] }).awarded).toBe(
+    0,
+  );
+});
+
+test('records the sketch misconception through the ordinary item marker', () => {
+  const data = catalogue.templates.get('DE4101.m02.t.vt-sketch')?.data;
+  if (!data) throw new Error('Missing sketch template.');
+  const item = present(data, 2026);
+  const raw = {
+    segments: [
+      {
+        from: { column: 0, row: 0 },
+        to: { column: 2, row: 0 },
+        line: 'visible',
+      },
+    ],
+  };
+  expect(
+    markItem(item, [response('trace', raw)], gridRegistry).steps[0],
+  ).toMatchObject({
+    outcome: 'misconception',
+    misconceptionId: 'vt-zero-plateau',
+    awarded: 0,
+  });
+});

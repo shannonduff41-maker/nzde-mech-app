@@ -1,0 +1,50 @@
+[
+  {
+    "params": {
+      "scenario": "Specific heat capacity is the energy needed per kilogram to raise temperature by ___."
+    },
+    "expected": {
+      "word": [
+        "1 K",
+        "1 °C",
+        "1°C",
+        "1 kelvin",
+        "one kelvin",
+        "1 degree Celsius",
+        "one degree Celsius"
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A 1 kg sample absorbs a quantity of energy equal numerically to its specific heat capacity in J/(kg·K). The temperature rise is ___."
+    },
+    "expected": {
+      "word": [
+        "1 K",
+        "1 °C",
+        "1°C",
+        "1 kelvin",
+        "one kelvin",
+        "1 degree Celsius",
+        "one degree Celsius"
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "For specific heat capacity, the reference temperature interval is ___."
+    },
+    "expected": {
+      "word": [
+        "1 K",
+        "1 °C",
+        "1°C",
+        "1 kelvin",
+        "one kelvin",
+        "1 degree Celsius",
+        "one degree Celsius"
+      ]
+    }
+  }
+]

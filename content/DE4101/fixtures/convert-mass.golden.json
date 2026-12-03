@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "mass": 0.46
+    },
+    "expected": {
+      "value": 460
+    }
+  },
+  {
+    "params": {
+      "mass": 3.65
+    },
+    "expected": {
+      "value": 3650
+    }
+  },
+  {
+    "params": {
+      "mass": 6.8
+    },
+    "expected": {
+      "value": 6800
+    }
+  }
+]

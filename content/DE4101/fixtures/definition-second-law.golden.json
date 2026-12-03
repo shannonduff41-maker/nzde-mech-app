@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "For a body of fixed mass, net force equals mass times ___."
+    },
+    "expected": {
+      "word": ["acceleration"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fixed mass under a larger net force has a larger ___ in the direction of that force."
+    },
+    "expected": {
+      "word": ["acceleration"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The ratio of net force to constant mass gives the body’s ___."
+    },
+    "expected": {
+      "word": ["acceleration"]
+    }
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m01.t.si-unit-name-symbol",
+  "title": "Energy, power, momentum and temperature",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Check the quantities on a study sheet for energy, power, momentum and temperature.",
+        "A data table for energy, power, momentum and temperature gives the quantities but leaves the units blank.",
+        "Choose the unit labels for a measurement log covering energy, power, momentum and temperature."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "units",
+      "prompt": "Match each quantity to the full SI unit name and its symbol.",
+      "marks": 1,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Gravitational potential energy", "joule (J)"],
+          ["Rate of heat transfer", "watt (W)"],
+          ["Linear momentum", "kilogram metre per second (kg·m/s)"],
+          ["Absolute temperature", "kelvin (K)"]
+        ],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "left": "Gravitational potential energy",
+          "right": "watt (W)"
+        }
+      },
+      "workedSolution": "Read the unit from the definition. Gravitational potential energy uses joule (J). Rate of heat transfer uses watt (W). Linear momentum uses kilogram metre per second (kg·m/s). Absolute temperature uses kelvin (K).",
+      "hint": [
+        "Compare gravitational potential energy and rate of heat transfer. Do they measure the same kind of quantity?",
+        "Gravitational potential energy uses joule (J). Work through the other rows by their definitions."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "gu-units",
+      "section": "3.1 Fundamental and Derived Units",
+      "chapter": "3"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/si-unit-name-symbol.golden.json",
+  "quick": true,
+  "calculator": false
+}

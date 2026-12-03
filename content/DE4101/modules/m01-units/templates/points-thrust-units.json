@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m01.t.points-thrust-units",
+  "title": "Convert a points-machine thrust",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "force": {
+      "kind": "choice",
+      "values": [1.32, 2.46, 3.18, 4.25],
+      "unit": "kN"
+    }
+  },
+  "stem": "A fictional electro-mechanical points machine exerts a thrust of {{force|kN}} on its drive rod, assumed for this problem. Treat it as a magnitude.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in N. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(force / (1 kN)) * (10^3 kg*m/s^2)",
+        "unit": "N"
+      },
+      "workedSolution": "Kilo means one thousand. Multiply the numerical value of {{force|kN}} by 1000. {{value|N|3sf}}.",
+      "hint": [
+        "Recall the factor represented by lowercase k.",
+        "Use 1000 newtons for one kilonewton.",
+        "Kilo means one thousand. Multiply the numerical value of {{force|kN}} by 1000. {{value|N|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "prefix-case",
+          "expr": "force/1000^2",
+          "feedback": "Lowercase k means kilo, a factor of 1000."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-thrust-units.golden.json",
+  "derived": {
+    "value": "force to N"
+  },
+  "quick": true,
+  "contexts": ["rail"],
+  "calculator": false
+}

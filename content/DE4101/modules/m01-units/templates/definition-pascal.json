@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-pascal",
+  "title": "The pascal",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A normal force of 1 N spread evenly over 1 m² produces a pressure of one ___.",
+        "The SI pressure unit equivalent to N/m² is the ___.",
+        "A normal load of one newton per square metre corresponds to one ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["pascal", "Pa"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "newton"
+        }
+      },
+      "workedSolution": "A pascal is one newton per square metre. The same unit measures normal stress.",
+      "hint": [
+        "Divide the normal load by the surface area.",
+        "Complete it using “pascal”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "1, 6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-pascal.golden.json",
+  "calculator": false
+}

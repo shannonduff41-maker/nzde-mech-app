@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "reading": 715
+    },
+    "expected": {
+      "value": 95.32523
+    }
+  },
+  {
+    "params": {
+      "reading": 767
+    },
+    "expected": {
+      "value": 102.257974
+    }
+  },
+  {
+    "params": {
+      "reading": 781
+    },
+    "expected": {
+      "value": 104.124482
+    }
+  }
+]

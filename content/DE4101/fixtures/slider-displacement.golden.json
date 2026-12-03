@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "start": 15,
+      "endSpeed": 36,
+      "duration": 0.4
+    },
+    "expected": {
+      "travel": 10.2
+    }
+  },
+  {
+    "params": {
+      "start": 24,
+      "endSpeed": 48,
+      "duration": 0.6
+    },
+    "expected": {
+      "travel": 21.6
+    }
+  },
+  {
+    "params": {
+      "start": 42,
+      "endSpeed": 64,
+      "duration": 0.8
+    },
+    "expected": {
+      "travel": 42.4
+    }
+  }
+]

@@ -10,7 +10,7 @@ export default mergeConfig(
       include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
       coverage: {
         provider: 'v8',
-        include: ['src/**/*.{ts,tsx}'],
+        include: ['src/**/*.{ts,tsx}', 'content/*/generators/**/*.ts'],
         exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.d.ts'],
         thresholds: {
           lines: 85,

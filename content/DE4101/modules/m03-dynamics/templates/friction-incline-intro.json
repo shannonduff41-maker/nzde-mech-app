@@ -1,0 +1,109 @@
+{
+  "id": "DE4101.m03.t.friction-incline-intro",
+  "title": "Find kinetic friction on a loading ramp",
+  "skills": ["DE4101.LO1.s10"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 2
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [9, 13, 19, 26],
+      "unit": "kg"
+    },
+    "angle": {
+      "kind": "choice",
+      "values": [30, 35, 40, 45],
+      "unit": "deg"
+    },
+    "coeff": {
+      "kind": "choice",
+      "values": [0.16, 0.22, 0.28, 0.34]
+    }
+  },
+  "stem": "A parcel of mass {{massIn|kg}} slides down a straight ramp at {{angle|deg}} to the horizontal. The coefficient of kinetic friction is {{coeff}}. Weight, the normal reaction and kinetic friction are the only forces. Take down the ramp and away from the ramp as positive on their respective axes. Use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "normal",
+      "prompt": "Determine the magnitude of the normal reaction.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "normal",
+        "check": "massIn*g*sin((90 deg)-angle)",
+        "unit": "N"
+      },
+      "workedSolution": "There is no acceleration perpendicular to the ramp. The reaction balances the perpendicular component $mg\\cos\\theta={{massIn|kg}}\\times {{g|m/s²}}\\times \\cos({{angle|deg}})$, giving {{normal|N|3sf}}.",
+      "hint": [
+        "Resolve the weight using axes along and perpendicular to the ramp.",
+        "The angle between the inward normal and weight is the ramp angle.",
+        "The model result is {{normal|N|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{massIn|kg}}*{{g|m/s^2}}*cos({{angle|deg}}) STO A",
+          "result": "{{normal|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "normal-always-equals-weight",
+          "expr": "massIn*g",
+          "feedback": "Only the normal component of weight is balanced by the reaction."
+        }
+      ]
+    },
+    {
+      "id": "friction",
+      "prompt": "Determine the magnitude of the kinetic friction, which acts up the ramp.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "coeff*$normal",
+        "check": "coeff*massIn*g*sin((90 deg)-angle)",
+        "unit": "N"
+      },
+      "workedSolution": "The parcel slips down the ramp, so friction acts up the ramp. Multiply the stored normal reaction (shown as {{normal|N|3sf}}) by {{coeff}} using $F_f=\\mu_k N$ to get {{friction|N|3sf}}.",
+      "hint": [
+        "Use kinetic friction because the parcel is sliding.",
+        "Multiply the normal reaction by the kinetic coefficient.",
+        "The model result is {{friction|N|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{coeff}}*A",
+          "result": "{{friction|N|10sf}}"
+        }
+      ],
+      "followThrough": ["normal"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "19",
+      "pages": "195–202"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "24",
+      "pages": "253–257"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/friction-incline-intro.golden.json",
+  "derived": {
+    "normal": "massIn*g*cos(angle)",
+    "friction": "coeff*normal"
+  }
+}

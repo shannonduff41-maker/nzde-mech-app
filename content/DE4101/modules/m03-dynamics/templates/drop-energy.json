@@ -1,0 +1,163 @@
+{
+  "id": "DE4101.m03.t.drop-energy",
+  "title": "Find potential energy and speed during a drop",
+  "skills": ["DE4101.LO1.s12"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 4.0
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [1.8, 2.8, 4.4, 5.6],
+      "unit": "kg"
+    },
+    "drop": {
+      "kind": "choice",
+      "values": [1.2, 2.4, 3.6],
+      "unit": "m"
+    },
+    "level": {
+      "kind": "choice",
+      "values": [0.6, 1.4, 2.2],
+      "unit": "m"
+    }
+  },
+  "stem": "A shock-test mass of {{massIn|kg}} is released from rest at height {{initial|m}} above a lab floor. Evaluate its motion at height {{level|m}} above the floor, after it has fallen {{drop|m}}. Ignore drag and take the floor as zero potential energy. Downwards is positive for velocity. Use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "peStart",
+      "prompt": "Determine the initial gravitational potential energy.",
+      "marks": 0.5,
+      "answer": {
+        "type": "numeric",
+        "expr": "peStart",
+        "check": "massIn*g*drop+massIn*g*level",
+        "unit": "J"
+      },
+      "workedSolution": "$E_p=mgh$ with {{massIn|kg}}, {{g|m/s²}} and the initial height {{initial|m}}, giving {{peStart|J|3sf}}.",
+      "hint": [
+        "Measure the initial height above the chosen datum.",
+        "The mass starts above the evaluation level.",
+        "The model result is {{peStart|J|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{massIn|kg}}*{{g|m/s^2}}*{{initial|m}} STO A",
+          "result": "{{peStart|J|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "peEnd",
+      "prompt": "Determine the gravitational potential energy at the evaluation level.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "peEnd",
+        "check": "massIn*g*(initial-drop)",
+        "unit": "J"
+      },
+      "workedSolution": "Use the same floor datum at the final height. $E_p={{massIn|kg}}\\times {{g|m/s²}}\\times {{level|m}}$, giving {{peEnd|J|3sf}}.",
+      "hint": [
+        "The datum does not shift during the drop.",
+        "Use the remaining height above the floor.",
+        "The model result is {{peEnd|J|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{massIn|kg}}*{{g|m/s^2}}*{{level|m}} STO B",
+          "result": "{{peEnd|J|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "ke",
+      "prompt": "Calculate kinetic energy at the evaluation level.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$peStart-$peEnd",
+        "check": "massIn*g*drop",
+        "unit": "J"
+      },
+      "workedSolution": "With no drag and zero starting kinetic energy, the kinetic energy gained is the decrease in potential energy. Subtract {{peEnd|J|3sf}} from {{peStart|J|3sf}} using unrounded values, giving {{ke|J|3sf}}.",
+      "hint": [
+        "Account for the potential energy at both heights.",
+        "Only the loss of potential energy becomes kinetic energy.",
+        "The model result is {{ke|J|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A-B STO C",
+          "result": "{{ke|J|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "energy-loss-ignored",
+          "expr": "peStart",
+          "feedback": "The mass still has gravitational potential energy at the evaluation level."
+        }
+      ],
+      "followThrough": ["peStart", "peEnd"]
+    },
+    {
+      "id": "speed",
+      "prompt": "Calculate the downward speed at that height.",
+      "marks": 1.5,
+      "answer": {
+        "type": "numeric",
+        "expr": "sqrt(2 $ke/massIn)",
+        "check": "sqrt(2 g drop)",
+        "unit": "m/s"
+      },
+      "workedSolution": "Use $v=\\sqrt{2E_k/m}$. With {{massIn|kg}} and the unrounded kinetic energy (shown as {{ke|J|3sf}}), the downward speed is {{speed|m/s|3sf}}.",
+      "hint": [
+        "Velocity is downwards. Find its magnitude from kinetic energy.",
+        "Square root is the last step.",
+        "The model result is {{speed|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2*C/{{massIn|kg}})",
+          "result": "{{speed|m/s|10sf}}"
+        }
+      ],
+      "followThrough": ["ke"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "21",
+      "pages": "218–233"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/drop-energy.golden.json",
+  "derived": {
+    "initial": "drop+level",
+    "peStart": "massIn*g*initial",
+    "peEnd": "massIn*g*level",
+    "ke": "peStart-peEnd",
+    "speed": "sqrt(2 ke/massIn)"
+  }
+}

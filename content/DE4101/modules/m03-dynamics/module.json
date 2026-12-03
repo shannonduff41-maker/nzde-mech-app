@@ -1,0 +1,128 @@
+{
+  "id": "DE4101.m03",
+  "title": "Dynamics, momentum and energy",
+  "summary": "Calculate forces, track signed momentum and account for mechanical energy and power.",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s10", "DE4101.LO1.s11", "DE4101.LO1.s12"],
+  "prerequisites": ["DE4101.m02"],
+  "estimatedHours": 6,
+  "lessons": [
+    {
+      "id": "DE4101.m03.l01",
+      "file": "l01-force-weight-friction.mdx",
+      "title": "Net force, weight and friction",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s10"],
+      "templates": [
+        "DE4101.m03.t.f-ma",
+        "DE4101.m03.t.weight-from-mass",
+        "DE4101.m03.t.friction-incline-intro",
+        "DE4101.m03.t.slide-guide-friction",
+        "DE4101.m03.t.slide-chair-friction",
+        "DE4101.m03.t.points-rod-net-force"
+      ]
+    },
+    {
+      "id": "DE4101.m03.l02",
+      "file": "l02-momentum-and-impulse.mdx",
+      "title": "Momentum and impulse",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s11"],
+      "templates": [
+        "DE4101.m03.t.impulse-force-time",
+        "DE4101.m03.t.impulse-stopping"
+      ]
+    },
+    {
+      "id": "DE4101.m03.l03",
+      "file": "l03-collisions.mdx",
+      "title": "Collisions and recoil",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s11"],
+      "templates": [
+        "DE4101.m03.t.collision-rear-end",
+        "DE4101.m03.t.collision-head-on-coalesce",
+        "DE4101.m03.t.coalescence-velocity",
+        "DE4101.m03.t.recoil",
+        "DE4101.m03.t.pile-driver"
+      ]
+    },
+    {
+      "id": "DE4101.m03.l04",
+      "file": "l04-work-and-energy.mdx",
+      "title": "Work, potential energy and kinetic energy",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s12"],
+      "templates": [
+        "DE4101.m03.t.drop-energy",
+        "DE4101.m03.t.track-energy",
+        "DE4101.m03.t.drop-speed",
+        "DE4101.m03.t.actuator-stroke-energy",
+        "DE4101.m03.t.points-drive-energy",
+        "DE4101.m03.t.guide-buffer-energy",
+        "DE4101.m03.t.points-buffer-energy"
+      ]
+    },
+    {
+      "id": "DE4101.m03.l05",
+      "file": "l05-power-and-efficiency.mdx",
+      "title": "Power and efficiency",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s12"],
+      "templates": [
+        "DE4101.m03.t.power-fv",
+        "DE4101.m03.t.lift-efficiency",
+        "DE4101.m03.t.actuator-stroke-energy",
+        "DE4101.m03.t.points-rod-power",
+        "DE4101.m03.t.points-drive-energy"
+      ]
+    },
+    {
+      "id": "DE4101.m03.l06",
+      "file": "l06-conservation.mdx",
+      "title": "What is conserved?",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s11"],
+      "templates": [
+        "DE4101.m03.t.conserved-choice",
+        "DE4101.m03.t.elastic-choice",
+        "DE4101.m03.t.collision-head-on-coalesce"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 15,
+    "items": [
+      {
+        "template": "DE4101.m03.t.weight-from-mass",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m03.t.impulse-stopping",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m03.t.coalescence-velocity",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m03.t.drop-speed",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m03.t.power-fv",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m03.t.conserved-choice",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  }
+}

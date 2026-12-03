@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A robot first moves forwards and then returns partway along the same guide."
+    },
+    "expected": {
+      "method": ["absolute"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A shuttle moves to the right, stops briefly, and then comes back to the left."
+    },
+    "expected": {
+      "method": ["absolute"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A trace crosses from positive velocity to negative velocity on a straight guide."
+    },
+    "expected": {
+      "method": ["absolute"]
+    }
+  }
+]

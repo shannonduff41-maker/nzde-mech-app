@@ -1,0 +1,73 @@
+{
+  "id": "DE4101.m03.t.points-rod-power",
+  "title": "Calculate mechanical power at a drive rod",
+  "skills": ["DE4101.LO1.s12"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "force": {
+      "kind": "choice",
+      "values": [280, 425, 540, 675],
+      "unit": "N"
+    },
+    "speed": {
+      "kind": "choice",
+      "values": [0.12, 0.18, 0.28, 0.36],
+      "unit": "m/s"
+    }
+  },
+  "stem": "A fictional electro-mechanical points machine moves its drive rod. The following force and speed are assumed for this problem. The driving force is {{force|N}} in the same direction as the velocity, of magnitude {{speed|m/s}}. Take the direction of motion as positive.",
+  "steps": [
+    {
+      "id": "powerOut",
+      "prompt": "Calculate the steady mechanical output power.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "powerOut",
+        "check": "force*(speed*(1 s))/(1 s)",
+        "unit": "W"
+      },
+      "workedSolution": "$P=Fv$. Multiply {{force|N}} by {{speed|m/s}} to obtain {{powerOut|W|3sf}}.",
+      "hint": [
+        "Consider how much work is done in one second.",
+        "For a parallel force, multiply force by speed.",
+        "The model result is {{powerOut|W|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{force|N}}*{{speed|m/s}}",
+          "result": "{{powerOut|W|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "power-speed-divided",
+          "expr": "force*(speed/(1 m/s))^(-1)*(1 m/s)",
+          "feedback": "Power for a force in the travel direction is force times speed."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "21",
+      "pages": "218–233"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-rod-power.golden.json",
+  "derived": {
+    "powerOut": "force*speed"
+  },
+  "quick": true,
+  "contexts": ["rail"]
+}

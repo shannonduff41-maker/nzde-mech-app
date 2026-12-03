@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m01.t.convert-mass",
+  "title": "Convert tonnes to kilograms",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [0.46, 1.72, 3.65, 6.8],
+      "unit": "t"
+    }
+  },
+  "stem": "A replacement machine bed has mass {{mass|t}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in kg. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(mass / (1 t)) * unit(10^6, \"g\")",
+        "unit": "kg"
+      },
+      "workedSolution": "One tonne is 1000 kg. Multiply the numerical value of {{mass|t}} by 1000. {{value|kg|3sf}}.",
+      "hint": [
+        "How many kilograms make one tonne?",
+        "Multiply the mass in tonnes by 1000.",
+        "One tonne is 1000 kg. Multiply the numerical value of {{mass|t}} by 1000. {{value|kg|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "mass / 1000^2",
+          "feedback": "A tonne is larger than a kilogram, so the number in kilograms increases."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-mass.golden.json",
+  "derived": {
+    "value": "mass to kg"
+  },
+  "quick": true,
+  "calculator": false
+}

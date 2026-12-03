@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "reaction": 240,
+      "coeff": 0.14
+    },
+    "expected": {
+      "friction": 33.6
+    }
+  },
+  {
+    "params": {
+      "reaction": 375,
+      "coeff": 0.22
+    },
+    "expected": {
+      "friction": 82.5
+    }
+  },
+  {
+    "params": {
+      "reaction": 620,
+      "coeff": 0.31
+    },
+    "expected": {
+      "friction": 192.2
+    }
+  }
+]

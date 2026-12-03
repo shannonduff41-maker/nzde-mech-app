@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m01.t.points-stroke-time",
+  "title": "Convert a recorded stroke duration",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "duration": {
+      "kind": "choice",
+      "values": [2.34, 2.7, 3.15, 4.25],
+      "unit": "s"
+    }
+  },
+  "stem": "The drive rod in a fictional electro-mechanical points machine completes its stroke in {{duration|s}}, assumed for this problem.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in ms. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(duration/(1 s)) * 1000 ms",
+        "unit": "ms"
+      },
+      "workedSolution": "A second contains 1000 ms. Multiply the numerical duration {{duration|s}} by 1000. {{value|ms|3sf}}.",
+      "hint": [
+        "The same duration contains more milliseconds than seconds.",
+        "Multiply the duration in seconds by 1000.",
+        "A second contains 1000 ms. Multiply the numerical duration {{duration|s}} by 1000. {{value|ms|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "duration/1000^2",
+          "feedback": "The number increases when the duration is expressed in milliseconds."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-stroke-time.golden.json",
+  "derived": {
+    "value": "duration to ms"
+  },
+  "quick": true,
+  "contexts": ["rail"],
+  "calculator": false
+}

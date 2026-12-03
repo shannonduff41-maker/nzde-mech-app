@@ -1,0 +1,55 @@
+{
+  "id": "DE4101.m01.t.definition-ohm",
+  "title": "Ohm’s law",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "For an ohmic conductor, current is proportional to potential difference when the conductor is held at ___.",
+        "A resistor obeys a linear voltage–current relationship if its physical conditions, including ___, stay fixed. Give the condition on temperature.",
+        "For the ordinary statement of Ohm’s law, the temperature of the conductor is kept at ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": [
+          "constant temperature",
+          "a constant temperature",
+          "fixed temperature",
+          "the same temperature"
+        ],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "zero temperature"
+        }
+      },
+      "workedSolution": "An ohmic conductor at constant temperature has constant resistance, so current and potential difference are proportional.",
+      "hint": [
+        "Heating can change the resistance of the same conductor. Think about the condition that rules it out.",
+        "Complete it using “constant temperature”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "9"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-ohm.golden.json",
+  "calculator": false
+}

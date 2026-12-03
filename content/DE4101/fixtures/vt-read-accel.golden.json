@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "start": 8,
+      "finalSpeed": 2,
+      "firstTime": 2,
+      "duration": 2
+    },
+    "expected": {
+      "acc": -3
+    }
+  },
+  {
+    "params": {
+      "start": 11,
+      "finalSpeed": 1,
+      "firstTime": 4,
+      "duration": 5
+    },
+    "expected": {
+      "acc": -2
+    }
+  },
+  {
+    "params": {
+      "start": 18,
+      "finalSpeed": 4,
+      "firstTime": 6,
+      "duration": 7
+    },
+    "expected": {
+      "acc": -2
+    }
+  }
+]

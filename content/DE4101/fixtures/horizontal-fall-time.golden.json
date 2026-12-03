@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Two identical balls leave a tabletop horizontally at different speeds. They leave together and air drag is negligible."
+    },
+    "expected": {
+      "result": ["same"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Two seeds exit a horizontal chute at the same height but different speeds. Model both as particles in a vacuum."
+    },
+    "expected": {
+      "result": ["same"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Two capsules are released simultaneously with different horizontal velocities above a level tray. Neglect drag."
+    },
+    "expected": {
+      "result": ["same"]
+    }
+  }
+]

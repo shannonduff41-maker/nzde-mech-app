@@ -1,0 +1,62 @@
+---
+id: DE4101.m02.l03
+title: Vertical motion under gravity
+skills: [DE4101.LO1.s09]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A dropped or launched object changes velocity even during the instant when it turns at the top.
+
+</Why>
+
+## Use one signed vertical axis
+
+Take upwards as positive. Ignoring air resistance, vertical acceleration is downwards for both ascent and descent. At the maximum height vertical velocity is zero. Use the velocity equation for time up, then the equation without time to find the rise above launch.
+
+If the object returns to the launch height, time down equals time up. If the landing height differs, use its signed vertical displacement in the displacement equation with time and choose the root consistent with the event.
+
+<Figure
+  component="mechanics/Projectile"
+  props={{ launch: { height: 0, vx: 0, vy: 7, gravity: 9.81 } }}
+  caption="At the top, the ball reverses on the same vertical line. The diagram shows the upward launch vector."
+  alt="A vertical launch from ground level rises to a single highest point and returns along the same line. Gravity acts downwards throughout."
+/>
+
+<WorkedExample template="DE4101.m02.t.vertical-projectile" seed={410303} />
+
+<Check template="DE4101.m02.t.projectile-apex" count={1} />
+
+<Check template="DE4101.m02.t.vertical-projectile" count={2} />
+
+<Mistake id="projectile-zero-acceleration-at-apex">
+
+The vertical velocity is instantaneously zero at the top. The downward acceleration still has magnitude g.
+
+</Mistake>
+
+<KeyPoint>
+
+For a return to launch height, double time to the top to get the flight time.
+
+</KeyPoint>
+
+<Video id="vertical-video" />
+
+<FurtherReading>
+  <Cite book="bolton-es6" chapter="4" />
+  <Cite book="bird-sme" chapter="17–18" pages="181–194" />
+</FurtherReading>

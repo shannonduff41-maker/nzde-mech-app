@@ -1,0 +1,113 @@
+{
+  "id": "DE4101.m02",
+  "title": "Kinematics",
+  "summary": "Use constant-acceleration equations and velocity–time graphs, and separate projectile motion into components.",
+  "outcomes": ["DE4101.LO1"],
+  "skills": ["DE4101.LO1.s08", "DE4101.LO1.s09"],
+  "prerequisites": ["DE4101.m01"],
+  "estimatedHours": 6,
+  "lessons": [
+    {
+      "id": "DE4101.m02.l01",
+      "file": "l01-constant-acceleration.mdx",
+      "title": "Displacement, velocity and acceleration",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s08"],
+      "templates": [
+        "DE4101.m02.t.suvat-pick-equation",
+        "DE4101.m02.t.suvat-solve",
+        "DE4101.m02.t.suvat-final-velocity",
+        "DE4101.m02.t.guide-rod-acceleration",
+        "DE4101.m02.t.lock-rod-acceleration",
+        "DE4101.m02.t.points-rod-displacement",
+        "DE4101.m02.t.slider-displacement"
+      ]
+    },
+    {
+      "id": "DE4101.m02.l02",
+      "file": "l02-velocity-time.mdx",
+      "title": "Velocity–time graphs",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s08"],
+      "templates": [
+        "DE4101.m02.t.vt-sketch",
+        "DE4101.m02.t.vt-area-distance",
+        "DE4101.m02.t.vt-read-accel",
+        "DE4101.m02.t.vt-distance-sign",
+        "DE4101.m02.t.points-throw-vt",
+        "DE4101.m02.t.guide-stroke-vt"
+      ]
+    },
+    {
+      "id": "DE4101.m02.l03",
+      "file": "l03-vertical-launch.mdx",
+      "title": "Vertical motion under gravity",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s09"],
+      "templates": [
+        "DE4101.m02.t.vertical-projectile",
+        "DE4101.m02.t.projectile-apex"
+      ]
+    },
+    {
+      "id": "DE4101.m02.l04",
+      "file": "l04-horizontal-launch.mdx",
+      "title": "Horizontal launch",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s09"],
+      "templates": [
+        "DE4101.m02.t.horizontal-launch",
+        "DE4101.m02.t.horizontal-fall-time",
+        "DE4101.m02.t.horizontal-range-km"
+      ]
+    },
+    {
+      "id": "DE4101.m02.l05",
+      "file": "l05-stopping-distance.mdx",
+      "title": "Reaction and braking distance",
+      "minutes": 7,
+      "skills": ["DE4101.LO1.s08"],
+      "templates": [
+        "DE4101.m02.t.stopping-distance",
+        "DE4101.m02.t.vt-area-distance",
+        "DE4101.m02.t.suvat-final-velocity",
+        "DE4101.m02.t.points-rod-braking"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 15,
+    "items": [
+      {
+        "template": "DE4101.m02.t.suvat-final-velocity",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m02.t.vt-sketch",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m02.t.vt-area-distance",
+        "difficulty": "exam",
+        "marks": 3
+      },
+      {
+        "template": "DE4101.m02.t.vt-read-accel",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m02.t.projectile-apex",
+        "difficulty": "exam",
+        "marks": 0.5
+      },
+      {
+        "template": "DE4101.m02.t.horizontal-fall-time",
+        "difficulty": "exam",
+        "marks": 0.5
+      }
+    ]
+  }
+}

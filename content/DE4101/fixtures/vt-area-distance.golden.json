@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "peak": 4,
+      "ramp": 2,
+      "cruise": 3,
+      "brake": 2
+    },
+    "expected": {
+      "distance": 20
+    }
+  },
+  {
+    "params": {
+      "peak": 6,
+      "ramp": 3,
+      "cruise": 5,
+      "brake": 4
+    },
+    "expected": {
+      "distance": 51
+    }
+  },
+  {
+    "params": {
+      "peak": 10,
+      "ramp": 5,
+      "cruise": 7,
+      "brake": 6
+    },
+    "expected": {
+      "distance": 125
+    }
+  }
+]

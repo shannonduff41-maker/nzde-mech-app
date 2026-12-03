@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m01.t.detector-travel-prefix",
+  "title": "Express detector rod travel in micrometres",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "lengthIn": {
+      "kind": "choice",
+      "values": [0.32, 0.47, 0.62, 0.83],
+      "unit": "mm"
+    }
+  },
+  "stem": "In a fictional bench model of an electro-mechanical points machine, a detector rod travels {{lengthIn|mm}}, assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in µm in prefix notation, to 3 significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "expr": "value",
+        "check": "(lengthIn / (1 mm)) * (10^-3 m)",
+        "unit": "µm",
+        "form": "prefix",
+        "sigFigs": 3
+      },
+      "workedSolution": "Multiply the numerical value of the assumed rod travel, {{lengthIn|mm}}, by 1000 to count micrometres. Enter {{value|µm|3sf}} in prefix notation.",
+      "hint": [
+        "The rod travel stays the same while the unit becomes smaller.",
+        "Count 1000 micrometres for each millimetre.",
+        "Multiply the numerical value of the assumed rod travel, {{lengthIn|mm}}, by 1000 to count micrometres. Enter {{value|µm|3sf}} in prefix notation."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "lengthIn/1000^2",
+          "feedback": "Changing to a smaller length unit increases the number."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/detector-travel-prefix.golden.json",
+  "derived": {
+    "value": "lengthIn to um"
+  },
+  "quick": true,
+  "contexts": ["rail"],
+  "calculator": false
+}

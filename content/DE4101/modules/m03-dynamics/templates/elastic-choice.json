@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m03.t.elastic-choice",
+  "title": "Recognise an elastic collision",
+  "skills": ["DE4101.LO1.s11"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "core",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A spring bumper returns all its stored energy and the pair separates. The collision is elastic and external horizontal impulse is negligible.",
+        "Two hard pucks collide in an ideal elastic model with negligible external horizontal impulse.",
+        "A light spring couples two carts briefly, stores energy during compression and returns it fully as they separate. Neglect external horizontal impulse."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "principle",
+      "prompt": "Compare the pair immediately before and after. What is conserved?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "energy",
+            "text": "Kinetic energy only."
+          },
+          {
+            "id": "both",
+            "text": "Both total horizontal momentum and total kinetic energy."
+          },
+          {
+            "id": "one",
+            "text": "Horizontal momentum only, because one object slows down.",
+            "misconception": "individual-kinetic-energy"
+          }
+        ],
+        "correct": ["both"]
+      },
+      "workedSolution": "In an elastic collision, redistribution between objects can change each object’s kinetic energy. The total kinetic energy and the total horizontal momentum are conserved.",
+      "hint": [
+        "Compare totals for the two-body system.",
+        "In an elastic model, temporary elastic storage is returned before the bodies separate."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "27",
+      "pages": "282–289"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/elastic-choice.golden.json",
+  "quick": true,
+  "calculator": false
+}

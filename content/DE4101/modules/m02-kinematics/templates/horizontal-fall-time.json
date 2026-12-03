@@ -1,0 +1,62 @@
+{
+  "id": "DE4101.m02.t.horizontal-fall-time",
+  "title": "Compare two horizontal launches",
+  "skills": ["DE4101.LO1.s09"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "core",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Two identical balls leave a tabletop horizontally at different speeds. They leave together and air drag is negligible.",
+        "Two seeds exit a horizontal chute at the same height but different speeds. Model both as particles in a vacuum.",
+        "Two capsules are released simultaneously with different horizontal velocities above a level tray. Neglect drag."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "result",
+      "prompt": "How do their flight times compare?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "short",
+            "text": "The faster object lands sooner.",
+            "misconception": "horizontal-speed-changes-fall-time"
+          },
+          {
+            "id": "same",
+            "text": "They are equal."
+          },
+          {
+            "id": "long",
+            "text": "The faster object stays in the air longer."
+          }
+        ],
+        "correct": ["same"]
+      },
+      "workedSolution": "The initial vertical velocity, downward acceleration and vertical drop are the same for both. The faster object travels farther sideways in that same time.",
+      "hint": [
+        "Compare their initial vertical velocities.",
+        "Use the vertical equation with the same drop for both objects."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/horizontal-fall-time.golden.json",
+  "quick": true,
+  "calculator": false
+}

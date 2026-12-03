@@ -96,9 +96,16 @@ export function SketchAnswer({
     );
   }
   const size = grid.safeParse(props ?? {});
+  const velocity = component === 'VelocitySketch';
   return (
     <SketchGrid
       {...size.data}
+      {...(velocity && {
+        title: 'Velocity–time grid',
+        lineTypes: ['visible'],
+        removeSegments: true,
+        axes: { horizontal: 'Time (s)', vertical: 'Velocity (m/s)' },
+      })}
       isometric={component === 'IsoGrid'}
       mode={theme}
       segments={drawing.safeParse(raw).data?.segments ?? []}

@@ -1,0 +1,75 @@
+{
+  "id": "DE4101.m01.t.unit-potential",
+  "title": "Name the SI unit of electrical potential difference",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "An insulation test log records the electrical potential difference between two nodes.",
+        "A teaching circuit diagram labels the electrical potential difference across a resistor.",
+        "A spec sheet gives an electrical potential difference between its input terminals."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "name",
+      "prompt": "State the full SI unit name.",
+      "marks": 0.5,
+      "answer": {
+        "type": "blank",
+        "accept": ["volt"],
+        "normalise": ["case", "whitespace", "hyphen"],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "text": "ampere"
+        }
+      },
+      "hint": [
+        "This quantity is energy transferred per unit charge.",
+        "The full name is volt."
+      ],
+      "workedSolution": "The full name is volt."
+    },
+    {
+      "id": "symbol",
+      "prompt": "Write the symbol for that SI unit.",
+      "marks": 0.5,
+      "answer": {
+        "type": "blank",
+        "accept": ["V"],
+        "normalise": ["whitespace"],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "text": "A"
+        }
+      },
+      "hint": [
+        "Its symbol is a single uppercase letter from the name of the unit.",
+        "The symbol is V. Preserve the upper- and lowercase letters."
+      ],
+      "workedSolution": "The symbol is V. Preserve the upper- and lowercase letters."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/unit-potential.golden.json",
+  "calculator": false
+}

@@ -1,0 +1,77 @@
+{
+  "id": "DE4101.m02.t.suvat-final-velocity",
+  "title": "Read signed velocity after a speed change",
+  "skills": ["DE4101.LO1.s08"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "core",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "start": {
+      "kind": "choice",
+      "values": [3, 4, 6],
+      "unit": "m/s"
+    },
+    "accel": {
+      "kind": "choice",
+      "values": [-4, -3, -2],
+      "unit": "m/s²"
+    },
+    "duration": {
+      "kind": "choice",
+      "values": [1, 2, 4],
+      "unit": "s"
+    }
+  },
+  "stem": "A small cart on a straight reversible test stand starts with velocity {{start|m/s}}. For {{duration|s}} its acceleration is {{accel|m/s²}}. Take forwards as positive.",
+  "steps": [
+    {
+      "id": "finalVelocity",
+      "prompt": "Calculate the signed final velocity.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "finalVelocity",
+        "check": "(2*(start duration+accel duration^2/2)/duration)-start",
+        "unit": "m/s"
+      },
+      "workedSolution": "$v=u+at$. Add {{start|m/s}} to the signed change {{accel|m/s²}} × {{duration|s}} to get {{finalVelocity|m/s|3sf}}.",
+      "hint": [
+        "Keep the sign of acceleration as printed.",
+        "A negative answer describes backwards motion.",
+        "The model result is {{finalVelocity|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{start|m/s}}+({{accel|m/s^2}})*{{duration|s}}",
+          "result": "{{finalVelocity|m/s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "suvat-assumes-rest",
+          "expr": "accel duration",
+          "feedback": "The cart has a non-zero initial velocity. Add it to the velocity change."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18",
+      "pages": "181–194"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/suvat-final-velocity.golden.json",
+  "derived": {
+    "finalVelocity": "start+accel duration"
+  },
+  "quick": true
+}

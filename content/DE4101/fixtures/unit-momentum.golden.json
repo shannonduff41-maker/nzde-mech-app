@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "A motion log records linear momentum of a moving carriage."
+    },
+    "expected": {
+      "name": ["kilogram metre per second"],
+      "symbol": ["kg·m/s", "kg m/s", "kg*m/s", "kg·m·s⁻¹", "kg m s^-1"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An impact report tabulates the total linear momentum of two sliding pucks."
+    },
+    "expected": {
+      "name": ["kilogram metre per second"],
+      "symbol": ["kg·m/s", "kg m/s", "kg*m/s", "kg·m·s⁻¹", "kg m s^-1"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A lab graph labels an axis “linear momentum”."
+    },
+    "expected": {
+      "name": ["kilogram metre per second"],
+      "symbol": ["kg·m/s", "kg m/s", "kg*m/s", "kg·m·s⁻¹", "kg m s^-1"]
+    }
+  }
+]

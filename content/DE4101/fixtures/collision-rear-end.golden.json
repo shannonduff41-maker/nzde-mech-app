@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "massA": 2,
+      "massB": 6,
+      "entryA": 8,
+      "entryB": 1,
+      "gain": 3
+    },
+    "expected": {
+      "impB": 18,
+      "endA": -1
+    }
+  },
+  {
+    "params": {
+      "massA": 3,
+      "massB": 6,
+      "entryA": 6,
+      "entryB": 1,
+      "gain": 3
+    },
+    "expected": {
+      "impB": 18,
+      "endA": 0
+    }
+  },
+  {
+    "params": {
+      "massA": 4,
+      "massB": 5,
+      "entryA": 6,
+      "entryB": 2,
+      "gain": 2
+    },
+    "expected": {
+      "impB": 10,
+      "endA": 3.5
+    }
+  }
+]

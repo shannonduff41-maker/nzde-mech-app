@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Within its proportional range, the force needed to stretch a spring is directly proportional to its ___."
+    },
+    "expected": {
+      "word": ["extension", "elongation", "change in length"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "After subtracting the unloaded length, Hooke’s law relates force to the spring’s ___."
+    },
+    "expected": {
+      "word": ["extension", "elongation", "change in length"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "In the linear part of a spring test, doubling the tensile force doubles the ___."
+    },
+    "expected": {
+      "word": ["extension", "elongation", "change in length"]
+    }
+  }
+]

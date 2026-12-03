@@ -1,0 +1,54 @@
+---
+id: DE4101.m03.l06
+title: What is conserved?
+skills: [DE4101.LO1.s11]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+After an impact, the bodies can move more slowly while the total energy, including internal energy, is still accounted for.
+
+</Why>
+
+## Choose the system and the time interval
+
+For a pair of bodies, internal contact impulses cancel in the total signed momentum. The pair keeps its momentum along an axis if external impulse along that axis is negligible. In an elastic collision, total kinetic energy also stays the same. In an inelastic collision, some kinetic energy is transferred to internal energy, deformation and sound. When the bodies stick, they have a common final velocity, and their kinetic energy decreases if they approached with a non-zero relative velocity.
+
+Energy accounting can include all of those forms and energy crossing the system boundary. Momentum can transfer to another body, such as the ground, if that body exerts significant external impulse.
+
+<WorkedExample template="DE4101.m03.t.conserved-choice" seed={410406} />
+
+<Check template="DE4101.m03.t.elastic-choice" count={2} />
+
+<Check template="DE4101.m03.t.conserved-choice" count={1} />
+
+<Mistake id="inelastic-conserves-ke">
+
+Kinetic energy is only one term in the energy balance. Write separate statements for kinetic energy and total energy.
+
+</Mistake>
+
+<KeyPoint>
+
+Check external impulse for momentum and check the collision type for kinetic energy.
+
+</KeyPoint>
+
+<Video id="elastic-video" />
+
+<FurtherReading>
+  <Cite book="bolton-es6" chapter="7" />
+  <Cite book="bird-sme" chapter="27" pages="282–289" />
+</FurtherReading>

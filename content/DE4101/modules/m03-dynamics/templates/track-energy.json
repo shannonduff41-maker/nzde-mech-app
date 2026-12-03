@@ -1,0 +1,105 @@
+{
+  "id": "DE4101.m03.t.track-energy",
+  "title": "Compare lossless and measured track motion",
+  "skills": ["DE4101.LO1.s12"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 4
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [12, 16, 20, 24],
+      "unit": "kg"
+    },
+    "drop": {
+      "kind": "choice",
+      "values": [0.85, 1.25, 1.65],
+      "unit": "m"
+    },
+    "loss": {
+      "kind": "choice",
+      "values": [34, 47, 62, 79],
+      "unit": "J"
+    }
+  },
+  "stem": "A museum demonstrator rolls a {{massIn|kg}} trolley from rest down a track through a vertical drop of {{drop|m}}. Treat it as a particle and ignore rotational kinetic energy. A lossless run is compared with one in which {{loss|J}} of mechanical energy is transferred as heating and sound. Take motion down the track as positive. Use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "ideal",
+      "prompt": "Calculate the speed at the lower point on the lossless run.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "ideal",
+        "check": "sqrt(2 g drop)",
+        "unit": "m/s"
+      },
+      "workedSolution": "Set the gain in kinetic energy equal to $mg\\Delta h$ using {{massIn|kg}}, {{g|m/s²}} and {{drop|m}}. Solve for the positive speed {{ideal|m/s|3sf}}.",
+      "hint": [
+        "Use the difference in height, even if the track curves.",
+        "Equate gravitational energy lost with kinetic energy gained.",
+        "The model result is {{ideal|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2*{{massIn|kg}}*{{g|m/s^2}}*{{drop|m}}/{{massIn|kg}}) STO A",
+          "result": "{{ideal|m/s|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "actual",
+      "prompt": "Determine the speed with the stated losses.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "sqrt(($ideal)^2-2 loss/massIn)",
+        "check": "sqrt(2*(massIn*g*drop-loss)/massIn)",
+        "unit": "m/s"
+      },
+      "workedSolution": "Remove {{loss|J}} from the lossless kinetic energy. Using the unrounded lossless speed (shown as {{ideal|m/s|3sf}}) and mass {{massIn|kg}}, the corrected speed is {{actual|m/s|3sf}}.",
+      "hint": [
+        "The energy transferred as heating and sound is unavailable for motion.",
+        "Subtract it from the lossless kinetic energy before taking the square root.",
+        "The model result is {{actual|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(A^2-2*{{loss|J}}/{{massIn|kg}})",
+          "result": "{{actual|m/s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "energy-loss-ignored",
+          "expr": "ideal",
+          "feedback": "The actual run has less mechanical energy at the lower point."
+        }
+      ],
+      "followThrough": ["ideal"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "21",
+      "pages": "218–233"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/track-energy.golden.json",
+  "derived": {
+    "ideal": "sqrt(2*(massIn*g*drop)/massIn)",
+    "actual": "sqrt(ideal^2-2 loss/massIn)"
+  }
+}

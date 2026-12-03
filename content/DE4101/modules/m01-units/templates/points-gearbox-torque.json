@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m01.t.points-gearbox-torque",
+  "title": "Convert gearbox torque to kilonewton metres",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "torque": {
+      "kind": "choice",
+      "values": [62, 74, 86, 94],
+      "unit": "N*m"
+    }
+  },
+  "stem": "A fictional electro-mechanical points machine delivers {{torque|N*m}} of torque at the gearbox output, assumed for this problem. Treat the torque as a magnitude.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the output torque in kN·m using a decimal number and three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(torque / (1 N*m)) * (0.001 kN*m)",
+        "unit": "kN·m"
+      },
+      "workedSolution": "Keep the metre factor. Divide the numerical torque in {{torque|N*m}} by 1000, giving {{value|kN·m|3sf}}.",
+      "hint": [
+        "The symbol m after the force unit is a length.",
+        "Change only the force factor from N to kN.",
+        "The torque in the requested unit is {{value|kN·m|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "torque*1000^2",
+          "feedback": "The length factor stays the same, and changing N to kN makes the magnitude smaller."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-gearbox-torque.golden.json",
+  "derived": {
+    "value": "torque to kN*m"
+  },
+  "quick": true,
+  "contexts": ["rail"],
+  "calculator": false
+}

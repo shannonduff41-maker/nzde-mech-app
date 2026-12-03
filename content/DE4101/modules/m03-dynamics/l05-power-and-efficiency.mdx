@@ -1,0 +1,74 @@
+---
+id: DE4101.m03.l05
+title: Power and efficiency
+skills: [DE4101.LO1.s12]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+Two hoists can do the same useful work at different rates. The faster one needs more useful power.
+
+</Why>
+
+## Distinguish an energy transfer from its rate
+
+Average power is work or energy transferred divided by elapsed time. When a steady force acts in the direction of steady motion, power is force times speed because each second adds that much displacement. Efficiency is useful output energy divided by input energy over the same interval. The same ratio applies to average powers over that interval. To find the input, divide useful output by the efficiency as a fraction.
+
+<Formula
+  id="power-from-work"
+  tex="P=W/t"
+  symbols={{
+    P: { meaning: 'Average power', unit: 'W' },
+    W: { meaning: 'Work transferred', unit: 'J' },
+    t: { meaning: 'Elapsed time', unit: 's' },
+  }}
+/>
+
+<Formula
+  id="power-from-force"
+  tex="P=Fv"
+  symbols={{
+    P: { meaning: 'Mechanical power', unit: 'W' },
+    F: { meaning: 'Force along the motion', unit: 'N' },
+    v: { meaning: 'Speed', unit: 'm/s' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m03.t.lift-efficiency" seed={410405} />
+
+<Check template="DE4101.m03.t.power-fv" count={1} />
+
+<Check template="DE4101.m03.t.points-rod-power" count={1} />
+
+<Check template="DE4101.m03.t.actuator-stroke-energy" count={1} />
+
+<Mistake id="efficiency-inverted">
+
+When efficiency is less than one, useful output is smaller than input. Check that your answer respects that inequality.
+
+</Mistake>
+
+<KeyPoint>
+
+Use joules for energy and watts for joules per second.
+
+</KeyPoint>
+
+<Video id="power-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="21" pages="218–233" />
+</FurtherReading>

@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "massIn": 18,
+      "speed": 0.12
+    },
+    "expected": {
+      "energy": 0.1296
+    }
+  },
+  {
+    "params": {
+      "massIn": 24,
+      "speed": 0.24
+    },
+    "expected": {
+      "energy": 0.6912
+    }
+  },
+  {
+    "params": {
+      "massIn": 42,
+      "speed": 0.36
+    },
+    "expected": {
+      "energy": 2.7216
+    }
+  }
+]

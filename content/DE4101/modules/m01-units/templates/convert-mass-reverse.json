@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m01.t.convert-mass-reverse",
+  "title": "Convert kilograms to tonnes",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [286, 427, 648, 842],
+      "unit": "kg"
+    }
+  },
+  "stem": "A replacement pump assembly is listed as {{mass|kg}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the mass in tonnes using a decimal number and three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "expr": "value",
+        "check": "(mass / (1 kg)) * (0.001 t)",
+        "form": "prefix",
+        "unit": "t",
+        "sigFigs": 3
+      },
+      "workedSolution": "Divide the numerical mass in {{mass|kg}} by 1000 because each tonne contains 1000 kg. This gives {{value|t|3sf}}.",
+      "hint": [
+        "A tonne is larger than a kilogram.",
+        "Divide the mass in kilograms by the number of kilograms in one tonne.",
+        "Divide the numerical mass in {{mass|kg}} by 1000 because each tonne contains 1000 kg. This gives {{value|t|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "mass*1000^2",
+          "feedback": "Expressing the same mass in tonnes gives a smaller number."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-mass-reverse.golden.json",
+  "derived": {
+    "value": "mass to t"
+  },
+  "calculator": false,
+  "quick": true
+}

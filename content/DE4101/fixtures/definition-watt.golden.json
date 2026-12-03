@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "An energy transfer of 1 J each second is a power of one ___."
+    },
+    "expected": {
+      "word": ["watt", "W"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "One joule divided by one second gives one ___."
+    },
+    "expected": {
+      "word": ["watt", "W"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The derived unit for power in the SI is the ___."
+    },
+    "expected": {
+      "word": ["watt", "W"]
+    }
+  }
+]

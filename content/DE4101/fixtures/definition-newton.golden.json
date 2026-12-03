@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A force of one ___ gives a 1 kg body an acceleration of 1 m/s² when it is the net force."
+    },
+    "expected": {
+      "word": ["newton", "N"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The SI unit equivalent to kg·m/s² is the ___."
+    },
+    "expected": {
+      "word": ["newton", "N"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A force unit formed by multiplying kilograms by metres per second squared is the ___."
+    },
+    "expected": {
+      "word": ["newton", "N"]
+    }
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "id": "DE4101.m02.t.projectile-apex",
+  "title": "Distinguish velocity from acceleration at the apex",
+  "skills": ["DE4101.LO1.s09"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "core",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A beanbag rises vertically and starts to fall. Neglect drag.",
+        "A small ball rises from a spring launcher. Consider its highest point with no air resistance.",
+        "An upward moving steel sphere reaches its turning point in a model with gravity alone."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "result",
+      "prompt": "Which description is true exactly at the highest point?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "zero",
+            "text": "Velocity zero, acceleration zero.",
+            "misconception": "projectile-zero-acceleration-at-apex"
+          },
+          {
+            "id": "up",
+            "text": "Velocity zero, acceleration upwards."
+          },
+          {
+            "id": "gravity",
+            "text": "Velocity zero, acceleration downwards."
+          }
+        ],
+        "correct": ["gravity"]
+      },
+      "workedSolution": "The vertical velocity changes sign at the apex, so it is zero at that instant. Gravity still acts downwards.",
+      "hint": [
+        "Separate the quantities velocity and acceleration.",
+        "Gravity acts at the highest point as well."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "4"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/projectile-apex.golden.json",
+  "quick": true,
+  "calculator": false
+}

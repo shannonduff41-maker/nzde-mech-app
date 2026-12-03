@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-ammeter",
+  "title": "Ammeter placement",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "To measure current through a low-voltage teaching resistor, connect the ammeter in ___.",
+        "An ammeter needs the branch current to pass through it, so it goes in ___.",
+        "Complete the sketch instruction for a classroom circuit. Draw the ammeter in ___ with the measured branch."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["series"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "parallel"
+        }
+      },
+      "workedSolution": "The same current must pass through the component and the ammeter, so the meter goes in series.",
+      "hint": [
+        "Make the current pass through the instrument as well as the component.",
+        "Complete it using “series”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "9"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-ammeter.golden.json",
+  "calculator": false
+}

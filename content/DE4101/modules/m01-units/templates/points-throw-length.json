@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m01.t.points-throw-length",
+  "title": "Convert a crank throw length",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "lengthIn": {
+      "kind": "choice",
+      "values": [126, 138, 164, 176],
+      "unit": "mm"
+    }
+  },
+  "stem": "A crank in a fictional electro-mechanical points machine produces a linear throw of {{lengthIn|mm}}, assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in m. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(lengthIn / (1 mm)) * (10^-1 cm)",
+        "unit": "m"
+      },
+      "workedSolution": "A metre contains 1000 mm. Divide the numerical value of {{lengthIn|mm}} by 1000. {{value|m|3sf}}.",
+      "hint": [
+        "The throw in metres is a fraction of the number in millimetres.",
+        "A millimetre is one thousandth of a metre.",
+        "A metre contains 1000 mm. Divide the numerical value of {{lengthIn|mm}} by 1000. {{value|m|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "lengthIn*1000^2",
+          "feedback": "A metre is longer than a millimetre, so the number in metres decreases."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-throw-length.golden.json",
+  "derived": {
+    "value": "lengthIn to m"
+  },
+  "quick": true,
+  "contexts": ["rail"],
+  "calculator": false
+}

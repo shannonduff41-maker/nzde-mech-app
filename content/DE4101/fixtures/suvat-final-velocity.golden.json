@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "start": 3,
+      "accel": -4,
+      "duration": 1
+    },
+    "expected": {
+      "finalVelocity": -1
+    }
+  },
+  {
+    "params": {
+      "start": 4,
+      "accel": -2,
+      "duration": 2
+    },
+    "expected": {
+      "finalVelocity": 0
+    }
+  },
+  {
+    "params": {
+      "start": 6,
+      "accel": -2,
+      "duration": 1
+    },
+    "expected": {
+      "finalVelocity": 4
+    }
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "id": "DE4101.m01.t.unit-momentum",
+  "title": "Name the SI unit of linear momentum",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A motion log records linear momentum of a moving carriage.",
+        "An impact report tabulates the total linear momentum of two sliding pucks.",
+        "A lab graph labels an axis “linear momentum”."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "name",
+      "prompt": "Use the conventional unit obtained from mass × velocity. State the full SI unit name.",
+      "marks": 0.5,
+      "answer": {
+        "type": "blank",
+        "accept": ["kilogram metre per second"],
+        "normalise": ["case", "whitespace", "hyphen"],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "text": "kilogram metre per second squared"
+        }
+      },
+      "hint": [
+        "Start by multiplying the unit of mass by the unit of velocity.",
+        "The full name is kilogram metre per second."
+      ],
+      "workedSolution": "The full name is kilogram metre per second."
+    },
+    {
+      "id": "symbol",
+      "prompt": "Write the symbol for that SI unit.",
+      "marks": 0.5,
+      "answer": {
+        "type": "blank",
+        "accept": ["kg·m/s", "kg m/s", "kg*m/s", "kg·m·s⁻¹", "kg m s^-1"],
+        "normalise": ["whitespace"],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "text": "kg·m/s²"
+        }
+      },
+      "hint": [
+        "Velocity already has seconds in the denominator. Multiplying by mass adds kilograms and leaves the other units unchanged.",
+        "The symbol is kg·m/s. Preserve the upper- and lowercase letters."
+      ],
+      "workedSolution": "The symbol is kg·m/s. Preserve the upper- and lowercase letters."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/unit-momentum.golden.json",
+  "calculator": false
+}

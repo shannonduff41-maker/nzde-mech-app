@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m01.t.lock-rod-travel",
+  "title": "Convert lock-rod travel to millimetres",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "lengthIn": {
+      "kind": "choice",
+      "values": [0.028, 0.042, 0.057, 0.073],
+      "unit": "m"
+    }
+  },
+  "stem": "A model lock rod on a fictional electro-mechanical points machine travels {{lengthIn|m}}, assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in mm. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(lengthIn/(1 m)) * (10^2 cm)",
+        "unit": "mm"
+      },
+      "workedSolution": "Expand the metre as one thousand millimetres. Multiply the number in {{lengthIn|m}} by 1000. {{value|mm|3sf}}.",
+      "hint": [
+        "Use the millimetre as one thousandth of a metre.",
+        "Multiply the rod travel’s magnitude in metres by 1000.",
+        "Expand the metre as one thousand millimetres. Multiply the number in {{lengthIn|m}} by 1000. {{value|mm|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "lengthIn/1000^2",
+          "feedback": "Changing from metres to millimetres increases the number."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/lock-rod-travel.golden.json",
+  "derived": {
+    "value": "lengthIn to mm"
+  },
+  "quick": true,
+  "contexts": ["rail"],
+  "calculator": false
+}

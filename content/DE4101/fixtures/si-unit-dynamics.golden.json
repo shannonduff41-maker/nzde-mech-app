@@ -1,0 +1,47 @@
+[
+  {
+    "params": {
+      "scenario": "Check the quantities on a study sheet for motion, electricity and energy quantities."
+    },
+    "expected": {
+      "units": [
+        ["Kinetic energy", "joule (J)"],
+        ["Impulse", "newton second (N·s)"],
+        ["Plane angle", "radian (rad)"],
+        ["Angular velocity", "radian per second (rad/s)"],
+        ["Magnetic flux", "weber (Wb)"],
+        ["Inductance", "henry (H)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A data table for motion, electricity and energy quantities gives the quantities but leaves the units blank."
+    },
+    "expected": {
+      "units": [
+        ["Kinetic energy", "joule (J)"],
+        ["Impulse", "newton second (N·s)"],
+        ["Plane angle", "radian (rad)"],
+        ["Angular velocity", "radian per second (rad/s)"],
+        ["Magnetic flux", "weber (Wb)"],
+        ["Inductance", "henry (H)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Choose the unit labels for a measurement log covering motion, electricity and energy quantities."
+    },
+    "expected": {
+      "units": [
+        ["Kinetic energy", "joule (J)"],
+        ["Impulse", "newton second (N·s)"],
+        ["Plane angle", "radian (rad)"],
+        ["Angular velocity", "radian per second (rad/s)"],
+        ["Magnetic flux", "weber (Wb)"],
+        ["Inductance", "henry (H)"]
+      ]
+    }
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m01.t.points-drive-power-prefix",
+  "title": "Convert drive output to watts",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "powerIn": {
+      "kind": "choice",
+      "values": [0.125, 0.215, 0.315, 0.445],
+      "unit": "kW"
+    }
+  },
+  "stem": "A fictional electro-mechanical points machine delivers {{powerIn|kW}} of mechanical output to its drive rod, assumed for this problem.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in W. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(powerIn / (1 kW)) * (10^3 J)/(1 s)",
+        "unit": "W"
+      },
+      "workedSolution": "One kilowatt is one thousand watts. Multiply the number shown in {{powerIn|kW}} by 1000. {{value|W|3sf}}.",
+      "hint": [
+        "Kilo describes a factor of one thousand.",
+        "Multiply the drive’s numerical output by 1000 and use W.",
+        "One kilowatt is one thousand watts. Multiply the number shown in {{powerIn|kW}} by 1000. {{value|W|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "powerIn/1000^2",
+          "feedback": "The number increases when changing from kW to W."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-drive-power-prefix.golden.json",
+  "derived": {
+    "value": "powerIn to W"
+  },
+  "quick": true,
+  "contexts": ["rail"],
+  "calculator": false
+}

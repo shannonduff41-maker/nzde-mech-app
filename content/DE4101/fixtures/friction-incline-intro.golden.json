@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "massIn": 9,
+      "angle": 30,
+      "coeff": 0.16
+    },
+    "expected": {
+      "normal": 76.46138290012809,
+      "friction": 12.233821264020493
+    }
+  },
+  {
+    "params": {
+      "massIn": 13,
+      "angle": 45,
+      "coeff": 0.22
+    },
+    "expected": {
+      "normal": 90.1773278047204,
+      "friction": 19.839012117038486
+    }
+  },
+  {
+    "params": {
+      "massIn": 26,
+      "angle": 45,
+      "coeff": 0.34
+    },
+    "expected": {
+      "normal": 180.3546556094408,
+      "friction": 61.32058290720987
+    }
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "params": {
+      "scenario": "Check the quantities on a study sheet for base units in measurements."
+    },
+    "expected": {
+      "units": [
+        ["Mass", "kilogram (kg)"],
+        ["Time", "second (s)"],
+        ["Length", "metre (m)"],
+        ["Amount of substance", "mole (mol)"],
+        ["Luminous intensity", "candela (cd)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A data table for base units in measurements gives the quantities but leaves the units blank."
+    },
+    "expected": {
+      "units": [
+        ["Mass", "kilogram (kg)"],
+        ["Time", "second (s)"],
+        ["Length", "metre (m)"],
+        ["Amount of substance", "mole (mol)"],
+        ["Luminous intensity", "candela (cd)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Choose the unit labels for a measurement log covering base units in measurements."
+    },
+    "expected": {
+      "units": [
+        ["Mass", "kilogram (kg)"],
+        ["Time", "second (s)"],
+        ["Length", "metre (m)"],
+        ["Amount of substance", "mole (mol)"],
+        ["Luminous intensity", "candela (cd)"]
+      ]
+    }
+  }
+]

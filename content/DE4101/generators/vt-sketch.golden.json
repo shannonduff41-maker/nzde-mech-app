@@ -1,0 +1,137 @@
+[
+  {
+    "params": {
+      "rise": 2,
+      "steady": 3,
+      "fall": 4,
+      "peak": 6
+    },
+    "expected": {
+      "segments": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 6
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 2,
+            "row": 6
+          },
+          "to": {
+            "column": 5,
+            "row": 6
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 5,
+            "row": 6
+          },
+          "to": {
+            "column": 9,
+            "row": 0
+          },
+          "line": "visible"
+        }
+      ]
+    }
+  },
+  {
+    "params": {
+      "rise": 4,
+      "steady": 2,
+      "fall": 3,
+      "peak": 8
+    },
+    "expected": {
+      "segments": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 4,
+            "row": 8
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 4,
+            "row": 8
+          },
+          "to": {
+            "column": 6,
+            "row": 8
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 6,
+            "row": 8
+          },
+          "to": {
+            "column": 9,
+            "row": 0
+          },
+          "line": "visible"
+        }
+      ]
+    }
+  },
+  {
+    "params": {
+      "rise": 2,
+      "steady": 2,
+      "fall": 2,
+      "peak": 2
+    },
+    "expected": {
+      "segments": [
+        {
+          "from": {
+            "column": 0,
+            "row": 0
+          },
+          "to": {
+            "column": 2,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 2,
+            "row": 2
+          },
+          "to": {
+            "column": 4,
+            "row": 2
+          },
+          "line": "visible"
+        },
+        {
+          "from": {
+            "column": 4,
+            "row": 2
+          },
+          "to": {
+            "column": 6,
+            "row": 0
+          },
+          "line": "visible"
+        }
+      ]
+    }
+  }
+]

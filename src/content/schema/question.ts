@@ -124,6 +124,7 @@ export const AnswerSpec = z.discriminatedUnion(
         normalise: z
           .array(z.enum(['case', 'whitespace', 'plural', 'hyphen']))
           .default(['case', 'whitespace']),
+        mistake: z.strictObject({ id: Slug, text: Text }).optional(),
       })
       .superRefine(({ accept }, ctx) => {
         reportDuplicates(
@@ -169,8 +170,27 @@ export const AnswerSpec = z.discriminatedUnion(
           .describe(
             'Left keys must be unique and right values must be unique.',
           ),
+        mistake: z
+          .strictObject({ id: Slug, left: Text, right: Text })
+          .optional(),
       })
-      .superRefine(({ pairs }, ctx) => {
+      .superRefine(({ pairs, mistake }, ctx) => {
+        if (
+          mistake &&
+          (!pairs.some(([left]) => left === mistake.left) ||
+            !pairs.some(([, right]) => right === mistake.right) ||
+            pairs.some(
+              ([left, right]) =>
+                left === mistake.left && right === mistake.right,
+            ))
+        ) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['mistake'],
+            message:
+              'Use a listed left label and a different pair’s right label.',
+          });
+        }
         reportDuplicates(
           pairs,
           ([left]) => left,

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "massIn": 8.2
+    },
+    "expected": {
+      "weight": 80.442
+    }
+  },
+  {
+    "params": {
+      "massIn": 14.6
+    },
+    "expected": {
+      "weight": 143.226
+    }
+  },
+  {
+    "params": {
+      "massIn": 27.5
+    },
+    "expected": {
+      "weight": 269.775
+    }
+  }
+]

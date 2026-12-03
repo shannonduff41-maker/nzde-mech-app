@@ -1,0 +1,69 @@
+{
+  "id": "DE4101.m01.t.si-unit-fluids",
+  "title": "Dimensions and fluid quantities",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Check the quantities on a study sheet for dimensions and fluid quantities.",
+        "A data table for dimensions and fluid quantities gives the quantities but leaves the units blank.",
+        "Choose the unit labels for a measurement log covering dimensions and fluid quantities."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "units",
+      "prompt": "Match each quantity to the full SI unit name and its symbol.",
+      "marks": 1,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Water head", "metre (m)"],
+          ["Tank volume", "cubic metre (m³)"],
+          ["Cross-sectional area", "square metre (m²)"],
+          ["Pressure", "pascal (Pa)"],
+          ["Mass density", "kilogram per cubic metre (kg/m³)"],
+          ["Volumetric flow rate", "cubic metre per second (m³/s)"]
+        ],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "left": "Water head",
+          "right": "cubic metre (m³)"
+        }
+      },
+      "workedSolution": "Read the unit from the definition. Water head uses metre (m). Tank volume uses cubic metre (m³). Cross-sectional area uses square metre (m²). Pressure uses pascal (Pa). Mass density uses kilogram per cubic metre (kg/m³). Volumetric flow rate uses cubic metre per second (m³/s).",
+      "hint": [
+        "Compare water head and tank volume. Do they measure the same kind of quantity?",
+        "Water head uses metre (m). Work through the other rows by their definitions."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "gu-units",
+      "section": "3.1 Fundamental and Derived Units",
+      "chapter": "3"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/si-unit-fluids.golden.json",
+  "quick": true,
+  "calculator": false
+}

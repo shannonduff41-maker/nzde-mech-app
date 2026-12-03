@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "An insulation test log records the electrical potential difference between two nodes."
+    },
+    "expected": {
+      "name": ["volt"],
+      "symbol": ["V"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A teaching circuit diagram labels the electrical potential difference across a resistor."
+    },
+    "expected": {
+      "name": ["volt"],
+      "symbol": ["V"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A spec sheet gives an electrical potential difference between its input terminals."
+    },
+    "expected": {
+      "name": ["volt"],
+      "symbol": ["V"]
+    }
+  }
+]

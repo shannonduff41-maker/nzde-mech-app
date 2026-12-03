@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "To measure the potential difference across a low-voltage teaching resistor, connect the voltmeter in ___."
+    },
+    "expected": {
+      "word": ["parallel"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A voltmeter measures between the two ends of a component, so it goes in ___."
+    },
+    "expected": {
+      "word": ["parallel"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Complete the sketch instruction for a classroom circuit. Draw the voltmeter in ___ with the resistor."
+    },
+    "expected": {
+      "word": ["parallel"]
+    }
+  }
+]

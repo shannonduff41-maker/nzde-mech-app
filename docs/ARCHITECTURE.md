@@ -925,6 +925,11 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   by view. The marker splits long strokes into unit segments and gives independent
   marks for Front, Top and Right. Technical drawing hotspot buttons sit in an HTML
   layer over the drawing and have accessible feature labels.
+- Velocity–time sketches reuse the two-point grid with time and velocity axes and
+  accessible coordinates. Responses store visible snapped segments and the marker
+  credits correct motion phases even when a straight segment is drawn in pieces.
+  A catalogue misconception detected by a sketch generator can be recorded with
+  the attempt when the sketch earns zero.
 - Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
   generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
   load 2 m from A…"). Interactive diagrams expose a data table toggle.

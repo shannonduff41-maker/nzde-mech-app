@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "speed": 3.5
+    },
+    "expected": {
+      "value": 12.6
+    }
+  },
+  {
+    "params": {
+      "speed": 7.5
+    },
+    "expected": {
+      "value": 27
+    }
+  },
+  {
+    "params": {
+      "speed": 16.5
+    },
+    "expected": {
+      "value": 59.4
+    }
+  }
+]

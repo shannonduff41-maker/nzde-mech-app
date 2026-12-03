@@ -327,6 +327,15 @@ export function checkReferences(
       misconceptions.forEach(({ id }, j) => {
         misconception(source, [...field, 'misconceptions', j, 'id'], id);
       });
+      if (
+        (answer.type === 'blank' || answer.type === 'match') &&
+        answer.mistake
+      )
+        misconception(
+          source,
+          [...field, 'answer', 'mistake', 'id'],
+          answer.mistake.id,
+        );
       if (answer.type === 'choice') {
         answer.options.forEach(({ misconception: id }, j) => {
           if (id)

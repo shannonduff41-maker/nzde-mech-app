@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-watt",
+  "title": "The watt",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "An energy transfer of 1 J each second is a power of one ___.",
+        "One joule divided by one second gives one ___.",
+        "The derived unit for power in the SI is the ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["watt", "W"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "joule"
+        }
+      },
+      "workedSolution": "A watt is one joule per second. A joule is energy.",
+      "hint": [
+        "The unit of energy is divided by a unit of time.",
+        "Complete it using “watt”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "1, 6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-watt.golden.json",
+  "calculator": false
+}

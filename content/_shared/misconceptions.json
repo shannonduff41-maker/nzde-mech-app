@@ -322,5 +322,97 @@
   "rehearsal-time-all-available": {
     "description": "Allow for the opening, close and questions before sharing the remaining seconds across evidence slides.",
     "fixLesson": "DE4103.m04.l04"
+  },
+  "conversion-factor-reversed": {
+    "description": "The conversion factor must cancel the original unit. Reverse the ratio if the original unit remains.",
+    "fixLesson": "DE4101.m01.l03"
+  },
+  "minutes-as-seconds": {
+    "description": "Each minute contributes sixty seconds.",
+    "fixLesson": "DE4101.m01.l03"
+  },
+  "unit-quantity-mismatch": {
+    "description": "Start from the definition of the quantity and cancel units. Units that sound related can describe different quantities.",
+    "fixLesson": "DE4101.m01.l01"
+  },
+  "temperature-interval-as-scale": {
+    "description": "A temperature interval of one kelvin is the same size as one degree Celsius.",
+    "fixLesson": "DE4101.m01.l04"
+  },
+  "laws-confused": {
+    "description": "Use the stated conditions of this law and identify the body, material or measurement it applies to.",
+    "fixLesson": "DE4101.m01.l04"
+  },
+  "suvat-assumes-rest": {
+    "description": "The starting velocity is already present. Add the signed change in velocity to it.",
+    "fixLesson": "DE4101.m02.l01"
+  },
+  "vt-divide-by-final-time": {
+    "description": "Divide by the elapsed time of the segment, measured from its starting point.",
+    "fixLesson": "DE4101.m02.l02"
+  },
+  "half-flight-time": {
+    "description": "The time to the top covers one leg of the flight. Include the descent to the launch level.",
+    "fixLesson": "DE4101.m02.l03"
+  },
+  "mass-counted-twice": {
+    "description": "Write a momentum term for each moving mass once.",
+    "fixLesson": "DE4101.m03.l03"
+  },
+  "penetration-weight-omitted": {
+    "description": "Weight continues doing positive work during penetration. The mean soil force must also oppose that work.",
+    "fixLesson": "DE4101.m03.l03"
+  },
+  "energy-loss-ignored": {
+    "description": "Subtract the stated energy transferred out of mechanical form before finding the final kinetic energy.",
+    "fixLesson": "DE4101.m03.l04"
+  },
+  "power-time-multiplied": {
+    "description": "Power measures energy per second. Divide work by elapsed time.",
+    "fixLesson": "DE4101.m03.l05"
+  },
+  "applied-force-as-net": {
+    "description": "Include the opposing force before using Newton’s second law.",
+    "fixLesson": "DE4101.m03.l01"
+  },
+  "friction-wrong-component": {
+    "description": "Multiply the contact force perpendicular to the surface by the coefficient of friction.",
+    "fixLesson": "DE4101.m03.l01"
+  },
+  "slope-includes-weight": {
+    "description": "The component of weight parallel to a level surface is zero.",
+    "fixLesson": "DE4101.m03.l01"
+  },
+  "recoil-same-direction": {
+    "description": "The two momenta must have opposite signs for a system initially at rest.",
+    "fixLesson": "DE4101.m03.l03"
+  },
+  "power-ignores-efficiency": {
+    "description": "The input must supply the useful work and the energy transferred to other forms.",
+    "fixLesson": "DE4101.m03.l05"
+  },
+  "travel-from-peak-speed": {
+    "description": "Peak velocity only applies during the flat segment. Account for changing velocity on both sloping segments.",
+    "fixLesson": "DE4101.m02.l02"
+  },
+  "vt-zero-plateau": {
+    "description": "A horizontal line above zero represents motion at constant positive velocity. The zero line represents rest.",
+    "fixLesson": "DE4101.m02.l02"
+  },
+  "suvat-missing-displacement": {
+    "description": "The first velocity equation has no displacement term. Pick a relation that includes the requested quantity.",
+    "fixLesson": "DE4101.m02.l01"
+  },
+  "individual-kinetic-energy": {
+    "description": "Individual kinetic energies can change in an elastic collision. It is the pair’s total that is conserved.",
+    "fixLesson": "DE4101.m03.l06"
+  },
+  "impulse-as-final-momentum": {
+    "description": "Impulse is the difference between final and initial momentum.",
+    "fixLesson": "DE4101.m03.l02"
+  },
+  "power-speed-divided": {
+    "description": "At constant parallel force, increasing speed raises power because more work is done each second.",
+    "fixLesson": "DE4101.m03.l05"
   }
 }

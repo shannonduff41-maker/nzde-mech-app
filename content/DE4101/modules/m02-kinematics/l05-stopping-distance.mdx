@@ -1,0 +1,67 @@
+---
+id: DE4101.m02.l05
+title: Reaction and braking distance
+skills: [DE4101.LO1.s08]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+Between a signal and a full stop, the vehicle may cover considerable distance before the brakes act.
+
+</Why>
+
+## Split the motion at brake application
+
+Take forwards as positive. During reaction time use constant velocity and multiply by time. During steady braking use negative acceleration and zero final velocity. With no time given for braking, use the [equation without time](./l01-constant-acceleration.mdx#choose-a-positive-direction-and-name-what-you-know) to find its displacement.
+
+Add the two distances. At a fixed braking acceleration magnitude, doubling initial speed doubles reaction distance but quadruples braking distance. If the acceleration changes, use the area of a measured velocity–time trace instead.
+
+<Figure
+  component="mechanics/VTGraph"
+  props={{
+    knots: [
+      { time: 0, velocity: 8 },
+      { time: 1, velocity: 8 },
+      { time: 5, velocity: 0 },
+    ],
+  }}
+  caption="The rectangle is reaction travel. The triangle is braking travel."
+  alt="Velocity remains at 8 m/s from zero to 1 s, then falls uniformly to zero at 5 s."
+/>
+
+<WorkedExample template="DE4101.m02.t.stopping-distance" seed={410305} />
+
+<Check template="DE4101.m02.t.stopping-distance" count={2} />
+
+<Check template="DE4101.m02.t.vt-area-distance" count={1} />
+
+<Mistake id="reaction-distance-omitted">
+
+Start counting at the signal. Travel before brake application still counts towards the stop.
+
+</Mistake>
+
+<KeyPoint>
+
+Use one calculation for the response phase and one for the braking phase.
+
+</KeyPoint>
+
+<Video id="braking-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="18" pages="187–194" />
+</FurtherReading>

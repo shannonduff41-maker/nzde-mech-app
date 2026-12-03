@@ -1,0 +1,196 @@
+[
+  {
+    "id": "DE4101.m03.c.friction",
+    "lesson": "DE4101.m03.l01",
+    "kind": "concept",
+    "front": "How do you calculate the magnitude of kinetic friction?",
+    "back": "Multiply the normal reaction by the kinetic friction coefficient."
+  },
+  {
+    "id": "DE4101.m03.c.f-ma-practice",
+    "lesson": "DE4101.m03.l01",
+    "kind": "template",
+    "template": "DE4101.m03.t.f-ma"
+  },
+  {
+    "id": "DE4101.m03.c.weight-from-mass-practice",
+    "lesson": "DE4101.m03.l01",
+    "kind": "template",
+    "template": "DE4101.m03.t.weight-from-mass"
+  },
+  {
+    "id": "DE4101.m03.c.friction-incline-intro-practice",
+    "lesson": "DE4101.m03.l01",
+    "kind": "template",
+    "template": "DE4101.m03.t.friction-incline-intro"
+  },
+  {
+    "id": "DE4101.m03.c.slide-guide-friction-practice",
+    "lesson": "DE4101.m03.l01",
+    "kind": "template",
+    "template": "DE4101.m03.t.slide-guide-friction"
+  },
+  {
+    "id": "DE4101.m03.c.slide-chair-friction-practice",
+    "lesson": "DE4101.m03.l01",
+    "kind": "template",
+    "template": "DE4101.m03.t.slide-chair-friction"
+  },
+  {
+    "id": "DE4101.m03.c.impulse",
+    "lesson": "DE4101.m03.l02",
+    "kind": "concept",
+    "front": "What is the impulse on an object equal to?",
+    "back": "The change in its momentum.",
+    "accept": ["change in momentum", "momentum change"]
+  },
+  {
+    "id": "DE4101.m03.c.impulse-force-time-practice",
+    "lesson": "DE4101.m03.l02",
+    "kind": "template",
+    "template": "DE4101.m03.t.impulse-force-time"
+  },
+  {
+    "id": "DE4101.m03.c.impulse-stopping-practice",
+    "lesson": "DE4101.m03.l02",
+    "kind": "template",
+    "template": "DE4101.m03.t.impulse-stopping"
+  },
+  {
+    "id": "DE4101.m03.c.signed-collision",
+    "lesson": "DE4101.m03.l03",
+    "kind": "concept",
+    "front": "What determines direction after two bodies stick together?",
+    "back": "The sign of their total momentum, measured with the stated positive axis."
+  },
+  {
+    "id": "DE4101.m03.c.collision-rear-end-practice",
+    "lesson": "DE4101.m03.l03",
+    "kind": "template",
+    "template": "DE4101.m03.t.collision-rear-end"
+  },
+  {
+    "id": "DE4101.m03.c.collision-head-on-coalesce-practice",
+    "lesson": "DE4101.m03.l03",
+    "kind": "template",
+    "template": "DE4101.m03.t.collision-head-on-coalesce"
+  },
+  {
+    "id": "DE4101.m03.c.coalescence-velocity-practice",
+    "lesson": "DE4101.m03.l03",
+    "kind": "template",
+    "template": "DE4101.m03.t.coalescence-velocity"
+  },
+  {
+    "id": "DE4101.m03.c.recoil-practice",
+    "lesson": "DE4101.m03.l03",
+    "kind": "template",
+    "template": "DE4101.m03.t.recoil"
+  },
+  {
+    "id": "DE4101.m03.c.pile-driver-practice",
+    "lesson": "DE4101.m03.l03",
+    "kind": "template",
+    "template": "DE4101.m03.t.pile-driver"
+  },
+  {
+    "id": "DE4101.m03.c.kinetic-energy",
+    "lesson": "DE4101.m03.l04",
+    "kind": "concept",
+    "front": "How does doubling speed change kinetic energy at fixed mass?",
+    "back": "It makes it four times greater.",
+    "accept": ["quadruples", "four times", "4 times"]
+  },
+  {
+    "id": "DE4101.m03.c.drop-energy-practice",
+    "lesson": "DE4101.m03.l04",
+    "kind": "template",
+    "template": "DE4101.m03.t.drop-energy"
+  },
+  {
+    "id": "DE4101.m03.c.track-energy-practice",
+    "lesson": "DE4101.m03.l04",
+    "kind": "template",
+    "template": "DE4101.m03.t.track-energy"
+  },
+  {
+    "id": "DE4101.m03.c.drop-speed-practice",
+    "lesson": "DE4101.m03.l04",
+    "kind": "template",
+    "template": "DE4101.m03.t.drop-speed"
+  },
+  {
+    "id": "DE4101.m03.c.actuator-stroke-energy-practice",
+    "lesson": "DE4101.m03.l04",
+    "kind": "template",
+    "template": "DE4101.m03.t.actuator-stroke-energy"
+  },
+  {
+    "id": "DE4101.m03.c.points-drive-energy-practice",
+    "lesson": "DE4101.m03.l04",
+    "kind": "template",
+    "template": "DE4101.m03.t.points-drive-energy"
+  },
+  {
+    "id": "DE4101.m03.c.efficiency",
+    "lesson": "DE4101.m03.l05",
+    "kind": "concept",
+    "front": "Given useful work and efficiency, how do you get input energy?",
+    "back": "Divide useful work by efficiency as a fraction."
+  },
+  {
+    "id": "DE4101.m03.c.power-fv-practice",
+    "lesson": "DE4101.m03.l05",
+    "kind": "template",
+    "template": "DE4101.m03.t.power-fv"
+  },
+  {
+    "id": "DE4101.m03.c.lift-efficiency-practice",
+    "lesson": "DE4101.m03.l05",
+    "kind": "template",
+    "template": "DE4101.m03.t.lift-efficiency"
+  },
+  {
+    "id": "DE4101.m03.c.points-rod-power-practice",
+    "lesson": "DE4101.m03.l05",
+    "kind": "template",
+    "template": "DE4101.m03.t.points-rod-power"
+  },
+  {
+    "id": "DE4101.m03.c.isolated-collision",
+    "lesson": "DE4101.m03.l06",
+    "kind": "concept",
+    "front": "Which two totals are conserved during an elastic collision of an isolated pair?",
+    "back": "Linear momentum and kinetic energy."
+  },
+  {
+    "id": "DE4101.m03.c.conserved-choice-practice",
+    "lesson": "DE4101.m03.l06",
+    "kind": "template",
+    "template": "DE4101.m03.t.conserved-choice"
+  },
+  {
+    "id": "DE4101.m03.c.elastic-choice-practice",
+    "lesson": "DE4101.m03.l06",
+    "kind": "template",
+    "template": "DE4101.m03.t.elastic-choice"
+  },
+  {
+    "id": "DE4101.m03.c.guide-buffer-energy-practice",
+    "kind": "template",
+    "lesson": "DE4101.m03.l04",
+    "template": "DE4101.m03.t.guide-buffer-energy"
+  },
+  {
+    "id": "DE4101.m03.c.points-buffer-energy-practice",
+    "kind": "template",
+    "lesson": "DE4101.m03.l04",
+    "template": "DE4101.m03.t.points-buffer-energy"
+  },
+  {
+    "id": "DE4101.m03.c.points-rod-net-force-practice",
+    "kind": "template",
+    "lesson": "DE4101.m03.l01",
+    "template": "DE4101.m03.t.points-rod-net-force"
+  }
+]

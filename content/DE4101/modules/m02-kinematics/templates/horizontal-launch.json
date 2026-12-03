@@ -1,0 +1,103 @@
+{
+  "id": "DE4101.m02.t.horizontal-launch",
+  "title": "Determine fall time and range",
+  "skills": ["DE4101.LO1.s09"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Kinematics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "heightIn": {
+      "kind": "choice",
+      "values": [4.5, 6.5, 9.5, 12.5],
+      "unit": "m"
+    },
+    "horizontal": {
+      "kind": "choice",
+      "values": [3.2, 4.8, 6.4, 8.5],
+      "unit": "m/s"
+    }
+  },
+  "stem": "A seed capsule exits a horizontal sorting chute at {{horizontal|m/s}}. The level collection surface is {{heightIn|m}} below the outlet. Ignore air resistance. Take downwards and outwards as positive and use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "fall",
+      "prompt": "Calculate the time until the capsule reaches the collection surface.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "fall",
+        "check": "(2 heightIn)/sqrt(2 g heightIn)",
+        "unit": "s"
+      },
+      "workedSolution": "The capsule starts with zero vertical speed. From $h=gt^2/2$, take the positive root of $2\\times {{heightIn|m}} / {{g|m/s²}}$. The fall time is {{fall|s|3sf}}.",
+      "hint": [
+        "Use only the vertical data to find time.",
+        "Rearrange h = gt²/2.",
+        "The model result is {{fall|s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2*{{heightIn|m}}/{{g|m/s^2}}) STO A",
+          "result": "{{fall|s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "horizontal-speed-changes-fall-time",
+          "expr": "heightIn/horizontal",
+          "feedback": "The horizontal speed does not appear in the vertical motion."
+        }
+      ]
+    },
+    {
+      "id": "rangeX",
+      "prompt": "Determine the horizontal range in metres.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "horizontal*$fall",
+        "check": "sqrt(heightIn/(g/(2 horizontal^2)))",
+        "unit": "m"
+      },
+      "workedSolution": "The horizontal velocity stays at {{horizontal|m/s}}. Multiply it by the unrounded flight time (shown as {{fall|s|3sf}}) to get {{rangeX|m|3sf}}.",
+      "hint": [
+        "Horizontal acceleration is zero in this model.",
+        "Use distance = horizontal speed × flight time.",
+        "The model result is {{rangeX|m|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{horizontal|m/s}}*A",
+          "result": "{{rangeX|m|10sf}}"
+        }
+      ],
+      "followThrough": ["fall"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "4"
+    },
+    {
+      "book": "meriam-dynamics-9e",
+      "section": "Projectile motion"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/horizontal-launch.golden.json",
+  "derived": {
+    "fall": "sqrt(2 heightIn/g)",
+    "rangeX": "horizontal*fall"
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "force": 360,
+      "stroke": 110,
+      "eff": 0.62
+    },
+    "expected": {
+      "input": 63.87096774193549
+    }
+  },
+  {
+    "params": {
+      "force": 460,
+      "stroke": 130,
+      "eff": 0.74
+    },
+    "expected": {
+      "input": 80.8108108108108
+    }
+  },
+  {
+    "params": {
+      "force": 620,
+      "stroke": 170,
+      "eff": 0.82
+    },
+    "expected": {
+      "input": 128.53658536585368
+    }
+  }
+]

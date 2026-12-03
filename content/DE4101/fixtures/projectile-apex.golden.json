@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A beanbag rises vertically and starts to fall. Neglect drag."
+    },
+    "expected": {
+      "result": ["gravity"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A small ball rises from a spring launcher. Consider its highest point with no air resistance."
+    },
+    "expected": {
+      "result": ["gravity"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An upward moving steel sphere reaches its turning point in a model with gravity alone."
+    },
+    "expected": {
+      "result": ["gravity"]
+    }
+  }
+]

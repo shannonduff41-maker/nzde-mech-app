@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "lengthIn": 126
+    },
+    "expected": {
+      "value": 0.126
+    }
+  },
+  {
+    "params": {
+      "lengthIn": 164
+    },
+    "expected": {
+      "value": 0.164
+    }
+  },
+  {
+    "params": {
+      "lengthIn": 176
+    },
+    "expected": {
+      "value": 0.176
+    }
+  }
+]

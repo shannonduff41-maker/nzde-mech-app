@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "scenario": "For an ohmic conductor, current is proportional to potential difference when the conductor is held at ___."
+    },
+    "expected": {
+      "word": [
+        "constant temperature",
+        "a constant temperature",
+        "fixed temperature",
+        "the same temperature"
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A resistor obeys a linear voltage–current relationship if its physical conditions, including ___, stay fixed. Give the condition on temperature."
+    },
+    "expected": {
+      "word": [
+        "constant temperature",
+        "a constant temperature",
+        "fixed temperature",
+        "the same temperature"
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "For the ordinary statement of Ohm’s law, the temperature of the conductor is kept at ___."
+    },
+    "expected": {
+      "word": [
+        "constant temperature",
+        "a constant temperature",
+        "fixed temperature",
+        "the same temperature"
+      ]
+    }
+  }
+]

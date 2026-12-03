@@ -1,0 +1,50 @@
+{
+  "id": "DE4101.m01.t.definition-joule",
+  "title": "The joule",
+  "skills": ["DE4101.LO1.s02"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "When a force of 1 N moves its point of application 1 m in the force direction, the work is one ___.",
+        "The SI unit for work, equivalent to N·m, is the ___.",
+        "A net work input of one newton metre increases kinetic energy by one ___."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "word",
+      "prompt": "Complete the statement with the missing term or short phrase.",
+      "marks": 1,
+      "answer": {
+        "type": "blank",
+        "accept": ["joule", "J"],
+        "mistake": {
+          "id": "laws-confused",
+          "text": "watt"
+        }
+      },
+      "workedSolution": "One joule of work corresponds to one newton acting through one metre along the force.",
+      "hint": [
+        "Work has dimensions of force times displacement.",
+        "Complete it using “joule”."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "1, 6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/definition-joule.golden.json",
+  "calculator": false
+}

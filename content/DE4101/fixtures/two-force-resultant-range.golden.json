@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "forceA": 28,
+      "forceB": 28
+    },
+    "expected": {
+      "low": 0,
+      "high": 56
+    }
+  },
+  {
+    "params": {
+      "forceA": 32,
+      "forceB": 24
+    },
+    "expected": {
+      "low": 8,
+      "high": 56
+    }
+  },
+  {
+    "params": {
+      "forceA": 40,
+      "forceB": 24
+    },
+    "expected": {
+      "low": 16,
+      "high": 64
+    }
+  }
+]

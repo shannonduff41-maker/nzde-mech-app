@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "heightIn": 0.75
+    },
+    "expected": {
+      "speed": 3.8360135557633264
+    }
+  },
+  {
+    "params": {
+      "heightIn": 1.15
+    },
+    "expected": {
+      "speed": 4.750052631287363
+    }
+  },
+  {
+    "params": {
+      "heightIn": 2.15
+    },
+    "expected": {
+      "speed": 6.4948441089836795
+    }
+  }
+]

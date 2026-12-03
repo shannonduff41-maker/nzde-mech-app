@@ -1,0 +1,44 @@
+[
+  {
+    "params": {
+      "scenario": "Check the quantities on a study sheet for material quantities."
+    },
+    "expected": {
+      "units": [
+        ["Normal stress", "pascal (Pa)"],
+        ["Normal strain", "one (1)"],
+        ["Linear thermal expansion coefficient", "reciprocal kelvin (K⁻¹)"],
+        ["Specific volume", "cubic metre per kilogram (m³/kg)"],
+        ["Dynamic viscosity", "pascal second (Pa·s)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A data table for material quantities gives the quantities but leaves the units blank."
+    },
+    "expected": {
+      "units": [
+        ["Normal stress", "pascal (Pa)"],
+        ["Normal strain", "one (1)"],
+        ["Linear thermal expansion coefficient", "reciprocal kelvin (K⁻¹)"],
+        ["Specific volume", "cubic metre per kilogram (m³/kg)"],
+        ["Dynamic viscosity", "pascal second (Pa·s)"]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Choose the unit labels for a measurement log covering material quantities."
+    },
+    "expected": {
+      "units": [
+        ["Normal stress", "pascal (Pa)"],
+        ["Normal strain", "one (1)"],
+        ["Linear thermal expansion coefficient", "reciprocal kelvin (K⁻¹)"],
+        ["Specific volume", "cubic metre per kilogram (m³/kg)"],
+        ["Dynamic viscosity", "pascal second (Pa·s)"]
+      ]
+    }
+  }
+]

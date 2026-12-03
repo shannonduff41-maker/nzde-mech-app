@@ -1,0 +1,72 @@
+---
+id: DE4101.m03.l02
+title: Momentum and impulse
+skills: [DE4101.LO1.s11]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  Mistake,
+  KeyPoint,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A softer buffer can spread a change in momentum over more time and reduce the mean force.
+
+</Why>
+
+## Track change in signed momentum
+
+Take rightwards as positive. Linear momentum is mass times signed velocity. The impulse on an object is the signed area under the net force–time graph, equal to its change in momentum. For a constant or average force, multiply force by contact time. For a triangular pulse, use half the full duration times the signed peak. A negative impulse reduces positive momentum and can reverse the motion. Compare the magnitude of the impulse with the initial momentum to check whether that reversal occurs.
+
+<Formula
+  id="linear-momentum"
+  tex="p=mv"
+  symbols={{
+    p: { meaning: 'Signed linear momentum', unit: 'kg\u00b7m/s' },
+    m: { meaning: 'Mass', unit: 'kg' },
+    v: { meaning: 'Signed velocity', unit: 'm/s' },
+  }}
+/>
+
+<Formula
+  id="net-impulse"
+  tex="J=F_a t"
+  symbols={{
+    J: { meaning: 'Signed impulse', unit: 'N\u00b7s' },
+    F_a: { meaning: 'Average signed net force', unit: 'N' },
+    t: { meaning: 'Contact duration', unit: 's' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m03.t.impulse-force-time" seed={410402} />
+
+<Check template="DE4101.m03.t.impulse-stopping" count={2} />
+
+<Check template="DE4101.m03.t.impulse-force-time" count={1} />
+
+<Mistake id="impulse-as-peak-force-times-time">
+
+The peak applies at an instant. Use the mean force or integrate the signed pulse.
+
+</Mistake>
+
+<KeyPoint>
+
+Find the change in momentum before relating it to the new velocity.
+
+</KeyPoint>
+
+<Video id="impulse-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="27" pages="282–289" />
+</FurtherReading>

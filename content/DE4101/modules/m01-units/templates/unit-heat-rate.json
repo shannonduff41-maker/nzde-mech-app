@@ -1,0 +1,75 @@
+{
+  "id": "DE4101.m01.t.unit-heat-rate",
+  "title": "Name the SI unit of heat-flow rate",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A thermal model gives the rate of heat transfer through a panel.",
+        "A test chamber reports the rate at which thermal energy crosses a window.",
+        "A heating experiment reports heat transfer per unit time."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "name",
+      "prompt": "State the full SI unit name.",
+      "marks": 0.5,
+      "answer": {
+        "type": "blank",
+        "accept": ["watt"],
+        "normalise": ["case", "whitespace", "hyphen"],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "text": "joule"
+        }
+      },
+      "hint": [
+        "This is a rate, so divide the energy unit by the unit of time.",
+        "The full name is watt."
+      ],
+      "workedSolution": "The full name is watt."
+    },
+    {
+      "id": "symbol",
+      "prompt": "Write the symbol for that SI unit.",
+      "marks": 0.5,
+      "answer": {
+        "type": "blank",
+        "accept": ["W"],
+        "normalise": ["whitespace"],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "text": "J"
+        }
+      },
+      "hint": [
+        "A joule measures energy transferred. One joule each second is one watt.",
+        "The symbol is W. Preserve the upper- and lowercase letters."
+      ],
+      "workedSolution": "The symbol is W. Preserve the upper- and lowercase letters."
+    }
+  ],
+  "cite": [
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/unit-heat-rate.golden.json",
+  "calculator": false
+}

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Study DE4101 units, kinematics and dynamics through 15 lessons, review cards and three
+  timed checkpoints. Draw and check velocity–time graphs, practise signed collision
+  calculations, and follow calculator steps for momentum, work and energy.
+
 - Full mocks support optional questions and half marks. Start a single-question mini-mock
   from the current-paper card. Results show mark losses and time against question targets,
   and the mistake log adds same-skill practice to your next session.

@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "speed": 9,
+      "reaction": 0.45,
+      "decel": 3
+    },
+    "expected": {
+      "coast": 4.05,
+      "total": 17.55
+    }
+  },
+  {
+    "params": {
+      "speed": 12,
+      "reaction": 0.65,
+      "decel": 4
+    },
+    "expected": {
+      "coast": 7.8,
+      "total": 25.8
+    }
+  },
+  {
+    "params": {
+      "speed": 18,
+      "reaction": 0.85,
+      "decel": 5
+    },
+    "expected": {
+      "coast": 15.3,
+      "total": 47.7
+    }
+  }
+]

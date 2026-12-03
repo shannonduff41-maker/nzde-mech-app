@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m01.t.notation-scientific",
+  "title": "Write a short length in scientific notation",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "lengthIn": {
+      "kind": "choice",
+      "values": [23.4, 68.5, 284, 716],
+      "unit": "µm"
+    }
+  },
+  "stem": "An optical spacer has thickness {{lengthIn|µm}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in m in scientific notation, to 3 significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "expr": "value",
+        "check": "(lengthIn / (1 um)) * (10^-3 mm)",
+        "unit": "m",
+        "form": "scientific",
+        "sigFigs": 3
+      },
+      "workedSolution": "Micro means $10^{-6}$. Shift the coefficient until it lies from 1 to below 10 and compensate with the exponent. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{m}$.",
+      "hint": [
+        "Expand micro to ten raised to −6.",
+        "Choose a coefficient from one up to ten, excluding ten. Adjust the exponent to keep the same value.",
+        "Micro means $10^{-6}$. Shift the coefficient until it lies from 1 to below 10 and compensate with the exponent. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{m}$."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "lengthIn * 1000",
+          "feedback": "One micrometre is one millionth of a metre."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/notation-scientific.golden.json",
+  "derived": {
+    "value": "lengthIn to m",
+    "exponent": "(lengthIn >= 100 um) * 1 - 5",
+    "coefficient": "(value / (1 m)) / (10^exponent)"
+  },
+  "quick": true,
+  "calculator": false
+}

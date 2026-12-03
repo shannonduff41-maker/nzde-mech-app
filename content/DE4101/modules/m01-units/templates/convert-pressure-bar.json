@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m01.t.convert-pressure-bar",
+  "title": "Convert bar to kilopascals",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "reading": {
+      "kind": "choice",
+      "values": [0.82, 1.14, 2.36, 4.55],
+      "unit": "bar"
+    }
+  },
+  "stem": "An old instrument scale reads {{reading|bar}}.",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in kPa. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(reading / (1 bar)) * (10^5 Pa)",
+        "unit": "kPa"
+      },
+      "workedSolution": "One bar is exactly 100 kPa. Multiply the numerical value of {{reading|bar}} by 100. {{value|kPa|3sf}}.",
+      "hint": [
+        "One bar represents 100 kPa.",
+        "Multiply the dial’s numerical reading by 100.",
+        "One bar is exactly 100 kPa. Multiply the numerical value of {{reading|bar}} by 100. {{value|kPa|3sf}}."
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "reading/100^2",
+          "feedback": "A bar represents one hundred kilopascals, so the numerical value in kPa increases."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-pressure-bar.golden.json",
+  "derived": {
+    "value": "reading to kPa"
+  },
+  "quick": true,
+  "calculator": false
+}

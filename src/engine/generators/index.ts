@@ -113,9 +113,13 @@ export function createGeneratorRegistry(
       result.awarded > result.max
     )
       return undefined;
+    const misconceptionId = result.steps.find(
+      (grade) => grade.outcome === 'misconception',
+    )?.misconceptionId;
     return {
       awarded: (result.awarded / result.max) * step.marks,
       feedback: result.steps.flatMap(({ feedback }) => feedback),
+      ...(misconceptionId && { misconceptionId }),
     };
   };
 

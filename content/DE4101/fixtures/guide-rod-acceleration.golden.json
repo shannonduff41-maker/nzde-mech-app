@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "entry": 5,
+      "exit": 23,
+      "duration": 0.25
+    },
+    "expected": {
+      "acc": 72
+    }
+  },
+  {
+    "params": {
+      "entry": 8,
+      "exit": 32,
+      "duration": 0.4
+    },
+    "expected": {
+      "acc": 60
+    }
+  },
+  {
+    "params": {
+      "entry": 12,
+      "exit": 44,
+      "duration": 0.5
+    },
+    "expected": {
+      "acc": 64
+    }
+  }
+]

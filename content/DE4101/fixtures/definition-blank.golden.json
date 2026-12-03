@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "An object keeps the same velocity when the forces on it balance. A change in that velocity requires a(n) ___."
+    },
+    "expected": {
+      "word": ["unbalanced force", "net force", "resultant force"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A puck stays at rest until a(n) ___ acts on it."
+    },
+    "expected": {
+      "word": ["unbalanced force", "net force", "resultant force"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "For an object in uniform straight-line motion, a(n) ___ is needed to change its velocity."
+    },
+    "expected": {
+      "word": ["unbalanced force", "net force", "resultant force"]
+    }
+  }
+]

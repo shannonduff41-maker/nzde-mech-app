@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m03.t.drop-speed",
+  "title": "Find speed gained in a drop",
+  "skills": ["DE4101.LO1.s12"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "heightIn": {
+      "kind": "choice",
+      "values": [0.75, 1.15, 1.55, 2.15],
+      "unit": "m"
+    }
+  },
+  "stem": "A point mass in a vertical guide falls from rest through {{heightIn|m}}. Neglect guide friction and drag. Take downwards as positive. Use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "speed",
+      "prompt": "Calculate its speed after the drop.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "speed",
+        "check": "g*sqrt(2 heightIn/g)",
+        "unit": "m/s"
+      },
+      "workedSolution": "With no losses, gravitational energy per kilogram $gh$ becomes kinetic energy per kilogram $v^2/2$. Take the positive root of twice {{g|m/s²}} times {{heightIn|m}}. The speed is {{speed|m/s|3sf}}.",
+      "hint": [
+        "The mass cancels in the energy equation.",
+        "Take a square root after equating energy per kilogram.",
+        "The model result is {{speed|m/s|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2*{{g|m/s^2}}*{{heightIn|m}})",
+          "result": "{{speed|m/s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "kinetic-energy-linear-in-speed",
+          "expr": "2 g heightIn/(1 m/s)",
+          "feedback": "Keep speed squared in the energy equation before taking a root."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "21",
+      "pages": "218–233"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/drop-speed.golden.json",
+  "derived": {
+    "speed": "sqrt(2 g heightIn)"
+  },
+  "quick": true
+}

@@ -1,0 +1,74 @@
+{
+  "id": "DE4101.m01.t.convert-pressure",
+  "title": "Convert a barometer reading to kilopascals",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "reading": {
+      "kind": "choice",
+      "values": [715, 732, 767, 781],
+      "unit": "mmHg"
+    }
+  },
+  "stem": "A calibration log quotes {{reading|mmHg}}. Use 1 mmHg = 133.322 Pa (NIST SP 811, rounded conventional conversion).",
+  "steps": [
+    {
+      "id": "value",
+      "prompt": "Express the value in kPa. Use a decimal number rounded to three significant figures.",
+      "marks": 1,
+      "answer": {
+        "type": "notation",
+        "form": "prefix",
+        "sigFigs": 3,
+        "expr": "value",
+        "check": "(reading / (1 mmHg)) * (133.322 Pa)",
+        "unit": "kPa"
+      },
+      "workedSolution": "Convert the printed reading {{reading|mmHg}} to Pa by multiplying by 133.322, then divide the numerical value in Pa by 1000. {{value|kPa|3sf}}.",
+      "hint": [
+        "The factor in the stem gives pascals for one mmHg.",
+        "Convert to pascals first and divide by 1000.",
+        "Convert the printed reading {{reading|mmHg}} to Pa by multiplying by 133.322, then divide the numerical value in Pa by 1000. {{value|kPa|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{reading|mmHg}}*133.322/1000",
+          "result": "{{value|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "conversion-factor-reversed",
+          "expr": "reading * 1000",
+          "feedback": "The Pa-to-kPa step reduces the numerical value by 1000."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "gu-units",
+      "section": "4.4 Conversions in the SI",
+      "chapter": "4"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "3",
+      "pages": "24–41"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convert-pressure.golden.json",
+  "derived": {
+    "value": "reading to kPa"
+  },
+  "quick": true
+}

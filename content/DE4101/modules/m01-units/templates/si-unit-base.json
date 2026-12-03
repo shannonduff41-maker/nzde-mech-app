@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m01.t.si-unit-base",
+  "title": "Base units in measurements",
+  "skills": ["DE4101.LO1.s01"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "intro",
+  "examStyle": {
+    "section": "Definitions, Laws and Units",
+    "typicalMarks": 1
+  },
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Check the quantities on a study sheet for base units in measurements.",
+        "A data table for base units in measurements gives the quantities but leaves the units blank.",
+        "Choose the unit labels for a measurement log covering base units in measurements."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "units",
+      "prompt": "Match each quantity to the full SI unit name and its symbol.",
+      "marks": 1,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Mass", "kilogram (kg)"],
+          ["Time", "second (s)"],
+          ["Length", "metre (m)"],
+          ["Amount of substance", "mole (mol)"],
+          ["Luminous intensity", "candela (cd)"]
+        ],
+        "mistake": {
+          "id": "unit-quantity-mismatch",
+          "left": "Mass",
+          "right": "second (s)"
+        }
+      },
+      "workedSolution": "Read the unit from the definition. Mass uses kilogram (kg). Time uses second (s). Length uses metre (m). Amount of substance uses mole (mol). Luminous intensity uses candela (cd).",
+      "hint": [
+        "Compare mass and time. Do they measure the same kind of quantity?",
+        "Mass uses kilogram (kg). Work through the other rows by their definitions."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "gu-units",
+      "section": "3.1 Fundamental and Derived Units",
+      "chapter": "3"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "6"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/si-unit-base.golden.json",
+  "calculator": false
+}

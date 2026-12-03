@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A parts shuttle is accelerating uniformly. Its initial and final velocities and signed acceleration are known."
+    },
+    "expected": {
+      "equation": ["no-time"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A test cart brakes uniformly. Its initial velocity, final velocity and signed acceleration are written in the log."
+    },
+    "expected": {
+      "equation": ["no-time"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "On a straight guide, the two endpoint velocities and constant signed acceleration are the only known quantities."
+    },
+    "expected": {
+      "equation": ["no-time"]
+    }
+  }
+]

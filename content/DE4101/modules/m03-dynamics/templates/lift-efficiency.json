@@ -1,0 +1,109 @@
+{
+  "id": "DE4101.m03.t.lift-efficiency",
+  "title": "Calculate the input power needed for a lift",
+  "skills": ["DE4101.LO1.s12"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 3
+  },
+  "params": {
+    "massIn": {
+      "kind": "choice",
+      "values": [18, 24, 42, 56],
+      "unit": "kg"
+    },
+    "heightIn": {
+      "kind": "choice",
+      "values": [1.5, 2.5, 3.5],
+      "unit": "m"
+    },
+    "duration": {
+      "kind": "choice",
+      "values": [4, 6, 8],
+      "unit": "s"
+    },
+    "eff": {
+      "kind": "choice",
+      "values": [0.64, 0.72, 0.84]
+    }
+  },
+  "stem": "A small powered hoist raises a {{massIn|kg}} load vertically by {{heightIn|m}} in {{duration|s}}. The load starts and ends at rest. The efficiency from electrical input to gravitational energy gain is {{eff}} as a fraction. Upwards is positive. Use $g = {{g|m/s²}}$.",
+  "steps": [
+    {
+      "id": "work",
+      "prompt": "Determine the useful work done on the load against gravity.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "work",
+        "check": "(massIn*g*heightIn/duration)*duration",
+        "unit": "J"
+      },
+      "workedSolution": "Multiply the load weight by the upward height change. $W=mg\\Delta h={{massIn|kg}}\\times {{g|m/s²}}\\times {{heightIn|m}}$, giving {{work|J|3sf}}.",
+      "hint": [
+        "The useful work increases gravitational potential energy.",
+        "Use the height gained and the load’s weight.",
+        "The model result is {{work|J|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{massIn|kg}}*{{g|m/s^2}}*{{heightIn|m}} STO A",
+          "result": "{{work|J|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "inputPower",
+      "prompt": "Calculate the mean electrical input power.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$work/(duration*eff)",
+        "check": "(massIn*(heightIn/duration)*g)/eff",
+        "unit": "W"
+      },
+      "workedSolution": "Input energy is useful work divided by efficiency. Divide unrounded work (shown as {{work|J|3sf}}) by {{eff}}, then by {{duration|s}}. Mean input power is {{inputPower|W|3sf}}.",
+      "hint": [
+        "Efficiency is useful output divided by input.",
+        "Recover the input energy first, then find its rate.",
+        "The model result is {{inputPower|W|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A/({{eff}}*{{duration|s}})",
+          "result": "{{inputPower|W|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "efficiency-inverted",
+          "expr": "$work*eff/duration",
+          "feedback": "Input power must exceed useful power when efficiency is below one."
+        }
+      ],
+      "followThrough": ["work"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "21",
+      "pages": "218–233"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/lift-efficiency.golden.json",
+  "derived": {
+    "work": "massIn*g*heightIn",
+    "inputPower": "work/(duration*eff)"
+  }
+}

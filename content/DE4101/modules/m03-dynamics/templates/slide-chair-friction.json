@@ -1,0 +1,72 @@
+{
+  "id": "DE4101.m03.t.slide-chair-friction",
+  "title": "Find the friction from a switch slide chair",
+  "skills": ["DE4101.LO1.s10"],
+  "outcomes": ["DE4101.LO1"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Dynamics",
+    "typicalMarks": 1
+  },
+  "params": {
+    "reaction": {
+      "kind": "choice",
+      "values": [240, 375, 480, 620],
+      "unit": "N"
+    },
+    "coeff": {
+      "kind": "choice",
+      "values": [0.14, 0.22, 0.31]
+    }
+  },
+  "stem": "A fictional electro-mechanical points machine moves a switch rail across one horizontal slide chair. The following values are assumed for this problem. During steady sliding, the normal reaction is {{reaction|N}} and the kinetic coefficient is {{coeff}}. Find the magnitude of the friction opposing the motion.",
+  "steps": [
+    {
+      "id": "friction",
+      "prompt": "Calculate the kinetic friction force magnitude.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "friction",
+        "check": "reaction/(1/coeff)",
+        "unit": "N"
+      },
+      "workedSolution": "Use $F_f=\\mu_k N={{coeff}}\\times {{reaction|N}}$. The friction magnitude is {{friction|N|3sf}}.",
+      "hint": [
+        "Use the reaction perpendicular to the supporting surface.",
+        "Multiply the kinetic coefficient by the printed normal reaction.",
+        "The model result is {{friction|N|3sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{coeff}}*{{reaction|N}}",
+          "result": "{{friction|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "friction-wrong-component",
+          "expr": "reaction/coeff",
+          "feedback": "The coefficient multiplies the normal reaction."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "24",
+      "pages": "253–257"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/slide-chair-friction.golden.json",
+  "derived": {
+    "friction": "coeff*reaction"
+  },
+  "quick": true,
+  "contexts": ["rail"]
+}
