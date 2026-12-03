@@ -1318,6 +1318,20 @@ describe('exam answer formats', () => {
     ]);
   });
 
+  it('marks unrepresentable unit-bearing values without interrupting a mock', () => {
+    const item = makeItem({
+      type: 'numeric',
+      expr: '10 kN',
+      check: '10000 N',
+      unit: 'kN',
+    });
+    for (const raw of ['1e308', '1e308 s', '1e308 kN']) {
+      expect(markItem(item, [response('a', raw)], { exam: true }).awarded).toBe(
+        0,
+      );
+    }
+  });
+
   it('combines the notation unit and precision deductions without a zero-mark event', () => {
     const item = makeItem({
       type: 'notation',

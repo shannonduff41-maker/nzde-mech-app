@@ -130,10 +130,9 @@ export function markNumeric(
       `Missing expected quantity for ${item.templateId} step ${step.id}.`,
     );
   const expectedMagnitude = magnitude(expected, unit);
-  let submitted: Quantity;
+  let submitted: Quantity | undefined;
   let displayed: number;
   let written: number;
-  let wrongUnit = false;
   try {
     written = readValue(parts.mantissa, parts.exponent);
   } catch {
@@ -154,11 +153,9 @@ export function markNumeric(
           ],
         },
       };
-    wrongUnit = true;
-    submitted = parseQuantity(
-      `${parts.mantissa}${parts.exponent === undefined ? '' : `e${parts.exponent}`} ${unit}`,
-    );
-    displayed = magnitude(submitted, unit);
+    // Compare the written magnitude in the requested scale. Follow-through still needs a quantity.
+    submitted = undefined;
+    displayed = written;
   }
 
   function matches(candidate: Quantity, displayedExpected: number): boolean {
@@ -173,7 +170,11 @@ export function markNumeric(
       return true;
     if (sigFigs === undefined) return false;
     const submittedUnit =
-      typeof submitted === 'number' ? '1' : submitted.formatUnits();
+      submitted === undefined
+        ? unit
+        : typeof submitted === 'number'
+          ? '1'
+          : submitted.formatUnits();
     try {
       return matchesRounded(
         written,
@@ -229,7 +230,7 @@ export function markNumeric(
           )
         ) {
           return {
-            ...(!wrongUnit && { submitted }),
+            ...(submitted !== undefined && { submitted }),
             grade: {
               awarded: 0,
               outcome: 'misconception',
@@ -243,13 +244,13 @@ export function markNumeric(
         }
       }
       return {
-        ...(!wrongUnit && { submitted }),
+        ...(submitted !== undefined && { submitted }),
         grade: wrong('Check the value, sign and unit conversion.'),
       };
     }
   }
 
-  if (answer.type === 'notation') {
+  if (answer.type === 'notation' && submitted !== undefined) {
     const feedback = notationFeedback(
       answer,
       body,
@@ -261,7 +262,7 @@ export function markNumeric(
   }
 
   return {
-    ...(!wrongUnit && { submitted }),
+    ...(submitted !== undefined && { submitted }),
     grade: {
       awarded: step.marks,
       outcome,
@@ -271,7 +272,7 @@ export function markNumeric(
           : 'Follow-through credit for using your earlier answer consistently.',
       ],
     },
-    ...((missingUnit || wrongUnit) && examRole !== 'method'
+    ...((missingUnit || submitted === undefined) && examRole !== 'method'
       ? {
           missingUnitPenalty:
             examRole === 'result' && answer.type === 'numeric'
