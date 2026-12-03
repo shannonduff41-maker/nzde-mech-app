@@ -1061,9 +1061,12 @@ heatmap shows current mastery states. Exam readiness uses the latest valid submi
 as a proxy.
 
 Settings and onboarding patch the same profile transactionally. Setup completion is an
-optional `onboardingComplete` setting, so existing backups need no migration. The dashboard
-uses Pacific/Auckland calendar days for streaks and plan estimates, and a 14-day rolling
-window for misconception counts. Each misconception counts once per saved attempt.
+optional `onboardingComplete` setting, so existing backups need no migration. Both plan dates
+are optional and clearing either removes it from the profile. Programme progress is the
+fraction of credits completed. When both dates are saved, the study plan shows a weekly
+pace based on the full programme and selected interval. The dashboard uses Pacific/Auckland
+calendar days for streaks and a 14-day rolling window for misconception counts.
+Each misconception counts once per saved attempt.
 Quick 5 uses the ordinary module question pool and review uses the existing FSRS queue.
 Fix my mistakes revisits previously missed templates as a separate, explicit entry point.
 

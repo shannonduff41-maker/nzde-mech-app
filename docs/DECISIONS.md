@@ -173,8 +173,11 @@ Lighthouse. Keep the aggregate `Verify` check and give every job 20 minutes.
 The coverage run includes the unit suite and its timing benchmark. Production deployment
 still requires a successful CI run for a push to `main`.
 
-## ADR-0020 — Dashboard study plan and credit estimate — 28 November 2026 — Accepted
+## ADR-0020 — Neutral dashboard study progress — 28 November 2026 — Accepted
 
-**Context** The programme has paper dates through February 2029 and the learner's planning timetable names 2029 as the final year. Eight papers have no individual plan dates.
-**Decision** Prefill July 2026 through the end of 2029 as an editable programme goal. Use 10 NZQA notional hours per remaining credit and the inclusive weeks from the later of today or the planned start.
-**Consequences** The weekly estimate includes every unfinished paper. The official paper sequence and existing paper dates can overlap. The target is a planning preference and can be edited at any time.
+**Context** The learner wants an overview of progress without deadline pressure.
+**Decision** Show the percentage of programme credits completed. If both optional plan dates
+are saved, show a chosen weekly pace based on 10 NZQA notional hours per programme credit
+and the full inclusive date range. Offer editable date suggestions during first-run setup.
+**Consequences** The pace stays constant as time passes and credits are earned. Clearing
+either date hides the pace. The dashboard shows neither plan dates nor schedule comparisons.

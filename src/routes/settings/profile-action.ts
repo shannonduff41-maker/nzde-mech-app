@@ -7,10 +7,11 @@ import { studyRepositories } from '../../storage/repositories';
 
 import type { ActionFunctionArgs } from 'react-router';
 
+const optionalDate = z.union([z.iso.date(), z.literal('')]);
 const formValues = z.strictObject({
   name: z.string().trim(),
-  planStart: z.iso.date(),
-  planEnd: z.iso.date(),
+  planStart: optionalDate,
+  planEnd: optionalDate,
   reviewCap: z.string().regex(/^\d+$/u).transform(Number).pipe(z.int().min(0)),
 });
 
@@ -26,15 +27,17 @@ export async function profileAction({ request }: ActionFunctionArgs) {
     }
     const values = formValues.safeParse({
       name: form.get('name'),
-      planStart: form.get('planStart'),
-      planEnd: form.get('planEnd'),
+      planStart: form.get('planStart') ?? '',
+      planEnd: form.get('planEnd') ?? '',
       reviewCap: form.get('reviewCap'),
     });
     if (!values.success)
       return {
-        message: 'Enter both plan dates and a daily review cap of 0 or more.',
+        message:
+          'Check the dates you entered and use a daily review cap of 0 or more.',
       };
-    if (values.data.planEnd < values.data.planStart)
+    const { planStart, planEnd } = values.data;
+    if (planStart && planEnd && planEnd < planStart)
       return { message: 'Choose a planned end on or after the planned start.' };
 
     const passed = new Set(form.getAll('officialPass'));
@@ -46,7 +49,14 @@ export async function profileAction({ request }: ActionFunctionArgs) {
             .map(({ code }) => [code, passed.has(code)]),
         )
       : undefined;
-    await studyRepositories.profile.savePlan(values.data, officialPasses);
+    await studyRepositories.profile.savePlan(
+      {
+        ...values.data,
+        planStart: planStart || undefined,
+        planEnd: planEnd || undefined,
+      },
+      officialPasses,
+    );
     return onboarding ? redirect('/') : { message: 'Study profile saved.' };
   } catch {
     return { message: 'Couldn’t save your study profile. Try again.' };

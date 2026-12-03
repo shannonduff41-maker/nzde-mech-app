@@ -217,8 +217,8 @@ the results report sums correctly · the exam route is axe-clean.
 Deps: P1-15, P1-16, P1-20
 - 240-credit tracker (16 tiles in study order, statuses, official-pass badges), current-paper
   card, review queue, LO heatmap, weak spots (top 5 misconceptions, 14 days), study plan
-  (hours/week to hit the planned end date), low-key streak.
-- Onboarding: name, plan dates (prefilled from programme.json), official results already
+  (programme credits complete and optional chosen weekly pace), low-key streak.
+- Onboarding: name, optional plan dates (prefilled from programme.json), official results already
   achieved (DE4102), daily review cap.
 **AC:** with seeded fake progress, the tracker shows correct credits and statuses · heatmap
 colours have text equivalents · Lighthouse ≥ 90 performance on mobile · onboarding is skippable

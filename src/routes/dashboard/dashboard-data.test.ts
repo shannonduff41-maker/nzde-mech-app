@@ -32,6 +32,7 @@ describe('dashboard calculations', () => {
       total: 240,
       officialCredits: 30,
       masteredCredits: 30,
+      fractionComplete: 45 / 240,
     });
     expect(tracker.tiles.slice(0, 5)).toMatchObject([
       { code: 'DE4102', official: true, earned: 15, status: 'available' },
@@ -77,11 +78,13 @@ describe('dashboard calculations', () => {
     expect(studyStreak(['2026-11-26T22:00:00.000Z'], now)).toBe(0);
   });
 
-  it('estimates the remaining workload across whole and partial weeks', () => {
-    expect(studyPace(15, '2026-11-29', '2026-12-12', now)).toBe(75);
-    expect(studyPace(15, '2026-12-06', '2026-12-12', now)).toBe(150);
-    expect(studyPace(15, '', '2026-11-29', now)).toBe(1050);
-    expect(studyPace(15, '', '2026-11-28', now)).toBeNull();
-    expect(studyPace(0, '', '', now)).toBe(0);
+  it('bases the chosen pace on the full workload and date range', () => {
+    expect(studyPace(15, '2026-11-29', '2026-12-12')).toBe(75);
+    expect(studyPace(15, '2026-12-06', '2026-12-12')).toBe(150);
+    expect(studyPace(15, '2026-11-28', '2026-11-28')).toBe(1050);
+    expect(studyPace(15, '2026-11-29', '2026-11-28')).toBeNull();
+    expect(studyPace(15, undefined, '2026-11-28')).toBeNull();
+    expect(studyPace(15, '2026-11-28')).toBeNull();
+    expect(studyPace(0, '2026-11-29', '2026-12-12')).toBeNull();
   });
 });

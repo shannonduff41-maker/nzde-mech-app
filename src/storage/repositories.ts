@@ -153,8 +153,8 @@ export function createRepositories(db: StudyDatabase) {
       async savePlan(
         change: {
           name: string;
-          planStart: string;
-          planEnd: string;
+          planStart: string | undefined;
+          planEnd: string | undefined;
           reviewCap: number;
         },
         officialPasses?: ReadonlyMap<string, boolean>,

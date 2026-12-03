@@ -914,4 +914,9 @@ test('setup and profile edits preserve unrelated flags and recorded result detai
     },
     updatedAt: at,
   });
+
+  await repo.profile.savePlan({ ...plan, planEnd: undefined }, undefined, now);
+  const cleared = await repo.profile.get('me');
+  expect(cleared).not.toHaveProperty('planEnd');
+  expect(cleared?.planStart).toBe(plan.planStart);
 });

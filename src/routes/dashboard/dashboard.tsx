@@ -9,10 +9,7 @@ import { StudyLink } from '../../ui/components/study-link';
 
 import type { loadDashboard } from './loader';
 
-const dateFormat = new Intl.DateTimeFormat('en-NZ', {
-  dateStyle: 'long',
-  timeZone: 'UTC',
-});
+const percentFormat = new Intl.NumberFormat('en-NZ', { style: 'percent' });
 const hoursFormat = new Intl.NumberFormat('en-NZ', {
   maximumFractionDigits: 1,
 });
@@ -76,31 +73,15 @@ export default function Dashboard() {
         <OutcomeHeatmap outcomes={data.current?.outcomes ?? []} />
         <section className={styles.panel} aria-labelledby="study-plan">
           <h2 id="study-plan">Study plan</h2>
-          {data.pace !== null && (
-            <p className={styles.metric}>
-              {hoursFormat
-                .format(data.pace)
-                .replaceAll(',', data.pace >= 10_000 ? '\u2009' : '')}{' '}
-              h/week
-            </p>
-          )}
-          {data.end && (
-            <p>
-              Planned finish{' '}
-              <time dateTime={data.end}>
-                {dateFormat.format(new Date(data.end))}
-              </time>
-            </p>
-          )}
-          <p>
-            {data.pace === null
-              ? data.end
-                ? 'Set a new planned finish to update your weekly estimate.'
-                : 'Set a planned finish to see your weekly estimate.'
-              : data.pace === 0
-                ? 'All programme credits are accounted for.'
-                : 'Estimate based on 10 study hours per remaining credit.'}
+          <p className={styles.metric}>
+            {percentFormat.format(data.tracker.fractionComplete)} of programme
+            credits complete
           </p>
+          {data.pace !== null && (
+            <p>
+              About {hoursFormat.format(data.pace)} h/week at your chosen pace
+            </p>
+          )}
           <StudyLink to="/settings#profile-heading" status="Settings">
             Edit study plan
           </StudyLink>

@@ -26,7 +26,14 @@ export function creditTracker(
     if (mastered) masteredCredits += paper.credits;
     return { ...paper, status, official, earned: credits };
   });
-  return { tiles, total, earned, officialCredits, masteredCredits };
+  return {
+    tiles,
+    total,
+    earned,
+    officialCredits,
+    masteredCredits,
+    fractionComplete: total > 0 ? earned / total : 0,
+  };
 }
 
 /** Count each misconception once per recent saved attempt and rank by frequency. */
@@ -70,16 +77,9 @@ export function studyStreak(activity: readonly string[], now: Date) {
   return streak;
 }
 
-/** Estimate remaining NZQA notional hours per available week, including the end date. */
-export function studyPace(
-  remainingCredits: number,
-  start: string,
-  end: string,
-  now: Date,
-) {
-  if (remainingCredits === 0) return 0;
-  const today = reviewDay(now);
-  const firstDay = Date.parse(start > today ? start : today);
-  const days = (Date.parse(end) - firstDay) / day + 1;
-  return days > 0 ? (remainingCredits * 10 * 7) / days : null;
+/** Convert the chosen date range to a weekly pace for the whole programme. */
+export function studyPace(totalCredits: number, start?: string, end?: string) {
+  if (!start || !end || totalCredits === 0) return null;
+  const days = (Date.parse(end) - Date.parse(start)) / day + 1;
+  return days > 0 ? (totalCredits * 10 * 7) / days : null;
 }

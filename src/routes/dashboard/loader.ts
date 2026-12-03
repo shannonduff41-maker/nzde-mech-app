@@ -76,7 +76,7 @@ function currentStudy(
   return { paper, moduleId, module, next, quick, outcomes, mock };
 }
 
-/** Use one clock for review, evidence, activity and the study plan. */
+/** Use one clock for review, evidence and activity. */
 export async function loadDashboard(now = new Date()) {
   const snapshot = readMasterySnapshot();
   const gatesPromise = loadStudyGates(now, () => snapshot);
@@ -95,8 +95,6 @@ export async function loadDashboard(now = new Date()) {
     gates.officialPasses,
     (id) => gates.access(id).status,
   );
-  const start = profile?.planStart ?? contentIndex.programme?.planStart ?? '';
-  const end = profile?.planEnd ?? contentIndex.programme?.planEnd ?? '';
   const knownMistakes = recentMistakes(activity.attempts, now);
   const mistakes = knownMistakes.map((entry) => {
     const authored = dashboardContent.misconceptions[entry.id];
@@ -127,9 +125,7 @@ export async function loadDashboard(now = new Date()) {
     outcomeStatus: gates.outcomeStatus,
     due,
     mistakes,
-    start,
-    end,
-    pace: studyPace(tracker.total - tracker.earned, start, end, now),
+    pace: studyPace(tracker.total, profile?.planStart, profile?.planEnd),
     streak: studyStreak(
       [
         ...activity.activity,

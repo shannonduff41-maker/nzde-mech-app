@@ -3,8 +3,9 @@
 ## Unreleased
 
 - The dashboard shows your 16 papers in the official study order, earned credits, learning
-  outcomes, Quick 5, today's review queue and a weekly study estimate. Optional setup
-  saves your plan, official passes and daily review cap on this device. Edit them in Settings.
+  outcomes, Quick 5, today's review queue and the percentage of programme credits complete.
+  Optional plan dates add a neutral weekly pace. Edit your plan, official passes and daily
+  review cap in Settings.
 - Paper, module, lesson and resource links now use larger tap targets, and scrollable
   equations can be reached with a keyboard.
 

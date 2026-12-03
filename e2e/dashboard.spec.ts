@@ -19,8 +19,16 @@ test('onboarding can be skipped and the profile edited later in Settings', async
 }) => {
   await page.clock.setFixedTime(date);
   await openSetup(page);
-  await expect(page.getByLabel('Planned start')).toHaveValue('2026-07-01');
-  await expect(page.getByLabel('Planned end')).toHaveValue('2029-12-31');
+  await expect(
+    page.getByLabel('Planned start (optional)', { exact: true }),
+  ).toHaveValue('2026-07-01');
+  await expect(page.getByLabel('Planned finish (optional)')).toHaveValue(
+    '2029-12-31',
+  );
+  await expect(page.getByLabel('Planned finish (optional)')).toHaveJSProperty(
+    'required',
+    false,
+  );
   await expect(page.getByLabel('Daily review cap')).toHaveValue('30');
   await page.getByRole('button', { name: 'Skip for now' }).click();
   await expect(page).toHaveURL('/');
@@ -31,17 +39,22 @@ test('onboarding can be skipped and the profile edited later in Settings', async
   await expect(
     page.getByRole('link', { name: 'Set up your study plan' }),
   ).toHaveCount(0);
+  const studyPlan = page.getByRole('region', { name: 'Study plan' });
+  await expect(studyPlan).toContainText('0% of programme credits complete');
+  await expect(studyPlan.getByText('h/week')).toHaveCount(0);
 
   await page.getByRole('link', { name: 'Edit study plan' }).click();
   await page.getByLabel('Name', { exact: true }).fill('Shannon');
-  await page.getByLabel('Planned start').fill('2027-01-01');
-  await page.getByLabel('Planned end').fill('2026-12-31');
+  await page
+    .getByLabel('Planned start (optional)', { exact: true })
+    .fill('2027-01-01');
+  await page.getByLabel('Planned finish (optional)').fill('2026-12-31');
   await page.getByLabel('Daily review cap').fill('0');
   await page.getByRole('button', { name: 'Save profile' }).click();
   await expect(
     page.getByText('Choose a planned end on or after the planned start.'),
   ).toBeVisible();
-  await page.getByLabel('Planned end').fill('2030-12-31');
+  await page.getByLabel('Planned finish (optional)').fill('2030-12-31');
   await page.getByRole('button', { name: 'Save profile' }).click();
   await expect(page.getByText('Study profile saved.')).toBeVisible();
   await page
@@ -50,8 +63,12 @@ test('onboarding can be skipped and the profile edited later in Settings', async
   await expect(page.getByText('Study settings saved.')).toBeVisible();
   await page.reload();
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Shannon');
-  await expect(page.getByLabel('Planned start')).toHaveValue('2027-01-01');
-  await expect(page.getByLabel('Planned end')).toHaveValue('2030-12-31');
+  await expect(
+    page.getByLabel('Planned start (optional)', { exact: true }),
+  ).toHaveValue('2027-01-01');
+  await expect(page.getByLabel('Planned finish (optional)')).toHaveValue(
+    '2030-12-31',
+  );
   await expect(page.getByLabel('Daily review cap')).toHaveValue('0');
   await expect(
     page.getByRole('checkbox', { name: 'DE4102 Engineering Mathematics 1' }),
@@ -62,6 +79,41 @@ test('onboarding can be skipped and the profile edited later in Settings', async
     .click();
   await expect(page.getByText('Kia ora, Shannon.')).toBeVisible();
   await expect(page.getByText('15 of 240 credits')).toBeVisible();
+  await expect(studyPlan).toContainText('6% of programme credits complete');
+  const pace = studyPlan.getByText('About 11.5 h/week at your chosen pace');
+  await expect(pace).toBeVisible();
+  const dashboard = page.getByRole('main');
+  async function expectNeutralDashboard() {
+    await expect(dashboard.locator('time')).toHaveCount(0);
+    await expect(dashboard).not.toContainText(
+      /planned (?:finish|end)|2030-12-31|31 December 2030|\b(?:days?|weeks?) left\b|\b(?:remaining|behind|overdue|late|deadline|countdown)\b|ahead of schedule|on track|due date/iu,
+    );
+  }
+  await expectNeutralDashboard();
+
+  // A saved finish is never displayed, even after that date.
+  await page.clock.setFixedTime(new Date('2031-01-01T01:00:00.000Z'));
+  await page.reload();
+  await expect(pace).toBeVisible();
+  await expectNeutralDashboard();
+
+  await page.getByRole('link', { name: 'Edit study plan' }).click();
+  const finish = page.getByLabel('Planned finish (optional)');
+  await page.getByRole('button', { name: 'Clear planned finish' }).click();
+  await expect(finish).toHaveValue('');
+  await page.getByRole('button', { name: 'Save profile' }).click();
+  await expect(page.getByText('Study profile saved.')).toBeVisible();
+  await page.reload();
+  await expect(finish).toHaveValue('');
+  await expect(
+    page.getByLabel('Planned start (optional)', { exact: true }),
+  ).toHaveValue('2027-01-01');
+  await page
+    .getByRole('navigation', { name: 'Primary' })
+    .getByRole('link', { name: 'Home' })
+    .click();
+  await expect(studyPlan).toContainText('6% of programme credits complete');
+  await expect(studyPlan.getByText('h/week')).toHaveCount(0);
 });
 
 test('seeded dashboard shows ordered credit tiles, mastery evidence text and the next actions', async ({
@@ -72,6 +124,7 @@ test('seeded dashboard shows ordered credit tiles, mastery evidence text and the
   await openSetup(page);
   await page.getByLabel('Name', { exact: true }).fill('Shannon');
   await page.getByLabel('Daily review cap').fill('2');
+  await page.getByRole('button', { name: 'Clear planned finish' }).click();
   await page.getByText('Official results', { exact: true }).click();
   await page
     .getByRole('checkbox', { name: 'DE4102 Engineering Mathematics 1' })
