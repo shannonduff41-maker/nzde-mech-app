@@ -377,52 +377,32 @@ and licence attribution. See [CONTENT-RULES](CONTENT-RULES.md) for selection and
 
 ### 3.5 Exam blueprint
 
-```ts
-export const ExamBlueprint = z.object({
-  paper: PaperCode,
-  durationMinutes: z.number().positive(), readingMinutes: z.number().nonnegative(),
-  totalMarks: z.number().positive(),
-  rules: z.object({
-    answerAll: z.boolean(), chooseN: z.number().optional(), // checked as a positive integer
-    closedBook: z.boolean(), calculator: z.literal('approved-scientific'),
-  }),
-  sections: z.array(z.object({
-    id: z.string(), title: z.string(), marks: z.number().positive(),
-    compulsory: z.boolean().default(true), outcomes: z.array(OutcomeId),
-    parts: z.array(z.object({ pool: z.array(TemplateId).min(2), marks: z.number().nonnegative() })).min(1),
-  })),
-  formulaSheet: z.string(),
-}).superRefine((blueprint, ctx) => {
-  // After checking the section and selection rules below:
-  const compulsory = blueprint.sections.filter(section => section.compulsory);
-  const optional = blueprint.sections.filter(section => !section.compulsory);
-  const attempted = [...compulsory, ...optional.slice(0, blueprint.rules.chooseN ?? 0)];
-  if (!hasTotal(attempted.map(section => section.marks), blueprint.totalMarks)) {
-    ctx.addIssue({ code: 'custom', path: ['totalMarks'], message: 'Attempted marks must sum to totalMarks.' });
-  }
-});
-```
+The per-paper `exams/blueprint.json` describes the ordered questions in `sections`. Each
+question has a unique ID, an outcome map and one or more parts. Every part names a pool
+of at least two templates. Use positive whole or half marks for questions and whole
+or half marks for parts. Parts sum to the question total. Authored programme templates
+must add up to their part allocation in half-mark increments.
 
-Section IDs are unique. Each section has one or more parts whose marks sum exactly to its
-marks. With `answerAll: true`, every section is compulsory and `chooseN` is omitted. With
-`answerAll: false`, the learner answers every compulsory section and exactly `chooseN`
-optional sections. Include at least one optional section and set `chooseN` to a whole number
-from 1 up to but excluding the optional section count. All optional sections carry the same
-marks.
+Use `rules.answerAll: true` for a compulsory paper. For a choice paper use
+`rules.answerAll: false` and one or more `choiceGroups` entries, each with an `id`,
+`chooseN` and a `sections` array of optional question IDs. Each optional question sets
+`compulsory: false` and belongs to one group. All questions in a group carry the same
+marks, and `chooseN` is smaller than the group size. The older single-group
+`rules.chooseN` remains readable. Count compulsory marks plus the required marks from
+each group to validate the blueprint's `totalMarks`.
 
-`totalMarks` is the sum of compulsory section marks plus `chooseN` times the common optional
-section mark. Validation gives `hasTotal` one mark value per attempted section to keep the
-decimal arithmetic exact. For example, CURRICULUM Part E gives DE5302 as 7 of 8 at 10 marks
-each (70 total), DE5301 in 2024 as 70 compulsory plus 2 of 3 at 15 marks each (100 total) and
-DE6302 as 20 compulsory plus 5 of 6 at 10 marks each (70 total).
-`readingMinutes` cannot exceed `durationMinutes`.
+Writing and reading default to 180 and 10 minutes respectively. The target in writing
+minutes per mark is `durationMinutes / totalMarks`. For example, a 70-mark paper at the
+default duration provides about 2.57 minutes per mark. A mini-mock uses the selected
+question's marks at that pace and retains the blueprint's separate reading phase.
+A full mock uses the whole blueprint. Fictional, runnable examples are in
+`content/_sample/DE0000/exams/blueprint-*.json`.
 
 Generated papers use a seeded matching of templates to parts across every section, including
 optional ones. A fixed mock names one template and seed per part in blueprint order within
 each section. Validation checks that every blueprint admits a distinct assignment and that
 each fixed mock fills the blueprint using the correct pools without repeats.
 
-The exam runner treats `durationMinutes` as writing time and adds `readingMinutes` before it.
 The checkpoint runner uses the module's timed item list and difficulty overrides, with the
 pass threshold from the catalogue's mastery configuration. The marker grades each question
 on its authored step scale. The report weights that grade to the blueprint or checkpoint
@@ -758,9 +738,15 @@ Rules:
 - The accepted error is the larger of the relative allowance and the absolute allowance in
   the displayed unit. The relative allowance is the authored `rel` if supplied, otherwise
   1%, or 0.5% on an exam step requesting at least 3 s.f. Compare signed, unrounded values.
-  When the task requests significant figures, also accept the correctly rounded value in the
-  submitted unit. A precision error costs 0.5 marks once per question. Both deductions are
-  limited to the awarded marks on the affected step.
+  When the task requests significant figures, accept values that round to the same number
+  at that precision in the submitted unit. Only too few figures can incur the 0.5-mark
+  deduction, once per item. A zero-relative tolerance on an explicitly precise numeric
+  step needs at least half a unit in the last requested figure across the seeded range.
+- For mocks, the last numeric step and any explicitly precise numeric steps are result
+  steps by default. Author `examRole: "method"` or `"result"` to override the inference.
+  Result steps default to 3 s.f. and lose up to one result mark for the unit and rounding
+  together. Method steps retain their calculation marks. Use one shared template for
+  dependent subparts so later answers can use the earlier steps' submitted quantities.
 - Count significant figures from the input. Leading zeros are placeholders. A decimal point
   or explicit exponent makes trailing zeros significant. With a bare whole number such as
   `1200`, enter `1.200e3` or `1200.` to declare 4 s.f. Write zero as `0.00` for 3 s.f.
@@ -775,7 +761,8 @@ Rules:
 - Numeric and notation misconceptions compare modelled values against both relevant scopes.
   Choice distractors use their catalogue descriptions. Only catalogue IDs can be emitted.
 - Choice and hotspot use option or target ID strings, or arrays of those IDs. They require
-  the exact set. Ordering uses an array of distinct item IDs with exact scoring or a fraction
+  the exact set. Shuffle choice options with the item seed, preserve any `fixed: true` positions,
+  and keep displayed option IDs with the response. Ordering uses an array of distinct item IDs with exact scoring or a fraction
   based on the longest correct subsequence. Use `scoring: position` for ordered fields that
   each earn their own share of the step marks. The response preserves empty positions for
   field feedback. Text hotspots supply `regions` with plain, interpolated labels and use
@@ -787,7 +774,12 @@ Rules:
   the item seed and difficulty, calls the generator marker and scales its mark fraction to the
   owning step’s marks. The marker awards zero with feedback if marking is unavailable.
 - Self-marked responses list ticked key points by zero-based index as strings. The marks are the
-  sum of those key points. A self-marked practice step with `writing` stores its draft and
+  sum of those key points. A descriptive `rubric` awards the given half or whole mark
+  per tick up to its count. A paper-sketch rubric awards one mark per significant point
+  or label. The mock exposes key points after the written or paper response is locked.
+  A template `table` maps editable cells to independently marked numeric, notation or
+  text steps and can interleave them with supplied data. A self-marked practice step with
+  `writing` stores its draft and
   selected key points together. Editing clears the selections. The optional `email` bounds
   enable formative checks for common wording and layout, with content assessed by the
   learner's checklist. For evidence on a skill, pass the mark and the same responses to
@@ -970,6 +962,7 @@ Dexie database `diploma-mech`, versioned:
 | `drafts` | `++id`, unique `uid` | writing-practice drafts (DE4103 studio) |
 | `meta` | key | schema version, last backup date, content version seen |
 | `watchLater` | paper and resource ID | YouTube ID, title, optional start time and saved timestamp |
+| `mistakes` | sitting, part, step and cause | template and skill, lost marks, seed and submission timestamp |
 
 - Every write goes through a small repository layer with typed functions, and nothing in UI
   code touches Dexie directly.
@@ -1060,10 +1053,17 @@ or restore. All artefacts must qualify within the same case. Papers can also req
 rehearsal review. Paper outcomes for studios use objective evidence, with self-marked items
 available for feedback and module practice.
 
-Version 3 adds a Watch later table keyed by paper and resource ID. V0–v2 backups are
+Version 3 introduced a Watch later table keyed by paper and resource ID. V0–v2 backups are
 verified in their original formats and upgraded with an empty list. Export, preview,
 merge and replace include the list. Saved entries store the video ID, title, and optional
 start time so they remain usable if the authored catalogue changes.
+
+Database and backup version 4 add the `mistakes` table. The assessment transaction writes
+one stable record per counted mark-loss event, keyed by sitting, part, step and cause.
+Older backups start with an empty mistake log. Merge keeps one copy per event identity.
+Practice adds a fresh same-skill item for the latest unresolved event in its existing
+scope and keeps the ordinary question sequence. Mini-mocks produce practice evidence
+and mistake events but do not qualify as full mock results for readiness (ADR-0022).
 
 ### 10.1 Dashboard profile and progress
 
@@ -1187,7 +1187,9 @@ Lesson text uses normal document flow on narrow screens. The two-column grid is 
 when there is room for a side-by-side figure. The lesson problem report opens on demand.
 Module outlines link to the timed checkpoint. A checkpoint offers the calculator when at
 least one included template enables it. Paper outlines link to fixed mocks and to
-`/exam/:paper/generated` for a new seeded paper. Both runners reuse StepCard, UnitInput,
+`/exam/:paper/generated` for a new seeded paper. The outline and dashboard also link to
+`/exam/:paper/mini`. The full paper's question grid and header show target finish as
+elapsed writing time. Optional questions show whether they currently count. Both runners reuse StepCard, UnitInput,
 and Calculator. During closed-book writing and reading, the shell and lesson links are
 hidden. The formula and data sheet remains available for mocks and uses an inline desktop
 panel or a native modal bottom sheet on phones. The timer updates visually and announces

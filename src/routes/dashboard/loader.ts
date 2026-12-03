@@ -72,7 +72,16 @@ function currentStudy(
     status: gates.outcomeStatus.get(id) ?? 'available',
   }));
   const mock = gates.assessments.get(paper.code)?.mocks?.at(-1);
-  return { paper, moduleId, module, next, quick, outcomes, mock };
+  return {
+    paper,
+    moduleId,
+    module,
+    next,
+    quick,
+    outcomes,
+    mock,
+    hasMock: contentIndex.examPapers?.includes(paper.code) ?? false,
+  };
 }
 
 /** Use one clock for review, evidence and activity. */

@@ -6,6 +6,7 @@ import { Button } from '../../ui/components/button';
 import { Dialog } from '../../ui/components/dialog';
 import { GateNotice } from '../../ui/components/gate-notice';
 import { TemplateText } from '../../ui/lesson/template-text';
+import { AnswerTable } from '../../ui/practice/answer-table';
 import styles from '../../ui/practice/practice.module.css';
 import { StepCard } from '../../ui/practice/step-card';
 import { saveFailed, useDraftSave } from '../../ui/practice/use-draft-save';
@@ -71,6 +72,7 @@ export function startQuestion(
     templateId: question.template.id,
     seed,
     units: {},
+    ...(question.fixIt && { fixIt: question.fixIt.id }),
     responses: [],
     ...(question.access?.ahead ? { ahead: true } : {}),
     ...(question.access?.aheadFrom
@@ -118,7 +120,11 @@ export function PracticeSession({
   const { template } = question;
   const { result } = draft;
   const position =
-    queue?.findIndex((entry) => entry.template.id === template.id) ?? -1;
+    queue?.findIndex(
+      (entry) =>
+        entry.template.id === template.id &&
+        entry.fixIt?.id === question.fixIt?.id,
+    ) ?? -1;
   const next = queue?.[position + 1];
 
   useLayoutEffect(() => {
@@ -288,7 +294,12 @@ export function PracticeSession({
 
   function advance(target: PracticeQuestion) {
     void commit(async () => {
-      const value = startQuestion(target, (draft.seed + 1) >>> 0);
+      const value = startQuestion(
+        target,
+        target === question
+          ? (draft.seed + 1) >>> 0
+          : (target.fixIt?.seed ?? (draft.seed + 1) >>> 0),
+      );
       const presentation = await practicePresentation(target, value.seed);
       if (await save(value)) {
         focusQuestion.current = true;
@@ -308,6 +319,7 @@ export function PracticeSession({
             <p className={styles.meta}>
               {item.steps.length} {item.steps.length === 1 ? 'step' : 'steps'} ·{' '}
               {template.difficulty}
+              {question.fixIt && ' · Fix it from your mock'}
             </p>
             <h2 id="practice-question" tabIndex={-1} ref={itemHeading}>
               {template.title}
@@ -423,66 +435,78 @@ export function PracticeSession({
             void mark();
           }}
         >
-          {template.steps.map((step, index) => {
-            const presentation = item.steps[index];
-            if (!presentation) return null;
-            return (
-              <StepCard
-                key={`${template.id}:${String(draft.seed)}:${step.id}`}
-                step={{ ...step, promptHtml: presentation.promptHtml }}
-                index={index}
-                diagram={item.diagram}
-                answerControl={item.answerControl}
-                solutionDiagram={item.solutionDiagram}
-                response={
-                  draft.responses.find((entry) => entry.stepId === step.id) ??
-                  emptyResponse(step.id)
-                }
-                unit={draft.units[step.id] ?? ''}
-                hints={presentation.hints}
-                solution={presentation.solutionHtml}
-                calc={presentation.calc}
-                showSolution={quick}
-                modelAnswer={presentation.modelAnswer}
-                regions={presentation.regions}
-                mark={result?.steps[index]}
-                busy={pending}
-                theme={theme}
-                onResponse={(update) => {
-                  edit(step.id, update);
-                }}
-                onUnit={(unit) => {
-                  edit(step.id, {}, unit);
-                }}
-                onReveal={() => {
-                  void commit(async () => {
-                    const value = patch(
-                      step.id,
-                      { revealed: true },
-                      interactionTime(),
-                    );
-                    if (await save(value)) show(value);
-                  });
-                }}
-                onFocus={() => {
-                  if (
-                    !current.current.result &&
-                    clock.current?.stepId !== step.id
-                  )
-                    clock.current = { stepId: step.id, at: interactionTime() };
-                }}
-                onBlur={(event) => {
-                  if (
-                    event.currentTarget.contains(event.relatedTarget) ||
-                    clock.current?.stepId !== step.id
-                  )
-                    return;
-                  edit(step.id, {});
-                  clock.current = null;
-                }}
-              />
-            );
-          })}
+          <AnswerTable
+            table={item.table}
+            steps={template.steps.map((step, index) => {
+              const presentation = item.steps[index];
+              if (!presentation) return null;
+              return {
+                id: step.id,
+                content: (
+                  <StepCard
+                    key={`${template.id}:${String(draft.seed)}:${step.id}`}
+                    step={{ ...step, promptHtml: presentation.promptHtml }}
+                    index={index}
+                    seed={draft.seed}
+                    tableCell={!!item.table}
+                    diagram={item.diagram}
+                    answerControl={item.answerControl}
+                    solutionDiagram={item.solutionDiagram}
+                    response={
+                      draft.responses.find(
+                        (entry) => entry.stepId === step.id,
+                      ) ?? emptyResponse(step.id)
+                    }
+                    unit={draft.units[step.id] ?? ''}
+                    hints={presentation.hints}
+                    solution={presentation.solutionHtml}
+                    calc={presentation.calc}
+                    showSolution={quick}
+                    modelAnswer={presentation.modelAnswer}
+                    regions={presentation.regions}
+                    mark={result?.steps[index]}
+                    busy={pending}
+                    theme={theme}
+                    onResponse={(update) => {
+                      edit(step.id, update);
+                    }}
+                    onUnit={(unit) => {
+                      edit(step.id, {}, unit);
+                    }}
+                    onReveal={() => {
+                      void commit(async () => {
+                        const value = patch(
+                          step.id,
+                          { revealed: true },
+                          interactionTime(),
+                        );
+                        if (await save(value)) show(value);
+                      });
+                    }}
+                    onFocus={() => {
+                      if (
+                        !current.current.result &&
+                        clock.current?.stepId !== step.id
+                      )
+                        clock.current = {
+                          stepId: step.id,
+                          at: interactionTime(),
+                        };
+                    }}
+                    onBlur={(event) => {
+                      if (
+                        event.currentTarget.contains(event.relatedTarget) ||
+                        clock.current?.stepId !== step.id
+                      )
+                        return;
+                      edit(step.id, {});
+                      clock.current = null;
+                    }}
+                  />
+                ),
+              };
+            })}
+          />
           {!result && (
             <Button className={styles.submit} type="submit" disabled={pending}>
               Check answers

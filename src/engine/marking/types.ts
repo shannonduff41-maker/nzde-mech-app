@@ -10,7 +10,12 @@ export interface Response {
   usedHints: number;
   revealed: boolean;
   ms: number;
+  optionOrder?: string[] | undefined;
 }
+
+export type LossCause =
+  'method' | 'unit' | 'rounding' | 'misread' | 'unattempted';
+export type MarkLoss = { cause: LossCause; marks: number };
 
 export interface StepMark {
   stepId: string;
@@ -28,6 +33,7 @@ export interface StepMark {
     | 'self-marked';
   misconceptionId?: string;
   feedback: string[];
+  deductions?: MarkLoss[] | undefined;
 }
 
 export interface MarkResult {
@@ -50,6 +56,7 @@ export type GridSketchMarker = (
 
 export interface MarkingOptions {
   markGridSketch?: GridSketchMarker;
+  exam?: boolean;
 }
 
 export interface MasteryCreditOptions {

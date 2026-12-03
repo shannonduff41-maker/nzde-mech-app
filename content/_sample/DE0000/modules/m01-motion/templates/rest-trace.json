@@ -1,0 +1,49 @@
+{
+  "id": "DE0000.m01.t.rest-trace",
+  "title": "Identify rest",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "exam",
+  "params": {
+    "duration": {
+      "kind": "choice",
+      "values": [12, 19, 26],
+      "unit": "s"
+    }
+  },
+  "stem": "A sensor records a cart’s speed while it is parked. The logger records for {{duration|s}}.",
+  "steps": [
+    {
+      "id": "select",
+      "prompt": "Where is the speed trace?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "above",
+            "text": "Above the time axis"
+          },
+          {
+            "id": "axis",
+            "text": "On the time axis"
+          },
+          {
+            "id": "unknown",
+            "text": "Neither position",
+            "fixed": true
+          }
+        ],
+        "correct": ["axis"]
+      },
+      "workedSolution": "The trace lies on the time axis because speed is zero throughout."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/rest-trace.golden.json"
+}

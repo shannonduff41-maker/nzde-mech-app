@@ -73,6 +73,8 @@ export const AnswerSpec = z.discriminatedUnion(
               id: Text,
               text: Text,
               misconception: Slug.optional(),
+              fixed: z.boolean().optional(),
+              misread: z.boolean().optional(),
             }),
           )
           .min(2, 'A choice answer needs at least two options.'),
@@ -252,6 +254,16 @@ export const AnswerSpec = z.discriminatedUnion(
     z.strictObject({
       type: z.literal('self-marked'),
       modelAnswer: Text,
+      rubric: z
+        .discriminatedUnion('kind', [
+          z.strictObject({
+            kind: z.literal('descriptive'),
+            count: z.int().positive(),
+            marksPerPoint: z.union([z.literal(0.5), z.literal(1)]),
+          }),
+          z.strictObject({ kind: z.literal('paper-sketch') }),
+        ])
+        .optional(),
       writing: z
         .strictObject({
           email: z
@@ -279,11 +291,19 @@ export const Step = z
     id: Text,
     prompt: Text,
     marks: z.number().positive(),
+    examRole: z.enum(['method', 'result']).optional(),
     answer: AnswerSpec,
     hint: z.array(Text).max(4).default([]),
     followThrough: z.array(Text).default([]),
     misconceptions: z
-      .array(z.strictObject({ id: Slug, expr: Text, feedback: Text }))
+      .array(
+        z.strictObject({
+          id: Slug,
+          expr: Text,
+          feedback: Text,
+          misread: z.boolean().optional(),
+        }),
+      )
       .default([]),
     workedSolution: Text,
     calc: z.array(CalculatorEntry).min(1).optional(),
@@ -306,17 +326,24 @@ export const Step = z
         });
       },
     );
-    if (
-      answer.type === 'self-marked' &&
-      !hasTotal(
-        answer.keyPoints.map((point) => point.marks),
-        marks,
-      )
-    ) {
+    if (answer.type !== 'self-marked') return;
+    const rubric = answer.rubric;
+    const pointMarks = answer.keyPoints.map((point) => point.marks);
+    const valid =
+      rubric?.kind === 'descriptive'
+        ? rubric.count <= pointMarks.length &&
+          marks === rubric.count * rubric.marksPerPoint &&
+          pointMarks.every((points) => points === rubric.marksPerPoint)
+        : hasTotal(pointMarks, marks) &&
+          (rubric?.kind !== 'paper-sketch' ||
+            pointMarks.every((points) => points === 1));
+    if (!valid || (rubric && answer.writing)) {
       ctx.addIssue({
         code: 'custom',
         path: ['answer', 'keyPoints'],
-        message: `Key-point marks for self-marked step "${id}" must sum to its ${String(marks)} marks.`,
+        message: rubric
+          ? 'A descriptive rubric counts up to its stated limit, or a paper sketch awards one mark per point. The award must match the step marks. Use either a rubric or a writing drill.'
+          : `Key-point marks for self-marked step "${id}" must sum to its ${String(marks)} marks.`,
       });
     }
   });
@@ -341,6 +368,22 @@ export const QuestionTemplate = z
     derived: z.record(z.string(), Text).default({}),
     constraints: z.array(Text).default([]),
     stem: Text,
+    table: z
+      .strictObject({
+        caption: Text,
+        columns: z.array(Text).min(1),
+        rows: z
+          .array(
+            z.strictObject({
+              label: Text,
+              cells: z
+                .array(z.union([Text, z.strictObject({ step: Text })]))
+                .min(1),
+            }),
+          )
+          .min(1),
+      })
+      .optional(),
     diagram: z
       .strictObject({ component: Text, props: z.record(z.string(), Text) })
       .optional(),
@@ -371,6 +414,30 @@ export const QuestionTemplate = z
         path: ['quick'],
         message: 'Quick 5 requires one numeric-entry, choice or match step.',
       });
+    if (template.table) {
+      const { columns, rows } = template.table;
+      const cellIds = rows.flatMap(({ cells }) =>
+        cells.flatMap((cell) => (typeof cell === 'string' ? [] : [cell.step])),
+      );
+      if (
+        rows.some(({ cells }) => cells.length !== columns.length) ||
+        new Set(cellIds).size !== cellIds.length ||
+        template.steps.length !== cellIds.length ||
+        template.steps.some(
+          ({ id, answer }) =>
+            !cellIds.includes(id) ||
+            !['numeric', 'notation', 'blank'].some(
+              (type) => type === answer.type,
+            ),
+        )
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['table'],
+          message:
+            'Each row needs one cell per column. Every numeric, notation or text step must be used as a cell exactly once.',
+        });
+    }
     const earlierSteps = new Set<string>();
     template.steps.forEach(({ id, followThrough }, index) => {
       if (earlierSteps.has(id)) {

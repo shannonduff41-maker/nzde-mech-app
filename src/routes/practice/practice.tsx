@@ -1,7 +1,6 @@
 import { useLoaderData } from 'react-router';
 
 import { PracticeSession, startQuestion } from './practice-session';
-import { initialPracticeSeed } from '../../content/practice';
 import { EmptyState } from '../../ui/components/empty-state';
 import { GateNotice } from '../../ui/components/gate-notice';
 import { StudyLink } from '../../ui/components/study-link';
@@ -18,6 +17,8 @@ export default function Practice() {
     contentVersion,
     saved,
     initial,
+    initialSeed,
+    resumed,
     presentation,
     queue,
     sourceTitle,
@@ -35,9 +36,9 @@ export default function Practice() {
           quick={quick}
           queue={queue}
           initialDraft={
-            saved.draft?.templateId === initial.template.id
+            resumed && saved.draft
               ? saved.draft
-              : startQuestion(initial, initialPracticeSeed)
+              : startQuestion(initial, initialSeed)
           }
           savedText={saved.text}
           persist={async (previous, draft, attempt) => {

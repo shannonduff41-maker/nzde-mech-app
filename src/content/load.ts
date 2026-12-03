@@ -35,6 +35,7 @@ export interface ContentIndex {
   programme: Programme | null;
   papers: Paper[];
   gatedStudyNodes: string[];
+  examPapers?: string[];
 }
 
 /** Assessment and module metadata loaded when mastery evaluation is needed. */
@@ -107,6 +108,10 @@ export interface PaperContent extends LessonPaper {
   templates: RuntimeQuestionTemplate[];
   cards: Cards;
   blueprint: ExamBlueprint | null;
+  exampleBlueprints?: Record<
+    string,
+    { blueprint: ExamBlueprint; loadFormulaSheet: () => Promise<MdxModule> }
+  >;
   formulaSheet: string | null;
   loadFormulaSheet: (() => Promise<MdxModule>) | null;
   mocks: Record<

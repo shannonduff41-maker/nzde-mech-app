@@ -28,6 +28,7 @@ test('cold reads leave a new browser without a database until its first write', 
   expect(await readPracticeStart(lesson, version, false)).toEqual({
     saved: { text: undefined, draft: undefined },
     hasEvidence: false,
+    hasMistakes: false,
     showRailContext: true,
   });
   expect(await readPracticeStart('weak-spots', version, true)).toMatchObject({

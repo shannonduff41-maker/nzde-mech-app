@@ -142,7 +142,8 @@ async function seed() {
 }
 
 function v2Snapshot(tables: BackupTables) {
-  const { watchLater, ...versioned } = tables;
+  const { watchLater, mistakes, ...versioned } = tables;
+  expect(mistakes).toHaveLength(0);
   expect(watchLater).toHaveLength(0);
   return {
     ...versioned,
@@ -191,10 +192,10 @@ async function sign(payload: Record<string, unknown>) {
   });
 }
 
-test('registers the v3 tables, indexes and typed repository entry points', async () => {
+test('registers the v4 tables, indexes and typed repository entry points', async () => {
   await seed();
-  expect(db.verno).toBe(3);
-  expect(await repo.meta.get('schemaVersion')).toMatchObject({ value: 3 });
+  expect(db.verno).toBe(4);
+  expect(await repo.meta.get('schemaVersion')).toMatchObject({ value: 4 });
   expect(db.evidence.schema.indexes.map(({ name }) => name)).toEqual([
     'uid',
     'skillId',
@@ -259,7 +260,7 @@ test('upgrades an existing v1 database in place and identifies its v1 backup row
     expect(await upgraded.evidence.toArray()).toStrictEqual(imported.evidence);
     expect(await upgraded.notes.toArray()).toStrictEqual(imported.notes);
     expect(await upgraded.meta.get('schemaVersion')).toMatchObject({
-      value: 3,
+      value: 4,
     });
     const preview = await prepareImport(legacyFile, upgraded);
     expect(preview.mergeCounts).toMatchObject({ added: 0, updated: 0 });
@@ -284,6 +285,20 @@ test('export → wipe → preview → replace reproduces all tables, including W
     { showRailContext: false },
     new Date(at),
   );
+  const exam = (await db.exams.toArray())[0];
+  if (!exam) throw new Error('Expected an exam.');
+  await db.mistakes.add({
+    id: 'exam-loss',
+    examUid: exam.uid,
+    questionId: 'q1',
+    stepId: 'area',
+    skillId,
+    templateId,
+    seed: 17,
+    cause: 'method',
+    marks: 0.5,
+    at,
+  });
   const file = await backup();
   expect(file.fileName).toBe('diploma-mech-backup-2026-11-22.json');
   const original = await snapshot();
@@ -292,7 +307,7 @@ test('export → wipe → preview → replace reproduces all tables, including W
   });
   const preview = await prepareImport(file.json, db);
   expect(preview).toMatchObject({
-    version: 3,
+    version: 4,
     exportedAt: at,
     contentVersion: 'sample-content',
   });
@@ -304,7 +319,11 @@ test('export → wipe → preview → replace reproduces all tables, including W
     label: 'Watch later videos',
     count: 1,
   });
-  expect(preview.counts).toHaveLength(12);
+  expect(preview.counts).toContainEqual({
+    label: 'Mock exam mistakes',
+    count: 1,
+  });
+  expect(preview.counts).toHaveLength(13);
   expect((await snapshot()).notes).toEqual([]);
   await repo.notes.save({ ...note, text: 'Unsaved in the backup' });
   await preview.apply('replace');
@@ -337,7 +356,7 @@ describe('backup file verification', () => {
     ],
     [
       'unsupported version',
-      (json: string) => json.replace('"version": 3', '"version": 4'),
+      (json: string) => json.replace('"version": 4', '"version": 5'),
       'This backup version isn’t supported.',
     ],
     [
@@ -380,7 +399,7 @@ describe('backup file verification', () => {
       const { tables } = await readBackup((await backup()).json);
       const signed = await sign({
         format: backupFormat,
-        version: 3,
+        version: 4,
         exportedAt: at,
         contentVersion: 'sample-content',
         tables: corrupt(tables),
@@ -919,4 +938,28 @@ test('setup and profile edits preserve unrelated flags and recorded result detai
   const cleared = await repo.profile.get('me');
   expect(cleared).not.toHaveProperty('planEnd');
   expect(cleared?.planStart).toBe(plan.planStart);
+});
+
+test('upgrades a checksummed v3 backup with an empty mistake log', async () => {
+  await seed();
+  const { mistakes, ...tables } = (await readBackup((await backup()).json))
+    .tables;
+  expect(mistakes).toEqual([]);
+  const file = await sign({
+    format: backupFormat,
+    version: 3,
+    exportedAt: at,
+    contentVersion: 'sample-content',
+    tables: {
+      ...tables,
+      meta: tables.meta.map((row) =>
+        row.key === 'schemaVersion' ? { ...row, value: 3 } : row,
+      ),
+    },
+  });
+  const old = await readBackup(file);
+  expect(old.tables.mistakes).toEqual([]);
+  expect(old.tables.meta).toContainEqual(
+    expect.objectContaining({ key: 'schemaVersion', value: 4 }),
+  );
 });

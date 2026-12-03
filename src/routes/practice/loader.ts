@@ -18,6 +18,7 @@ export interface PracticeQuestion {
   template: PracticeTemplate;
   paper: Omit<PracticePaper, 'load'>;
   gateScope?: string;
+  fixIt?: { id: string; seed: number };
   access?: ReturnType<
     Awaited<ReturnType<typeof loadStudyGates>>['questionAccess']
   >;
@@ -168,7 +169,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
       : available.length
         ? []
         : [...new Set(candidates.flatMap(({ access }) => access.reasons))]);
-  const queue = weak
+  const ordinary = weak
     ? available.filter(
         ({ template }) =>
           missedTemplates.has(template.id) ||
@@ -177,10 +178,37 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
     : quick
       ? seedFrom(draftScope, initialPracticeSeed).shuffle(available).slice(0, 5)
       : available;
-  const resumed = queue.find(
-    ({ template }) => template.id === saved.draft?.templateId,
-  );
+  const mistakes =
+    start.hasMistakes && !quick && !focused
+      ? await import('../../storage/mistakes').then(({ practiceMistakes }) =>
+          practiceMistakes(saved.draft?.fixIt),
+        )
+      : [];
+  const fixes: PracticeQuestion[] = mistakes.flatMap((event) => {
+    const target =
+      available.find(
+        ({ template }) =>
+          template.id === event.templateId &&
+          template.skills.includes(event.skillId),
+      ) ??
+      available.find(({ template }) => template.skills.includes(event.skillId));
+    return target
+      ? [{ ...target, fixIt: { id: event.id, seed: (event.seed + 1) >>> 0 } }]
+      : [];
+  });
+  const queue = [...fixes, ...ordinary];
+  const resumed =
+    !saved.draft?.result || saved.draft.fixIt || !fixes.length
+      ? queue.find(
+          ({ template, fixIt }) =>
+            template.id === saved.draft?.templateId &&
+            fixIt?.id === saved.draft.fixIt,
+        )
+      : undefined;
   const initial = resumed ?? queue[0];
+  const initialSeed = resumed
+    ? (saved.draft?.seed ?? initialPracticeSeed)
+    : (initial?.fixIt?.seed ?? initialPracticeSeed);
   return {
     scope,
     draftScope,
@@ -190,14 +218,9 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
     queue,
     saved,
     initial,
-    presentation:
-      initial &&
-      (await practicePresentation(
-        initial,
-        resumed
-          ? (saved.draft?.seed ?? initialPracticeSeed)
-          : initialPracticeSeed,
-      )),
+    initialSeed,
+    resumed: !!resumed,
+    presentation: initial && (await practicePresentation(initial, initialSeed)),
     sourceTitle: weak
       ? 'Fix my mistakes'
       : (papers[0]?.modules

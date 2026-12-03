@@ -1,7 +1,12 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
-import { assembleExam, checkpointPlan, countedSections } from './assembly';
+import {
+  assembleExam,
+  checkpointPlan,
+  countQuestions,
+  examChoices,
+} from './assembly';
 import { assessmentClock, questionTime, timerWarning } from './clock';
 import { assessmentReport } from './report';
 
@@ -109,9 +114,17 @@ describe('paper assembly', () => {
 
   it('uses compulsory and selected sections, filling any unused choice with blanks at timeout', () => {
     const plan = assembleExam(blueprint, 0);
-    expect(countedSections(plan, ['c'], 1)).toEqual(['a', 'c']);
-    expect(countedSections(plan, [], 1)).toEqual(['a', 'b']);
-    expect(countedSections(plan, ['c', 'b'], 1)).toEqual(['a', 'c']);
+    expect(countQuestions(plan, examChoices(blueprint), ['c'], [])).toEqual([
+      'a',
+      'c',
+    ]);
+    expect(countQuestions(plan, examChoices(blueprint), [], [])).toEqual([
+      'a',
+      'b',
+    ]);
+    expect(
+      countQuestions(plan, examChoices(blueprint), ['c', 'b'], []),
+    ).toEqual(['a', 'c']);
   });
 
   it('uses the checkpoint difficulty and weights in the module specification', () => {

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Full mocks support optional questions and half marks. Start a single-question mini-mock
+  from the current-paper card. Results show mark losses and time against question targets,
+  and the mistake log adds same-skill practice to your next session.
+
 - Practise DE4103 technical talks, feedback and team decisions through ten lessons and two
   checkpoints. Time a rehearsal, record optional audio for local playback and save a written
   self-review.

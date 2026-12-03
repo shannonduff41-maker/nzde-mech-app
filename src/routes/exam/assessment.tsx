@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { useLoaderData } from 'react-router';
 
 import styles from './exam.module.css';
+import { MiniMockQuestions } from './mini-mock-questions';
+import { displayScore } from './score-report';
 import { useUpdateGuard } from '../../pwa/update-guard';
 import { Button } from '../../ui/components/button';
 import { GateNotice } from '../../ui/components/gate-notice';
@@ -124,8 +126,9 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
         {source.readingMinutes > 0 && (
           <>{source.readingMinutes} min reading · </>
         )}
-        {source.writingMinutes} min writing ·{' '}
-        {source.exam?.totalMarks ??
+        {displayScore(source.writingMinutes)} min writing ·{' '}
+        {source.mini?.marks ??
+          source.exam?.totalMarks ??
           source.checkpoint?.checkpoint.items.reduce(
             (total, { marks }) => total + marks,
             0,
@@ -139,17 +142,25 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
             {source.calculator && (
               <>
                 A scientific calculator is available
-                {source.paper.loadFormulaSheet && !source.checkpoint
+                {source.loadFormulaSheet && !source.checkpoint
                   ? ' alongside the formula and data sheet.'
                   : '.'}{' '}
               </>
             )}
             The timer keeps running if you leave.
           </p>
-          {source.chooseN > 0 && (
+          {source.groups.map(({ id, chooseN, sections }) => (
+            <p key={id}>
+              Choose any {chooseN} of {sections.length} questions (
+              {sections.join(', ')}). Compulsory questions always count.
+            </p>
+          ))}
+          <MiniMockQuestions source={source} />
+          {source.pace !== undefined && (
             <p>
-              Answer all compulsory sections and choose {source.chooseN}{' '}
-              optional sections.
+              {displayScore(source.pace)} min per mark. Give numerical results
+              to 3 significant figures unless the question specifies another
+              precision.
             </p>
           )}
           {incompatible && (
@@ -181,7 +192,7 @@ function AssessmentEntry({ source }: { source: AssessmentSource }) {
               >
                 {busy
                   ? 'Preparing questions…'
-                  : `Start ${source.checkpoint ? 'checkpoint' : 'mock exam'}`}
+                  : `Start ${source.checkpoint ? 'checkpoint' : source.mini ? 'mini-mock' : 'mock exam'}`}
               </Button>
             )
           )}

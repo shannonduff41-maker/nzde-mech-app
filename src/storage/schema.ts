@@ -5,6 +5,7 @@ import {
   draftRow,
   identified,
   lessonProgressRow,
+  markLoss,
   markResult,
   mutable,
   noteRow,
@@ -166,7 +167,7 @@ export const examRow = z.strictObject({
 
 const schemaMetaRow = z.strictObject({
   key: z.literal('schemaVersion'),
-  value: z.literal(3),
+  value: z.literal(4),
   ...mutable,
 });
 const commonMetaRows = [
@@ -183,6 +184,10 @@ const commonMetaRows = [
 ];
 export const metaRow = z.discriminatedUnion('key', [
   schemaMetaRow,
+  ...commonMetaRows,
+]);
+export const v3MetaRow = z.discriminatedUnion('key', [
+  schemaMetaRow.extend({ value: z.literal(3) }),
   ...commonMetaRows,
 ]);
 export const v2MetaRow = z.discriminatedUnion('key', [
@@ -223,6 +228,16 @@ export const watchLaterRow = z.strictObject({
   startSeconds: count.optional(),
   ...mutable,
 });
+export const mistakeRow = markLoss.extend({
+  id: text,
+  examUid: recordUid,
+  questionId: text,
+  stepId: text,
+  skillId: SkillId,
+  templateId: TemplateId,
+  seed: count.max(0xffffffff),
+  at: timestamp,
+});
 export const backupTables = z.strictObject({
   profile: tableRows(profileRow, 'id'),
   attempts: identifiedRows(attemptRow),
@@ -236,6 +251,7 @@ export const backupTables = z.strictObject({
   drafts: identifiedRows(draftRow),
   meta: tableRows(metaRow, 'key'),
   watchLater: tableRows(watchLaterRow, 'id'),
+  mistakes: tableRows(mistakeRow, 'id'),
 });
 
 export type BackupTables = z.infer<typeof backupTables>;

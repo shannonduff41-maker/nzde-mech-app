@@ -1,0 +1,50 @@
+{
+  "id": "DE0000.m01.t.axis-label",
+  "title": "Label a trace",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "exam",
+  "params": {
+    "duration": {
+      "kind": "choice",
+      "values": [12, 19, 26],
+      "unit": "s"
+    }
+  },
+  "stem": "A digital logger plots speed vertically against elapsed time horizontally. The logger records for {{duration|s}}.",
+  "steps": [
+    {
+      "id": "select",
+      "prompt": "Which unit belongs on the horizontal axis?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "second",
+            "text": "Second"
+          },
+          {
+            "id": "metre",
+            "text": "Metre",
+            "misread": true
+          },
+          {
+            "id": "neither",
+            "text": "Neither",
+            "fixed": true
+          }
+        ],
+        "correct": ["second"]
+      },
+      "workedSolution": "Elapsed time is measured in seconds."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/axis-label.golden.json"
+}

@@ -19,9 +19,9 @@ await Promise.all(
   ),
 );
 
-const { errors, generatorFixtures, templates } = await validateContent(
-  resolve('content'),
-);
+const { errors, warnings, generatorFixtures, templates } =
+  await validateContent(resolve('content'));
+for (const warning of warnings) console.warn(`Warning: ${warning}`);
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;

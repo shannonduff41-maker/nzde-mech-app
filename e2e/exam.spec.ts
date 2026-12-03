@@ -284,3 +284,185 @@ test('exam writing and responsive data sheet pass axe and keyboard navigation', 
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBe(320);
 });
+
+test('mini-mock locks reading, times one multipart question and backs up its feedback', async ({
+  page,
+}, info) => {
+  await at(page, 0);
+  await page.goto('/exam/DE0000/seven-of-eight?mode=mini&question=q1');
+  await expect(
+    page.getByText('10 min reading · 25.71 min writing · 10 marks'),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Start mini-mock' }).click();
+  await expect(page.getByRole('timer')).toHaveText('10:00');
+  await expect(answer(page)).toBeDisabled();
+  await expect(page.getByRole('navigation', { name: 'Primary' })).toBeHidden();
+  await expect(
+    page.getByRole('button', { name: /hint|reveal solution/iu }),
+  ).toHaveCount(0);
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Question navigation' })
+      .getByRole('button'),
+  ).toHaveCount(1);
+  await checkAxe(page);
+  await at(page, 600);
+  await expect(answer(page)).toBeEnabled();
+  await expect(
+    page.getByText('Target finish 25:43 into writing', { exact: true }),
+  ).toHaveCount(2);
+  await answer(page).fill('999');
+  const unit = await page
+    .getByRole('textbox', { name: 'Unit', exact: true })
+    .boundingBox();
+  expect(unit).not.toBeNull();
+  expect((unit?.x ?? 0) + (unit?.width ?? 0)).toBeLessThanOrEqual(
+    page.viewportSize()?.width ?? 0,
+  );
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await expect(page.getByText('Step 2 of 3')).toBeVisible();
+  await page.getByRole('button', { name: 'Previous step' }).click();
+  await expect(answer(page)).toHaveValue('999');
+  await page.getByRole('button', { name: 'Next part' }).click();
+  await expect(
+    page.getByRole('heading', { name: /Question 1\. Part 2 of 2/u }),
+  ).toBeFocused();
+  await artefact(page, info, 'Mini-mock writing');
+  await at(page, 2200);
+  await expect(
+    page.getByText('Time expired. Your answers were submitted automatically.'),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Marks lost by cause' }),
+  ).toBeVisible();
+  await expect(page.getByText('Method · 1.5')).toBeVisible();
+  await expect(page.getByText('Time / unattempted · 8.5')).toBeVisible();
+  const pacing = page.getByRole('table', {
+    name: 'Time spent vs target by question',
+  });
+  await expect(pacing.getByRole('cell', { name: '0 / 10' })).toBeVisible();
+  await expect(pacing.getByRole('cell', { name: '25 min 43 s' })).toHaveCount(
+    2,
+  );
+  await checkAxe(page);
+  const [mistakes] = await rows(page, ['mistakes']);
+  expect(mistakes).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ questionId: 'q1', cause: 'method' }),
+      expect.objectContaining({ questionId: 'q1', cause: 'unattempted' }),
+    ]),
+  );
+  await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Results', exact: true }),
+  ).toBeVisible();
+  expect((await rows(page, ['mistakes']))[0]).toEqual(mistakes);
+  await page
+    .getByRole('navigation', { name: 'Mini-mock questions' })
+    .getByRole('link', { name: /Question 2/u })
+    .click();
+  await expect(page).toHaveURL(/question=q2$/u);
+  await expect(
+    page.getByRole('button', { name: 'Start mini-mock' }),
+  ).toBeVisible();
+  await page.goto('/practice/DE0000');
+  await expect(page.getByText(/Fix it from your mock/u)).toBeVisible();
+  await page.goto('/settings');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download backup' }).click();
+  const file = await download;
+  const { readFile } = await import('node:fs/promises');
+  const backup = await readFile(await file.path(), 'utf8');
+  expect(JSON.parse(backup)).toMatchObject({
+    version: 4,
+    tables: { mistakes },
+  });
+});
+
+test('choice paper confirms and reports the first seven nominations, excluding extra answers', async ({
+  page,
+}, info) => {
+  await at(page, 0);
+  await page.goto('/exam/DE0000/seven-of-eight');
+  await expect(
+    page.getByText('10 min reading · 180 min writing · 70 marks'),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Start mock exam' }).click();
+  await expect(page.getByRole('timer')).toHaveText('10:00');
+  await at(page, 600);
+  const first = page
+    .getByRole('region', { name: 'Step 1' })
+    .getByRole('textbox', { name: 'Answer', exact: true });
+  await expect(first).toBeEnabled();
+  const navigation = page.getByRole('navigation', {
+    name: 'Question navigation',
+  });
+  for (let n = 8; n >= 1; n--) {
+    await navigation
+      .getByRole('button', { name: new RegExp(`^Question ${String(n)} `, 'u') })
+      .click();
+    await page.getByRole('button', { name: 'Count this question' }).click();
+    switch (n) {
+      case 8:
+        await answer(page).fill('99');
+        break;
+      case 7:
+        await page
+          .getByRole('checkbox', { name: 'I completed my sketch on paper' })
+          .check();
+        break;
+      case 6:
+        await page
+          .getByRole('textbox', { name: 'Written answer' })
+          .fill('The trace slopes downwards.');
+        break;
+      case 5:
+        await page.getByRole('radio', { name: 'It is negative' }).check();
+        break;
+      case 4:
+        await page.getByRole('radio', { name: 'Above the time axis' }).check();
+        break;
+      case 3:
+        await page.getByRole('radio', { name: 'Acceleration' }).check();
+        break;
+      case 2:
+        await page.getByRole('radio', { name: 'Metre' }).check();
+        break;
+      case 1:
+        await first.fill('99');
+        break;
+    }
+  }
+  await expect(
+    navigation.getByRole('button', {
+      name: /^Question 1 Answered .*Outside current selection/u,
+    }),
+  ).toBeVisible();
+  await checkAxe(page);
+  await navigation.scrollIntoViewIfNeeded();
+  await artefact(page, info, 'Choice-paper writing');
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  const confirm = page.getByRole('dialog', { name: 'Submit answers?' });
+  await expect(confirm.getByText('Question 1 · Excluded')).toBeVisible();
+  await expect(confirm.getByText('Question 8 · Will count')).toBeVisible();
+  await confirm.getByRole('button', { name: 'Confirm submission' }).click();
+  for (const n of [6, 7]) {
+    await navigation
+      .getByRole('button', { name: new RegExp(`^Question ${String(n)} `, 'u') })
+      .click();
+    await page.getByRole('button', { name: 'Record no key points' }).click();
+  }
+  await page.getByRole('button', { name: 'Finish marking' }).click();
+  const pacing = page.getByRole('table', {
+    name: 'Time spent vs target by question',
+  });
+  await expect(
+    pacing.getByRole('row', { name: /Question 1 Excluded/u }),
+  ).toBeVisible();
+  await expect(
+    pacing.getByRole('row', { name: /Question 8 0 \/ 10/u }),
+  ).toBeVisible();
+  await expect(page.getByText('0 / 70 marks', { exact: true })).toBeVisible();
+  await expect(page.getByText('Misread · 10', { exact: true })).toBeVisible();
+  await checkAxe(page);
+});

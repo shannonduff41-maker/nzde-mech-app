@@ -17,6 +17,7 @@ export interface PracticePresentation {
     regions?: { id: string; label: string }[];
     calc?: CalculatorEntry[] | undefined;
   }[];
+  table?: RuntimeQuestionTemplate['table'];
   diagram?: { component: string; props: Record<string, unknown> };
   diagramInAnswer?: boolean;
   answerControl?: DiagramSpec;

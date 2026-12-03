@@ -1,0 +1,47 @@
+{
+  "id": "DE0000.m01.t.sketch-trace",
+  "title": "Sketch a steady run",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "exam",
+  "params": {
+    "duration": {
+      "kind": "choice",
+      "values": [12, 19, 26],
+      "unit": "s"
+    }
+  },
+  "stem": "A trolley moves along a straight track at constant positive speed. The logger records for {{duration|s}}.",
+  "steps": [
+    {
+      "id": "sketch",
+      "prompt": "On paper, sketch speed against time during the run.",
+      "marks": 2,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "Label the speed and time axes. Draw a horizontal trace above the time axis.",
+        "rubric": {
+          "kind": "paper-sketch"
+        },
+        "keyPoints": [
+          {
+            "text": "Speed and time axes labelled in the correct order",
+            "marks": 1
+          },
+          {
+            "text": "Horizontal trace above zero speed",
+            "marks": 1
+          }
+        ]
+      },
+      "workedSolution": "The speed stays positive and unchanged, giving a horizontal trace."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/sketch-trace.golden.json"
+}

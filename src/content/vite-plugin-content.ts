@@ -231,12 +231,16 @@ export function contentPlugin(): Plugin {
           });
         };
         const mockGates = [c, sample].flatMap((catalogue) =>
-          [...catalogue.blueprints].map(
-            ([code, { data }]): [string, MockGate] => [
+          [...catalogue.blueprints]
+            .filter(([code]) => !code.includes('/'))
+            .map(([code, { data }]): [string, MockGate] => [
               code,
               {
                 totalMarks: data.totalMarks,
                 chooseN: data.rules.chooseN ?? 0,
+                ...(data.rules.choiceGroups && {
+                  choiceGroups: data.rules.choiceGroups,
+                }),
                 sections: data.sections.map(({ id, marks, compulsory }) => ({
                   id,
                   marks,
@@ -246,8 +250,7 @@ export function contentPlugin(): Plugin {
                   ({ source }) => basename(source.path, '.json'),
                 ),
               },
-            ],
-          ),
+            ]),
         );
         const metadata: MasteryContent = {
           mastery: c.mastery?.data ?? masteryConfig,
@@ -297,6 +300,7 @@ export function contentPlugin(): Plugin {
           contentVersion,
           programme: c.programme?.data ?? null,
           gatedStudyNodes: [...gateIndex(c), ...gateIndex(sample)],
+          examPapers: [...c.blueprints.keys()],
           papers: [...c.papers.values()]
             .map(({ data }) => data)
             .sort((a, b) => a.order - b.order || a.code.localeCompare(b.code)),
@@ -511,6 +515,15 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
       const loadFormulaSheet = blueprint
         ? `() => import(${JSON.stringify(resolve(root, pathFor(blueprint.source, blueprint.data.formulaSheet)))})`
         : 'null';
+      const exampleBlueprints = [...c.blueprints]
+        .flatMap(([id, { source, data }]) => {
+          if (!id.startsWith(`${code}/`)) return [];
+          const sheet = resolve(root, pathFor(source, data.formulaSheet));
+          return [
+            `${JSON.stringify(id.slice(code.length + 1))}: { blueprint: ${encode(data)}, loadFormulaSheet: () => import(${JSON.stringify(sheet)}) }`,
+          ];
+        })
+        .join(',');
       const loadGenerators = generatorEntries?.size
         ? `() => import(${JSON.stringify(generatorBase + code)}).then(module => module.generators)`
         : `() => import(${JSON.stringify(registryPath)}).then(module => module.createGeneratorRegistry([]))`;
@@ -523,7 +536,7 @@ const context = { contentVersion: ${JSON.stringify(contentVersion)}, constants: 
 const templates = payload.templates.map(template => ({ ...template, context }));
 export const paperContent = {
   ...lessonPaper, ...payload, templates, lessons, shared,
-  loadGenerators: ${loadGenerators}, loadFormulaSheet: ${loadFormulaSheet}
+  loadGenerators: ${loadGenerators}, loadFormulaSheet: ${loadFormulaSheet}, exampleBlueprints: { ${exampleBlueprints} }
 };`;
     },
     async generateBundle(_, bundle) {

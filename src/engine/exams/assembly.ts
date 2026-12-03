@@ -1,6 +1,6 @@
 import { seedFrom } from '../random.ts';
 
-import type { ExamBlueprint } from '../../content/schema/exam.ts';
+import type { ChoiceGroup, ExamBlueprint } from '../../content/schema/exam.ts';
 import type { Module } from '../../content/schema/lesson.ts';
 
 type ItemRef = { template: string; seed: number };
@@ -109,19 +109,46 @@ export function checkpointPlan(
   ];
 }
 
-/** Count compulsory sections and fill unselected choices in paper order if time expires. */
-export function countedSections(
-  plan: readonly PlannedSection[],
-  selected: readonly string[],
-  chooseN: number,
-): string[] {
-  const optional = plan.filter(({ compulsory }) => !compulsory);
-  const chosen = [
-    ...selected.filter((id) => optional.some((section) => section.id === id)),
-    ...optional.map(({ id }) => id),
-  ];
-  const counted = new Set([...new Set(chosen)].slice(0, chooseN));
+/** Resolve authored choice groups and retain compatibility with a single legacy group. */
+export function examChoices(blueprint: ExamBlueprint): ChoiceGroup[] {
+  const { choiceGroups, chooseN } = blueprint.rules;
+  return (
+    choiceGroups ??
+    (chooseN === undefined
+      ? []
+      : [
+          {
+            id: 'optional',
+            chooseN,
+            sections: blueprint.sections
+              .filter(({ compulsory }) => !compulsory)
+              .map(({ id }) => id),
+          },
+        ])
+  );
+}
+
+/** Take each group's first nominations, then answers, then remaining blank slots. */
+export function countQuestions(
+  plan: readonly { id: string }[],
+  groups: readonly ChoiceGroup[],
+  nominations: readonly string[],
+  answered: readonly string[],
+) {
+  const optional = new Set(groups.flatMap(({ sections }) => sections));
+  const counted = new Set(
+    groups.flatMap(({ sections, chooseN }) => {
+      const members = new Set(sections);
+      return [
+        ...new Set(
+          [...nominations, ...answered, ...sections].filter((id) =>
+            members.has(id),
+          ),
+        ),
+      ].slice(0, chooseN);
+    }),
+  );
   return plan
-    .filter(({ compulsory, id }) => compulsory || counted.has(id))
+    .filter(({ id }) => !optional.has(id) || counted.has(id))
     .map(({ id }) => id);
 }

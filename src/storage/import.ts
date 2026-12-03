@@ -42,6 +42,7 @@ function newer(incoming: { updatedAt: string }, local: { updatedAt: string }) {
 }
 
 type Exam = BackupTables['exams'][number];
+type Mistake = BackupTables['mistakes'][number];
 
 function examChanges(incoming: Exam, local: Exam) {
   if (local.phase === 'submitted') return false;
@@ -71,6 +72,7 @@ const countLabels: Record<keyof BackupTables, string> & Record<string, string> =
     drafts: 'Writing drafts',
     meta: 'App records',
     watchLater: 'Watch later videos',
+    mistakes: 'Mock exam mistakes',
   } satisfies Record<keyof BackupTables, string>;
 
 type Identified = { id: number; uid: string };
@@ -195,6 +197,14 @@ function processBackup(
         byUid(db.drafts, tables.drafts, newer),
         byKey(db.meta, tables.meta, (row) => row.key),
         byKey(db.watchLater, tables.watchLater, (row) => row.id),
+        process<Mistake, Mistake, Mistake>(
+          db.mistakes,
+          tables.mistakes,
+          (row) => row.id,
+          (row) => row,
+          (row) => row,
+          () => false,
+        ),
       ]);
       await process<EvidenceEvent, Evidence, EvidenceEvent>(
         db.evidence,

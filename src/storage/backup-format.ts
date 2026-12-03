@@ -6,6 +6,8 @@ import {
   legacyTables,
   migrateV2Tables,
   v2Tables,
+  migrateV3Tables,
+  v3Tables,
 } from './legacy-storage';
 import {
   backupTables,
@@ -14,7 +16,7 @@ import {
   timestamp,
 } from './schema';
 
-export const backupVersion = 3;
+export const backupVersion = 4;
 export const backupFormat = 'diploma-mech-backup';
 
 const fields = {
@@ -36,6 +38,7 @@ const formats = z.discriminatedUnion('version', [
     tables: legacyTables,
   }),
   z.strictObject({ ...fields, version: z.literal(2), tables: v2Tables }),
+  z.strictObject({ ...fields, version: z.literal(3), tables: v3Tables }),
   z.strictObject({
     ...fields,
     version: z.literal(backupVersion),
@@ -70,6 +73,7 @@ export async function readBackup(json: string) {
     version !== 0 &&
     version !== 1 &&
     version !== 2 &&
+    version !== 3 &&
     version !== backupVersion
   ) {
     throw new BackupFileError(
@@ -100,9 +104,11 @@ export async function readBackup(json: string) {
   const tables =
     payload.version === backupVersion
       ? payload.tables
-      : payload.version === 2
-        ? migrateV2Tables(payload.tables)
-        : await migrateLegacyTables(payload.tables);
+      : payload.version === 3
+        ? migrateV3Tables(payload.tables)
+        : payload.version === 2
+          ? migrateV2Tables(payload.tables)
+          : await migrateLegacyTables(payload.tables);
   if (!backupTables.refine(hasEvidenceReferences).safeParse(tables).success) {
     throw new BackupFileError(
       'This backup has missing or invalid data. Try another backup file.',

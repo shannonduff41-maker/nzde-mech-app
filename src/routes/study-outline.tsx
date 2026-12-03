@@ -51,7 +51,7 @@ export async function outlineLoader({ params }: LoaderFunctionArgs) {
     hasCheckpoint: !!module?.checkpoint.items.length,
     mocks:
       !module && paper.blueprint
-        ? [...Object.keys(paper.mocks), 'generated']
+        ? [...Object.keys(paper.mocks), 'generated', 'mini']
         : [],
     pageTitle: module?.title ?? paper.paper.title,
   };
@@ -158,7 +158,9 @@ export function StudyOutline() {
                 <StudyLink to={`/exam/${code}/${mock}`} status="Timed">
                   {mock === 'generated'
                     ? 'Generated mock'
-                    : `Mock ${mock.slice(5).toUpperCase()}`}
+                    : mock === 'mini'
+                      ? 'Mini-mock'
+                      : `Mock ${mock.slice(5).toUpperCase()}`}
                 </StudyLink>
               </li>
             ))}

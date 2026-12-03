@@ -4,6 +4,7 @@ import { HintLadder } from './hint-ladder';
 import styles from './practice.module.css';
 import { UnitInput } from './unit-input';
 import { WorkedSolution } from './worked-solution';
+import { choiceOrder } from '../../engine/templates/choice-order';
 import { TemplateText } from '../lesson/template-text';
 
 import type { AnswerSpec } from '../../content/schema';
@@ -50,6 +51,8 @@ interface StepCardProps {
   solutionDiagram?: DiagramSpec | undefined;
   regions?: { id: string; label: string }[] | undefined;
   index: number;
+  seed?: number;
+  tableCell?: boolean;
   response: Response;
   unit: string;
   hints: readonly string[];
@@ -77,6 +80,8 @@ export function StepCard({
   solutionDiagram,
   regions,
   index,
+  seed,
+  tableCell,
   response,
   unit,
   hints,
@@ -97,10 +102,21 @@ export function StepCard({
 }: StepCardProps) {
   const id = useId();
   const [solutionOpened, setSolutionOpened] = useState(false);
-  const { answer } = step;
-  const { raw, usedHints, revealed } = response;
+  const { raw, usedHints, revealed, optionOrder } = response;
+  const authored = step.answer;
+  const order =
+    authored.type === 'choice' && seed !== undefined
+      ? choiceOrder(authored, seed, optionOrder)
+      : undefined;
+  const answer =
+    authored.type === 'choice' && order
+      ? { ...authored, options: order }
+      : authored;
   const setRaw = (next: Response['raw']) => {
-    onResponse({ raw: next });
+    onResponse({
+      raw: next,
+      ...(order && { optionOrder: order.map(({ id }) => id) }),
+    });
   };
   const stepMarks = formatMarks(step.marks);
   const worked = (
@@ -121,7 +137,9 @@ export function StepCard({
       onBlur={onBlur}
     >
       <header className={styles.stepHeader}>
-        <h3 id={id}>Step {index + 1}</h3>
+        <h3 id={id}>
+          {tableCell ? 'Cell' : 'Step'} {index + 1}
+        </h3>
         <span>
           {stepMarks} {stepMarks === '1' ? 'mark' : 'marks'}
         </span>
@@ -152,6 +170,19 @@ export function StepCard({
             onValue={setRaw}
             onUnit={onUnit}
           />
+        ) : answer.type === 'self-marked' &&
+          answer.rubric?.kind === 'paper-sketch' &&
+          assessment ? (
+          <label className={styles.choice}>
+            <input
+              type="checkbox"
+              checked={raw === 'sketched'}
+              onChange={(event) => {
+                setRaw(event.currentTarget.checked ? 'sketched' : null);
+              }}
+            />
+            I completed my sketch on paper
+          </label>
         ) : answer.type === 'self-marked' && assessment ? (
           <label className={styles.entry}>
             Written answer

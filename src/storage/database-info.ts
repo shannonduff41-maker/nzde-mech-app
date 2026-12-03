@@ -1,2 +1,2 @@
 export const studyDatabaseName = 'diploma-mech';
-export const databaseVersion = 3;
+export const databaseVersion = 4;

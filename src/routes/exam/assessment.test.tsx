@@ -137,7 +137,11 @@ test('locks written answers before exposing criteria and weights selected sectio
     writingMinutes: 8,
     closedBook: true,
     calculator: true,
-    chooseN: 1,
+    groups: [{ id: 'options', chooseN: 1, sections: ['written', 'numeric'] }],
+    mini: undefined,
+    miniQuery: '',
+    pace: 8 / 7,
+    loadFormulaSheet: paper.loadFormulaSheet,
     returnTo: '/study',
   };
   const data = await startAssessment(source, 1);
@@ -169,11 +173,9 @@ test('locks written answers before exposing criteria and weights selected sectio
     name: 'Written answer',
   });
   expect(response.disabled || response.closest('fieldset')?.disabled).toBe(
-    true,
+    false,
   );
-  fireEvent.click(
-    screen.getByRole('button', { name: 'Choose Written option' }),
-  );
+  fireEvent.click(screen.getByRole('button', { name: 'Count this question' }));
   fireEvent.change(response, {
     target: { value: 'It measures the rate at which speed changes.' },
   });

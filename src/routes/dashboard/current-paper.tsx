@@ -47,7 +47,19 @@ export function CurrentPaper({
               Open paper
             </StudyLink>
           )}
-          <div data-mini-mock-and-full-mock-links hidden />
+          {current.hasMock && (
+            <div className={styles.chips}>
+              <StudyLink to={`/exam/${current.paper.code}/mini`} status="Timed">
+                Mini-mock
+              </StudyLink>
+              <StudyLink
+                to={`/exam/${current.paper.code}/generated`}
+                status="Timed"
+              >
+                Full mock
+              </StudyLink>
+            </div>
+          )}
         </>
       ) : (
         <>

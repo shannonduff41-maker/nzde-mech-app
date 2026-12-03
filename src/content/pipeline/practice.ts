@@ -66,6 +66,7 @@ export function presentPractice(
 
   return {
     stemHtml: item.stemHtml,
+    ...(item.table && { table: item.table }),
     steps: item.steps.map((step, index) => ({
       promptHtml: step.promptHtml,
       hints: (template.steps[index]?.hint ?? []).slice(0, 3).map(render),

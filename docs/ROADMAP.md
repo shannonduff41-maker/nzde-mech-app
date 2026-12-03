@@ -224,6 +224,24 @@ Deps: P1-15, P1-16, P1-20
 colours have text equivalents · Lighthouse ≥ 90 performance on mobile · onboarding is skippable
 and editable later in settings.
 
+### P1-17b Exam engine: real OP exam rules
+Deps: P1-17, P1-18
+- Support 70- and 100-mark blueprints with compulsory questions, choice groups and half marks.
+  Count explicit nominations in order, then the earliest answers. Show the counted questions
+  before submission and in results.
+- Budget writing time from the blueprint and show a target finish per question. Give phone
+  learners one blueprint question with the same reading phase, mark scheme and closed-book tools.
+- Mark tables by cell, descriptive responses against a capped point list, and paper sketches by
+  significant points. Preserve method and follow-through marks. Shuffle choice options per seed
+  and store their display order. Validate requested precision and unused parameters.
+- Record mark losses and time against target. Persist the mistake log in backups and use it to
+  add targeted practice repeats without changing ordinary topic sampling.
+**AC:** unit tests for 70-mark choice papers (7 of 8; A + 5 of 6), over-answering, ½-mark totals,
+time-per-mark and target-finish maths, and cause attribution · property test that report totals
+equal the sum of counted questions · e2e with a fake clock on both Playwright projects for a
+mini-mock (reading locks input, timeout auto-submits, report shows causes and time vs target) and
+a choice paper · mistake log survives reload and appears in backups · axe-clean exam routes.
+
 ### P1-19 PWA and offline
 Deps: P1-10, P1-06
 - `vite-plugin-pwa` `injectManifest`, `sw.ts` precaching shell, index, fonts and all

@@ -2,12 +2,13 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import {
   assessmentStorage,
+  countedFor,
   emptyResponse,
+  hasAnswer,
   markAssessment,
   pendingRubrics,
   responsesFor,
 } from './assessment-data';
-import { countedSections } from '../../engine/exams/assembly';
 import {
   assessmentClock,
   questionTime,
@@ -125,7 +126,7 @@ export function useAssessment(
     const next = selected.includes(id)
       ? selected.filter((section) => section !== id)
       : [...selected, id];
-    if (next.length > source.chooseN) return;
+
     saveRunning(time, {
       ...saved,
       session: { ...saved.session, selected: next },
@@ -140,9 +141,7 @@ export function useAssessment(
       !running ||
       busy.current ||
       actual.phase !== 'writing' ||
-      !actual.remaining ||
-      (!question.section.compulsory &&
-        !saved.session.selected.includes(question.section.id))
+      !actual.remaining
     )
       return;
     const responses = responsesFor(saved, question);
@@ -150,6 +149,12 @@ export function useAssessment(
       responses.find((response) => response.stepId === stepId) ??
       emptyResponse(stepId);
     const units = saved.session.units;
+    const order = saved.session.answerOrder ?? [];
+    const sectionId = question.section.id;
+    const answerOrder =
+      hasAnswer(patch.raw ?? null) && !order.includes(sectionId)
+        ? [...order, sectionId]
+        : order;
     saveRunning(time, {
       ...saved,
       responses: {
@@ -161,6 +166,7 @@ export function useAssessment(
       },
       session: {
         ...saved.session,
+        answerOrder,
         units:
           unit === undefined
             ? units
@@ -197,12 +203,7 @@ export function useAssessment(
     const time = Date.now();
     const actual = assessmentClock(saved.session, time);
     const expired = actual.remaining === 0;
-    if (
-      running &&
-      (actual.phase === 'reading' ||
-        (!expired && saved.session.selected.length !== source.chooseN))
-    )
-      return;
+    if (running && actual.phase === 'reading') return;
     busy.current = true;
     setPending(true);
     setError('');
@@ -222,11 +223,7 @@ export function useAssessment(
             },
           }
         : { ...saved, updatedAt };
-      const counted = countedSections(
-        prepared.plan,
-        locked.session.selected,
-        source.chooseN,
-      );
+      const counted = countedFor(source, locked, prepared);
       const hasRubrics = prepared.questions.some(
         (entry) =>
           counted.includes(entry.section.id) &&

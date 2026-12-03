@@ -1,0 +1,48 @@
+{
+  "id": "DE0000.m01.t.speed-sign",
+  "title": "Identify speed",
+  "outcomes": ["DE0000.LO1"],
+  "skills": ["DE0000.LO1.s01"],
+  "difficulty": "exam",
+  "params": {
+    "duration": {
+      "kind": "choice",
+      "values": [12, 19, 26],
+      "unit": "s"
+    }
+  },
+  "stem": "A cart heads back towards its starting point. The logger records for {{duration|s}}.",
+  "steps": [
+    {
+      "id": "select",
+      "prompt": "Which statement holds for speed during the return?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "negative",
+            "text": "It is negative"
+          },
+          {
+            "id": "direction",
+            "text": "It gives the direction"
+          },
+          {
+            "id": "positive",
+            "text": "It is positive"
+          }
+        ],
+        "correct": ["positive"]
+      },
+      "workedSolution": "Speed is the magnitude of velocity, so a moving cart has positive speed."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "17–18"
+    }
+  ],
+  "goldenCases": "content/_sample/DE0000/fixtures/speed-sign.golden.json"
+}

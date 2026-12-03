@@ -92,6 +92,14 @@ export function markObjective(
       const misconceptionId = distractor?.misconception;
       const entry =
         misconceptionId === undefined ? undefined : catalogue[misconceptionId];
+      const misread = answer.options.some(
+        ({ id, misread }) => misread && picked.includes(id),
+      );
+      if (misread)
+        return {
+          ...wrong('Check what the question asks you to select.'),
+          deductions: [{ cause: 'misread', marks: max }],
+        };
       return entry && misconceptionId !== undefined
         ? {
             awarded: 0,
@@ -208,13 +216,16 @@ export function markObjective(
       )
         return wrong('Tick each key point that your answer covers.');
       const awarded =
-        ticks.length === points.size
-          ? max
-          : ticks.reduce<number>(
-              (total, id) =>
-                total + (typeof id === 'string' ? (points.get(id) ?? 0) : 0),
-              0,
-            );
+        answer.rubric?.kind === 'descriptive'
+          ? Math.min(ticks.length, answer.rubric.count) *
+            answer.rubric.marksPerPoint
+          : ticks.length === points.size
+            ? max
+            : ticks.reduce<number>(
+                (total, id) =>
+                  total + (typeof id === 'string' ? (points.get(id) ?? 0) : 0),
+                0,
+              );
       return {
         awarded,
         outcome: 'self-marked',

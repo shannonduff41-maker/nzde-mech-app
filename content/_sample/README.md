@@ -54,3 +54,7 @@ displacement equation. Dividing that distance by time gives the independent mean
 | 2 m/s         | 1 m/s²       | 3 s  | 2 + 3 = 5 m/s   | (2 + 5)/2 = 3.5 m/s | 3.5 × 3 = 10.5 m |
 | 4 m/s         | 1 m/s²       | 5 s  | 4 + 5 = 9 m/s   | (4 + 9)/2 = 6.5 m/s | 6.5 × 5 = 32.5 m |
 | 4 m/s         | 2 m/s²       | 6 s  | 4 + 12 = 16 m/s | (4 + 16)/2 = 10 m/s | 10 × 6 = 60 m    |
+
+The choice blueprints are fictional 70-mark examples. Open
+`/exam/DE0000/seven-of-eight` or `/exam/DE0000/compulsory-plus-five` to try them.
+Append `?mode=mini&question=q1` to the first route for its multipart mini-mock.

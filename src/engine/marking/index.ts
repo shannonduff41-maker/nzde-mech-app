@@ -20,6 +20,8 @@ export type {
   GridSketchMarker,
   MarkingOptions,
   MarkResult,
+  MarkLoss,
+  LossCause,
   MasteryCreditOptions,
   Response,
   StepMark,
@@ -65,8 +67,26 @@ export function markItem(
   let unitDeducted = false;
   let precisionDeducted = false;
   let durationMs = 0;
-  const steps = item.steps.map((step) => {
-    const answer = step.answerSpec;
+  const lastNumeric = item.steps.reduce(
+    (last, { answerSpec }, index) =>
+      answerSpec.type === 'numeric' ? index : last,
+    -1,
+  );
+  const steps = item.steps.map((step, index) => {
+    const { answerSpec } = step;
+    const role = options.exam
+      ? (step.examRole ??
+        (index === lastNumeric ||
+        (answerSpec.type === 'numeric' &&
+          (answerSpec.sigFigs !== undefined || item.table !== undefined)) ||
+        answerSpec.type === 'notation'
+          ? 'result'
+          : 'method'))
+      : undefined;
+    const answer =
+      answerSpec.type === 'numeric' && role === 'result'
+        ? { ...answerSpec, sigFigs: answerSpec.sigFigs ?? 3 }
+        : answerSpec;
     const response = byStep.get(step.id);
     const raw = response?.raw ?? null;
     durationMs += response?.ms ?? 0;
@@ -82,7 +102,15 @@ export function markItem(
         feedback: ['No answer submitted.'],
       };
     } else if (answer.type === 'numeric' || answer.type === 'notation') {
-      const numeric = markNumeric(item, step, answer, raw, correctScope, prior);
+      const numeric = markNumeric(
+        item,
+        step,
+        answer,
+        raw,
+        correctScope,
+        prior,
+        role,
+      );
       grade = numeric.grade;
       if (numeric.submitted !== undefined)
         prior.set(step.id, numeric.submitted);
@@ -92,7 +120,9 @@ export function markItem(
           `Give the answer to ${String(numeric.significantFigures)} significant figures.`,
         );
         if (!precisionDeducted && grade.awarded > 0) {
-          grade.awarded = Math.max(0, grade.awarded - 0.5);
+          const marks = Math.min(grade.awarded, 0.5);
+          grade.awarded -= marks;
+          grade.deductions = [{ cause: 'rounding', marks }];
           precisionDeducted = true;
         }
       }
@@ -104,10 +134,16 @@ export function markItem(
           grade.awarded > 0 &&
           numeric.missingUnitPenalty > 0
         ) {
-          grade.awarded = Math.max(
-            0,
-            grade.awarded - numeric.missingUnitPenalty,
+          const rounding = grade.deductions?.[0]?.marks ?? 0;
+          const marks = Math.min(
+            grade.awarded,
+            numeric.missingUnitPenalty - (options.exam ? rounding : 0),
           );
+          grade.awarded -= marks;
+          grade.deductions = [
+            ...(grade.deductions ?? []),
+            { cause: 'unit', marks },
+          ];
           unitDeducted = true;
         }
       }

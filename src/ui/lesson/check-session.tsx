@@ -9,6 +9,7 @@ import { TemplateText } from './template-text';
 import { loadExamplePaper, loadPaper } from '../../content/load';
 import { bindGenerator } from '../../engine/generators';
 import { calculateMasteryCredit, markItem } from '../../engine/marking';
+import { choiceOrder } from '../../engine/templates/choice-order';
 import { prepareTemplate } from '../../engine/templates/instantiate';
 import { renderTemplateText } from '../../engine/templates/text';
 import { holdUpdate } from '../../pwa/update-guard';
@@ -37,6 +38,7 @@ const draftSchema = z.strictObject({
       z.null(),
     ]),
   ),
+  optionOrders: z.record(z.string(), z.array(z.string())).optional(),
   hints: z.record(z.string(), z.int().min(0).max(4)),
   result: markResult.optional(),
 });
@@ -162,6 +164,9 @@ export function CheckSession({
               Array.isArray(raw)
                 ? raw.filter(Boolean)
                 : raw,
+            ...(current.optionOrders?.[stepId] && {
+              optionOrder: current.optionOrders[stepId],
+            }),
             usedHints: current.hints[stepId] ?? 0,
             revealed: current.revealed === true,
             ms: 0,
@@ -248,6 +253,14 @@ export function CheckSession({
         <Figure component={diagram} props={item.diagramProps} />
       )}
       {item.steps.map(({ id: stepId, promptHtml, answerSpec }, i) => {
+        const order =
+          answerSpec.type === 'choice'
+            ? choiceOrder(answerSpec, item.seed, draft.optionOrders?.[stepId])
+            : undefined;
+        const answer =
+          answerSpec.type === 'choice' && order
+            ? { ...answerSpec, options: order }
+            : answerSpec;
         const hints = template.steps[i]?.hint ?? [];
         const visible = draft.hints[stepId] ?? 0;
         return (
@@ -257,13 +270,19 @@ export function CheckSession({
             </legend>
             <CheckAnswer
               id={`${id}-${String(i)}`}
-              answer={answerSpec}
+              answer={answer}
               raw={draft.answers[stepId] ?? null}
               onChange={(raw) => {
                 change({
                   ...draft,
                   result: undefined,
                   answers: { ...draft.answers, [stepId]: raw },
+                  ...(order && {
+                    optionOrders: {
+                      ...draft.optionOrders,
+                      [stepId]: order.map(({ id }) => id),
+                    },
+                  }),
                 });
               }}
             />

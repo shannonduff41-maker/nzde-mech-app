@@ -1,13 +1,21 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { useOutletContext } from 'react-router';
 
-import { hasAnswer, pendingRubrics, responsesFor } from './assessment-data';
+import {
+  countedFor,
+  hasAnswer,
+  pendingRubrics,
+  responsesFor,
+} from './assessment-data';
 import { AssessmentQuestion } from './assessment-question';
 import styles from './exam.module.css';
 import { FormulaSheetPanel } from './formula-sheet-panel';
+import { MiniMockQuestions } from './mini-mock-questions';
 import { displayScore, ScoreReport } from './score-report';
-import { Timer } from './timer';
+import { clockText, Timer } from './timer';
 import { useAssessment } from './use-assessment';
+import { countQuestions } from '../../engine/exams/assembly';
+import { targetFinishes } from '../../engine/exams/clock';
 import { Button } from '../../ui/components/button';
 import { Dialog } from '../../ui/components/dialog';
 import { GateNotice } from '../../ui/components/gate-notice';
@@ -60,12 +68,30 @@ export function AssessmentRun({
   const review = draft.phase === 'review';
   const submitted = draft.phase === 'submitted';
   const locked = !running || expired;
-  const counted =
-    question.section.compulsory ||
-    session.selected.includes(question.section.id);
-  const formulaLoader = source.checkpoint
-    ? undefined
-    : source.paper.loadFormulaSheet;
+  const counted = countedFor(source, draft, prepared);
+  const choiceGroup = source.groups.find(({ sections }) =>
+    sections.includes(question.section.id),
+  );
+  const formulaLoader = source.checkpoint ? undefined : source.loadFormulaSheet;
+  const targets = targetFinishes(prepared.plan, counted, source.pace ?? 0);
+  function target(id: string) {
+    if (source.pace === undefined) return undefined;
+    const elapsed =
+      targets.get(id) ??
+      targetFinishes(
+        prepared.plan,
+        countQuestions(
+          prepared.plan,
+          source.groups,
+          [id, ...session.selected],
+          counted,
+        ),
+        source.pace,
+      ).get(id);
+    return elapsed === undefined
+      ? undefined
+      : `Target finish ${clockText(Math.round(elapsed / 1000) * 1000)} into writing`;
+  }
   useLayoutEffect(() => {
     if (focusQuestion.current) {
       focusQuestion.current = false;
@@ -104,30 +130,41 @@ export function AssessmentRun({
   }
 
   const activeSheet = tool === 'formula' && !locked;
-  const canSubmit =
-    writing &&
-    !expired &&
-    session.selected.length === source.chooseN &&
-    !pending;
+  const canSubmit = writing && !expired && !pending;
   const questionCount = prepared.questions.length;
-  const unanswered = prepared.questions.filter(
-    (entry) =>
-      (entry.section.compulsory ||
-        session.selected.includes(entry.section.id)) &&
-      !responsesFor(draft, entry).some(({ raw }) => hasAnswer(raw)),
-  ).length;
+  const slotAnswered = new Set(
+    prepared.questions
+      .filter((entry) =>
+        responsesFor(draft, entry).some(({ raw }) => hasAnswer(raw)),
+      )
+      .map(({ section }) => section.id),
+  );
+  const unanswered = source.checkpoint
+    ? prepared.questions.filter(
+        (entry) =>
+          !responsesFor(draft, entry).some(({ raw }) => hasAnswer(raw)),
+      ).length
+    : counted.filter((id) => !slotAnswered.has(id)).length;
 
   const unreviewed = new Set(
     review
       ? prepared.questions
-          .filter((entry) =>
-            pendingRubrics(draft, entry).some(
-              ({ id }) => session.rubric[entry.key]?.[id] === undefined,
-            ),
+          .filter(
+            (entry) =>
+              counted.includes(entry.section.id) &&
+              pendingRubrics(draft, entry).some(
+                ({ id }) => session.rubric[entry.key]?.[id] === undefined,
+              ),
           )
           .map(({ key }) => key)
       : [],
   );
+  const navigation = prepared.questions.flatMap((entry, index) =>
+    source.checkpoint || entry.part === 0 ? [{ entry, index }] : [],
+  );
+  const activeSlot = source.checkpoint
+    ? session.question
+    : prepared.plan.indexOf(question.section);
   const timer = (
     <Timer
       phase={clock.phase}
@@ -233,75 +270,123 @@ export function AssessmentRun({
           <nav aria-label="Question navigation" className={styles.navigator}>
             <h2>Questions</h2>
             <ol className={styles.grid}>
-              {prepared.questions.map((entry, index) => {
+              {navigation.map(({ entry, index }, slot) => {
                 const marked = draft.session.itemMarks?.[entry.key];
-                const flagged = session.flags.includes(entry.key);
-                const answered = responsesFor(draft, entry).some(({ raw }) =>
-                  hasAnswer(raw),
+                const related = source.checkpoint
+                  ? [entry]
+                  : prepared.questions.filter(
+                      ({ section }) => section.id === entry.section.id,
+                    );
+                const flagged = related.some(({ key }) =>
+                  session.flags.includes(key),
                 );
-                const state = marked
-                  ? `${displayScore((marked.awarded / marked.max) * entry.max)} / ${displayScore(entry.max)}`
-                  : unreviewed.has(entry.key)
-                    ? 'Needs self-marking'
-                    : answered
-                      ? 'Answered'
-                      : 'Unanswered';
+                const excluded = !counted.includes(entry.section.id);
+                const answered = related.some((part) =>
+                  responsesFor(draft, part).some(({ raw }) => hasAnswer(raw)),
+                );
+                const score = source.checkpoint
+                  ? marked && {
+                      awarded: (marked.awarded / marked.max) * entry.max,
+                      max: entry.max,
+                    }
+                  : session.report?.questions?.find(
+                      ({ id }) => id === entry.section.id,
+                    );
+                const state =
+                  excluded && !running
+                    ? 'Excluded'
+                    : score
+                      ? `${displayScore(score.awarded)} / ${displayScore(score.max)}`
+                      : related.some(({ key }) => unreviewed.has(key))
+                        ? 'Needs self-marking'
+                        : answered
+                          ? 'Answered'
+                          : 'Unanswered';
                 return (
                   <li key={entry.key}>
                     <Button
                       variant="secondary"
-                      aria-current={
-                        index === session.question ? 'step' : undefined
-                      }
+                      aria-current={slot === activeSlot ? 'step' : undefined}
                       aria-description={entry.section.title}
                       disabled={pending || expired}
                       onClick={() => {
                         jump(index);
                       }}
                     >
-                      <strong>Question {index + 1}</strong>
+                      <strong>Question {slot + 1}</strong>
                       <span>{state}</span>
                       {flagged && <span>Flagged</span>}
+                      {running && target(entry.section.id) && (
+                        <span>
+                          {target(entry.section.id)}
+                          {excluded ? ' if counted' : ''}
+                        </span>
+                      )}
+                      {running && !entry.section.compulsory && (
+                        <span>
+                          {excluded
+                            ? 'Outside current selection'
+                            : 'Will count'}
+                        </span>
+                      )}
                     </Button>
                   </li>
                 );
               })}
             </ol>
           </nav>
-          {!question.section.compulsory && (
+          {choiceGroup && (
             <div className={styles.choice}>
               <p>
-                {question.section.title} is optional.
-                {running
-                  ? ` Choose ${String(source.chooseN)} optional sections. ${String(session.selected.length)} selected.`
-                  : counted
-                    ? ' This section was selected.'
-                    : draft.session.itemMarks?.[question.key]
-                      ? ' This section counted as blank when time expired.'
-                      : ' This section was excluded from marking.'}
+                Choose any {choiceGroup.chooseN} of{' '}
+                {choiceGroup.sections.length}.{' '}
+                {counted.includes(question.section.id)
+                  ? running
+                    ? 'This question will count.'
+                    : 'This question counted.'
+                  : running
+                    ? 'This question is outside the current selection.'
+                    : 'This question was excluded.'}
               </p>
               {running && (
-                <Button
-                  variant="secondary"
-                  aria-pressed={counted}
-                  disabled={
-                    pending ||
-                    expired ||
-                    (!counted && session.selected.length >= source.chooseN)
-                  }
-                  onClick={model.choose}
-                >
-                  Choose {question.section.title}
-                </Button>
+                <>
+                  <p>
+                    Nominations count in the order you add them. Remaining
+                    places go to your earliest answers, then to blanks in paper
+                    order.
+                  </p>
+                  <Button
+                    variant="secondary"
+                    aria-pressed={session.selected.includes(
+                      question.section.id,
+                    )}
+                    disabled={pending || expired}
+                    onClick={model.choose}
+                  >
+                    Count this question
+                  </Button>
+                  {session.selected.includes(question.section.id) && (
+                    <p>
+                      Nomination{' '}
+                      {session.selected
+                        .filter((id) => choiceGroup.sections.includes(id))
+                        .indexOf(question.section.id) + 1}
+                    </p>
+                  )}
+                </>
               )}
             </div>
           )}
           <AssessmentQuestion
             key={question.key}
             question={question}
-            index={session.question}
+            index={activeSlot}
+            target={running ? target(question.section.id) : undefined}
+            excluded={!counted.includes(question.section.id)}
+            mini={!!source.mini}
+            showPart={!source.checkpoint && question.partCount > 1}
             draft={draft}
-            disabled={!writing || locked || !counted || pending}
+            disabled={!writing || locked || pending}
             heading={heading}
             theme={theme}
             grading={pending}
@@ -316,7 +401,9 @@ export function AssessmentRun({
                 jump(session.question - 1);
               }}
             >
-              Previous question
+              {source.checkpoint || question.part === 0
+                ? 'Previous question'
+                : 'Previous part'}
             </Button>
             <Button
               variant="secondary"
@@ -327,7 +414,9 @@ export function AssessmentRun({
                 jump(session.question + 1);
               }}
             >
-              Next question
+              {source.checkpoint || question.part + 1 === question.partCount
+                ? 'Next question'
+                : 'Next part'}
             </Button>
             {running && (
               <Button
@@ -387,6 +476,7 @@ export function AssessmentRun({
           />
         )}
       </div>
+      {submitted && <MiniMockQuestions source={source} />}
       <footer className={styles.toolbar}>
         {submitted && (
           <Button onClick={onRetake} disabled={starting}>
@@ -428,6 +518,17 @@ export function AssessmentRun({
             : ''}
           Submitting ends writing time and locks your answers.
         </p>
+        {source.groups.length > 0 && (
+          <ul>
+            {prepared.plan
+              .filter(({ compulsory }) => !compulsory)
+              .map(({ id, title }) => (
+                <li key={id}>
+                  {title} · {counted.includes(id) ? 'Will count' : 'Excluded'}
+                </li>
+              ))}
+          </ul>
+        )}
         <Button
           disabled={!canSubmit}
           onClick={() => {
