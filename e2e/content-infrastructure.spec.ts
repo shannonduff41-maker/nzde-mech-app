@@ -41,6 +41,21 @@ test('loads the privacy-enhanced video on demand and saves it offline with the O
     },
   );
   await page.goto(lesson);
+  // The first visit precaches the programme. Wait for offline control before testing it.
+  await page.evaluate(async () => {
+    const worker = navigator.serviceWorker;
+    await worker.ready;
+    if (!worker.controller)
+      await new Promise<void>((resolve) => {
+        worker.addEventListener(
+          'controllerchange',
+          () => {
+            resolve();
+          },
+          { once: true },
+        );
+      });
+  });
   await expect
     .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state))
     .toBe('activated');
