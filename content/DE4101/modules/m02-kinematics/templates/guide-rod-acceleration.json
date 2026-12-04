@@ -41,7 +41,7 @@
       "hint": [
         "Read the change in velocity across the interval.",
         "Convert only if you change the length unit in both speeds.",
-        "The model result is {{acc|mm/s²|3sf}}."
+        "$a = ({{exit|mm/s}} - {{entry|mm/s}}) \\div {{duration|s}}$."
       ],
       "calc": [
         {

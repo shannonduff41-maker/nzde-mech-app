@@ -25,7 +25,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $h=p/(\\rho g)$ with {{p|Pa}}, {{rho_Hg|kg/m^3}} and {{g|m/s^2}}. Convert the calculated height from metres to millimetres. Result {{modelHead|mm|3sf}}.",
-      "hint": ["Solve the pressure balance for vertical height."],
+      "hint": [
+        "Solve the pressure balance for vertical height.",
+        "$h = {{p|Pa}} \\div ({{rho_Hg|kg/m^3}} \\times {{g|m/s^2}})$."
+      ],
       "calc": [
         {
           "mode": {

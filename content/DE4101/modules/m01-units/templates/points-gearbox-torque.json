@@ -33,7 +33,7 @@
       "hint": [
         "The symbol m after the force unit is a length.",
         "Change only the force factor from N to kN.",
-        "The torque in the requested unit is {{value|kN·m|3sf}}."
+        "$M = {{torque|N*m}}\\times\\frac{1\\,\\text{kN}}{1000\\,\\text{N}}$."
       ],
       "misconceptions": [
         {

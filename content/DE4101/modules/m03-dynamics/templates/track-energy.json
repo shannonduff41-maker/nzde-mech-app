@@ -41,7 +41,7 @@
       "hint": [
         "Use the difference in height, even if the track curves.",
         "Equate gravitational energy lost with kinetic energy gained.",
-        "The model result is {{ideal|m/s|3sf}}."
+        "$v_0 = \\sqrt{2\\times {{g|m/s²}}\\times {{drop|m}}}$."
       ],
       "calc": [
         {
@@ -68,7 +68,7 @@
       "hint": [
         "The energy transferred as heating and sound is unavailable for motion.",
         "Subtract it from the lossless kinetic energy before taking the square root.",
-        "The model result is {{actual|m/s|3sf}}."
+        "$v=\\sqrt{v_0^2-2\\times {{loss|J}}\\div {{massIn|kg}}}$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

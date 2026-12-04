@@ -31,7 +31,7 @@
       "hint": [
         "Mark the angle between the two upward stays first.",
         "Pair that angle with the vertical weight in Lami’s relation.",
-        "Start with {{load|N}} × sin(90+{{alpha}}) ÷ sin(180-2 × {{alpha}}) in the calculator."
+        "$T={{load|N}}\\times\\frac{\\sin(90^\\circ+{{alpha}}{}^\\circ)}{\\sin(180^\\circ-2\\times {{alpha}}{}^\\circ)}$."
       ],
       "calc": [
         {

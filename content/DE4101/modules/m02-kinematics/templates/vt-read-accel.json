@@ -46,7 +46,7 @@
       "hint": [
         "Use the gradient of this segment, including its sign.",
         "Subtract the start time from the end time before dividing.",
-        "The model result is {{acc|m/s²|3sf}}."
+        "$a = ({{finalSpeed|m/s}} - {{start|m/s}}) \\div ({{lastTime|s}} - {{firstTime|s}})$."
       ],
       "calc": [
         {

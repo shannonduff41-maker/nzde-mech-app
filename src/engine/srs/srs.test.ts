@@ -49,7 +49,7 @@ test('maps recall marks, elapsed time, hints and revealed steps to FSRS grades',
     'Good',
   );
   expect(reviewGrade(marks(1, 1), [response('0', { revealed: true })], 0)).toBe(
-    'Hard',
+    'Again',
   );
   expect(reviewGrade(marks(1, 0), [response('0', { revealed: true })], 0)).toBe(
     'Again',

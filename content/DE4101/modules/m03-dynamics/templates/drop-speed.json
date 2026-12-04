@@ -31,7 +31,7 @@
       "hint": [
         "The mass cancels in the energy equation.",
         "Take a square root after equating energy per kilogram.",
-        "The model result is {{speed|m/s|3sf}}."
+        "$v = \\sqrt{2 \\times {{g|m/s²}} \\times {{heightIn|m}}}$."
       ],
       "calc": [
         {

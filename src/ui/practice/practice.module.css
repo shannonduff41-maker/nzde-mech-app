@@ -159,6 +159,12 @@
   padding-inline-start: var(--space-5);
 }
 
+.hintEquation {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding-block: var(--space-1);
+}
+
 .hints li + li {
   margin-block-start: var(--space-2);
 }
@@ -250,10 +256,32 @@
   margin-block: var(--space-2);
 }
 
-.calculatorSteps code,
-.calculatorSteps li > span {
+.calculatorSteps li > span:not(.keySequence) {
   display: block;
   overflow-wrap: anywhere;
+}
+
+.keySequence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-block: var(--space-1);
+}
+
+.calculatorSteps kbd {
+  display: inline-block;
+  padding-inline: var(--space-1);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-small);
+  white-space: nowrap;
+}
+
+.spokenKeys {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .answerTable {

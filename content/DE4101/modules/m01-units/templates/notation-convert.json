@@ -33,7 +33,7 @@
       "hint": [
         "Start with the watt value using the nano factor.",
         "If the coefficient at exponent −9 is below one, multiply it by 1000 and use exponent −12.",
-        "Expand nano as $10^{-9}$. Adjust the coefficient into the interval from 1 to below 1000, using an exponent that is a multiple of 3. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{W}$."
+        "$P = {{powerIn|nW}}\\times\\frac{10^{-9}\\,\\text{W}}{1\\,\\text{nW}}$. Then normalise to engineering notation."
       ],
       "misconceptions": [
         {

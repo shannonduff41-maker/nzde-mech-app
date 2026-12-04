@@ -41,7 +41,7 @@
       "hint": [
         "Use the slider mass and the platform-frame velocity.",
         "Multiply them to obtain a positive momentum.",
-        "The model result is {{mom|kg·m/s|3sf}}."
+        "$p = {{massB|kg}} \\times {{velocity|m/s}}$."
       ],
       "calc": [
         {
@@ -68,7 +68,7 @@
       "hint": [
         "The spring is internal to the pair.",
         "Carriage and slider momenta must add to zero.",
-        "The model result is {{recoil|m/s|3sf}}."
+        "$v_A = -p \\div {{massA|kg}}$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

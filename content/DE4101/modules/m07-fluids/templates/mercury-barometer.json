@@ -27,7 +27,8 @@
       "workedSolution": "Use $p_\\mathrm{atm}=\\rho gh$. Multiply {{rho_Hg|kg/m^3}} by {{g|m/s^2}} and {{head|m}}. The conventional 1 mmHg equals 133.322 Pa. For this actual column use the stated density and gravity, which give 133.416 Pa per mm. Result {{modelPressure|kPa|3sf}}.",
       "hint": [
         "Balance at the level of the cistern free surface.",
-        "Convert the measured height from millimetres to metres."
+        "Convert the measured height from millimetres to metres.",
+        "$p_\\mathrm{atm} = {{rho_Hg|kg/m^3}} \\times {{g|m/s^2}} \\times {{head|m}}$. Express the pressure in kPa."
       ],
       "calc": [
         {

@@ -31,7 +31,7 @@
       "hint": [
         "Look for the acceleration that links mass to weight.",
         "Multiply mass in kilograms by g.",
-        "The model result is {{weight|N|3sf}}."
+        "$W = {{massIn|kg}} \\times {{g|m/s²}}$."
       ],
       "calc": [
         {

@@ -47,7 +47,8 @@
       },
       "workedSolution": "The section is circular. Substitute {{d|mm}} into $A=\\pi(d/2)^2$. Result {{modelArea|mm^2|3sf}}.",
       "hint": [
-        "Find a radius from the diameter before using the area formula."
+        "Find a radius from the diameter before using the area formula.",
+        "$A = \\pi \\times ({{d|mm}} \\div 2)^{2}$."
       ],
       "calc": [
         {
@@ -79,7 +80,10 @@
         "nonZero": true
       },
       "workedSolution": "Divide {{F|N}} by the unrounded original area ({{modelArea|mm^2|3sf}} shown). Result {{modelStress|MPa|3sf}}.",
-      "hint": ["Use the actual loaded section."],
+      "hint": [
+        "Use the actual loaded section.",
+        "$\\sigma={{F|N}}\\div A$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {
@@ -104,7 +108,10 @@
         "nonZero": true
       },
       "workedSolution": "In the linear range, $\\varepsilon=\\sigma/E$. Divide {{modelStress|MPa|3sf}} by {{E|MPa}} using unrounded values. Result {{modelStrain|1|3sf}}.",
-      "hint": ["The divisor must be in the same stress unit as the numerator."],
+      "hint": [
+        "The divisor must be in the same stress unit as the numerator.",
+        "$\\varepsilon = \\sigma \\div {{E|MPa}}$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {
@@ -129,7 +136,10 @@
         "nonZero": true
       },
       "workedSolution": "Multiply the unrounded strain ({{modelStrain|1|3sf}} shown) by {{L|mm}}, the original length. Result {{modelExtension|mm|3sf}}.",
-      "hint": ["Convert strain back to a length change."],
+      "hint": [
+        "Convert strain back to a length change.",
+        "$\\Delta L = \\varepsilon \\times {{L|mm}}$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {

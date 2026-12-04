@@ -29,7 +29,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $\\sigma_\\mathrm{allow}=\\sigma_\\mathrm{u}/n$. Divide {{ultimate|MPa}} by {{safety}}. Result {{modelAllow|MPa|3sf}}.",
-      "hint": ["The factor reduces the ultimate-stress value."],
+      "hint": [
+        "The factor reduces the ultimate-stress value.",
+        "$\\sigma_\\mathrm{allow} = {{ultimate|MPa}} \\div {{safety}}$."
+      ],
       "calc": [
         {
           "mode": {

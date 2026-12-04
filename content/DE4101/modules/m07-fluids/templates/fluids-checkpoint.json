@@ -75,7 +75,8 @@
       "workedSolution": "Use $p_g=\\rho gh$ with {{rho_water|kg/m^3}}, {{g|m/s^2}} and the vertical depth {{h|m}}. Convert Pa to kPa. Result {{modelGauge|kPa|3sf}}.",
       "hint": [
         "Start at the free surface where gauge pressure is zero.",
-        "Multiply the weight per cubic metre by the vertical depth."
+        "Multiply the weight per cubic metre by the vertical depth.",
+        "$p_g = {{rho_water|kg/m^3}} \\times {{g|m/s^2}} \\times {{h|m}}$. Convert the pressure from Pa to kPa."
       ],
       "calc": [
         {
@@ -107,7 +108,10 @@
         "nonZero": true
       },
       "workedSolution": "Add ambient pressure {{p_atm|kPa|4sf}} to the unrounded gauge pressure ({{modelGauge|kPa|3sf}} shown). Result {{modelAbsolute|kPa|3sf}}.",
-      "hint": ["Shift the pressure datum to a vacuum."],
+      "hint": [
+        "Shift the pressure datum to a vacuum.",
+        "$p_\\mathrm{abs} = {{p_atm|kPa|4sf}} + p_g$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {
@@ -141,7 +145,8 @@
       "workedSolution": "Use $\\rho=m/V$. Divide {{mass|kg}} by {{volume|m^3}}. In the keystrokes, grams and litres both contribute a factor of 0.001, so those factors cancel. Result {{modelDensity|kg/m^3|3sf}}.",
       "hint": [
         "Use the mass with the container excluded.",
-        "Convert volume with 1 L = 0.001 m³."
+        "Convert volume with 1 L = 0.001 m³.",
+        "$\\rho = {{mass|kg|4sf}} \\div {{volume|m³}}$."
       ],
       "calc": [
         {
@@ -173,7 +178,10 @@
         "nonZero": true
       },
       "workedSolution": "Divide the unrounded liquid density ({{modelDensity|kg/m^3|3sf}} shown) by {{rho_water|kg/m^3}}. Result {{modelSg|1|3sf}}.",
-      "hint": ["Compare equal volumes of liquid and water."],
+      "hint": [
+        "Compare equal volumes of liquid and water.",
+        "$\\mathrm{SG} = \\rho \\div {{rho_water|kg/m^3}}$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {
@@ -205,7 +213,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $F_B=\\rho gV$. Multiply {{rho_water|kg/m^3}} by {{g|m/s^2}} and the displaced volume {{displacement|m^3}}. Take upthrust as positive. Result {{modelUpthrust|N|3sf}}.",
-      "hint": ["Use the volume below the water surface."],
+      "hint": [
+        "Use the volume below the water surface.",
+        "$F_B = {{rho_water|kg/m^3}} \\times {{g|m/s^2}} \\times {{displacement|m³}}$."
+      ],
       "calc": [
         {
           "mode": {

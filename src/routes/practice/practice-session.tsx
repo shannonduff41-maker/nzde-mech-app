@@ -420,6 +420,7 @@ export function PracticeSession({
                     }
                     unit={draft.units[step.id] ?? ''}
                     hints={presentation.hints}
+                    revealHintHtml={presentation.revealHintHtml}
                     solution={presentation.solutionHtml}
                     calc={presentation.calc}
                     showSolution={quick}

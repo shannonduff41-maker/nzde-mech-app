@@ -45,7 +45,7 @@
       "hint": [
         "The useful work increases gravitational potential energy.",
         "Use the height gained and the load’s weight.",
-        "The model result is {{work|J|3sf}}."
+        "$W = {{massIn|kg}} \\times {{g|m/s²}} \\times {{heightIn|m}}$."
       ],
       "calc": [
         {
@@ -72,7 +72,7 @@
       "hint": [
         "Efficiency is useful output divided by input.",
         "Recover the input energy first, then find its rate.",
-        "The model result is {{inputPower|W|3sf}}."
+        "$P_\\mathrm{in} = W \\div ({{duration|s}} \\times {{eff}})$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

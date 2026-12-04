@@ -41,7 +41,7 @@
       "hint": [
         "The two ramps have the same base and height.",
         "Combine the two triangles into one rectangle of width equal to one ramp.",
-        "The model result is {{stroke|mm|3sf}}."
+        "$s = {{speed|mm/s}} \\times ({{ramp|s}} \\div 2 + {{steady|s}} + {{ramp|s}} \\div 2)$."
       ],
       "calc": [
         {

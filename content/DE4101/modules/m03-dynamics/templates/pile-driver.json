@@ -46,7 +46,7 @@
       "hint": [
         "Use a free-fall model from rest.",
         "Select the positive square root because down is positive.",
-        "The model result is {{impact|m/s|3sf}}."
+        "$v_i = \\sqrt{2 \\times {{g|m/s²}} \\times {{heightIn|m}}}$."
       ],
       "calc": [
         {
@@ -73,7 +73,7 @@
       "hint": [
         "Only the hammer carries momentum before impact.",
         "Use the impact velocity in p = mv.",
-        "The model result is {{mom|kg·m/s|3sf}}."
+        "$p = {{hammer|kg}} \\times v_i$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {
@@ -101,7 +101,7 @@
       "hint": [
         "The bodies share one velocity just after impact.",
         "Use the total momentum and both masses.",
-        "The model result is {{common|m/s|3sf}}."
+        "$v_c = p \\div ({{hammer|kg}} + {{pile|kg}})$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {
@@ -129,7 +129,7 @@
       "hint": [
         "Draw an upward resistance and downward weight during penetration.",
         "Use the combined kinetic energy at the start of penetration plus gravity’s work.",
-        "The model result is {{resist|N|3sf}}."
+        "$R = ({{hammer|kg}} + {{pile|kg}}) \\times ({{g|m/s²}} + (v_c)^{2} \\div (2 \\times {{depth|m}}))$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

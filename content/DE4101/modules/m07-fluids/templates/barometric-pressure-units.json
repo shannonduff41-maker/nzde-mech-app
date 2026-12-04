@@ -25,7 +25,10 @@
         "nonZero": true
       },
       "workedSolution": "Multiply {{reading|mmHg}} by 133.322 Pa per mmHg, then divide by 1000 Pa per kPa. Result {{modelPressure|kPa|3sf}}.",
-      "hint": ["The displayed unit is mmHg, which is already a pressure unit."],
+      "hint": [
+        "The displayed unit is mmHg, which is already a pressure unit.",
+        "$p = {{reading|mmHg}}\\times\\frac{133.322\\,\\text{Pa}}{1\\,\\text{mmHg}}\\times\\frac{1\\,\\text{kPa}}{1000\\,\\text{Pa}}$."
+      ],
       "calc": [
         {
           "mode": {

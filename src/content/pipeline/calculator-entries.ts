@@ -2,12 +2,14 @@ import {
   calculatorDisplay,
   calculatorEntry,
   calculatorRegisters,
+  hasImplicitDivisor,
 } from '../../engine/calculator.ts';
 import { at } from '../../engine/templates/instantiate.ts';
 import { compileTemplateLiteral } from '../../engine/templates/text.ts';
 import { prepareQuantityMagnitude } from '../../units/index.ts';
 import { readNumber, readValue } from '../../units/notation.ts';
 
+import type { Field } from './source.ts';
 import type { ItemInstance } from '../../engine/templates/instantiate.ts';
 import type { QuestionTemplate } from '../schema/question.ts';
 
@@ -27,7 +29,10 @@ function displayValue(text: string) {
 }
 
 /** Bind authored keystrokes to the same seeded numbers shown in the solution. */
-export function prepareCalculatorEntries(template: QuestionTemplate) {
+export function prepareCalculatorEntries(
+  template: QuestionTemplate,
+  warn?: (field: Field) => void,
+) {
   if (!template.steps.some(({ calc }) => calc)) return undefined;
   const entries = template.steps.map(({ calc }, index) =>
     calc?.map(({ keys, result, mode }, line) => {
@@ -36,6 +41,7 @@ export function prepareCalculatorEntries(template: QuestionTemplate) {
       return {
         mode,
         keysField,
+        warned: false,
         resultField,
         keys: at(keysField, () => compileTemplateLiteral(keys, 'calculator')),
         result: at(resultField, () =>
@@ -98,6 +104,10 @@ export function prepareCalculatorEntries(template: QuestionTemplate) {
         registers = at(entry.keysField, () =>
           calculatorEntry(keys, mode.angle, registers),
         );
+        if (warn && !entry.warned && hasImplicitDivisor(keys)) {
+          warn(entry.keysField);
+          entry.warned = true;
+        }
         at(entry.resultField, () => {
           const display = notation[mode.display ?? 'norm'];
           const replayed = calculatorDisplay(registers.ans, display);

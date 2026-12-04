@@ -33,7 +33,7 @@
       "hint": [
         "One bar represents 100 kPa.",
         "Multiply the dial’s numerical reading by 100.",
-        "One bar is exactly 100 kPa. Multiply the numerical value of {{reading|bar}} by 100. {{value|kPa|3sf}}."
+        "$p = {{reading|bar}}\\times\\frac{100\\,\\text{kPa}}{1\\,\\text{bar}}$."
       ],
       "misconceptions": [
         {

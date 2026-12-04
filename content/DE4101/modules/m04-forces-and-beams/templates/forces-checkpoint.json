@@ -66,7 +66,7 @@
       "hint": [
         "Use cos for the horizontal projection.",
         "Add the three components with their signs.",
-        "Start with {{fOne|N}} × cos({{turn}}) in the calculator."
+        "$R_x = {{fOne|N}} \\times \\cos({{turn}}{}^\\circ) + {{fTwo|N}} \\times \\cos({{secondAngle}}{}^\\circ) + {{fThree|N}} \\times \\cos({{thirdAngle}}{}^\\circ)$."
       ],
       "calc": [
         {
@@ -101,7 +101,7 @@
       "hint": [
         "Use sin for the vertical projection.",
         "Add the three components with their signs.",
-        "Start with {{fOne|N}} × sin({{turn}}) in the calculator."
+        "$R_y = {{fOne|N}} \\times \\sin({{turn}}{}^\\circ) + {{fTwo|N}} \\times \\sin({{secondAngle}}{}^\\circ) + {{fThree|N}} \\times \\sin({{thirdAngle}}{}^\\circ)$."
       ],
       "calc": [
         {
@@ -136,7 +136,7 @@
       "hint": [
         "The signed components form the perpendicular legs of a right triangle.",
         "Square both components before taking the square root.",
-        "Use the squares of the stored components A and B before taking the square root."
+        "$R = \\sqrt{(R_x)^{2} + (R_y)^{2}}$. Substitute your two signed components in N at full precision."
       ],
       "calc": [
         {
@@ -172,7 +172,7 @@
       "hint": [
         "Sketch the signs of the horizontal and vertical totals before using inverse trig.",
         "A one-argument inverse tangent identifies a line. Pick the ray in the correct quadrant.",
-        "Read the stored horizontal component and use its sign together with the vertical total to place the angle."
+        "$\\theta=\\big[\\cos^{-1}(({{fOne|N}}-{{fThree|N}}\\div\\sqrt{2})\\div R)+{{turn}}{}^\\circ\\big]\\bmod 360^\\circ$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {
@@ -210,7 +210,7 @@
       "hint": [
         "Reverse both signs of the force components.",
         "The equilibrant points a half turn away from the resultant.",
-        "Start by adding 180° to the stored direction in M."
+        "$\\theta_\\mathrm{eq}=(\\theta+180^\\circ)\\bmod 360^\\circ$. Use your full-precision value from the earlier working."
       ],
       "misconceptions": [
         {
@@ -244,7 +244,7 @@
       "hint": [
         "Use only the distance covered by the first distributed load.",
         "The area under a constant line load is its rate times its length.",
-        "Start with {{rateOne|kN/m}} × ({{endOne|m}}-{{startOne|m}}) in the calculator."
+        "$W_1 = {{rateOne|kN/m}} \\times ({{endOne|m}} - {{startOne|m}})$."
       ],
       "calc": [
         {
@@ -279,7 +279,7 @@
       "hint": [
         "Use only the distance covered by the second distributed load.",
         "The area under a constant line load is its rate times its length.",
-        "Start with {{rateTwo|kN/m}} × ({{span|m}}-{{startTwo|m}}) in the calculator."
+        "$W_2 = {{rateTwo|kN/m}} \\times ({{span|m}} - {{startTwo|m}})$."
       ],
       "calc": [
         {
@@ -314,7 +314,7 @@
       "hint": [
         "Use only the distance covered by the uniform self-weight.",
         "The area under a constant line load is its rate times its length.",
-        "Start with {{rateWeight|kN/m}} × {{span|m}} in the calculator."
+        "$W_b = {{rateWeight|kN/m}} \\times {{span|m}}$."
       ],
       "calc": [
         {
@@ -349,7 +349,7 @@
       "hint": [
         "Stay within the second load patch when placing its equivalent force.",
         "Average the two endpoints measured from A.",
-        "Start with ({{startTwo|m}}+{{span|m}}) ÷ 2 in the calculator."
+        "$x_2=({{startTwo|m}}+{{span|m}})\\div 2$."
       ],
       "calc": [
         {
@@ -384,7 +384,7 @@
       "hint": [
         "All four loads contribute to vertical equilibrium.",
         "Count each overlapping distribution once over its own interval.",
-        "Start the vertical load sum with the hoist load {{point|kN}} and add the three stored equivalent forces."
+        "$W_\\mathrm{total} = {{point|kN}} + W_1 + W_2 + W_b$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {
@@ -420,7 +420,7 @@
       "hint": [
         "Take moments about A to remove its unknown reaction.",
         "Multiply each load by its own distance from A before dividing by the span.",
-        "Start the moment sum about A with the hoist’s contribution, {{point|kN}} × {{pointAt|m}}."
+        "$R_B = ({{point|kN}} \\times {{pointAt|m}} + W_1 \\times {{armsOne|m}} + W_2 \\times x_2 + W_b \\times {{span|m}} \\div 2) \\div {{span|m}}$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {
@@ -456,7 +456,7 @@
       "hint": [
         "Now sum the vertical forces.",
         "Subtract the reaction at B from the total downward load.",
-        "Start by adding the downward force magnitudes. Keep the reaction you already found for the subtraction."
+        "$R_A = W_\\mathrm{total} - R_B$. To use the original loads, substitute $W_\\mathrm{total} = {{point|kN}} + W_1 + W_2 + W_b$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {

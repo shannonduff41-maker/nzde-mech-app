@@ -46,7 +46,7 @@
       "hint": [
         "The graph is a triangle below the time axis.",
         "Half the peak force is the mean magnitude across the full interval.",
-        "The model result is {{kick|N·s|3sf}}."
+        "$J = -{{peak|N}} \\times {{contact|s}} \\div 2$."
       ],
       "calc": [
         {
@@ -80,7 +80,7 @@
       "hint": [
         "Impulse changes the trolley’s momentum.",
         "Divide the signed impulse by mass to find its velocity change.",
-        "The model result is {{finalVelocity|m/s|3sf}}."
+        "$v = {{start|m/s}} + J \\div {{massIn|kg}}$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

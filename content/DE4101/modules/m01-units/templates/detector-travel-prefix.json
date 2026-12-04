@@ -33,7 +33,7 @@
       "hint": [
         "The rod travel stays the same while the unit becomes smaller.",
         "Count 1000 micrometres for each millimetre.",
-        "Multiply the numerical value of the assumed rod travel, {{lengthIn|mm}}, by 1000 to count micrometres. Enter {{value|µm|3sf}} in prefix notation."
+        "$s = {{lengthIn|mm}}\\times\\frac{1000\\,\\text{µm}}{1\\,\\text{mm}}$."
       ],
       "misconceptions": [
         {

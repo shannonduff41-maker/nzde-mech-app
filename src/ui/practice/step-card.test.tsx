@@ -186,3 +186,40 @@ test('updates individual diagram selections and exposes the worked solution afte
   fireEvent(details, new Event('toggle'));
   expect(screen.getByText('Apply the sign convention.')).toBeTruthy();
 });
+
+test('shows the authored answer only through the explicit reveal action', () => {
+  const answer = AnswerSpec.parse({
+    type: 'numeric',
+    expr: '8 N',
+    check: '4 N * 2',
+    unit: 'N',
+  });
+  function RevealStep() {
+    const [response, setResponse] = useState(blank);
+    return (
+      <StepCard
+        {...props}
+        step={{ answer, marks: 1, promptHtml: 'Find the force.' }}
+        response={response}
+        hints={['Consider the hanging load.']}
+        revealHintHtml="The tension equals the printed load."
+        onResponse={(patch) => {
+          setResponse((previous) => ({ ...previous, ...patch }));
+        }}
+        onReveal={() => {
+          setResponse((previous) => ({ ...previous, revealed: true }));
+        }}
+      />
+    );
+  }
+  render(<RevealStep />);
+  fireEvent.click(screen.getByRole('button', { name: 'Show hint' }));
+  expect(screen.queryByText('The tension equals the printed load.')).toBeNull();
+  fireEvent.click(
+    screen.getByRole('button', { name: /Reveal solution for this step/u }),
+  );
+  expect(screen.getByText('The tension equals the printed load.')).toBeTruthy();
+  expect(document.activeElement?.textContent).toContain(
+    'The tension equals the printed load.',
+  );
+});

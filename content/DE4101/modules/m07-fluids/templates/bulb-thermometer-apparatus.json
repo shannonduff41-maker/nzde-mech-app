@@ -25,7 +25,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $p_\\mathrm{abs}=p_\\mathrm{atm}+\\rho gh$ with {{p_atm|kPa|4sf}}, {{rho_water|kg/m^3}}, {{g|m/s^2}} and {{head|m}}. Add the head in kPa. Result {{modelAbsolute|kPa|3sf}}.",
-      "hint": ["The side open to the atmosphere has the higher surface."],
+      "hint": [
+        "The side open to the atmosphere has the higher surface.",
+        "$p_\\mathrm{abs} = {{p_atm|kPa|4sf}} + {{rho_water|kg/m^3}} \\times {{g|m/s^2}} \\times {{head|m}}$."
+      ],
       "calc": [
         {
           "mode": {

@@ -29,7 +29,8 @@
       },
       "workedSolution": "Balance pressure against liquid head, $h=p_\\mathrm{atm}/(\\rho g)$. Use {{p_atm|Pa}}, {{rho_water|kg/m^3}} and {{g|m/s^2}}. Result {{modelHead|m|3sf}}.",
       "hint": [
-        "Only atmospheric pressure pushes water up towards the ideal vacuum."
+        "Only atmospheric pressure pushes water up towards the ideal vacuum.",
+        "$h = {{p_atm|kPa|4sf}} \\div ({{rho_water|kg/m^3}} \\times {{g|m/s^2}})$. Use $1\\,\\text{kPa}=1000\\,\\text{Pa}$ to express the height in metres."
       ],
       "calc": [
         {

@@ -37,7 +37,7 @@
       "hint": [
         "Use the pivot to eliminate the reaction in the clamp.",
         "The clamp rod has the shorter arm and needs the larger force.",
-        "Start with {{input|N}} × {{handle|m}} ÷ {{arm|m}} in the calculator."
+        "$F_\\mathrm{rod} = {{input|N}} \\times {{handle|m}} \\div {{arm|m}}$."
       ],
       "calc": [
         {

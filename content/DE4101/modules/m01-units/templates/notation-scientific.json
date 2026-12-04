@@ -33,7 +33,7 @@
       "hint": [
         "Expand micro to ten raised to −6.",
         "Choose a coefficient from one up to ten, excluding ten. Adjust the exponent to keep the same value.",
-        "Micro means $10^{-6}$. Shift the coefficient until it lies from 1 to below 10 and compensate with the exponent. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{m}$."
+        "$\\ell = {{lengthIn|µm}}\\times\\frac{10^{-6}\\,\\text{m}}{1\\,\\text{µm}}$. Then normalise to scientific notation."
       ],
       "misconceptions": [
         {

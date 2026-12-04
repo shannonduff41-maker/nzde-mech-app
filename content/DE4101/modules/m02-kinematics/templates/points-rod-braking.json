@@ -36,7 +36,7 @@
       "hint": [
         "Only the braking segment is included. The drive rod ends at rest.",
         "Use zero for final velocity and a negative sign for acceleration.",
-        "The braking displacement is {{distance|mm|3sf}}."
+        "$s = ({{speed|mm/s}})^{2} \\div (2 \\times {{decel|mm/s²}})$."
       ],
       "calc": [
         {

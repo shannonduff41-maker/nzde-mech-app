@@ -31,7 +31,7 @@
       "hint": [
         "Trace the link arrow onto the horizontal axis.",
         "The drive force along the lock rod uses cos of the printed angle.",
-        "Start with {{force|N}} × cos({{angle}}) in the calculator."
+        "$F_x = {{force|N}} \\times \\cos({{angle}}{}^\\circ)$."
       ],
       "calc": [
         {

@@ -33,7 +33,7 @@
       "hint": [
         "How many kilograms make one tonne?",
         "Multiply the mass in tonnes by 1000.",
-        "One tonne is 1000 kg. Multiply the numerical value of {{mass|t}} by 1000. {{value|kg|3sf}}."
+        "$m = {{mass|t}}\\times\\frac{1000\\,\\text{kg}}{1\\,\\text{t}}$."
       ],
       "misconceptions": [
         {

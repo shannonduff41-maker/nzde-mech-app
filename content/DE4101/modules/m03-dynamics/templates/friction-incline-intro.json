@@ -40,7 +40,7 @@
       "hint": [
         "Resolve the weight using axes along and perpendicular to the ramp.",
         "The angle between the inward normal and weight is the ramp angle.",
-        "The model result is {{normal|N|3sf}}."
+        "$N = {{massIn|kg}} \\times {{g|m/s²}} \\times \\cos({{angle|deg}})$."
       ],
       "calc": [
         {
@@ -74,7 +74,7 @@
       "hint": [
         "Use kinetic friction because the parcel is sliding.",
         "Multiply the normal reaction by the kinetic coefficient.",
-        "The model result is {{friction|N|3sf}}."
+        "$F_f = {{coeff}} \\times N$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

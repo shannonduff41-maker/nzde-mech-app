@@ -1126,6 +1126,21 @@ describe('consequential and mastery credit', () => {
     );
   });
 
+  it('credits ordinary rungs and zeroes the same step when its show-me rung is opened', () => {
+    const hinted = submit(first.expected).map((entry) =>
+      entry.stepId === 'area' ? { ...entry, usedHints: 2 } : entry,
+    );
+    const disclosed = hinted.map((entry) =>
+      entry.stepId === 'area' ? { ...entry, revealed: true } : entry,
+    );
+    const result = markItem(item, disclosed);
+    expect(result.awarded).toBe(6);
+    expect(calculateMasteryCredit(result, hinted)).toBeCloseTo(
+      (5 + 0.8 ** 2) / 6,
+    );
+    expect(calculateMasteryCredit(result, disclosed)).toBeCloseTo(5 / 6);
+  });
+
   it('uses the latest response for a step and includes only question step durations', () => {
     const responses = [
       response('area', '452.4 mm²', { ms: 500, usedHints: 4 }),

@@ -33,7 +33,7 @@
       "hint": [
         "Recall the factor represented by lowercase k.",
         "Use 1000 newtons for one kilonewton.",
-        "Kilo means one thousand. Multiply the numerical value of {{force|kN}} by 1000. {{value|N|3sf}}."
+        "$F = {{force|kN}}\\times\\frac{1000\\,\\text{N}}{1\\,\\text{kN}}$."
       ],
       "misconceptions": [
         {

@@ -37,7 +37,8 @@
       "workedSolution": "Use $\\sigma=-F/A$. Divide −{{F|N}} by the face area {{a|mm}} × {{b|mm}}. Result {{modelStress|MPa|3sf}}.",
       "hint": [
         "Use the face in contact with the platen.",
-        "The stress sign follows the compressive load."
+        "The stress sign follows the compressive load.",
+        "$\\sigma = -{{F|N}} \\div ({{a|mm}} \\times {{b|mm}})$."
       ],
       "calc": [
         {

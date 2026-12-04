@@ -25,7 +25,10 @@
         "nonZero": true
       },
       "workedSolution": "At the base, $p_g=\\rho gh$. Substitute {{rho_water|kg/m^3}}, {{g|m/s^2}} and {{h|m}}. Result {{modelBase|kPa|3sf}}.",
-      "hint": ["The base is at the full water depth."],
+      "hint": [
+        "The base is at the full water depth.",
+        "$p_g = {{rho_water|kg/m^3}} \\times {{g|m/s^2}} \\times {{h|m}}$. Express the pressure in kPa."
+      ],
       "calc": [
         {
           "mode": {
@@ -56,7 +59,10 @@
         "nonZero": true
       },
       "workedSolution": "Use half the base pressure ({{modelBase|kPa|3sf}} shown) times the wetted area, {{h|m}} × 1 m. The horizontal force acts towards the wall. Result {{modelResultant|kN|3sf}}.",
-      "hint": ["The pressure distribution is triangular."],
+      "hint": [
+        "The pressure distribution is triangular.",
+        "$F_R=p_g\\times {{h|m}}\\times 1\\,\\text{m}\\div 2$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {
@@ -81,7 +87,10 @@
         "nonZero": true
       },
       "workedSolution": "The pressure triangle is widest at the bottom. Its centroid is one-third of {{h|m}} above the base. Result {{modelHeight|m|3sf}}.",
-      "hint": ["Use the centroid of the load triangle."],
+      "hint": [
+        "Use the centroid of the load triangle.",
+        "$y = {{h|m}} \\div 3$."
+      ],
       "calc": [
         {
           "mode": {

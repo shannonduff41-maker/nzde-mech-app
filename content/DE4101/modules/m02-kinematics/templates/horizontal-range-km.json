@@ -36,7 +36,7 @@
       "hint": [
         "Use only the vertical data to find time.",
         "Rearrange h = gt²/2.",
-        "The model result is {{fall|s|3sf}}."
+        "$t = \\sqrt{2 \\times {{heightIn|m}} \\div {{g|m/s²}}}$."
       ],
       "calc": [
         {
@@ -70,7 +70,7 @@
       "hint": [
         "The horizontal component stays constant while the sphere falls.",
         "Convert the product of speed in m/s and fall time in s from metres to kilometres.",
-        "The horizontal range is {{rangeX|km|3sf}}."
+        "$x = {{horizontal|m/s}} \\times t$. Use your full-precision value from the earlier working. Convert the distance from metres to kilometres."
       ],
       "calc": [
         {

@@ -17,6 +17,7 @@ import { loadStudyGates } from '../../routes/study-gates';
 import { markResult } from '../../storage/lesson-schema';
 import { studyRepositories } from '../../storage/repositories';
 import { Button } from '../components/button';
+import { HintText } from '../practice/hint-text';
 
 import type { SharedContent } from '../../content/load';
 import type { Response } from '../../engine/marking';
@@ -154,8 +155,10 @@ export function CheckSession({
     const release = holdUpdate();
     try {
       const responses = item.steps.map(
-        ({ id: stepId, answerSpec }): Response => {
+        ({ id: stepId, answerSpec }, index): Response => {
           const raw = current.answers[stepId] ?? null;
+          const usedHints = current.hints[stepId] ?? 0;
+          const lastHint = template.steps[index]?.hint[usedHints - 1];
           return {
             stepId,
             raw:
@@ -167,8 +170,10 @@ export function CheckSession({
             ...(current.optionOrders?.[stepId] && {
               optionOrder: current.optionOrders[stepId],
             }),
-            usedHints: current.hints[stepId] ?? 0,
-            revealed: current.revealed === true,
+            usedHints,
+            revealed:
+              current.revealed === true ||
+              (lastHint !== undefined && typeof lastHint !== 'string'),
             ms: 0,
           };
         },
@@ -268,6 +273,7 @@ export function CheckSession({
             : answerSpec;
         const hints = template.steps[i]?.hint ?? [];
         const visible = draft.hints[stepId] ?? 0;
+        const nextHint = hints[visible];
         return (
           <fieldset key={stepId} disabled={busy}>
             <legend>
@@ -293,16 +299,19 @@ export function CheckSession({
             />
             {visible > 0 && (
               <ol>
-                {hints.slice(0, visible).map((hint) => (
-                  <li key={hint}>
-                    <TemplateText
-                      html={renderTemplateText(hint, values, 'mathml')}
-                    />
-                  </li>
-                ))}
+                {hints.slice(0, visible).map((hint) => {
+                  const text = typeof hint === 'string' ? hint : hint.text;
+                  return (
+                    <li key={text}>
+                      <HintText
+                        html={renderTemplateText(text, values, 'mathml')}
+                      />
+                    </li>
+                  );
+                })}
               </ol>
             )}
-            {!result && visible < hints.length && (
+            {!result && nextHint !== undefined && (
               <Button
                 variant="secondary"
                 onClick={() => {
@@ -312,7 +321,11 @@ export function CheckSession({
                   });
                 }}
               >
-                {visible ? 'Show another hint' : 'Show hint'}
+                {typeof nextHint !== 'string'
+                  ? 'Reveal this answer (does not count towards mastery)'
+                  : visible
+                    ? 'Show another hint'
+                    : 'Show hint'}
               </Button>
             )}
           </fieldset>

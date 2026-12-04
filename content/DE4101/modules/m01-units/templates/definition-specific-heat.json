@@ -43,7 +43,7 @@
       "workedSolution": "The reference mass is one kilogram and the reference temperature rise is one kelvin, or an interval of one degree Celsius.",
       "hint": [
         "The mass is already fixed at one kilogram. Think of the temperature interval.",
-        "Complete it using “1 K”."
+        "Complete it with how much the temperature rises, including its unit."
       ]
     }
   ],

@@ -12,6 +12,7 @@ export interface PracticePresentation {
   steps: {
     promptHtml: string;
     hints: string[];
+    revealHintHtml?: string;
     solutionHtml: string;
     modelAnswer: string;
     regions?: { id: string; label: string }[];

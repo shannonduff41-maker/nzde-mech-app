@@ -37,7 +37,7 @@
       "hint": [
         "The pin at A produces no moment about A.",
         "Reaction B must cancel the crate’s clockwise moment.",
-        "Start with {{load|kN}} × {{position|m}} ÷ {{span|m}} in the calculator."
+        "$R_B = {{load|kN}} \\times {{position|m}} \\div {{span|m}}$."
       ],
       "calc": [
         {

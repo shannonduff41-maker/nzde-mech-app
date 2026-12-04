@@ -14,6 +14,14 @@ describe('fx-991ES PLUS-style reference calculations', () => {
     ['2+3*4', 14, '14'],
     ['(2+3)*4', 20, '20'],
     ['-3^2', -9, '−9'],
+    ['-3²', -9, '−9'],
+    ['1÷2π', 1 / (2 * Math.PI), '0.1591549431'],
+    ['6÷2(1+2)', 1, '1'],
+    ['6÷2sin(30)', 6, '6'],
+    ['24/2(3)^2*4', 16 / 3, '5.333333333'],
+    ['12÷(1+1)√(9)', 2, '2'],
+    ['6÷2e', 3 / Math.E, '1.103638324'],
+    ['8/2*3', 12, '12'],
     ['(-3)^2', 9, '9'],
     ['2^3^2', 512, '512'],
     ['2^-3', 0.125, '0.125'],
@@ -154,5 +162,17 @@ it('stores and recalls each fx-991ES PLUS-style register at internal precision',
     calculatorEntry('A + B + C + D + E + F + X + Y + M', 'deg', state).ans,
   ).toBeCloseTo(45 / 7, 13);
   expect(calculatorEntry('RCL A', 'deg', calculatorRegisters).ans).toBe(0);
+  expect(
+    calculatorEntry('18÷2A', 'deg', {
+      ...calculatorRegisters,
+      variables: { A: 3 },
+    }).ans,
+  ).toBe(3);
+  expect(
+    calculatorEntry('48÷(2)RCL A²', 'deg', {
+      ...calculatorRegisters,
+      variables: { A: 2 },
+    }).ans,
+  ).toBe(6);
   expect(() => calculatorEntry('2 STO Z', 'deg', state)).toThrow();
 });

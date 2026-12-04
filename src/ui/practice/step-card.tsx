@@ -44,6 +44,7 @@ interface StepCardProps {
   response: Response;
   unit: string;
   hints: readonly string[];
+  revealHintHtml?: string | undefined;
   solution: string;
   calc?: CalculatorEntry[] | undefined;
   modelAnswer: string;
@@ -73,6 +74,7 @@ export function StepCard({
   response,
   unit,
   hints,
+  revealHintHtml,
   solution,
   calc,
   modelAnswer,
@@ -229,7 +231,16 @@ export function StepCard({
             hints={hints}
             used={usedHints}
             revealed={revealed}
-            solution={worked}
+            solution={
+              <>
+                {revealHintHtml && (
+                  <p>
+                    <TemplateText html={revealHintHtml} />
+                  </p>
+                )}
+                {worked}
+              </>
+            }
             onHint={() => {
               onResponse({ usedHints: usedHints + 1 });
             }}

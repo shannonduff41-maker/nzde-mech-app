@@ -33,7 +33,7 @@
       "hint": [
         "How many micrometres fit into one millimetre?",
         "Use the factor 1000 on the numerical clearance.",
-        "A millimetre is one thousand micrometres. Multiply the numerical value of {{lengthIn|mm}} by 1000 and write the micrometre symbol. Enter {{value|µm|3sf}} in prefix notation."
+        "$s = {{lengthIn|mm}}\\times\\frac{1000\\,\\text{µm}}{1\\,\\text{mm}}$."
       ],
       "misconceptions": [
         {

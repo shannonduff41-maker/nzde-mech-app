@@ -33,7 +33,7 @@
       "hint": [
         "Nano describes a billionth of a unit.",
         "Use an exponent of −9 to convert the given magnitude to watts.",
-        "Nano means $10^{-9}$. Multiply the numerical value of {{powerIn|nW}} by $10^{-9}$ to give watts. Enter $ {{coefficient||3sf}} \\times 10^{ {{exponent}} } \\,\\text{W}$."
+        "$P = {{powerIn|nW}}\\times\\frac{10^{-9}\\,\\text{W}}{1\\,\\text{nW}}$. Then normalise to scientific notation."
       ],
       "misconceptions": [
         {

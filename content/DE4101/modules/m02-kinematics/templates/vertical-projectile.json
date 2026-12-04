@@ -31,7 +31,7 @@
       "hint": [
         "At the highest point, which quantity is zero?",
         "Use zero final vertical velocity in v = u − gt.",
-        "The model result is {{up|s|3sf}}."
+        "$t_\\mathrm{up} = {{launch|m/s}} \\div {{g|m/s²}}$."
       ],
       "calc": [
         {
@@ -58,7 +58,7 @@
       "hint": [
         "The graph of upward velocity is a triangle.",
         "Use the ascent time as the base and initial velocity as the height.",
-        "The model result is {{height|m|3sf}}."
+        "$h = {{launch|m/s}} \\times t_\\mathrm{up} \\div 2$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {
@@ -86,7 +86,7 @@
       "hint": [
         "The ball comes back to the level where it started.",
         "The descent time equals the ascent time.",
-        "The model result is {{flight|s|3sf}}."
+        "$t_\\mathrm{flight}=2\\times {{launch|m/s}}\\div {{g|m/s²}}$."
       ],
       "calc": [
         {

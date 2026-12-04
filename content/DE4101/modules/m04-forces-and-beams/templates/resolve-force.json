@@ -31,7 +31,7 @@
       "hint": [
         "Trace the tether arrow onto the horizontal axis.",
         "The horizontal component of the tether force uses cos of the printed angle.",
-        "Start with {{force|N}} × cos({{angle}}) in the calculator."
+        "$F_x = {{force|N}} \\times \\cos({{angle}}{}^\\circ)$."
       ],
       "calc": [
         {

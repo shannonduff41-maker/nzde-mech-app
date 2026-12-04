@@ -302,7 +302,15 @@ export const Step = z
     marks: z.number().positive(),
     examRole: z.enum(['method', 'result']).optional(),
     answer: AnswerSpec,
-    hint: z.array(Text).max(4).default([]),
+    hint: z
+      .array(
+        z.union([
+          Text,
+          z.strictObject({ text: Text, reveals: z.literal(true) }),
+        ]),
+      )
+      .max(4)
+      .default([]),
     followThrough: z.array(Text).default([]),
     misconceptions: z
       .array(
@@ -317,7 +325,15 @@ export const Step = z
     workedSolution: Text,
     calc: z.array(CalculatorEntry).min(1).optional(),
   })
-  .superRefine(({ id, marks, answer, misconceptions, calc }, ctx) => {
+  .superRefine(({ id, marks, answer, misconceptions, calc, hint }, ctx) => {
+    hint.forEach((rung, index) => {
+      if (typeof rung !== 'string' && index !== hint.length - 1)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['hint', index],
+          message: 'Place a reveal at the end of the hint ladder.',
+        });
+    });
     if (calc && answer.type !== 'numeric' && answer.type !== 'notation')
       ctx.addIssue({
         code: 'custom',

@@ -35,7 +35,10 @@
         "nonZero": true
       },
       "workedSolution": "The fluid must push with {{F|N}} over the area of the {{large|mm}} piston. Divide force by $\\pi(d/2)^2$ in square millimetres. Result {{modelPressure|MPa|3sf}}.",
-      "hint": ["Use the piston that directly loads the crank."],
+      "hint": [
+        "Use the piston that directly loads the crank.",
+        "$p = {{F|N}} \\div (\\pi \\times ({{large|mm}} \\div 2)^{2})$."
+      ],
       "calc": [
         {
           "mode": {

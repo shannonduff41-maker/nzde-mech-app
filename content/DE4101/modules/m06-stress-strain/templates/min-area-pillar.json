@@ -41,7 +41,8 @@
       },
       "workedSolution": "At the minimum area the compressive stress magnitude reaches the allowable value. Divide {{F|N}} by {{allow|MPa}} using $A=F/\\sigma_\\mathrm{allow}$. Result {{modelArea|mm^2|3sf}}.",
       "hint": [
-        "The limiting stress is reached at the smallest permissible section."
+        "The limiting stress is reached at the smallest permissible section.",
+        "$A = {{F|N}} \\div {{allow|MPa}}$."
       ],
       "calc": [
         {
@@ -75,7 +76,8 @@
       "workedSolution": "With $\\Delta L=FL/(AE)$, use {{F|N}}, the unrounded area ({{modelArea|mm^2|3sf}} shown), {{E|MPa}} and {{L|mm}}. Result {{modelShortening|mm|3sf}}.",
       "hint": [
         "Use the area calculated for the limiting load.",
-        "Convert the modulus to MPa."
+        "Convert the modulus to MPa.",
+        "$\\Delta L = {{F|N}} \\times {{L|mm}} \\div (A \\times {{E|MPa}})$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

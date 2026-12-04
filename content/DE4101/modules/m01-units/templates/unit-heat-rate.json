@@ -35,7 +35,7 @@
       },
       "hint": [
         "This is a rate, so divide the energy unit by the unit of time.",
-        "The full name is watt."
+        "Energy per time has its own special SI name; a joule each second is that unit."
       ],
       "workedSolution": "The full name is watt."
     },
@@ -54,7 +54,7 @@
       },
       "hint": [
         "A joule measures energy transferred. One joule each second is one watt.",
-        "The symbol is W. Preserve the upper- and lowercase letters."
+        "The symbol is a single capital letter. Preserve the case."
       ],
       "workedSolution": "The symbol is W. Preserve the upper- and lowercase letters."
     }

@@ -35,7 +35,10 @@
         "nonZero": true
       },
       "workedSolution": "Compute $p=F/A_s$. Divide four times {{F|N}} by π times the square of {{small|mm}}. Result {{modelPressure|MPa|3sf}}.",
-      "hint": ["The input force acts on the small piston."],
+      "hint": [
+        "The input force acts on the small piston.",
+        "$p = {{F|N}} \\div (\\pi \\times ({{small|mm}} \\div 2)^{2})$."
+      ],
       "calc": [
         {
           "mode": {
@@ -66,7 +69,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $F_o=pA_o$. Multiply the unrounded pressure ({{modelPressure|MPa|3sf}} shown) by the circular area for diameter {{large|mm}}, then convert to kN. Result {{modelOutput|kN|3sf}}.",
-      "hint": ["Both pistons experience the same gauge pressure."],
+      "hint": [
+        "Both pistons experience the same gauge pressure.",
+        "$F_o = p \\times \\pi \\times ({{large|mm}} \\div 2)^{2}$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {

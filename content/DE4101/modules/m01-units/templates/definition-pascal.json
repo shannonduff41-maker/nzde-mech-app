@@ -35,7 +35,7 @@
       "workedSolution": "A pascal is one newton per square metre. The same unit measures normal stress.",
       "hint": [
         "Divide the normal load by the surface area.",
-        "Complete it using “pascal”."
+        "Complete it with the SI unit that equals one newton on each square metre."
       ]
     }
   ],

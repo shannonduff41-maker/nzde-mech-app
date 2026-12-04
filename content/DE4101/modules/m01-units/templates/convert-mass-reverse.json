@@ -33,7 +33,7 @@
       "hint": [
         "A tonne is larger than a kilogram.",
         "Divide the mass in kilograms by the number of kilograms in one tonne.",
-        "Divide the numerical mass in {{mass|kg}} by 1000 because each tonne contains 1000 kg. This gives {{value|t|3sf}}."
+        "$m = {{mass|kg}}\\times\\frac{1\\,\\text{t}}{1000\\,\\text{kg}}$."
       ],
       "misconceptions": [
         {

@@ -33,7 +33,7 @@
       "hint": [
         "A kilometre contains more metres than the number of hours would suggest. Convert the numerator and denominator separately.",
         "Multiply the km/h magnitude by 1000 ÷ 3600.",
-        "Replace each kilometre by 1000 m and each hour by 3600 s. $v = {{speed|km/h}} \\div 3.6$ when converting the numerical value to m/s. {{value|m/s|3sf}}."
+        "$v = {{speed|km/h}}\\times\\frac{1000\\,\\text{m}}{1\\,\\text{km}}\\times\\frac{1\\,\\text{h}}{3600\\,\\text{s}}$."
       ],
       "calc": [
         {

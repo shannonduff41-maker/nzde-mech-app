@@ -33,7 +33,7 @@
       "hint": [
         "Express the pascal in newtons and square metres.",
         "One square metre is one million square millimetres. Divide the number in pascals by one million.",
-        "Expand the prefix to pascals and convert both factors of length in the area. One GPa is 1000 N/mm², so multiply the numerical value {{stress|GPa}} by 1000. {{value|N/mm²|3sf}}."
+        "$\\sigma = {{stress|GPa}}\\times\\frac{1000\\,\\text{N/mm²}}{1\\,\\text{GPa}}$."
       ],
       "calc": [
         {

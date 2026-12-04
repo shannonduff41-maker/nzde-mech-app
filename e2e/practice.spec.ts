@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { allowStudyAhead } from './study-ahead';
+
 import type { Page } from '@playwright/test';
 
 const path = '/practice/DE0000.m01.l01';
@@ -233,4 +235,50 @@ test('operates the scientific calculator by keyboard and touch and passes axe', 
   expect(axe.violations).toEqual([]);
   await page.keyboard.press('Escape');
   await expect(open).toBeFocused();
+});
+
+test('persists a show-me rung as Reveal and gives the step zero mastery evidence', async ({
+  page,
+}) => {
+  await allowStudyAhead(page);
+  await page.goto(
+    '/practice/DE4101.m04.l04?template=DE4101.m04.t.fixed-pulley-tension',
+  );
+  const card = step(page, 1);
+  const stem = await page
+    .getByText(/^An ideal fixed pulley redirects/u)
+    .innerText();
+  const weight = /weight is (\d+) N/u.exec(stem)?.[1];
+  expect(weight).toBeDefined();
+  await card.getByRole('button', { name: 'Show hint', exact: true }).click();
+  await card
+    .getByRole('button', { name: 'Show next hint', exact: true })
+    .click();
+  await expect(
+    card.getByText('The single supporting strand carries the whole load.'),
+  ).toHaveCount(0);
+  await card
+    .getByRole('button', { name: /Reveal solution for this step/u })
+    .click();
+  await expect(
+    card.getByText(/The single supporting strand carries/u),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    card.getByText(/The single supporting strand carries/u),
+  ).toBeVisible();
+  await card
+    .getByRole('textbox', { name: 'Answer', exact: true })
+    .fill(weight ?? '');
+  await card.getByRole('combobox', { name: 'Choose a unit' }).selectOption('N');
+  await page.getByRole('button', { name: 'Check answers' }).click();
+  await expect(page.getByRole('heading', { name: 'Results' })).toBeVisible();
+  expect(await rows(page, 'attempts')).toEqual([
+    expect.objectContaining({
+      responses: [expect.objectContaining({ usedHints: 2, revealed: true })],
+    }),
+  ]);
+  expect(await rows(page, 'evidence')).toEqual([
+    expect.objectContaining({ masteryCredit: 0, scoreFraction: 1 }),
+  ]);
 });

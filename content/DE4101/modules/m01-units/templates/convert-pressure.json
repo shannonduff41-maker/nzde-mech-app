@@ -33,7 +33,7 @@
       "hint": [
         "The factor in the stem gives pascals for one mmHg.",
         "Convert to pascals first and divide by 1000.",
-        "Convert the printed reading {{reading|mmHg}} to Pa by multiplying by 133.322, then divide the numerical value in Pa by 1000. {{value|kPa|3sf}}."
+        "$p = {{reading|mmHg}}\\times\\frac{133.322\\,\\text{Pa}}{1\\,\\text{mmHg}}\\times\\frac{1\\,\\text{kPa}}{1000\\,\\text{Pa}}$."
       ],
       "calc": [
         {

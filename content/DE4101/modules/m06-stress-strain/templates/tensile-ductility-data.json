@@ -47,7 +47,8 @@
       "workedSolution": "Use $100(L_f-L_0)/L_0$. Subtract {{L|mm}} from {{afterL|mm}}, then divide by {{L|mm}} and multiply by 100. The result is a percentage. Result {{modelElongation|1|3sf}}.",
       "hint": [
         "Use the fitted unloaded halves.",
-        "Use the original gauge length as the denominator."
+        "Use the original gauge length as the denominator.",
+        "$\\%\\,\\text{elongation} = 100 \\times ({{afterL|mm}} - {{L|mm}}) \\div {{L|mm}}$."
       ],
       "calc": [
         {
@@ -81,7 +82,8 @@
       "workedSolution": "Use $100(1-d_f^2/d_0^2)$. Square the ratio of {{afterD|mm}} to {{d|mm}}, subtract from one, then multiply by 100. The result is a percentage. Result {{modelReduction|1|3sf}}.",
       "hint": [
         "Area depends on diameter squared.",
-        "Use the neck diameter for the smallest section."
+        "Use the neck diameter for the smallest section.",
+        "$\\%\\,\\text{reduction} = 100 \\times (1 - ({{afterD|mm}})^{2} \\div ({{d|mm}})^{2})$."
       ],
       "calc": [
         {
