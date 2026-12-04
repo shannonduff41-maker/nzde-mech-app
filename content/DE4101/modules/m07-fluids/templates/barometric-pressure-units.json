@@ -1,0 +1,60 @@
+{
+  "id": "DE4101.m07.t.barometric-pressure-units",
+  "title": "Convert a barometer pressure reading to kPa",
+  "skills": ["DE4101.LO3.s04"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "intro",
+  "params": {
+    "reading": {
+      "kind": "choice",
+      "values": [726, 741, 756, 773],
+      "unit": "mmHg"
+    }
+  },
+  "stem": "An aneroid instrument displays atmospheric pressure {{reading|mmHg}} in the conventional pressure unit mmHg. Use 133.322 Pa per mmHg.",
+  "steps": [
+    {
+      "id": "pressure",
+      "prompt": "Express this conventional pressure in kPa.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelPressure",
+        "check": "(reading/(1 mmHg))*(133.322 Pa)",
+        "unit": "kPa",
+        "nonZero": true
+      },
+      "workedSolution": "Multiply {{reading|mmHg}} by 133.322 Pa per mmHg, then divide by 1000 Pa per kPa. Result {{modelPressure|kPa|3sf}}.",
+      "hint": ["The displayed unit is mmHg, which is already a pressure unit."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{reading|mmHg}}*133.322/1000",
+          "result": "{{modelPressure|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "mmhg-as-kpa",
+          "expr": "(reading/(1 mmHg)) kPa",
+          "feedback": "Convert mmHg to Pa with the stated factor, then convert Pa to kPa."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/barometric-pressure-units.golden.json",
+  "derived": {
+    "modelPressure": "reading to kPa"
+  },
+  "quick": true
+}

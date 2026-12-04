@@ -1,0 +1,51 @@
+---
+id: DE4101.m06.l03
+title: 'Sizing for allowable stress'
+skills: [DE4101.LO2.s04]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A support can meet a strength limit while still shortening enough to affect the part it supports.
+
+</Why>
+
+## Calculate the smallest section that meets the stress limit
+
+Use the magnitude of the axial force and divide by the permitted stress. Check elastic shortening or extension separately. When given a factor of safety on ultimate tensile strength in this course model, divide the strength by that factor first. Real design may use yield or proof stress, a different failure mode, or a standard-specific limit. A slender member in compression can buckle before its direct stress reaches the given limit.
+
+<Formula
+  id="allowable-stress"
+  tex="\sigma_a = \sigma_u/n"
+  symbols={{
+    sigma_a: { unit: 'MPa', meaning: 'allowable stress' },
+    sigma_u: { unit: 'MPa', meaning: 'ultimate stress' },
+    n: { unit: '1', meaning: 'factor of safety' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m06.t.min-area-pillar" seed={410603} />
+
+<Check template="DE4101.m06.t.min-area-pillar" count={1} />
+
+<Check template="DE4101.m06.t.factor-of-safety" count={1} />
+
+<Check template="DE4101.m06.t.allowable-hanger" count={1} />
+
+<Video id="strength-design-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="26" pages="270–281" />
+  <Cite book="bolton-es6" chapter="22" />
+</FurtherReading>

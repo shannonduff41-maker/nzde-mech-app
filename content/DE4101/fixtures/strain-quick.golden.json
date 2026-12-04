@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "L": 70,
+      "delta": 0.21
+    },
+    "expected": {
+      "strain": 0.003
+    }
+  },
+  {
+    "params": {
+      "L": 85,
+      "delta": 0.34
+    },
+    "expected": {
+      "strain": 0.004
+    }
+  },
+  {
+    "params": {
+      "L": 110,
+      "delta": 0.55
+    },
+    "expected": {
+      "strain": 0.005
+    }
+  }
+]

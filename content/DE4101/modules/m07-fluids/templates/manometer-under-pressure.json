@@ -1,0 +1,111 @@
+{
+  "id": "DE4101.m07.t.manometer-under-pressure",
+  "title": "Read a gas bulb below atmospheric pressure",
+  "skills": ["DE4101.LO3.s03", "DE4101.LO3.s05"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "exam",
+  "params": {
+    "head": {
+      "kind": "choice",
+      "values": [0.052, 0.076, 0.108, 0.136],
+      "unit": "m"
+    }
+  },
+  "stem": "A sealed gas bulb is connected to the left limb of an open mercury U-tube. The right mercury surface is {{head|m}} below the left. Use {{rho_Hg|kg/m^3}}, $g$ = {{g|m/s^2}} and local ambient pressure {{p_atm|kPa|4sf}}. Neglect gas head. Take pressure increases downwards as positive.",
+  "steps": [
+    {
+      "id": "gauge",
+      "prompt": "Calculate the signed bulb gauge pressure in kPa to 4 significant figures.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelGauge",
+        "check": "-(rho_Hg*head)*g",
+        "unit": "kPa",
+        "nonZero": true,
+        "sigFigs": 4
+      },
+      "workedSolution": "From the open surface, rise by {{head|m}} through mercury. Use $p_g=-\\rho gh$ with {{rho_Hg|kg/m^3}} and {{g|m/s^2}}. Result {{modelGauge|kPa|4sf}}.",
+      "hint": [
+        "The open surface is below the gas-side surface. Walk from the open surface to the gas side."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "-{{rho_Hg|kg/m^3}}*{{g|m/s^2}}*{{head|m}}/1000 STO A",
+          "result": "{{modelGauge|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "manometer-gauge-sign",
+          "expr": "rho_Hg*g*head",
+          "feedback": "Moving down in a stationary liquid increases pressure. Moving up decreases it."
+        }
+      ]
+    },
+    {
+      "id": "absolute",
+      "prompt": "Determine absolute bulb pressure in kPa to 4 significant figures.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "p_atm+$gauge",
+        "check": "g*(p_atm/g-rho_Hg*head)",
+        "unit": "kPa",
+        "nonZero": true,
+        "sigFigs": 4
+      },
+      "workedSolution": "Use $p_\\mathrm{abs}=p_\\mathrm{atm}+p_g$. Add the signed gauge pressure ({{modelGauge|kPa|4sf}} shown) to {{p_atm|kPa|4sf}}, using full precision. Result {{modelAbsolute|kPa|4sf}}.",
+      "hint": ["Use the gauge pressure with its sign."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{p_atm|kPa|4sf}}+A",
+          "result": "{{modelAbsolute|kPa|10sf}}"
+        }
+      ],
+      "followThrough": ["gauge"],
+      "misconceptions": [
+        {
+          "id": "manometer-forgets-ambient",
+          "expr": "-rho_Hg*g*head",
+          "feedback": "Add ambient pressure to change from gauge to absolute."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/manometer-under-pressure.golden.json",
+  "derived": {
+    "modelGauge": "-rho_Hg*g*head",
+    "modelAbsolute": "p_atm-rho_Hg*g*head"
+  },
+  "examStyle": {
+    "section": "Fluids and Hydrostatics",
+    "typicalMarks": 4
+  },
+  "diagram": {
+    "component": "fluids/Manometer",
+    "props": {
+      "kind": "'bulb'",
+      "model": {
+        "pressure": "(p_atm - rho_Hg*g*head) to Pa",
+        "density": "rho_Hg"
+      },
+      "showResults": false
+    }
+  }
+}

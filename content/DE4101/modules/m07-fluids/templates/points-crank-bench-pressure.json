@@ -1,0 +1,78 @@
+{
+  "id": "DE4101.m07.t.points-crank-bench-pressure",
+  "title": "Pressure needed for a points crank bench load",
+  "skills": ["DE4101.LO3.s03", "DE4101.LO3.s07"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "core",
+  "params": {
+    "F": {
+      "kind": "choice",
+      "values": [230, 315, 405, 510],
+      "unit": "N"
+    },
+    "small": {
+      "kind": "choice",
+      "values": [11, 13, 15, 17],
+      "unit": "mm"
+    },
+    "large": {
+      "kind": "choice",
+      "values": [31, 36, 44, 49],
+      "unit": "mm"
+    }
+  },
+  "stem": "A separate hydraulic fixture applies {{F|N}} of force tangentially where a lock rod connects to a crank in a disconnected electro-mechanical points machine. The output piston has diameter {{large|mm}} and the small piston diameter is {{small|mm}}. Take the pistons to be level and neglect friction and piston weights. The output piston acts directly on the link so the axial force equals the stated force. Every dimension and force is assumed for this problem. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "steps": [
+    {
+      "id": "pressure",
+      "prompt": "Determine the gauge pressure required at the larger piston in MPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelPressure",
+        "check": "4*F/(pi*large^2)",
+        "unit": "MPa",
+        "nonZero": true
+      },
+      "workedSolution": "The fluid must push with {{F|N}} over the area of the {{large|mm}} piston. Divide force by $\\pi(d/2)^2$ in square millimetres. Result {{modelPressure|MPa|3sf}}.",
+      "hint": ["Use the piston that directly loads the crank."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "4*{{F|N}}/(pi*{{large|mm}}^2)",
+          "result": "{{modelPressure|MPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "piston-sizes-output-with-inlet-area",
+          "expr": "F/(pi*(small/2)^2)",
+          "feedback": "The given force is at the output. Use the output piston area."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-crank-bench-pressure.golden.json",
+  "derived": {
+    "modelPressure": "F/(pi*(large/2)^2)"
+  },
+  "diagram": {
+    "component": "fluids/HydraulicPress",
+    "props": {
+      "small": "small",
+      "large": "large"
+    }
+  },
+  "contexts": ["rail"],
+  "quick": true
+}

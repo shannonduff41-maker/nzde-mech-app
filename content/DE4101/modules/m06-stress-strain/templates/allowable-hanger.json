@@ -1,0 +1,108 @@
+{
+  "id": "DE4101.m06.t.allowable-hanger",
+  "title": "Size a hanger from ultimate strength",
+  "skills": ["DE4101.LO2.s01", "DE4101.LO2.s04"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "exam",
+  "params": {
+    "ultimate": {
+      "kind": "choice",
+      "values": [336, 390, 438, 486],
+      "unit": "MPa"
+    },
+    "safety": {
+      "kind": "choice",
+      "values": [2.8, 3.2, 3.6, 4.2]
+    },
+    "F": {
+      "kind": "choice",
+      "values": [11, 14, 18, 21],
+      "unit": "kN"
+    }
+  },
+  "stem": "A round hanger carries {{F|kN}} in concentric tension. Use a factor of {{safety}} on the tensile ultimate strength of {{ultimate|MPa}}. Take tensile stress as positive and use this simplified sizing criterion only.",
+  "steps": [
+    {
+      "id": "allow",
+      "prompt": "Calculate the allowable tensile stress in MPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelAllow",
+        "check": "(ultimate/(1 MPa)/safety) MPa",
+        "unit": "MPa",
+        "nonZero": true
+      },
+      "workedSolution": "Use $\\sigma_\\mathrm{allow}=\\sigma_\\mathrm{u}/n$. Divide {{ultimate|MPa}} by {{safety}}. Result {{modelAllow|MPa|3sf}}.",
+      "hint": ["The factor reduces the ultimate-stress value."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{ultimate|MPa}}/{{safety}} STO A",
+          "result": "{{modelAllow|MPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "safety-multiplied-by-ultimate",
+          "expr": "ultimate*safety",
+          "feedback": "Divide by the factor of safety to obtain the working stress."
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "prompt": "Determine the minimum cross-sectional area in mm².",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "F/$allow",
+        "check": "(F/ultimate)*safety",
+        "unit": "mm^2",
+        "nonZero": true
+      },
+      "workedSolution": "At the limit, divide {{F|N}} by the unrounded allowable stress ({{modelAllow|MPa|3sf}} shown). Result {{modelArea|mm^2|3sf}}.",
+      "hint": ["Use the allowable stress from the first step."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1000*{{F|kN}}/A",
+          "result": "{{modelArea|mm^2|10sf}}"
+        }
+      ],
+      "followThrough": ["allow"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/allowable-hanger.golden.json",
+  "derived": {
+    "modelAllow": "ultimate/safety",
+    "modelArea": "F*safety/ultimate"
+  },
+  "examStyle": {
+    "section": "Stress and Strain",
+    "typicalMarks": 4
+  },
+  "diagram": {
+    "component": "materials/AxialSection",
+    "props": {
+      "section": {
+        "shape": "'rectangle'"
+      },
+      "compression": false,
+      "force": "F"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+---
+id: DE4101.m07.l02
+title: 'Pressure and depth'
+skills: [DE4101.LO3.s03, DE4101.LO3.s06]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+The submergence of a dam wall determines both where loading is largest and how the force is distributed.
+
+</Why>
+
+## Measure vertical depth from the surface
+
+Pressure is normal force per unit area. In a stationary liquid of constant density, take depth positive downwards. In an open tank, gauge pressure is zero at the surface. Add ambient pressure for the absolute value. For layered liquids, add the pressure increments one layer at a time.
+
+On a dry-backed vertical dam wall, atmosphere cancels across the wall. The net pressure distribution is triangular. The resultant is the average pressure times the wetted area, at one-third of the depth above the base. This position comes from the triangle of pressure, not the centroid of the wall.
+
+<Formula
+  id="hydrostatic-head"
+  tex="p_g = \rho g h"
+  symbols={{
+    p_g: { unit: 'Pa', meaning: 'gauge pressure relative to the free surface' },
+    rho: { unit: 'kg/m³', meaning: 'liquid density' },
+    g: { unit: 'm/s²', meaning: 'gravitational acceleration' },
+    h: { unit: 'm', meaning: 'vertical depth' },
+  }}
+/>
+
+<Figure
+  component="fluids/DamWall"
+  props={{ depth: 4, density: 1000 }}
+  caption="The pressure triangle becomes wider at greater depth."
+  alt="In still water on the left, the gauge pressure increases linearly down the vertical dry-backed dam. The resultant points towards the wall."
+/>
+
+<WorkedExample template="DE4101.m07.t.hydrostatic-pressure" seed={410702} />
+
+<Check template="DE4101.m07.t.hydrostatic-pressure" count={1} />
+
+<Check template="DE4101.m07.t.dam-max-pressure" count={1} />
+
+<Check template="DE4101.m07.t.layered-tank-pressure" count={1} />
+
+<Video id="fluid-pressure-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="29" pages="300–313" />
+  <Cite book="schaum-fluids-wp" chapter="2" section="2.2" pages="25–28" />
+</FurtherReading>

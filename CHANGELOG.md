@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Study DE4101 stress, strain and hydrostatics through 11 short lessons and two timed
+  checkpoints. Run a virtual tensile test on mild steel or aluminium, fit Young’s modulus
+  from the measurements and compare yielding, strength and elongation. Practise reading
+  barometers, manometers and pressure diagrams.
+
 - Study DE4101 forces, beam reactions and centroids through ten short lessons with
   review cards and two timed checkpoints. Move a beam load to see both support reactions
   change, sketch a free-body diagram and practise locating the balance point of plates

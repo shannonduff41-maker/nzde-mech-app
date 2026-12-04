@@ -582,5 +582,233 @@
   "equilibrant-repeats-resultant": {
     "description": "Using the resultant direction for the balancing pull.",
     "fixLesson": "DE4101.m04.l02"
+  },
+  "axial-diameter-as-radius": {
+    "description": "Divide the diameter by two before squaring.",
+    "fixLesson": "DE4101.m06.l01"
+  },
+  "compression-positive": {
+    "description": "The convention given in this problem makes axial compression negative.",
+    "fixLesson": "DE4101.m06.l01"
+  },
+  "hollow-section-treated-solid": {
+    "description": "Subtract the empty bore area before finding stress.",
+    "fixLesson": "DE4101.m06.l01"
+  },
+  "circle-area-diameter": {
+    "description": "The circular area uses radius squared.",
+    "fixLesson": "DE4101.m06.l01"
+  },
+  "design-area-misses-kilo": {
+    "description": "Convert the load to newtons before using MPa with mm².",
+    "fixLesson": "DE4101.m06.l03"
+  },
+  "safety-multiplied-by-ultimate": {
+    "description": "Divide by the factor of safety to obtain the working stress.",
+    "fixLesson": "DE4101.m06.l03"
+  },
+  "m06-brittle": {
+    "description": "Both material types can fracture. Look for permanent local deformation.",
+    "fixLesson": "DE4101.m06.l05"
+  },
+  "m06-elastic": {
+    "description": "A permanent neck is evidence of plastic deformation.",
+    "fixLesson": "DE4101.m06.l05"
+  },
+  "elongation-final-denominator": {
+    "description": "Use the original marked length as the reference.",
+    "fixLesson": "DE4101.m06.l04"
+  },
+  "reduction-uses-diameters": {
+    "description": "The diameter ratio must be squared to obtain the area ratio.",
+    "fixLesson": "DE4101.m06.l04"
+  },
+  "m06-ductile": {
+    "description": "A brittle specimen can carry high stress without developing a noticeable neck.",
+    "fixLesson": "DE4101.m06.l05"
+  },
+  "m06-proof": {
+    "description": "Sudden failure gives no evidence of an upper and lower yield point.",
+    "fixLesson": "DE4101.m06.l05"
+  },
+  "m06-permanent": {
+    "description": "Elastic deformation recovers on unloading.",
+    "fixLesson": "DE4101.m06.l02"
+  },
+  "m06-stiffer": {
+    "description": "Modulus is a stress–strain slope, not a length.",
+    "fixLesson": "DE4101.m06.l02"
+  },
+  "m06-reverse": {
+    "description": "Unloading a linearly elastic rod returns the initial length.",
+    "fixLesson": "DE4101.m06.l02"
+  },
+  "m06-neck": {
+    "description": "Current area gives true stress, not engineering stress.",
+    "fixLesson": "DE4101.m06.l04"
+  },
+  "m06-grip": {
+    "description": "The gauge section is the part being measured.",
+    "fixLesson": "DE4101.m06.l04"
+  },
+  "litre-treated-as-cubic-metre": {
+    "description": "A litre is 0.001 cubic metres.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "relative-density-inverted": {
+    "description": "Relative density divides the sample density by the reference water density.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "specific-weight-omits-gravity": {
+    "description": "Multiply density by gravitational acceleration to obtain specific weight.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "specific-volume-density-numeral": {
+    "description": "Invert density to obtain specific volume.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "m07-density": {
+    "description": "Density is mass per volume, not resistance to shearing.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "m07-compressibility": {
+    "description": "Compressibility concerns changes in volume due to pressure.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "m07-viscosity": {
+    "description": "Viscosity is resistance to shearing, while the observations concern volume.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "m07-specific-weight": {
+    "description": "Specific weight is gravitational force per unit volume.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "head-pressure-missing-gravity": {
+    "description": "The weight of the column includes gravity. Multiply density by g.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "absolute-uses-gauge": {
+    "description": "Add local atmospheric pressure to the gauge reading.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "m07-middle": {
+    "description": "Mid-depth gives the average pressure for this wall, not the maximum.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "m07-top": {
+    "description": "At the surface the water is in contact with the atmosphere and gauge pressure is zero.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "dam-uses-average-pressure": {
+    "description": "The average is half the base pressure. Use full depth for the maximum.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "dam-uses-wall-centroid": {
+    "description": "Use the centroid of the triangular pressure loading, not the wall area.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "barometer-adds-atmosphere": {
+    "description": "The column balances absolute atmospheric pressure with vacuum above it.",
+    "fixLesson": "DE4101.m07.l03"
+  },
+  "barometer-assumes-water": {
+    "description": "Use mercury density for a mercury barometer.",
+    "fixLesson": "DE4101.m07.l03"
+  },
+  "water-head-uses-mercury-density": {
+    "description": "An equal pressure supports a taller column of less-dense water.",
+    "fixLesson": "DE4101.m07.l03"
+  },
+  "manometer-gauge-sign": {
+    "description": "Moving down in a stationary liquid increases pressure. Moving up decreases it.",
+    "fixLesson": "DE4101.m07.l04"
+  },
+  "manometer-forgets-ambient": {
+    "description": "Add ambient pressure to change from gauge to absolute.",
+    "fixLesson": "DE4101.m07.l04"
+  },
+  "manometer-adds-both-columns": {
+    "description": "Raise the datum through the oil by subtracting the oil head.",
+    "fixLesson": "DE4101.m07.l04"
+  },
+  "bulb-uses-gauge-value": {
+    "description": "The bulb pressure is requested relative to vacuum. Add ambient pressure.",
+    "fixLesson": "DE4101.m07.l04"
+  },
+  "piston-radius-from-diameter": {
+    "description": "Divide the piston diameter by two to obtain the radius.",
+    "fixLesson": "DE4101.m07.l05"
+  },
+  "press-ratio-diameter": {
+    "description": "Use the ratio of areas, which is the square of the diameter ratio.",
+    "fixLesson": "DE4101.m07.l05"
+  },
+  "press-travel-follows-force": {
+    "description": "The piston with the larger area moves less for the same displaced volume.",
+    "fixLesson": "DE4101.m07.l05"
+  },
+  "buoyancy-uses-volume-without-weight": {
+    "description": "Upthrust is the weight of displaced liquid, so multiply displaced mass by g.",
+    "fixLesson": "DE4101.m07.l06"
+  },
+  "floating-volume-inverts-density": {
+    "description": "Divide the displaced mass by water density.",
+    "fixLesson": "DE4101.m07.l06"
+  },
+  "m07-mass": {
+    "description": "Immersion alone does not change the mass.",
+    "fixLesson": "DE4101.m07.l06"
+  },
+  "m07-equal": {
+    "description": "Greater pressure at depth creates the upward resultant.",
+    "fixLesson": "DE4101.m07.l06"
+  },
+  "m07-water": {
+    "description": "Liquid water is much less compressible than air.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "m07-same": {
+    "description": "The same pressure change can produce different volume changes in different fluids.",
+    "fixLesson": "DE4101.m07.l01"
+  },
+  "axial-strain-percent-as-ratio": {
+    "description": "Enter the strain ratio without multiplying by 100.",
+    "fixLesson": "DE4101.m06.l02"
+  },
+  "tank-omits-lower-layer": {
+    "description": "Add the pressure increment of the water below the oil.",
+    "fixLesson": "DE4101.m07.l02"
+  },
+  "strain-total-length-numerator": {
+    "description": "Subtract the original gauge length before dividing by it.",
+    "fixLesson": "DE4101.m06.l02"
+  },
+  "differential-head-halved": {
+    "description": "Use the full difference between levels.",
+    "fixLesson": "DE4101.m07.l04"
+  },
+  "differential-thrust-uses-one-pressure": {
+    "description": "Pressure on the opposite face reduces the net thrust.",
+    "fixLesson": "DE4101.m07.l04"
+  },
+  "compression-test-explain-reading": {
+    "description": "Strength uses the loading force. Deformation describes a separate aspect of behaviour.",
+    "fixLesson": "DE4101.m06.l05"
+  },
+  "weather-from-pressure-forecast": {
+    "description": "Sinking, warming air is less likely to reach saturation. A pressure fall alone is not conclusive.",
+    "fixLesson": "DE4101.m07.l03"
+  },
+  "tensile-curve-label-reference": {
+    "description": "Current area is needed for true stress. Engineering stress always uses the original area.",
+    "fixLesson": "DE4101.m06.l04"
+  },
+  "mmhg-as-kpa": {
+    "description": "Convert mmHg to Pa with the stated factor, then convert Pa to kPa.",
+    "fixLesson": "DE4101.m07.l03"
+  },
+  "piston-sizes-output-with-inlet-area": {
+    "description": "The given force is at the output. Use the output piston area.",
+    "fixLesson": "DE4101.m07.l05"
   }
 }

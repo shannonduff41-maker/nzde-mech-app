@@ -1,0 +1,87 @@
+{
+  "id": "DE4101.m07.t.u-tube-two-fluid",
+  "title": "Follow pressure through two manometer fluids",
+  "skills": ["DE4101.LO3.s03", "DE4101.LO3.s05"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "stretch",
+  "params": {
+    "head": {
+      "kind": "choice",
+      "values": [0.087, 0.113, 0.142, 0.164],
+      "unit": "m"
+    },
+    "lightH": {
+      "kind": "choice",
+      "values": [0.18, 0.23, 0.29, 0.35],
+      "unit": "m"
+    },
+    "oilR": {
+      "kind": "choice",
+      "values": [795, 825, 855, 885],
+      "unit": "kg/m^3"
+    }
+  },
+  "stem": "A gas tap acts on the left of a U-tube. Between the left gas tap and left mercury interface is a {{lightH|m}} column of oil of density {{oilR|kg/m^3}}. The free mercury surface on the right is {{head|m}} above the left mercury interface and open to atmosphere. Use {{rho_Hg|kg/m^3}} and $g$ = {{g|m/s^2}}. Pressure increases downwards.",
+  "steps": [
+    {
+      "id": "gauge",
+      "prompt": "Determine the left gas tap’s gauge pressure in kPa.",
+      "marks": 3,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelGauge",
+        "check": "g*(rho_Hg*head-oilR*lightH)",
+        "unit": "kPa",
+        "nonZero": true
+      },
+      "workedSolution": "Descend {{head|m}} through mercury at {{rho_Hg|kg/m^3}}, then rise {{lightH|m}} through oil at {{oilR|kg/m^3}}. With {{g|m/s^2}} use $p_g=g(\\rho_\\mathrm{Hg}h_\\mathrm{Hg}-\\rho_\\mathrm{oil}h_\\mathrm{oil})$. Result {{modelGauge|kPa|3sf}}.",
+      "hint": [
+        "Match pressure at the mercury interface first.",
+        "The last move is upwards through oil."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{rho_Hg|kg/m^3}}*{{head|m}}-{{oilR|kg/m^3}}*{{lightH|m}})*{{g|m/s^2}}/1000",
+          "result": "{{modelGauge|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "manometer-adds-both-columns",
+          "expr": "g*(rho_Hg*head+oilR*lightH)",
+          "feedback": "Raise the datum through the oil by subtracting the oil head."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/u-tube-two-fluid.golden.json",
+  "derived": {
+    "modelGauge": "rho_Hg*g*head-oilR*g*lightH"
+  },
+  "diagram": {
+    "component": "fluids/Manometer",
+    "props": {
+      "kind": "'u-tube'",
+      "model": {
+        "pressure": "(p_atm + g*(rho_Hg*head-oilR*lightH)) to Pa",
+        "density": "rho_Hg",
+        "leftLiquid": {
+          "density": "oilR",
+          "depth": "lightH"
+        }
+      },
+      "showResults": false
+    }
+  }
+}

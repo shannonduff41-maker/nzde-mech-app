@@ -10,8 +10,10 @@ import type { FluidLayer } from './hydrostatics';
 /** Draw stable immiscible layers with their interfaces and cumulative gauge pressure. */
 export function TankLayers({
   layers,
+  showResults = true,
   mode,
 }: {
+  showResults?: boolean;
   layers: readonly (FluidLayer & { name: string })[];
   mode: DiagramMode;
 }) {
@@ -41,7 +43,7 @@ export function TankLayers({
       height={325}
       world={{ x: 0, y: 0, width: pressureX(maxPressure), height: depth }}
       padding={36}
-      description={`Gauge pressure is zero at the free surface. Downwards from the surface: ${bands.map((band) => `${band.name}, ${valueText(band.depth)} m thick at ${valueText(band.density)} kg/m³, brings gauge pressure to ${valueText(band.pressure / 1000)} kPa`).join('; ')}. The pressure increases linearly within each liquid.`}
+      description={`Gauge pressure is zero at the free surface. Downwards from the surface: ${bands.map((band) => `${band.name}, ${valueText(band.depth)} m thick at ${valueText(band.density)} kg/m³${showResults ? `, brings gauge pressure to ${valueText(band.pressure / 1000)} kPa` : ''}`).join('; ')}. The pressure increases linearly within each liquid.`}
     >
       <WorldPath
         points={[
@@ -90,7 +92,9 @@ export function TankLayers({
       <WorldLabel
         at={{ x: pressureX(maxPressure / 2), y: 0 }}
         dy={16}
-        text={`${valueText(maxPressure / 1000)} kPa`}
+        text={
+          showResults ? `${valueText(maxPressure / 1000)} kPa` : 'p at base'
+        }
       />
     </Diagram>
   );

@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "d": 8,
+      "L": 45,
+      "afterD": 5.2,
+      "afterL": 57
+    },
+    "expected": {
+      "elongation": 26.666666666666668,
+      "reduction": 57.75
+    }
+  },
+  {
+    "params": {
+      "d": 9,
+      "L": 50,
+      "afterD": 6.1,
+      "afterL": 58
+    },
+    "expected": {
+      "elongation": 16.0,
+      "reduction": 54.061728395061735
+    }
+  },
+  {
+    "params": {
+      "d": 11,
+      "L": 55,
+      "afterD": 7.3,
+      "afterL": 61
+    },
+    "expected": {
+      "elongation": 10.909090909090908,
+      "reduction": 55.95867768595042
+    }
+  }
+]

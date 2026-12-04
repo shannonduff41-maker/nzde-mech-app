@@ -1,0 +1,75 @@
+{
+  "id": "DE4101.m06.t.strain-quick",
+  "title": "Calculate strain from extension",
+  "skills": ["DE4101.LO2.s02"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "intro",
+  "params": {
+    "L": {
+      "kind": "choice",
+      "values": [70, 85, 110, 145],
+      "unit": "mm"
+    },
+    "delta": {
+      "kind": "choice",
+      "values": [0.21, 0.34, 0.55, 0.64],
+      "unit": "mm"
+    }
+  },
+  "stem": "Gauge marks are initially {{L|mm}} apart. Under tension their separation increases by {{delta|mm}}. Take extension as positive.",
+  "steps": [
+    {
+      "id": "strain",
+      "prompt": "Calculate the axial strain as a ratio.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelStrain",
+        "check": "1/(L/delta)",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Use $\\varepsilon=\\Delta L/L_0$. Divide {{delta|mm}} by {{L|mm}} to obtain a dimensionless ratio. Result {{modelStrain|1|3sf}}.",
+      "hint": [
+        "Look for the undeformed length between the marks.",
+        "Write millimetres in both the numerator and denominator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{delta|mm}}/{{L|mm}} STO B",
+          "result": "{{modelStrain|1|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "axial-strain-percent-as-ratio",
+          "expr": "100*delta/L",
+          "feedback": "Enter the strain ratio without multiplying by 100."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/strain-quick.golden.json",
+  "derived": {
+    "modelStrain": "delta/L"
+  },
+  "diagram": {
+    "component": "materials/TensileSpecimen",
+    "props": {
+      "gaugeLength": "L",
+      "diameter": 9
+    }
+  },
+  "quick": true
+}

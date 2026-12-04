@@ -33,12 +33,29 @@ const figures = {
   },
   'mechanics/StaticsPair': { forces, model: beam },
   'mechanics/BeamLoads': { model: beam },
+  'materials/TensileLab': { seed: 4101 },
+  'fluids/HydraulicPress': { small: 14, large: 38 },
+  'fluids/DamWall': { depth: 3.5, density: 1000, showResults: false },
+  'materials/AxialSection': {
+    section: { shape: 'rectangle', sides: [22, 18] },
+    compression: true,
+    force: 12,
+  },
   'materials/TieBar': { diameter: 24, length: 160, force: 9 },
   'materials/TensileSpecimen': { gaugeLength: 50, diameter: 10 },
   'materials/StressStrainCurve': { material: 'mild-steel' },
-  'fluids/Manometer': { model: { pressure: 98_000, density: 1000 } },
-  'fluids/Barometer': { liquid: 'Mercury', density: 13_600 },
+  'fluids/Manometer': {
+    model: { pressure: 98_000, density: 1000 },
+    showResults: false,
+  },
+  'fluids/Barometer': {
+    liquid: 'Mercury',
+    density: 13_600,
+    showHeight: false,
+    showPressure: false,
+  },
   'fluids/TankLayers': {
+    showResults: false,
     layers: [{ name: 'Water', depth: 0.7, density: 1000 }],
   },
   'electrical/Circuit': {

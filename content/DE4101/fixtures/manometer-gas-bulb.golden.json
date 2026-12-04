@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "head": 0.052
+    },
+    "expected": {
+      "gauge": 6.937632,
+      "absolute": 108.23763199999999
+    }
+  },
+  {
+    "params": {
+      "head": 0.076
+    },
+    "expected": {
+      "gauge": 10.139616,
+      "absolute": 111.439616
+    }
+  },
+  {
+    "params": {
+      "head": 0.108
+    },
+    "expected": {
+      "gauge": 14.408928,
+      "absolute": 115.708928
+    }
+  }
+]

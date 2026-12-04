@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A cast-iron coupon snaps abruptly in tension with little permanent strain."
+    },
+    "expected": {
+      "behaviour": ["brittle"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "In a tension test a cast-iron coupon fractures suddenly with no visible local narrowing."
+    },
+    "expected": {
+      "behaviour": ["brittle"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A specimen gives no detectable plastic extension before a nearly flat fracture."
+    },
+    "expected": {
+      "behaviour": ["brittle"]
+    }
+  }
+]

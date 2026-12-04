@@ -1,0 +1,134 @@
+{
+  "id": "DE4101.m07",
+  "title": "Fluids and hydrostatics",
+  "summary": "Relate fluid properties to pressure, interpret barometers and manometers and apply Pascal’s and Archimedes’ principles.",
+  "outcomes": ["DE4101.LO3"],
+  "skills": [
+    "DE4101.LO3.s01",
+    "DE4101.LO3.s02",
+    "DE4101.LO3.s03",
+    "DE4101.LO3.s04",
+    "DE4101.LO3.s05",
+    "DE4101.LO3.s06",
+    "DE4101.LO3.s07",
+    "DE4101.LO3.s08"
+  ],
+  "prerequisites": ["DE4101.m01"],
+  "estimatedHours": 7,
+  "lessons": [
+    {
+      "id": "DE4101.m07.l01",
+      "file": "l01-fluid-properties.mdx",
+      "title": "Fluid properties",
+      "minutes": 7,
+      "skills": ["DE4101.LO3.s01", "DE4101.LO3.s02"],
+      "templates": [
+        "DE4101.m07.t.density-sg-specific-weight",
+        "DE4101.m07.t.fluid-property-choice",
+        "DE4101.m07.t.specific-volume",
+        "DE4101.m07.t.fluid-compressibility"
+      ]
+    },
+    {
+      "id": "DE4101.m07.l02",
+      "file": "l02-pressure-and-depth.mdx",
+      "title": "Pressure and depth",
+      "minutes": 7,
+      "skills": ["DE4101.LO3.s03", "DE4101.LO3.s06"],
+      "templates": [
+        "DE4101.m07.t.hydrostatic-pressure",
+        "DE4101.m07.t.dam-max-pressure",
+        "DE4101.m07.t.layered-tank-pressure",
+        "DE4101.m07.t.dam-resultant",
+        "DE4101.m07.t.fluids-checkpoint"
+      ]
+    },
+    {
+      "id": "DE4101.m07.l03",
+      "file": "l03-barometers.mdx",
+      "title": "Barometers and suction lift",
+      "minutes": 7,
+      "skills": ["DE4101.LO3.s04"],
+      "templates": [
+        "DE4101.m07.t.mercury-barometer",
+        "DE4101.m07.t.mercury-column-height",
+        "DE4101.m07.t.water-barometer-height",
+        "DE4101.m07.t.weather-from-pressure",
+        "DE4101.m07.t.barometric-pressure-units"
+      ]
+    },
+    {
+      "id": "DE4101.m07.l04",
+      "file": "l04-manometers.mdx",
+      "title": "Manometers and pressure differences",
+      "minutes": 7,
+      "skills": ["DE4101.LO3.s05"],
+      "templates": [
+        "DE4101.m07.t.manometer-gas-bulb",
+        "DE4101.m07.t.manometer-under-pressure",
+        "DE4101.m07.t.bulb-thermometer-apparatus",
+        "DE4101.m07.t.u-tube-two-fluid",
+        "DE4101.m07.t.differential-manometer",
+        "DE4101.m07.t.detector-fixture-thrust"
+      ]
+    },
+    {
+      "id": "DE4101.m07.l05",
+      "file": "l05-hydraulic-press.mdx",
+      "title": "Pascal’s principle and the hydraulic press",
+      "minutes": 7,
+      "skills": ["DE4101.LO3.s07"],
+      "templates": [
+        "DE4101.m07.t.hydraulic-press",
+        "DE4101.m07.t.press-piston-travel",
+        "DE4101.m07.t.points-lock-bench-press",
+        "DE4101.m07.t.points-detector-bench-travel",
+        "DE4101.m07.t.points-link-fixture-pressure",
+        "DE4101.m07.t.points-crank-bench-pressure"
+      ]
+    },
+    {
+      "id": "DE4101.m07.l06",
+      "file": "l06-buoyancy.mdx",
+      "title": "Buoyancy and floating equilibrium",
+      "minutes": 7,
+      "skills": ["DE4101.LO3.s08"],
+      "templates": [
+        "DE4101.m07.t.buoyancy-basic",
+        "DE4101.m07.t.float-displacement",
+        "DE4101.m07.t.buoyancy-apparent-weight"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 20,
+    "items": [
+      {
+        "template": "DE4101.m07.t.fluids-checkpoint",
+        "difficulty": "exam",
+        "marks": 10
+      },
+      {
+        "template": "DE4101.m07.t.mercury-barometer",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m07.t.manometer-gas-bulb",
+        "difficulty": "exam",
+        "marks": 4
+      },
+      {
+        "template": "DE4101.m07.t.press-piston-travel",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m07.t.buoyancy-basic",
+        "difficulty": "exam",
+        "marks": 2
+      }
+    ]
+  },
+  "labCompanion": "Hydrostatics pre-lab"
+}

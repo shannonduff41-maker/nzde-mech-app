@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A closed syringe has no outlet. Trapped air occupies less volume when the piston force rises."
+    },
+    "expected": {
+      "property": ["compressibility"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The volume of a trapped gas decreases as its pressure increases slowly at fixed temperature."
+    },
+    "expected": {
+      "property": ["compressibility"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Two sealed samples, one liquid and one gas, undergo the same pressure increase. The gas volume falls by a greater fraction."
+    },
+    "expected": {
+      "property": ["compressibility"]
+    }
+  }
+]

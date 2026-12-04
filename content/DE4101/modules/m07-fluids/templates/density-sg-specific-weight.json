@@ -1,0 +1,141 @@
+{
+  "id": "DE4101.m07.t.density-sg-specific-weight",
+  "title": "Determine three liquid properties",
+  "skills": ["DE4101.LO3.s01"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "exam",
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [735, 915, 1225, 1380],
+      "unit": "g"
+    },
+    "volume": {
+      "kind": "choice",
+      "values": [0.8, 1.05, 1.25, 1.6],
+      "unit": "L"
+    }
+  },
+  "stem": "A liquid sample has net mass {{mass|g|4sf}} and fills {{volume|L}}. Take $g$ = {{g|m/s^2}}. For relative density use water at {{rho_water|kg/m^3}}.",
+  "steps": [
+    {
+      "id": "density",
+      "prompt": "Calculate the density in kg/m³.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelDensity",
+        "check": "1/(volume/mass)",
+        "unit": "kg/m^3",
+        "nonZero": true
+      },
+      "workedSolution": "Use $\\rho=m/V$. Divide {{mass|kg}} by {{volume|m^3}}. In the keystrokes, grams and litres both contribute a factor of 0.001, so those factors cancel. Result {{modelDensity|kg/m^3|3sf}}.",
+      "hint": [
+        "Use the mass with the container excluded.",
+        "Convert volume with 1 L = 0.001 m³."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|g}}/{{volume|L}} STO A",
+          "result": "{{modelDensity|kg/m^3|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "litre-treated-as-cubic-metre",
+          "expr": "mass/(1000*volume)",
+          "feedback": "A litre is 0.001 cubic metres."
+        }
+      ]
+    },
+    {
+      "id": "sg",
+      "prompt": "Determine relative density as a ratio.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$density/rho_water",
+        "check": "mass/(volume*rho_water)",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Divide the unrounded liquid density ({{modelDensity|kg/m^3|3sf}} shown) by {{rho_water|kg/m^3}}. Result {{modelSg|1|3sf}}.",
+      "hint": ["Compare equal volumes of liquid and water."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A/{{rho_water|kg/m^3}}",
+          "result": "{{modelSg|1|10sf}}"
+        }
+      ],
+      "followThrough": ["density"],
+      "misconceptions": [
+        {
+          "id": "relative-density-inverted",
+          "expr": "rho_water*volume/mass",
+          "feedback": "Relative density divides the sample density by the reference water density."
+        }
+      ]
+    },
+    {
+      "id": "gamma",
+      "prompt": "Calculate the specific weight in kN/m³.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$density*g",
+        "check": "(mass*g)/volume",
+        "unit": "kN/m^3",
+        "nonZero": true
+      },
+      "workedSolution": "Use $\\gamma=\\rho g$. Multiply the full-precision density ({{modelDensity|kg/m^3|3sf}} shown) by {{g|m/s^2}} and convert to kN/m³. Result {{modelGamma|kN/m^3|3sf}}.",
+      "hint": ["Find weight per volume, not mass per volume."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*{{g|m/s^2}}/1000",
+          "result": "{{modelGamma|kN/m^3|10sf}}"
+        }
+      ],
+      "followThrough": ["density"],
+      "misconceptions": [
+        {
+          "id": "specific-weight-omits-gravity",
+          "expr": "(mass/volume)*(1 m/s^2)",
+          "feedback": "Multiply density by gravitational acceleration to obtain specific weight."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "schaum-fluids-wp",
+      "chapter": "1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/density-sg-specific-weight.golden.json",
+  "derived": {
+    "modelDensity": "mass/volume",
+    "modelSg": "mass/volume/rho_water",
+    "modelGamma": "(mass/volume)*g"
+  },
+  "examStyle": {
+    "section": "Fluids and Hydrostatics",
+    "typicalMarks": 5
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "id": "DE4101.m06.t.tensile-curve-label",
+  "title": "Identify features on a steel tensile curve",
+  "skills": ["DE4101.LO2.s05", "DE4101.LO2.s06", "DE4101.LO2.s07"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A lab partner adds six letter markers to a mild steel test trace.",
+        "The record of a mild steel test has letter markers on its full curve and an enlarged view of the early readings.",
+        "A tensile report shows a mild steel engineering curve with six features lettered."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "elastic",
+      "prompt": "Select the linear elastic region.",
+      "marks": 1,
+      "answer": {
+        "type": "hotspot",
+        "diagram": "text",
+        "regions": [
+          {
+            "id": "A",
+            "label": "A · initial steep segment"
+          },
+          {
+            "id": "B",
+            "label": "B · first peak"
+          },
+          {
+            "id": "C",
+            "label": "C · plateau and rising branch after the drop"
+          },
+          {
+            "id": "D",
+            "label": "D · highest point of the full trace"
+          },
+          {
+            "id": "E",
+            "label": "E · descending segment"
+          },
+          {
+            "id": "F",
+            "label": "F · last point under load"
+          }
+        ],
+        "targets": [
+          {
+            "id": "A",
+            "label": "A · initial steep segment"
+          }
+        ]
+      },
+      "workedSolution": "A is the straight region where the strain is recoverable on unloading.",
+      "hint": ["Use the shape and the letter labels on the two plots."]
+    },
+    {
+      "id": "upper",
+      "prompt": "Select the upper yield point.",
+      "marks": 1,
+      "answer": {
+        "type": "hotspot",
+        "diagram": "text",
+        "regions": [
+          {
+            "id": "A",
+            "label": "A · initial steep segment"
+          },
+          {
+            "id": "B",
+            "label": "B · first peak"
+          },
+          {
+            "id": "C",
+            "label": "C · plateau and rising branch after the drop"
+          },
+          {
+            "id": "D",
+            "label": "D · highest point of the full trace"
+          },
+          {
+            "id": "E",
+            "label": "E · descending segment"
+          },
+          {
+            "id": "F",
+            "label": "F · last point under load"
+          }
+        ],
+        "targets": [
+          {
+            "id": "B",
+            "label": "B · first peak"
+          }
+        ]
+      },
+      "workedSolution": "B is the first peak before the yield drop.",
+      "hint": ["Use the shape and the letter labels on the two plots."]
+    },
+    {
+      "id": "plastic",
+      "prompt": "Select the marked region showing yielding and strain hardening.",
+      "marks": 1,
+      "answer": {
+        "type": "hotspot",
+        "diagram": "text",
+        "regions": [
+          {
+            "id": "A",
+            "label": "A · initial steep segment"
+          },
+          {
+            "id": "B",
+            "label": "B · first peak"
+          },
+          {
+            "id": "C",
+            "label": "C · plateau and rising branch after the drop"
+          },
+          {
+            "id": "D",
+            "label": "D · highest point of the full trace"
+          },
+          {
+            "id": "E",
+            "label": "E · descending segment"
+          },
+          {
+            "id": "F",
+            "label": "F · last point under load"
+          }
+        ],
+        "targets": [
+          {
+            "id": "C",
+            "label": "C · plateau and rising branch after the drop"
+          }
+        ]
+      },
+      "workedSolution": "C includes the plateau and rise after the upper yield point. Permanent strain develops in this region.",
+      "hint": ["Use the shape and the letter labels on the two plots."]
+    },
+    {
+      "id": "ultimate",
+      "prompt": "Select the ultimate tensile strength.",
+      "marks": 1,
+      "answer": {
+        "type": "hotspot",
+        "diagram": "text",
+        "regions": [
+          {
+            "id": "A",
+            "label": "A · initial steep segment"
+          },
+          {
+            "id": "B",
+            "label": "B · first peak"
+          },
+          {
+            "id": "C",
+            "label": "C · plateau and rising branch after the drop"
+          },
+          {
+            "id": "D",
+            "label": "D · highest point of the full trace"
+          },
+          {
+            "id": "E",
+            "label": "E · descending segment"
+          },
+          {
+            "id": "F",
+            "label": "F · last point under load"
+          }
+        ],
+        "targets": [
+          {
+            "id": "D",
+            "label": "D · highest point of the full trace"
+          }
+        ]
+      },
+      "workedSolution": "D is the maximum engineering stress.",
+      "hint": ["Use the shape and the letter labels on the two plots."]
+    },
+    {
+      "id": "necking",
+      "prompt": "Select the segment after the maximum where local narrowing dominates.",
+      "marks": 1,
+      "answer": {
+        "type": "hotspot",
+        "diagram": "text",
+        "regions": [
+          {
+            "id": "A",
+            "label": "A · initial steep segment"
+          },
+          {
+            "id": "B",
+            "label": "B · first peak"
+          },
+          {
+            "id": "C",
+            "label": "C · plateau and rising branch after the drop"
+          },
+          {
+            "id": "D",
+            "label": "D · highest point of the full trace"
+          },
+          {
+            "id": "E",
+            "label": "E · descending segment"
+          },
+          {
+            "id": "F",
+            "label": "F · last point under load"
+          }
+        ],
+        "targets": [
+          {
+            "id": "E",
+            "label": "E · descending segment"
+          }
+        ]
+      },
+      "workedSolution": "E is the post-peak necking segment. The engineering stress falls as the load falls.",
+      "hint": ["Use the shape and the letter labels on the two plots."]
+    },
+    {
+      "id": "fracture",
+      "prompt": "Select the last loaded point, where the test piece breaks.",
+      "marks": 1,
+      "answer": {
+        "type": "hotspot",
+        "diagram": "text",
+        "regions": [
+          {
+            "id": "A",
+            "label": "A · initial steep segment"
+          },
+          {
+            "id": "B",
+            "label": "B · first peak"
+          },
+          {
+            "id": "C",
+            "label": "C · plateau and rising branch after the drop"
+          },
+          {
+            "id": "D",
+            "label": "D · highest point of the full trace"
+          },
+          {
+            "id": "E",
+            "label": "E · descending segment"
+          },
+          {
+            "id": "F",
+            "label": "F · last point under load"
+          }
+        ],
+        "targets": [
+          {
+            "id": "F",
+            "label": "F · last point under load"
+          }
+        ]
+      },
+      "workedSolution": "F ends the recorded load history at fracture.",
+      "hint": ["Use the shape and the letter labels on the two plots."]
+    },
+    {
+      "id": "reference",
+      "prompt": "Identify the reference area for both ends of the engineering stress trace.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "error",
+            "text": "The current area at the narrowest point.",
+            "misconception": "tensile-curve-label-reference"
+          },
+          {
+            "id": "correct",
+            "text": "The original area of the gauge section."
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "Engineering stress has a fixed area denominator, even after the specimen begins to neck.",
+      "hint": [
+        "Engineering stress has a fixed area denominator, even after the specimen begins to neck."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/tensile-curve-label.golden.json",
+  "examStyle": {
+    "section": "Stress and Strain",
+    "typicalMarks": 7
+  },
+  "diagram": {
+    "component": "materials/StressStrainCurve",
+    "props": {
+      "material": "'mild-steel'",
+      "quiz": true
+    }
+  },
+  "calculator": false
+}

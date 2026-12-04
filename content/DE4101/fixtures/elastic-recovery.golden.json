@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A tensile specimen is unloaded after a small force in the initial linear elastic range."
+    },
+    "expected": {
+      "recovery": ["recover"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A rod is pulled gently within its proportional limit and then the tension is removed."
+    },
+    "expected": {
+      "recovery": ["recover"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A seated test sample develops elastic strain only. The machine returns its force to zero."
+    },
+    "expected": {
+      "recovery": ["recover"]
+    }
+  }
+]

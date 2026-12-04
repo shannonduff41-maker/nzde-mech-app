@@ -1,0 +1,127 @@
+[
+  {
+    "id": "DE4101.m06.c.direct-stress",
+    "lesson": "DE4101.m06.l01",
+    "kind": "concept",
+    "front": "What area goes into direct stress?",
+    "back": "The material area on a section perpendicular to the axial force."
+  },
+  {
+    "id": "DE4101.m06.c.direct-stress-practice",
+    "lesson": "DE4101.m06.l01",
+    "kind": "template",
+    "template": "DE4101.m06.t.direct-stress"
+  },
+  {
+    "id": "DE4101.m06.c.strain-and-modulus",
+    "lesson": "DE4101.m06.l02",
+    "kind": "concept",
+    "front": "What does Young’s modulus measure?",
+    "back": "The slope of stress against strain in the linear elastic range. Its unit is a pressure unit."
+  },
+  {
+    "id": "DE4101.m06.c.strain-and-modulus-practice",
+    "lesson": "DE4101.m06.l02",
+    "kind": "template",
+    "template": "DE4101.m06.t.tie-bar-extension"
+  },
+  {
+    "id": "DE4101.m06.c.allowable-stress",
+    "lesson": "DE4101.m06.l03",
+    "kind": "concept",
+    "front": "How do you find the minimum area for a direct stress limit?",
+    "back": "Divide the magnitude of axial load by the allowable tensile or compressive stress."
+  },
+  {
+    "id": "DE4101.m06.c.allowable-stress-practice",
+    "lesson": "DE4101.m06.l03",
+    "kind": "template",
+    "template": "DE4101.m06.t.min-area-pillar"
+  },
+  {
+    "id": "DE4101.m06.c.tensile-test",
+    "lesson": "DE4101.m06.l04",
+    "kind": "concept",
+    "front": "How do you find 0.2% proof stress?",
+    "back": "Offset the fitted elastic line by 0.002 strain. Read the stress where it first meets the stress–strain curve."
+  },
+  {
+    "id": "DE4101.m06.c.tensile-test-practice",
+    "lesson": "DE4101.m06.l04",
+    "kind": "template",
+    "template": "DE4101.m06.t.tensile-ductility-data"
+  },
+  {
+    "id": "DE4101.m06.c.ductile-brittle-compression",
+    "lesson": "DE4101.m06.l05",
+    "kind": "concept",
+    "front": "What observation is evidence of ductility?",
+    "back": "Permanent deformation before fracture. A distinct neck in a tensile test is one common sign."
+  },
+  {
+    "id": "DE4101.m06.c.ductile-brittle-compression-practice",
+    "lesson": "DE4101.m06.l05",
+    "kind": "template",
+    "template": "DE4101.m06.t.compression-test-explain"
+  },
+  {
+    "id": "DE4101.m06.c.rectangular-stress-card",
+    "lesson": "DE4101.m06.l01",
+    "kind": "template",
+    "template": "DE4101.m06.t.rectangular-stress"
+  },
+  {
+    "id": "DE4101.m06.c.hollow-stress-card",
+    "lesson": "DE4101.m06.l01",
+    "kind": "template",
+    "template": "DE4101.m06.t.hollow-stress"
+  },
+  {
+    "id": "DE4101.m06.c.lock-link-direct-stress-card",
+    "lesson": "DE4101.m06.l01",
+    "kind": "template",
+    "template": "DE4101.m06.t.lock-link-direct-stress"
+  },
+  {
+    "id": "DE4101.m06.c.elastic-recovery-card",
+    "lesson": "DE4101.m06.l02",
+    "kind": "template",
+    "template": "DE4101.m06.t.elastic-recovery"
+  },
+  {
+    "id": "DE4101.m06.c.wire-test-e-card",
+    "lesson": "DE4101.m06.l02",
+    "kind": "template",
+    "template": "DE4101.m06.t.wire-test-e"
+  },
+  {
+    "id": "DE4101.m06.c.detector-rod-extension-card",
+    "lesson": "DE4101.m06.l02",
+    "kind": "template",
+    "template": "DE4101.m06.t.detector-rod-extension"
+  },
+  {
+    "id": "DE4101.m06.c.factor-of-safety-card",
+    "lesson": "DE4101.m06.l03",
+    "kind": "template",
+    "template": "DE4101.m06.t.factor-of-safety"
+  },
+  {
+    "id": "DE4101.m06.c.allowable-hanger-card",
+    "lesson": "DE4101.m06.l03",
+    "kind": "template",
+    "template": "DE4101.m06.t.allowable-hanger"
+  },
+  {
+    "id": "DE4101.m06.c.points-lock-sizing-card",
+    "lesson": "DE4101.m06.l03",
+    "kind": "template",
+    "template": "DE4101.m06.t.points-lock-sizing"
+  },
+  {
+    "id": "DE4101.m06.c.tensile-curve-label-card",
+    "lesson": "DE4101.m06.l04",
+    "kind": "template",
+    "template": "DE4101.m06.t.tensile-curve-label"
+  }
+]

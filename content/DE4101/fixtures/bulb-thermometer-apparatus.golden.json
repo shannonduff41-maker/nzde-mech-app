@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "head": 0.18
+    },
+    "expected": {
+      "absolute": 103.0658,
+      "factors": null
+    }
+  },
+  {
+    "params": {
+      "head": 0.28
+    },
+    "expected": {
+      "absolute": 104.04679999999999,
+      "factors": null
+    }
+  },
+  {
+    "params": {
+      "head": 0.38
+    },
+    "expected": {
+      "absolute": 105.0278,
+      "factors": null
+    }
+  }
+]

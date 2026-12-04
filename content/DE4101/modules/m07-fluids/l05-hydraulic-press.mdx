@@ -1,0 +1,50 @@
+---
+id: DE4101.m07.l05
+title: 'Pascal’s principle and the hydraulic press'
+skills: [DE4101.LO3.s07]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A small hand piston can create a much larger force at a press head, at the cost of more travel on the small side.
+
+</Why>
+
+## Compare forces and strokes
+
+A pressure increase applied to a confined fluid is transmitted through it. For level pistons with negligible friction and piston weight, the gauge pressure under both is the same. Multiply that pressure by each piston’s area to obtain its force. The larger piston displaces more volume per millimetre of motion. For an incompressible liquid with no leaks, the same volume leaves the small side as enters the large side. The larger output force acts over a shorter stroke.
+
+<Formula
+  id="piston-pressure"
+  tex="F=pA"
+  symbols={{
+    F: { unit: 'N', meaning: 'force normal to piston face' },
+    p: { unit: 'Pa', meaning: 'gauge pressure' },
+    A: { unit: 'm²', meaning: 'piston face area' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m07.t.hydraulic-press" seed={410705} />
+
+<Check template="DE4101.m07.t.hydraulic-press" count={1} />
+
+<Check template="DE4101.m07.t.press-piston-travel" count={1} />
+
+<Check template="DE4101.m07.t.points-lock-bench-press" count={1} />
+
+<Video id="pascal-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="29" pages="300–313" />
+</FurtherReading>

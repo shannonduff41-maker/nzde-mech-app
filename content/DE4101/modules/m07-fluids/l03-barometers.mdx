@@ -1,0 +1,41 @@
+---
+id: DE4101.m07.l03
+title: 'Barometers and suction lift'
+skills: [DE4101.LO3.s04]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A barometer gives a pressure reading from the height of a stationary liquid column.
+
+</Why>
+
+## Balance at cistern level
+
+The open cistern is at atmospheric pressure. Travel upwards inside the sealed tube to the low-pressure space. The pressure drop equals the liquid head $\rho gh$. If the space is an ideal vacuum, the head equals absolute atmospheric pressure. Actual mercury columns calculated with given density and gravity differ slightly from the conventional pressure unit mmHg.
+
+Water is less dense, so its ideal column is taller. A real suction pump needs inlet pressure above vapour pressure with allowance for losses and operating margin. A falling barometer can indicate an approaching low. When moist air rises and cools, cloud and rain can develop.
+
+<WorkedExample template="DE4101.m07.t.mercury-barometer" seed={410703} />
+
+<Check template="DE4101.m07.t.mercury-barometer" count={1} />
+
+<Check template="DE4101.m07.t.mercury-column-height" count={1} />
+
+<Check template="DE4101.m07.t.water-barometer-height" count={1} />
+
+<Video id="barometer-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="29" pages="300–313" />
+</FurtherReading>

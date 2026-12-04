@@ -1,0 +1,69 @@
+{
+  "id": "DE4101.m07.t.specific-volume",
+  "title": "Calculate volume per unit mass",
+  "skills": ["DE4101.LO3.s01"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "intro",
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [735, 915, 1225, 1380],
+      "unit": "g"
+    },
+    "volume": {
+      "kind": "choice",
+      "values": [0.8, 1.05, 1.25, 1.6],
+      "unit": "L"
+    }
+  },
+  "stem": "A sample occupies {{volume|L}} and has mass {{mass|g|4sf}}.",
+  "steps": [
+    {
+      "id": "volume",
+      "prompt": "Determine its specific volume in m³/kg.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelVolume",
+        "check": "1/(mass/volume)",
+        "unit": "m^3/kg",
+        "nonZero": true
+      },
+      "workedSolution": "Use $v=V/m$. Divide {{volume|m^3}} by {{mass|kg}}. Result {{modelVolume|m^3/kg|3sf}}.",
+      "hint": ["Specific volume tells you the space occupied by one kilogram."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{volume|L}}/{{mass|g}}",
+          "result": "{{modelVolume|m^3/kg|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "specific-volume-density-numeral",
+          "expr": "(mass/volume)/(1 kg/m^3)*1 m^3/kg",
+          "feedback": "Invert density to obtain specific volume."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "schaum-fluids-wp",
+      "chapter": "1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/specific-volume.golden.json",
+  "derived": {
+    "modelVolume": "volume/mass"
+  },
+  "quick": true
+}

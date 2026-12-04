@@ -285,3 +285,85 @@ test('draws and marks a free-body diagram from the knot', async ({ page }) => {
     page.getByRole('img', { name: 'Particle free-body diagram' }),
   ).toBeVisible();
 });
+
+test('runs and marks the virtual tensile test offline with a readable data table', async ({
+  page,
+  context,
+}, info) => {
+  await allowStudyAhead(page);
+  await page.goto('/p/DE4101/m/m06/l/l04');
+  await page
+    .getByRole('heading', { name: 'Virtual tensile test' })
+    .scrollIntoViewIfNeeded();
+  const material = page.getByRole('combobox', { name: 'Material' });
+  await expect(material).toHaveValue('steel');
+  await expect
+    .poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state))
+    .toBe('activated');
+  await context.setOffline(true);
+  await material.selectOption('aluminium');
+  await page.getByRole('button', { name: 'Run next specimen' }).click();
+  await expect(page.getByText(/^Trial 2 · Aluminium alloy/u)).toBeVisible();
+  await page
+    .getByRole('checkbox', { name: 'Convert to stress and strain' })
+    .check();
+  await page
+    .getByRole('checkbox', { name: 'Magnify the early readings' })
+    .check();
+  await page.getByText('Show data table', { exact: true }).click();
+  const table = page.getByRole('table', { name: 'Early measured readings' });
+  await expect(table.getByRole('rowheader')).toHaveCount(12);
+  await expect(
+    table.getByRole('columnheader', { name: 'Engineering strain (%)' }),
+  ).toBeVisible();
+  await page.getByRole('textbox', { name: 'Young’s modulus (GPa)' }).fill('0');
+  await page.getByRole('button', { name: 'Check lab results' }).click();
+  await expect(
+    page.getByText(/Young’s modulus \(GPa\) Review your calculation/u),
+  ).toBeVisible();
+  await axe(page);
+  await page
+    .getByRole('img', { name: 'Measured engineering stress–strain curve' })
+    .scrollIntoViewIfNeeded();
+  await info.attach('Tensile lab and data table', {
+    body: await page.screenshot({ scale: 'css' }),
+    contentType: 'image/png',
+  });
+  await page.setViewportSize({ width: 320, height: 740 });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBe(320);
+});
+
+test('opens both five-item checkpoints and keeps manometer answers out of the figure', async ({
+  page,
+}) => {
+  await allowStudyAhead(page);
+  await page.clock.setFixedTime(new Date('2026-12-04T00:00:00Z'));
+  for (const module of ['m06', 'm07']) {
+    await page.goto(`/checkpoint/DE4101.${module}`);
+    await page
+      .getByRole('button', { name: 'Start checkpoint', exact: true })
+      .click();
+    await expect(page.getByRole('timer')).toHaveText('20:00');
+    await expect(
+      page.getByRole('button', { name: /^Question \d/u }),
+    ).toHaveCount(5);
+    await expect(page.getByRole('button', { name: /hint/iu })).toHaveCount(0);
+    await expect(page.getByText(/· 10 marks$/u)).toBeVisible();
+    await axe(page);
+  }
+  await page.goto(
+    '/practice/DE4101.m07.l04?template=DE4101.m07.t.manometer-gas-bulb',
+  );
+  await expect(
+    page.getByText(/local ambient pressure 101\.3 kPa/u),
+  ).toBeVisible();
+  const diagram = page.getByRole('img', { name: 'Gas bulb manometer' });
+  await expect(diagram).toBeVisible();
+  await expect(diagram).toHaveAccessibleDescription(
+    /right level is .* above the left level/u,
+  );
+  await expect(diagram).not.toHaveAccessibleDescription(/kPa/u);
+  await axe(page);
+});

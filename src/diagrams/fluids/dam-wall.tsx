@@ -12,10 +12,12 @@ import type { DiagramMode } from '../theme';
 export function DamWall({
   depth,
   density,
+  showResults = true,
   mode,
 }: {
   depth: number;
   density: number;
+  showResults?: boolean;
   mode: DiagramMode;
 }) {
   const { base, resultant, height } = damPressure(depth, density);
@@ -28,7 +30,7 @@ export function DamWall({
       height={310}
       padding={40}
       world={{ x: -width * 1.18, y: 0, width: width * 2.28, height: depth }}
-      description={`A vertical wall holds ${valueText(depth)} m of liquid at ${valueText(density)} kg/m³. Gauge pressure rises linearly from zero at the surface to ${valueText(base / 1000)} kPa at the base. The horizontal resultant toward the wall is ${valueText(resultant / 1000)} kN per metre of wall width and acts ${valueText(height)} m above the base. The reverse side is exposed to atmosphere.`}
+      description={`A vertical wall holds ${valueText(depth)} m of liquid at ${valueText(density)} kg/m³. Gauge pressure rises linearly from zero at the surface to ${showResults ? `${valueText(base / 1000)} kPa` : 'its maximum'} at the base.${showResults ? ` The horizontal resultant toward the wall is ${valueText(resultant / 1000)} kN per metre of wall width and acts ${valueText(height)} m above the base.` : ''} The reverse side is exposed to atmosphere.`}
     >
       <Hatch
         bounds={{ x: 0, y: 0, width: depth * 0.13, height: depth * 1.07 }}
@@ -59,16 +61,18 @@ export function DamWall({
           to={{ x: 0, y: depth * fraction }}
         />
       ))}
-      <ForceArrow
-        monochrome
-        from={{ x: (-width * 2) / 3, y: height }}
-        to={{ x: 0, y: height }}
-        label={{ text: 'R', italic: true }}
-        dashed
-      />
+      {showResults && (
+        <ForceArrow
+          monochrome
+          from={{ x: (-width * 2) / 3, y: height }}
+          to={{ x: 0, y: height }}
+          label={{ text: 'R', italic: true }}
+          dashed
+        />
+      )}
       <WorldLabel
         at={{ x: -width / 2, y: 0 }}
-        text={`${valueText(base / 1000)} kPa`}
+        text={showResults ? `${valueText(base / 1000)} kPa` : 'p at base'}
         dy={16}
       />
       <Dimension

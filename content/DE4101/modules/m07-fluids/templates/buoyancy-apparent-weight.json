@@ -1,0 +1,61 @@
+{
+  "id": "DE4101.m07.t.buoyancy-apparent-weight",
+  "title": "Explain apparent weight in water",
+  "skills": ["DE4101.LO3.s08"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A suspended sinker stretches a force gauge less when fully immersed in water.",
+        "A fully submerged test mass has a lower reading on its suspension spring.",
+        "A sample suspended from a balance remains clear of the tank but the reading falls as water is added around it."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "effect",
+      "prompt": "Identify why the apparent weight is lower.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "equal",
+            "text": "Pressure is the same on its top and bottom.",
+            "misconception": "m07-equal"
+          },
+          {
+            "id": "mass",
+            "text": "Water reduces the object’s mass.",
+            "misconception": "m07-mass"
+          },
+          {
+            "id": "buoyancy",
+            "text": "There is an upward force equal to the weight of the water displaced."
+          }
+        ],
+        "correct": ["buoyancy"]
+      },
+      "workedSolution": "Water at the bottom presses harder than water higher up. The resultant force is upwards, with magnitude equal to the weight of the displaced water.",
+      "hint": ["Compare pressures on upper and lower surfaces."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/buoyancy-apparent-weight.golden.json",
+  "examStyle": {
+    "section": "Fluids and Hydrostatics",
+    "typicalMarks": 1
+  },
+  "quick": true,
+  "calculator": false
+}

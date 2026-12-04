@@ -80,6 +80,22 @@ const entries = {
     () => import('./mechanics/beam-loads').then((m) => m.BeamLoads),
     diagramSchemas['mechanics/BeamLoads'],
   ),
+  'materials/TensileLab': register(
+    () => import('./materials/tensile-lab').then((m) => m.TensileLab),
+    diagramSchemas['materials/TensileLab'],
+  ),
+  'fluids/HydraulicPress': register(
+    () => import('./fluids/hydraulic-press').then((m) => m.HydraulicPress),
+    diagramSchemas['fluids/HydraulicPress'],
+  ),
+  'fluids/DamWall': register(
+    () => import('./fluids/dam-wall').then((m) => m.DamWall),
+    diagramSchemas['fluids/DamWall'],
+  ),
+  'materials/AxialSection': register(
+    () => import('./materials/axial-section').then((m) => m.AxialSection),
+    diagramSchemas['materials/AxialSection'],
+  ),
   'materials/TieBar': register(
     () => import('./materials/tie-bar').then((m) => m.TieBar),
     diagramSchemas['materials/TieBar'],

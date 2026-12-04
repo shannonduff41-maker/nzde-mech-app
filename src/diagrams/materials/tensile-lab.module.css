@@ -1,0 +1,66 @@
+.lab {
+  min-inline-size: 0;
+}
+
+.lab button,
+.lab select,
+.lab input[type='text'] {
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.controls label {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.controls input[type='checkbox'] {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, 7rem);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.answer input {
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+
+.table summary {
+  min-block-size: 2.75rem;
+  padding-block: var(--space-2);
+  cursor: pointer;
+}
+
+.table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: var(--space-1);
+  border-block-end: 1px solid var(--border);
+  text-align: end;
+}

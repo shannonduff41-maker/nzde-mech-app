@@ -1,0 +1,73 @@
+{
+  "id": "DE4101.m06.t.factor-of-safety",
+  "title": "Find working stress from ultimate strength",
+  "skills": ["DE4101.LO2.s04"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "intro",
+  "params": {
+    "ultimate": {
+      "kind": "choice",
+      "values": [336, 390, 438, 486],
+      "unit": "MPa"
+    },
+    "safety": {
+      "kind": "choice",
+      "values": [2.8, 3.2, 3.6, 4.2]
+    }
+  },
+  "stem": "A simplified tensile sizing rule uses a factor of safety of {{safety}} on a material of ultimate strength {{ultimate|MPa}}.",
+  "steps": [
+    {
+      "id": "allow",
+      "prompt": "Calculate the allowable tensile stress in MPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelAllow",
+        "check": "(ultimate/(1 MPa)/safety) MPa",
+        "unit": "MPa",
+        "nonZero": true
+      },
+      "workedSolution": "Use $\\sigma_\\mathrm{allow}=\\sigma_\\mathrm{u}/n$. Divide {{ultimate|MPa}} by {{safety}}. Result {{modelAllow|MPa|3sf}}.",
+      "hint": ["The factor reduces the ultimate-stress value."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{ultimate|MPa}}/{{safety}} STO A",
+          "result": "{{modelAllow|MPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "safety-multiplied-by-ultimate",
+          "expr": "ultimate*safety",
+          "feedback": "Divide by the factor of safety to obtain the working stress."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/factor-of-safety.golden.json",
+  "derived": {
+    "modelAllow": "ultimate/safety"
+  },
+  "diagram": {
+    "component": "materials/AxialSection",
+    "props": {
+      "section": {
+        "shape": "'rectangle'"
+      },
+      "compression": false
+    }
+  },
+  "quick": true
+}

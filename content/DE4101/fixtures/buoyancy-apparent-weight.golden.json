@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A suspended sinker stretches a force gauge less when fully immersed in water."
+    },
+    "expected": {
+      "effect": ["buoyancy"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fully submerged test mass has a lower reading on its suspension spring."
+    },
+    "expected": {
+      "effect": ["buoyancy"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A sample suspended from a balance remains clear of the tank but the reading falls as water is added around it."
+    },
+    "expected": {
+      "effect": ["buoyancy"]
+    }
+  }
+]

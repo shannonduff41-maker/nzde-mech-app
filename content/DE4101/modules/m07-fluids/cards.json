@@ -1,0 +1,164 @@
+[
+  {
+    "id": "DE4101.m07.c.fluid-properties",
+    "lesson": "DE4101.m07.l01",
+    "kind": "concept",
+    "front": "How are density and specific weight related?",
+    "back": "Specific weight is density multiplied by gravitational acceleration. Use N/m³ for specific weight."
+  },
+  {
+    "id": "DE4101.m07.c.fluid-properties-practice",
+    "lesson": "DE4101.m07.l01",
+    "kind": "template",
+    "template": "DE4101.m07.t.density-sg-specific-weight"
+  },
+  {
+    "id": "DE4101.m07.c.pressure-and-depth",
+    "lesson": "DE4101.m07.l02",
+    "kind": "concept",
+    "front": "Where does the resultant act on a vertical rectangular wall with a free surface at its top?",
+    "back": "One-third of the wetted depth above the base when the reverse side is dry and both sides see the same atmosphere."
+  },
+  {
+    "id": "DE4101.m07.c.pressure-and-depth-practice",
+    "lesson": "DE4101.m07.l02",
+    "kind": "template",
+    "template": "DE4101.m07.t.hydrostatic-pressure"
+  },
+  {
+    "id": "DE4101.m07.c.barometers",
+    "lesson": "DE4101.m07.l03",
+    "kind": "concept",
+    "front": "Why is the water barometer taller than a mercury barometer?",
+    "back": "For the same pressure difference the head is inversely proportional to density. Water has lower density."
+  },
+  {
+    "id": "DE4101.m07.c.barometers-practice",
+    "lesson": "DE4101.m07.l03",
+    "kind": "template",
+    "template": "DE4101.m07.t.mercury-barometer"
+  },
+  {
+    "id": "DE4101.m07.c.manometers",
+    "lesson": "DE4101.m07.l04",
+    "kind": "concept",
+    "front": "How do pressure and height change along a manometer path?",
+    "back": "Pressure gains ρgh on a downward move and loses ρgh on an upward move in the same static liquid."
+  },
+  {
+    "id": "DE4101.m07.c.manometers-practice",
+    "lesson": "DE4101.m07.l04",
+    "kind": "template",
+    "template": "DE4101.m07.t.manometer-gas-bulb"
+  },
+  {
+    "id": "DE4101.m07.c.hydraulic-press",
+    "lesson": "DE4101.m07.l05",
+    "kind": "concept",
+    "front": "What does an ideal hydraulic press conserve between its two pistons?",
+    "back": "Transmitted pressure increase in the fluid, and volume displaced when the fluid is incompressible with no leaks."
+  },
+  {
+    "id": "DE4101.m07.c.hydraulic-press-practice",
+    "lesson": "DE4101.m07.l05",
+    "kind": "template",
+    "template": "DE4101.m07.t.hydraulic-press"
+  },
+  {
+    "id": "DE4101.m07.c.buoyancy",
+    "lesson": "DE4101.m07.l06",
+    "kind": "concept",
+    "front": "What determines the buoyant force?",
+    "back": "The weight of the fluid displaced by the immersed volume."
+  },
+  {
+    "id": "DE4101.m07.c.buoyancy-practice",
+    "lesson": "DE4101.m07.l06",
+    "kind": "template",
+    "template": "DE4101.m07.t.buoyancy-basic"
+  },
+  {
+    "id": "DE4101.m07.c.specific-volume-card",
+    "lesson": "DE4101.m07.l01",
+    "kind": "template",
+    "template": "DE4101.m07.t.specific-volume"
+  },
+  {
+    "id": "DE4101.m07.c.fluid-property-choice-card",
+    "lesson": "DE4101.m07.l01",
+    "kind": "template",
+    "template": "DE4101.m07.t.fluid-property-choice"
+  },
+  {
+    "id": "DE4101.m07.c.dam-max-pressure-card",
+    "lesson": "DE4101.m07.l02",
+    "kind": "template",
+    "template": "DE4101.m07.t.dam-max-pressure"
+  },
+  {
+    "id": "DE4101.m07.c.layered-tank-pressure-card",
+    "lesson": "DE4101.m07.l02",
+    "kind": "template",
+    "template": "DE4101.m07.t.layered-tank-pressure"
+  },
+  {
+    "id": "DE4101.m07.c.barometric-pressure-units-card",
+    "lesson": "DE4101.m07.l03",
+    "kind": "template",
+    "template": "DE4101.m07.t.barometric-pressure-units"
+  },
+  {
+    "id": "DE4101.m07.c.water-barometer-height-card",
+    "lesson": "DE4101.m07.l03",
+    "kind": "template",
+    "template": "DE4101.m07.t.water-barometer-height"
+  },
+  {
+    "id": "DE4101.m07.c.manometer-under-pressure-card",
+    "lesson": "DE4101.m07.l04",
+    "kind": "template",
+    "template": "DE4101.m07.t.manometer-under-pressure"
+  },
+  {
+    "id": "DE4101.m07.c.u-tube-two-fluid-card",
+    "lesson": "DE4101.m07.l04",
+    "kind": "template",
+    "template": "DE4101.m07.t.u-tube-two-fluid"
+  },
+  {
+    "id": "DE4101.m07.c.detector-fixture-thrust-card",
+    "lesson": "DE4101.m07.l04",
+    "kind": "template",
+    "template": "DE4101.m07.t.detector-fixture-thrust"
+  },
+  {
+    "id": "DE4101.m07.c.press-piston-travel-card",
+    "lesson": "DE4101.m07.l05",
+    "kind": "template",
+    "template": "DE4101.m07.t.press-piston-travel"
+  },
+  {
+    "id": "DE4101.m07.c.points-lock-bench-press-card",
+    "lesson": "DE4101.m07.l05",
+    "kind": "template",
+    "template": "DE4101.m07.t.points-lock-bench-press"
+  },
+  {
+    "id": "DE4101.m07.c.points-detector-bench-travel-card",
+    "lesson": "DE4101.m07.l05",
+    "kind": "template",
+    "template": "DE4101.m07.t.points-detector-bench-travel"
+  },
+  {
+    "id": "DE4101.m07.c.points-crank-bench-pressure-card",
+    "lesson": "DE4101.m07.l05",
+    "kind": "template",
+    "template": "DE4101.m07.t.points-crank-bench-pressure"
+  },
+  {
+    "id": "DE4101.m07.c.float-displacement-card",
+    "lesson": "DE4101.m07.l06",
+    "kind": "template",
+    "template": "DE4101.m07.t.float-displacement"
+  }
+]

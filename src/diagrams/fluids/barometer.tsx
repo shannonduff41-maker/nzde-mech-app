@@ -13,12 +13,16 @@ export function Barometer({
   atmosphere = lessonAtmosphere,
   vapourPressure = 0,
   liquid,
+  showHeight = true,
+  showPressure = true,
   mode,
 }: {
   density: number;
   atmosphere?: number;
   vapourPressure?: number;
   liquid: string;
+  showHeight?: boolean;
+  showPressure?: boolean;
   mode: DiagramMode;
 }) {
   const head = barometerHead(atmosphere, density, vapourPressure);
@@ -27,7 +31,7 @@ export function Barometer({
   return (
     <Diagram
       title={`${liquid} barometer`}
-      description={`Atmospheric pressure ${valueText(atmosphere / 1000)} kPa supports ${valueText(head)} m of ${liquid.toLowerCase()} at ${valueText(density)} kg/m³ above the cistern surface. The sealed space contains ${vapourPressure === 0 ? 'an ideal vacuum' : `vapour at ${valueText(vapourPressure / 1000)} kPa`}.`}
+      description={`${showPressure ? `Atmospheric pressure ${valueText(atmosphere / 1000)} kPa` : 'The atmosphere'} supports ${showHeight ? `${valueText(head)} m` : 'a column'} of ${liquid.toLowerCase()} at ${valueText(density)} kg/m³ above the cistern surface. The sealed space contains ${vapourPressure === 0 ? 'an ideal vacuum' : `vapour at ${valueText(vapourPressure / 1000)} kPa`}.`}
       mode={mode}
       height={350}
       width={500}
@@ -86,7 +90,7 @@ export function Barometer({
         from={{ x: head * 0.29, y: 0 }}
         to={{ x: head * 0.29, y: head }}
         offset={-head * 0.08}
-        label={{ text: `${valueText(head)} m` }}
+        label={{ text: showHeight ? `${valueText(head)} m` : 'h' }}
       />
       <Line
         from={{ x: halfWidth, y: head }}

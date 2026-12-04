@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "reading": 726
+    },
+    "expected": {
+      "pressure": 96.791772
+    }
+  },
+  {
+    "params": {
+      "reading": 741
+    },
+    "expected": {
+      "pressure": 98.791602
+    }
+  },
+  {
+    "params": {
+      "reading": 756
+    },
+    "expected": {
+      "pressure": 100.791432
+    }
+  }
+]

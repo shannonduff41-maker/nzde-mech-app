@@ -1,0 +1,78 @@
+{
+  "id": "DE4101.m07.t.points-link-fixture-pressure",
+  "title": "Fluid pressure behind a lock-link bench ram",
+  "skills": ["DE4101.LO3.s03", "DE4101.LO3.s07"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "intro",
+  "params": {
+    "F": {
+      "kind": "choice",
+      "values": [115, 165, 205, 285],
+      "unit": "N"
+    },
+    "small": {
+      "kind": "choice",
+      "values": [12, 14, 16, 18],
+      "unit": "mm"
+    },
+    "large": {
+      "kind": "choice",
+      "values": [34, 38, 42, 46],
+      "unit": "mm"
+    }
+  },
+  "stem": "An independent hydraulic bench fixture applies {{F|N}} of axial force through a {{small|mm}} diameter piston to a disconnected lock link from an electro-mechanical points machine. Its mate has diameter {{large|mm}}. Ignore friction and weight and report the positive gauge pressure needed at the stated piston. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "steps": [
+    {
+      "id": "pressure",
+      "prompt": "Calculate the generated gauge pressure in MPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelPressure",
+        "check": "4*F/(pi*small^2)",
+        "unit": "MPa",
+        "nonZero": true
+      },
+      "workedSolution": "Compute $p=F/A_s$. Divide four times {{F|N}} by π times the square of {{small|mm}}. Result {{modelPressure|MPa|3sf}}.",
+      "hint": ["The input force acts on the small piston."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "4*{{F|N}}/(pi*{{small|mm}}^2) STO A",
+          "result": "{{modelPressure|MPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "piston-radius-from-diameter",
+          "expr": "F/(pi*small^2)",
+          "feedback": "Divide the piston diameter by two to obtain the radius."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-link-fixture-pressure.golden.json",
+  "derived": {
+    "modelPressure": "F/(pi*(small/2)^2)"
+  },
+  "diagram": {
+    "component": "fluids/HydraulicPress",
+    "props": {
+      "small": "small",
+      "large": "large"
+    }
+  },
+  "contexts": ["rail"],
+  "quick": true
+}

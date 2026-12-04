@@ -1,0 +1,76 @@
+{
+  "id": "DE4101.m06.t.direct-stress",
+  "title": "Axial stress in a round hanger",
+  "skills": ["DE4101.LO2.s01"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "intro",
+  "params": {
+    "d": {
+      "kind": "choice",
+      "values": [11, 13, 17, 19],
+      "unit": "mm"
+    },
+    "F": {
+      "kind": "choice",
+      "values": [7.5, 9.5, 13.5, 16.5],
+      "unit": "kN"
+    }
+  },
+  "stem": "A circular hanger carries {{F|kN}} in tension along its axis. Its diameter is {{d|mm}}. Assume uniform direct stress and take tension as positive.",
+  "steps": [
+    {
+      "id": "stress",
+      "prompt": "Calculate the tensile stress in MPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelStress",
+        "check": "(4*F/pi)/d^2",
+        "unit": "MPa",
+        "nonZero": true
+      },
+      "workedSolution": "Use $\\sigma=F/A$ and $A=\\pi d^2/4$. Divide four times {{F|N}} by π times the square of {{d|mm}}. A newton per square millimetre is one megapascal. Result {{modelStress|MPa|3sf}}.",
+      "hint": [
+        "Use the section perpendicular to the pull.",
+        "The radius is half of {{d|mm}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "4*1000*{{F|kN}}/(pi*{{d|mm}}^2) STO A",
+          "result": "{{modelStress|MPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "axial-diameter-as-radius",
+          "expr": "F/(pi*d^2)",
+          "feedback": "Divide the diameter by two before squaring."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/direct-stress.golden.json",
+  "derived": {
+    "modelStress": "F/(pi*(d/2)^2)"
+  },
+  "diagram": {
+    "component": "materials/TieBar",
+    "props": {
+      "length": 210,
+      "diameter": "d",
+      "force": "F"
+    }
+  },
+  "quick": true
+}
