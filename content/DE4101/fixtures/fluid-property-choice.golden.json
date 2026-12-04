@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Two equal-density oils resist shearing by different amounts at the same temperature."
+    },
+    "expected": {
+      "property": ["viscosity"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A syrup layer takes a larger shear force than water when driven at the same shear rate."
+    },
+    "expected": {
+      "property": ["viscosity"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Two liquid layers are forced to slide at the same rate in different instruments. One liquid needs a larger shear stress."
+    },
+    "expected": {
+      "property": ["viscosity"]
+    }
+  }
+]

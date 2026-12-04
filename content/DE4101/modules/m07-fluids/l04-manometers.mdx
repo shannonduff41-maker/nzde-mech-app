@@ -1,0 +1,42 @@
+---
+id: DE4101.m07.l04
+title: 'Manometers and pressure differences'
+skills: [DE4101.LO3.s05]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A manometer turns a pressure difference into a difference in liquid levels. The side with the larger pressure depresses the liquid on that side in a simple U-tube.
+
+</Why>
+
+## Walk the connected liquid
+
+Start where pressure is known. Moving down in a still liquid adds $\rho gh$ and moving up subtracts it. At the same height in the same connected liquid, pressure is the same. At a liquid interface keep the pressure continuous and switch to the density of the next liquid. Gas head is often negligible over the apparatus. With an open limb you can start at zero gauge pressure, then add the atmosphere if you need an absolute reading.
+
+As a pre-lab check, identify the reference surface and decide the sign of each vertical move before calculating.
+
+<WorkedExample template="DE4101.m07.t.manometer-gas-bulb" seed={410704} />
+
+<Check template="DE4101.m07.t.manometer-gas-bulb" count={1} />
+
+<Check template="DE4101.m07.t.manometer-under-pressure" count={1} />
+
+<Check template="DE4101.m07.t.bulb-thermometer-apparatus" count={1} />
+
+<Video id="manometer-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="29" pages="300–313" />
+  <Cite book="schaum-fluids-wp" chapter="2" />
+</FurtherReading>

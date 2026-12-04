@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "displacement": 0.65
+    },
+    "expected": {
+      "upthrust": 6.376500000000001
+    }
+  },
+  {
+    "params": {
+      "displacement": 0.78
+    },
+    "expected": {
+      "upthrust": 7.651800000000001
+    }
+  },
+  {
+    "params": {
+      "displacement": 0.92
+    },
+    "expected": {
+      "upthrust": 9.025200000000002
+    }
+  }
+]

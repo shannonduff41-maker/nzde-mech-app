@@ -1,0 +1,90 @@
+{
+  "id": "DE4101.m07.t.weather-from-pressure",
+  "title": "Explain a falling barometer reading",
+  "skills": ["DE4101.LO3.s04"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "The pressure at a maritime station falls steadily ahead of a trough.",
+        "A water barometer model shows a declining column over several hours while local pressure falls.",
+        "An observer logs a pressure fall while a moist low-pressure system approaches."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "weather",
+      "prompt": "Explain why forecasters associate this trend with a chance of cloud and rain.",
+      "marks": 2,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "A low-pressure system can draw surface air together and promote ascent. Rising moist air expands and cools. Condensation can produce clouds and, if droplets grow enough, precipitation. Pressure trends support a forecast alongside wind and moisture observations.",
+        "keyPoints": [
+          {
+            "text": "Links low pressure to convergence and rising air.",
+            "marks": 1
+          },
+          {
+            "text": "Links ascent to cooling and condensation in moist air.",
+            "marks": 1
+          }
+        ]
+      },
+      "hint": [
+        "Follow what happens to the temperature of moist air as it rises."
+      ],
+      "workedSolution": "A low-pressure system can draw surface air together and promote ascent. Rising moist air expands and cools. Condensation can produce clouds and, if droplets grow enough, precipitation. Pressure trends support a forecast alongside wind and moisture observations."
+    },
+    {
+      "id": "forecast",
+      "prompt": "What further observation would support a forecast of rain as the pressure falls?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "error",
+            "text": "Dry air is sinking and warming.",
+            "misconception": "weather-from-pressure-forecast"
+          },
+          {
+            "id": "correct",
+            "text": "Moist air is rising and cooling."
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "Rising moist air cools and can reach saturation, which allows cloud droplets to form.",
+      "hint": [
+        "Rising moist air cools and can reach saturation, which allows cloud droplets to form."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/weather-from-pressure.golden.json",
+  "examStyle": {
+    "section": "Fluids and Hydrostatics",
+    "typicalMarks": 3
+  },
+  "diagram": {
+    "component": "fluids/Barometer",
+    "props": {
+      "liquid": "'Water'",
+      "density": "rho_water",
+      "atmosphere": "(p_atm) to Pa",
+      "showHeight": false,
+      "showPressure": false
+    }
+  },
+  "calculator": false
+}

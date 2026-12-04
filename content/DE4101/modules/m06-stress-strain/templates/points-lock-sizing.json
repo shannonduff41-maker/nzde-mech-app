@@ -1,0 +1,105 @@
+{
+  "id": "DE4101.m06.t.points-lock-sizing",
+  "title": "Allowable tensile load path in a lock",
+  "skills": ["DE4101.LO2.s01", "DE4101.LO2.s04"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "core",
+  "params": {
+    "ultimate": {
+      "kind": "choice",
+      "values": [336, 390, 438, 486],
+      "unit": "MPa"
+    },
+    "safety": {
+      "kind": "choice",
+      "values": [2.8, 3.2, 3.6, 4.2]
+    },
+    "F": {
+      "kind": "choice",
+      "values": [11, 14, 18, 21],
+      "unit": "kN"
+    }
+  },
+  "stem": "A simplified sizing check models a lock link in an electro-mechanical points machine carrying {{F|kN}} of concentric tension. Use a safety factor of {{safety}} on the illustrative material ultimate strength of {{ultimate|MPa}}. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "steps": [
+    {
+      "id": "allow",
+      "prompt": "Calculate the allowable tensile stress in MPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelAllow",
+        "check": "(ultimate/(1 MPa)/safety) MPa",
+        "unit": "MPa",
+        "nonZero": true
+      },
+      "workedSolution": "Use $\\sigma_\\mathrm{allow}=\\sigma_\\mathrm{u}/n$. Divide {{ultimate|MPa}} by {{safety}}. Result {{modelAllow|MPa|3sf}}.",
+      "hint": ["The factor reduces the ultimate-stress value."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{ultimate|MPa}}/{{safety}} STO A",
+          "result": "{{modelAllow|MPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "safety-multiplied-by-ultimate",
+          "expr": "ultimate*safety",
+          "feedback": "Divide by the factor of safety to obtain the working stress."
+        }
+      ]
+    },
+    {
+      "id": "area",
+      "prompt": "Calculate the minimum section area in mm².",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "F/$allow",
+        "check": "(F/ultimate)*safety",
+        "unit": "mm^2",
+        "nonZero": true
+      },
+      "workedSolution": "Divide {{F|N}} by the unrounded working stress ({{modelAllow|MPa|3sf}} shown) to find the smallest area this simple tensile limit permits. Result {{modelArea|mm^2|3sf}}.",
+      "hint": ["Treat the working stress as the limiting force per area."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1000*{{F|kN}}/A",
+          "result": "{{modelArea|mm^2|10sf}}"
+        }
+      ],
+      "followThrough": ["allow"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-lock-sizing.golden.json",
+  "derived": {
+    "modelAllow": "ultimate/safety",
+    "modelArea": "F*safety/ultimate"
+  },
+  "diagram": {
+    "component": "materials/AxialSection",
+    "props": {
+      "section": {
+        "shape": "'rectangle'"
+      },
+      "compression": false,
+      "force": "F"
+    }
+  },
+  "contexts": ["rail"]
+}

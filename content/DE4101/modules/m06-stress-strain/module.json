@@ -1,0 +1,118 @@
+{
+  "id": "DE4101.m06",
+  "title": "Stress, strain and the tensile test",
+  "summary": "Calculate axial stress and deformation, size simple members and interpret tensile and compression tests.",
+  "outcomes": ["DE4101.LO2"],
+  "skills": [
+    "DE4101.LO2.s01",
+    "DE4101.LO2.s02",
+    "DE4101.LO2.s03",
+    "DE4101.LO2.s04",
+    "DE4101.LO2.s05",
+    "DE4101.LO2.s06",
+    "DE4101.LO2.s07",
+    "DE4101.LO2.s08"
+  ],
+  "prerequisites": ["DE4101.m01"],
+  "estimatedHours": 7,
+  "lessons": [
+    {
+      "id": "DE4101.m06.l01",
+      "file": "l01-direct-stress.mdx",
+      "title": "Direct stress",
+      "minutes": 7,
+      "skills": ["DE4101.LO2.s01"],
+      "templates": [
+        "DE4101.m06.t.direct-stress",
+        "DE4101.m06.t.hollow-stress",
+        "DE4101.m06.t.rectangular-stress",
+        "DE4101.m06.t.lock-link-direct-stress"
+      ]
+    },
+    {
+      "id": "DE4101.m06.l02",
+      "file": "l02-strain-and-modulus.mdx",
+      "title": "Strain and Young’s modulus",
+      "minutes": 7,
+      "skills": ["DE4101.LO2.s02", "DE4101.LO2.s03"],
+      "templates": [
+        "DE4101.m06.t.tie-bar-extension",
+        "DE4101.m06.t.strain-quick",
+        "DE4101.m06.t.elastic-recovery",
+        "DE4101.m06.t.wire-test-e",
+        "DE4101.m06.t.detector-rod-extension"
+      ]
+    },
+    {
+      "id": "DE4101.m06.l03",
+      "file": "l03-allowable-stress.mdx",
+      "title": "Sizing for allowable stress",
+      "minutes": 7,
+      "skills": ["DE4101.LO2.s04"],
+      "templates": [
+        "DE4101.m06.t.min-area-pillar",
+        "DE4101.m06.t.factor-of-safety",
+        "DE4101.m06.t.allowable-hanger",
+        "DE4101.m06.t.points-lock-sizing"
+      ]
+    },
+    {
+      "id": "DE4101.m06.l04",
+      "file": "l04-tensile-test.mdx",
+      "title": "The tensile test",
+      "minutes": 8,
+      "skills": ["DE4101.LO2.s05", "DE4101.LO2.s06", "DE4101.LO2.s07"],
+      "templates": [
+        "DE4101.m06.t.tensile-ductility-data",
+        "DE4101.m06.t.wire-test-e",
+        "DE4101.m06.t.strain-quick",
+        "DE4101.m06.t.tensile-curve-label",
+        "DE4101.m06.t.stress-checkpoint"
+      ]
+    },
+    {
+      "id": "DE4101.m06.l05",
+      "file": "l05-ductile-brittle-compression.mdx",
+      "title": "Fracture and compression tests",
+      "minutes": 7,
+      "skills": ["DE4101.LO2.s06", "DE4101.LO2.s08"],
+      "templates": [
+        "DE4101.m06.t.compression-test-explain",
+        "DE4101.m06.t.ductile-brittle",
+        "DE4101.m06.t.brittle-failure",
+        "DE4101.m06.t.rectangular-stress"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 20,
+    "items": [
+      {
+        "template": "DE4101.m06.t.stress-checkpoint",
+        "difficulty": "exam",
+        "marks": 10
+      },
+      {
+        "template": "DE4101.m06.t.factor-of-safety",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m06.t.tensile-ductility-data",
+        "difficulty": "exam",
+        "marks": 4
+      },
+      {
+        "template": "DE4101.m06.t.rectangular-stress",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m06.t.elastic-recovery",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  },
+  "labCompanion": "Tensile test pre-lab"
+}

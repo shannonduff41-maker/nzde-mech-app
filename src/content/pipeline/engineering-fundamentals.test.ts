@@ -47,6 +47,16 @@ function models(item: ItemInstance) {
         return response(id, displayAnswer(expected, answer));
       case 'choice':
         return response(id, answer.correct[0] ?? null);
+      case 'hotspot':
+        return response(
+          id,
+          answer.targets.map(({ id }) => id),
+        );
+      case 'self-marked':
+        return response(
+          id,
+          answer.keyPoints.map((_, index) => String(index)),
+        );
       case 'match':
         return response(id, Object.fromEntries(answer.pairs));
       case 'blank':
@@ -152,7 +162,7 @@ beforeAll(async () => {
   coverage = measureCoverage(catalogue, issue);
 });
 
-test('covers all LO1 skills, with worked examples, checkpoints and Quick 5 banks', () => {
+test('covers the authored LO1–LO3 skills, with worked examples, checkpoints and Quick 5 banks', () => {
   const modules = [...catalogue.modules.values()]
     .map(({ data }) => data)
     .filter(({ id }) => id.startsWith('DE4101.'));
@@ -169,15 +179,24 @@ test('covers all LO1 skills, with worked examples, checkpoints and Quick 5 banks
     [6, 15, 6, 7],
     [6, 30, 6, 25],
     [4, 20, 4, 14],
+    [5, 20, 5, 19],
+    [6, 20, 5, 20],
   ]);
   const paper = coverage.find(({ code }) => code === 'DE4101');
-  const skills = paper?.outcomes[0]?.skills ?? [];
-  for (let number = 1; number <= 12; number++) {
-    const id = `DE4101.LO1.s${String(number).padStart(2, '0')}`;
-    const skill = skills.find((entry) => entry.id === id);
-    expect(skill?.lessons.length).toBeGreaterThan(0);
-    expect(skill?.templates.length).toBeGreaterThanOrEqual(3);
-    expect(skill?.checkpoints).toHaveLength(1);
+  for (const [outcome, count] of [
+    [1, 12],
+    [2, 8],
+    [3, 8],
+  ] as const) {
+    const skills = paper?.outcomes.find(
+      ({ id }) => id === `DE4101.LO${String(outcome)}`,
+    )?.skills;
+    expect(skills).toHaveLength(count);
+    for (const skill of skills ?? []) {
+      expect(skill.lessons.length, skill.id).toBeGreaterThan(0);
+      expect(skill.templates.length, skill.id).toBeGreaterThanOrEqual(3);
+      expect(skill.checkpoints, skill.id).toHaveLength(1);
+    }
   }
   for (const { id, lessons } of modules) {
     const templates = [...catalogue.templates.values()]
@@ -517,5 +536,52 @@ test('verifies the beam against the moment sum about each support', () => {
         );
       expect(reaction.toNumber('kN') * length).toBeCloseTo(moment, 10);
     }
+  }
+});
+
+test('shows the measured hydrostatic heads and directions for five seeds', () => {
+  const pressure = z.object({
+    pressure: z.number(),
+    reference: z.number().optional(),
+    density: z.number(),
+    leftLiquid: z.object({ depth: z.number(), density: z.number() }).optional(),
+  });
+  const gauge = z.object({ model: pressure });
+  const barometer = z.object({ atmosphere: z.number(), density: z.number() });
+  for (const seed of [1, 17, 98, 236, 500]) {
+    for (const [slug, direction] of [
+      ['manometer-gas-bulb', 1],
+      ['manometer-under-pressure', -1],
+      ['bulb-thermometer-apparatus', 1],
+      ['u-tube-two-fluid', 1],
+      ['differential-manometer', 1],
+      ['detector-fixture-thrust', 1],
+    ] as const) {
+      const template = catalogue.templates.get('DE4101.m07.t.' + slug)?.data;
+      if (!template) throw new Error('Missing measurement template: ' + slug);
+      const item = present(template, seed);
+      const { model } = gauge.parse(item.diagramProps);
+      const right = model.reference ?? 101_300;
+      const oil =
+        (model.leftLiquid?.depth ?? 0) *
+        (model.leftLiquid?.density ?? 0) *
+        9.81;
+      const value = item.params.head;
+      if (typeof value !== 'object') throw new Error('Expected a length.');
+      const head = value.toNumber('m');
+      expect(
+        (model.pressure - right + oil) / (model.density * 9.81),
+        slug,
+      ).toBeCloseTo(direction * head, 12);
+    }
+    const template = catalogue.templates.get(
+      'DE4101.m07.t.mercury-barometer',
+    )?.data;
+    if (!template) throw new Error('Missing mercury barometer template.');
+    const item = present(template, seed);
+    const { atmosphere, density } = barometer.parse(item.diagramProps);
+    const head = item.params.head;
+    if (typeof head !== 'object') throw new Error('Expected a barometer head.');
+    expect(atmosphere / (density * 9.81)).toBeCloseTo(head.toNumber('m'), 12);
   }
 });

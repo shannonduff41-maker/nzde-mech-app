@@ -1,0 +1,77 @@
+{
+  "id": "DE4101.m07.t.press-piston-travel",
+  "title": "Compare piston movements from displaced volume",
+  "skills": ["DE4101.LO3.s07"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "core",
+  "params": {
+    "small": {
+      "kind": "choice",
+      "values": [11, 13, 15, 17],
+      "unit": "mm"
+    },
+    "large": {
+      "kind": "choice",
+      "values": [28, 36, 44, 48],
+      "unit": "mm"
+    },
+    "stroke": {
+      "kind": "choice",
+      "values": [18, 24, 36, 45],
+      "unit": "mm"
+    }
+  },
+  "stem": "A closed hydraulic fixture with small and large piston diameters {{small|mm}} and {{large|mm}} has an input stroke of {{stroke|mm}}. Assume no leakage and incompressible liquid. Find movement magnitudes.",
+  "steps": [
+    {
+      "id": "output",
+      "prompt": "Find the large-piston movement in mm.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelOutput",
+        "check": "stroke*(small/large)^2",
+        "unit": "mm",
+        "nonZero": true
+      },
+      "workedSolution": "With no oil loss, $A_s x_s=A_o x_o$. Multiply {{stroke|mm}} by the squared ratio of {{small|mm}} to {{large|mm}}. Result {{modelOutput|mm|3sf}}.",
+      "hint": ["The volume displaced by one piston enters the other cylinder."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{stroke|mm}}*({{small|mm}}/{{large|mm}})^2",
+          "result": "{{modelOutput|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "press-travel-follows-force",
+          "expr": "stroke*(large/small)^2",
+          "feedback": "The piston with the larger area moves less for the same displaced volume."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/press-piston-travel.golden.json",
+  "derived": {
+    "modelOutput": "stroke*(pi*(small/2)^2)/(pi*(large/2)^2)"
+  },
+  "diagram": {
+    "component": "fluids/HydraulicPress",
+    "props": {
+      "small": "small",
+      "large": "large"
+    }
+  },
+  "quick": true
+}

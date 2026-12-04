@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "mass": 2.25
+    },
+    "expected": {
+      "displacement": 2.25
+    }
+  },
+  {
+    "params": {
+      "mass": 3.15
+    },
+    "expected": {
+      "displacement": 3.15
+    }
+  },
+  {
+    "params": {
+      "mass": 4.45
+    },
+    "expected": {
+      "displacement": 4.45
+    }
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "id": "DE4101.m06.t.tie-bar-extension",
+  "title": "Stress, strain and extension of a tie",
+  "skills": ["DE4101.LO2.s01", "DE4101.LO2.s02", "DE4101.LO2.s03"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "exam",
+  "params": {
+    "d": {
+      "kind": "choice",
+      "values": [11, 13, 17, 19],
+      "unit": "mm"
+    },
+    "F": {
+      "kind": "choice",
+      "values": [7.5, 9.5, 13.5, 16.5],
+      "unit": "kN"
+    },
+    "L": {
+      "kind": "choice",
+      "values": [850, 1250, 1650, 1850],
+      "unit": "mm"
+    },
+    "E": {
+      "kind": "choice",
+      "values": [195, 200, 205, 210],
+      "unit": "GPa"
+    }
+  },
+  "stem": "A round steel hanger, {{L|mm}} between its end connections and {{d|mm}} in diameter, is loaded axially to {{F|kN}}. Assume a linear elastic response with $E$ = {{E|GPa}}. Tension and extension are positive.",
+  "steps": [
+    {
+      "id": "area",
+      "prompt": "Calculate the original cross-sectional area in mm².",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelArea",
+        "check": "pi*d^2/4",
+        "unit": "mm^2",
+        "nonZero": true
+      },
+      "workedSolution": "The section is circular. Substitute {{d|mm}} into $A=\\pi(d/2)^2$. Result {{modelArea|mm^2|3sf}}.",
+      "hint": [
+        "Find a radius from the diameter before using the area formula."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "pi*({{d|mm}}/2)^2 STO B",
+          "result": "{{modelArea|mm^2|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "circle-area-diameter",
+          "expr": "pi*d^2",
+          "feedback": "The circular area uses radius squared."
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "prompt": "Determine the engineering stress in MPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "F*$area^-1",
+        "check": "4*F/(pi*d^2)",
+        "unit": "MPa",
+        "nonZero": true
+      },
+      "workedSolution": "Divide {{F|N}} by the unrounded original area ({{modelArea|mm^2|3sf}} shown). Result {{modelStress|MPa|3sf}}.",
+      "hint": ["Use the actual loaded section."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1000*{{F|kN}}/B STO A",
+          "result": "{{modelStress|MPa|10sf}}"
+        }
+      ],
+      "followThrough": ["area"]
+    },
+    {
+      "id": "strain",
+      "prompt": "Find the strain as a ratio.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$stress/E",
+        "check": "4*F/(pi*E*d^2)",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "In the linear range, $\\varepsilon=\\sigma/E$. Divide {{modelStress|MPa|3sf}} by {{E|MPa}} using unrounded values. Result {{modelStrain|1|3sf}}.",
+      "hint": ["The divisor must be in the same stress unit as the numerator."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A/(1000*{{E|GPa}}) STO C",
+          "result": "{{modelStrain|1|10sf}}"
+        }
+      ],
+      "followThrough": ["stress"]
+    },
+    {
+      "id": "extension",
+      "prompt": "Determine the extension in mm.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$strain*L",
+        "check": "4*F*L/(pi*d^2*E)",
+        "unit": "mm",
+        "nonZero": true
+      },
+      "workedSolution": "Multiply the unrounded strain ({{modelStrain|1|3sf}} shown) by {{L|mm}}, the original length. Result {{modelExtension|mm|3sf}}.",
+      "hint": ["Convert strain back to a length change."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "C*{{L|mm}}",
+          "result": "{{modelExtension|mm|10sf}}"
+        }
+      ],
+      "followThrough": ["strain"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/tie-bar-extension.golden.json",
+  "derived": {
+    "modelArea": "pi*(d/2)^2",
+    "modelStress": "F/(pi*(d/2)^2)",
+    "modelStrain": "F/(pi*(d/2)^2)/E",
+    "modelExtension": "F/(pi*(d/2)^2)/E*L"
+  },
+  "examStyle": {
+    "section": "Stress and Strain",
+    "typicalMarks": 7
+  },
+  "diagram": {
+    "component": "materials/TieBar",
+    "props": {
+      "length": "L",
+      "diameter": "d",
+      "force": "F"
+    }
+  }
+}

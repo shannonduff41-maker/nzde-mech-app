@@ -1,0 +1,90 @@
+{
+  "id": "DE4101.m06.t.compression-test-explain",
+  "title": "Explain a brittle-material compression test",
+  "skills": ["DE4101.LO2.s05", "DE4101.LO2.s08"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A lab compares the crushing strength of squat mortar samples.",
+        "A short ceramic sample must be tested for compressive strength.",
+        "A technician compares two batches of plaster using short compression coupons."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "method",
+      "prompt": "Sketch the test arrangement on paper and explain how to load the sample and determine compressive strength.",
+      "marks": 3,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "Centre a short sample between flat platens. Show opposing axial arrows directed into the sample. Increase the compressive load smoothly while recording the force until failure. Divide the maximum load magnitude by the original loaded area.",
+        "keyPoints": [
+          {
+            "text": "Short specimen centred between two flat, parallel platens with inward force arrows.",
+            "marks": 1
+          },
+          {
+            "text": "Load increases axially and the peak load at brittle failure is recorded.",
+            "marks": 1
+          },
+          {
+            "text": "Compressive strength is the peak load magnitude divided by original area.",
+            "marks": 1
+          }
+        ]
+      },
+      "hint": ["Show the direction of the two platen forces first."],
+      "workedSolution": "Centre a short sample between flat platens. Show opposing axial arrows directed into the sample. Increase the compressive load smoothly while recording the force until failure. Divide the maximum load magnitude by the original loaded area."
+    },
+    {
+      "id": "reading",
+      "prompt": "Which recorded quantity is needed along with original area to determine brittle compressive strength?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "The peak compressive force."
+          },
+          {
+            "id": "error",
+            "text": "The peak extension.",
+            "misconception": "compression-test-explain-reading"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "Use the maximum force magnitude to calculate the largest engineering compressive stress.",
+      "hint": [
+        "Use the maximum force magnitude to calculate the largest engineering compressive stress."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "3"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/compression-test-explain.golden.json",
+  "examStyle": {
+    "section": "Stress and Strain",
+    "typicalMarks": 4
+  },
+  "calculator": false,
+  "diagram": {
+    "component": "materials/AxialSection",
+    "props": {
+      "section": {
+        "shape": "'rectangle'"
+      },
+      "compression": true
+    }
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "params": {
+      "scenario": "A lab partner adds six letter markers to a mild steel test trace."
+    },
+    "expected": {
+      "elastic": ["A"],
+      "upper": ["B"],
+      "plastic": ["C"],
+      "ultimate": ["D"],
+      "necking": ["E"],
+      "fracture": ["F"],
+      "reference": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The record of a mild steel test has letter markers on its full curve and an enlarged view of the early readings."
+    },
+    "expected": {
+      "elastic": ["A"],
+      "upper": ["B"],
+      "plastic": ["C"],
+      "ultimate": ["D"],
+      "necking": ["E"],
+      "fracture": ["F"],
+      "reference": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A tensile report shows a mild steel engineering curve with six features lettered."
+    },
+    "expected": {
+      "elastic": ["A"],
+      "upper": ["B"],
+      "plastic": ["C"],
+      "ultimate": ["D"],
+      "necking": ["E"],
+      "fracture": ["F"],
+      "reference": ["correct"]
+    }
+  }
+]

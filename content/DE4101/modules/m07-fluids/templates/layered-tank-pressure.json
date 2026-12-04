@@ -1,0 +1,89 @@
+{
+  "id": "DE4101.m07.t.layered-tank-pressure",
+  "title": "Find base pressure below two liquid layers",
+  "skills": ["DE4101.LO3.s03", "DE4101.LO3.s06"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "stretch",
+  "params": {
+    "h": {
+      "kind": "choice",
+      "values": [1.35, 2.45, 3.25, 4.65],
+      "unit": "m"
+    },
+    "oilH": {
+      "kind": "choice",
+      "values": [0.35, 0.55, 0.65, 0.85],
+      "unit": "m"
+    },
+    "oilR": {
+      "kind": "choice",
+      "values": [815, 845, 875, 905],
+      "unit": "kg/m^3"
+    }
+  },
+  "stem": "An open vessel holds {{oilH|m}} of immiscible oil (density {{oilR|kg/m^3}}) over {{h|m}} of water (density {{rho_water|kg/m^3}}). Both liquids are still. For depth measured downwards, take $g$ = {{g|m/s^2}}.",
+  "steps": [
+    {
+      "id": "base",
+      "prompt": "Determine gauge pressure at the base in kPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelBase",
+        "check": "oilR*g*oilH+rho_water*g*h",
+        "unit": "kPa",
+        "nonZero": true
+      },
+      "workedSolution": "Add the two head contributions $p_g=g(\\rho_1h_1+\\rho_2h_2)$. Use {{oilR|kg/m^3}} over {{oilH|m}} and {{rho_water|kg/m^3}} over {{h|m}}, with {{g|m/s^2}}. Result {{modelBase|kPa|3sf}}.",
+      "hint": [
+        "Keep the layers separate until their pressure increments are found."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{oilR|kg/m^3}}*{{oilH|m}}+{{rho_water|kg/m^3}}*{{h|m}})*{{g|m/s^2}}/1000",
+          "result": "{{modelBase|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "tank-omits-lower-layer",
+          "expr": "oilR*g*oilH",
+          "feedback": "Add the pressure increment of the water below the oil."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/layered-tank-pressure.golden.json",
+  "derived": {
+    "modelBase": "(oilR*oilH+rho_water*h)*g"
+  },
+  "diagram": {
+    "component": "fluids/TankLayers",
+    "props": {
+      "layers": [
+        {
+          "name": "'Oil'",
+          "depth": "oilH",
+          "density": "oilR"
+        },
+        {
+          "name": "'Water'",
+          "depth": "h",
+          "density": "rho_water"
+        }
+      ],
+      "showResults": false
+    }
+  }
+}

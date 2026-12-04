@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "head": 0.087,
+      "lightH": 0.18,
+      "oilR": 795
+    },
+    "expected": {
+      "gauge": 10.203381
+    }
+  },
+  {
+    "params": {
+      "head": 0.113,
+      "lightH": 0.23,
+      "oilR": 825
+    },
+    "expected": {
+      "gauge": 13.2145605
+    }
+  },
+  {
+    "params": {
+      "head": 0.142,
+      "lightH": 0.29,
+      "oilR": 855
+    },
+    "expected": {
+      "gauge": 16.5126825
+    }
+  }
+]

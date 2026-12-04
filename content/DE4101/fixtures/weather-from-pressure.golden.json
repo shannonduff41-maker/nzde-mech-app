@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "The pressure at a maritime station falls steadily ahead of a trough."
+    },
+    "expected": {
+      "weather": null,
+      "forecast": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A water barometer model shows a declining column over several hours while local pressure falls."
+    },
+    "expected": {
+      "weather": null,
+      "forecast": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An observer logs a pressure fall while a moist low-pressure system approaches."
+    },
+    "expected": {
+      "weather": null,
+      "forecast": ["correct"]
+    }
+  }
+]

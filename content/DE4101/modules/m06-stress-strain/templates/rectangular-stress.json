@@ -1,0 +1,84 @@
+{
+  "id": "DE4101.m06.t.rectangular-stress",
+  "title": "Compressive stress in a block",
+  "skills": ["DE4101.LO2.s01", "DE4101.LO2.s08"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "core",
+  "params": {
+    "a": {
+      "kind": "choice",
+      "values": [22, 34, 46, 54],
+      "unit": "mm"
+    },
+    "b": {
+      "kind": "choice",
+      "values": [18, 21, 27, 30],
+      "unit": "mm"
+    },
+    "F": {
+      "kind": "choice",
+      "values": [12, 16, 21, 28],
+      "unit": "kN"
+    }
+  },
+  "stem": "A stubby block sits squarely between flat platens. The loaded face is {{a|mm}} by {{b|mm}} and the machine applies {{F|kN}} centrally. Take compression as negative and neglect edge effects.",
+  "steps": [
+    {
+      "id": "stress",
+      "prompt": "Calculate the signed direct stress in MPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelStress",
+        "check": "(-F/a)/b",
+        "unit": "MPa",
+        "nonZero": true
+      },
+      "workedSolution": "Use $\\sigma=-F/A$. Divide −{{F|N}} by the face area {{a|mm}} × {{b|mm}}. Result {{modelStress|MPa|3sf}}.",
+      "hint": [
+        "Use the face in contact with the platen.",
+        "The stress sign follows the compressive load."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "-1000*{{F|kN}}/({{a|mm}}*{{b|mm}})",
+          "result": "{{modelStress|MPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "compression-positive",
+          "expr": "F/(a*b)",
+          "feedback": "The convention given in this problem makes axial compression negative."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/rectangular-stress.golden.json",
+  "derived": {
+    "modelStress": "-F/(a*b)"
+  },
+  "quick": true,
+  "diagram": {
+    "component": "materials/AxialSection",
+    "props": {
+      "section": {
+        "shape": "'rectangle'",
+        "sides": ["a", "b"]
+      },
+      "compression": true,
+      "force": "F"
+    }
+  }
+}

@@ -673,6 +673,12 @@ replays from empty registers, carrying state between entries and steps. Each res
 agree with the replay and the model answer at the display’s ten significant digits.
 Use `expression STO A`, `RCL A` and bare register names for A–F, X, Y and M.
 
+The tensile lab is a lazy diagram registry entry with a reproducible load–extension dataset.
+The accuracy harness checks a fit in engineering stress–strain coordinates against an
+independent fit in instrument coordinates. The lab keeps the current trial and draft
+answers in local browser storage, scoped to its lesson seed. Its formative results do
+not add mastery evidence.
+
 ### 6.4 Independent verification policy
 
 For each numeric step, the `check` expression (or the `independentCheck` function) must

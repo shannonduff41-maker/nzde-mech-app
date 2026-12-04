@@ -1,0 +1,125 @@
+{
+  "id": "DE4101.m07.t.dam-resultant",
+  "title": "Resultant and centre of pressure of a dam strip",
+  "skills": ["DE4101.LO3.s03", "DE4101.LO3.s06"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "stretch",
+  "params": {
+    "h": {
+      "kind": "choice",
+      "values": [1.35, 2.45, 3.25, 4.65],
+      "unit": "m"
+    }
+  },
+  "stem": "Fresh water stands {{h|m}} deep against a vertical wall. The reverse side and the free surface are exposed to air. The liquid is still. Use {{rho_water|kg/m^3}} for density and $g$ = {{g|m/s^2}}. Measure depth downwards. Use a 1 m wide vertical strip.",
+  "steps": [
+    {
+      "id": "base",
+      "prompt": "Determine the maximum gauge pressure in kPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelBase",
+        "check": "(rho_water*h)*g",
+        "unit": "kPa",
+        "nonZero": true
+      },
+      "workedSolution": "At the base, $p_g=\\rho gh$. Substitute {{rho_water|kg/m^3}}, {{g|m/s^2}} and {{h|m}}. Result {{modelBase|kPa|3sf}}.",
+      "hint": ["The base is at the full water depth."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rho_water|kg/m^3}}*{{g|m/s^2}}*{{h|m}}/1000 STO A",
+          "result": "{{modelBase|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "dam-uses-average-pressure",
+          "expr": "rho_water*g*h/2",
+          "feedback": "The average is half the base pressure. Use full depth for the maximum."
+        }
+      ]
+    },
+    {
+      "id": "resultant",
+      "prompt": "Calculate the resultant horizontal force on the strip in kN.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$base*h*1 m/2",
+        "check": "rho_water*g*(h/2)*(h*1 m)",
+        "unit": "kN",
+        "nonZero": true
+      },
+      "workedSolution": "Use half the base pressure ({{modelBase|kPa|3sf}} shown) times the wetted area, {{h|m}} × 1 m. The horizontal force acts towards the wall. Result {{modelResultant|kN|3sf}}.",
+      "hint": ["The pressure distribution is triangular."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*{{h|m}}/2",
+          "result": "{{modelResultant|kN|10sf}}"
+        }
+      ],
+      "followThrough": ["base"]
+    },
+    {
+      "id": "height",
+      "prompt": "Determine its line of action measured upwards from the base in metres.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelHeight",
+        "check": "h-(2*h/3)",
+        "unit": "m",
+        "nonZero": true
+      },
+      "workedSolution": "The pressure triangle is widest at the bottom. Its centroid is one-third of {{h|m}} above the base. Result {{modelHeight|m|3sf}}.",
+      "hint": ["Use the centroid of the load triangle."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{h|m}}/3",
+          "result": "{{modelHeight|m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "dam-uses-wall-centroid",
+          "expr": "h/2",
+          "feedback": "Use the centroid of the triangular pressure loading, not the wall area."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/dam-resultant.golden.json",
+  "derived": {
+    "modelBase": "rho_water*g*h",
+    "modelResultant": "(rho_water*g*h)*h*(1 m)/2",
+    "modelHeight": "h/3"
+  },
+  "diagram": {
+    "component": "fluids/DamWall",
+    "props": {
+      "depth": "h",
+      "density": "rho_water",
+      "showResults": false
+    }
+  }
+}

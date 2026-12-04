@@ -1,0 +1,60 @@
+{
+  "id": "DE4101.m07.t.buoyancy-basic",
+  "title": "Find buoyancy from displaced water",
+  "skills": ["DE4101.LO3.s08"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "intro",
+  "params": {
+    "displacement": {
+      "kind": "choice",
+      "values": [0.65, 0.78, 0.92, 1.15],
+      "unit": "L"
+    }
+  },
+  "stem": "A submerged sample displaces {{displacement|L}} of still fresh water of density {{rho_water|kg/m^3}}. Take $g$ = {{g|m/s^2}} and upwards as positive.",
+  "steps": [
+    {
+      "id": "upthrust",
+      "prompt": "Calculate the upthrust in newtons.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelUpthrust",
+        "check": "(rho_water*displacement)*g",
+        "unit": "N",
+        "nonZero": true
+      },
+      "workedSolution": "Use $F_B=\\rho gV$. Multiply {{rho_water|kg/m^3}} by {{g|m/s^2}} and the displaced volume {{displacement|m^3}}. Take upthrust as positive. Result {{modelUpthrust|N|3sf}}.",
+      "hint": ["Use the volume below the water surface."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rho_water|kg/m^3}}*{{g|m/s^2}}*{{displacement|L}}/1000",
+          "result": "{{modelUpthrust|N|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "buoyancy-uses-volume-without-weight",
+          "expr": "rho_water*(1 m/s^2)*displacement",
+          "feedback": "Upthrust is the weight of displaced liquid, so multiply displaced mass by g."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/buoyancy-basic.golden.json",
+  "derived": {
+    "modelUpthrust": "rho_water*g*displacement"
+  },
+  "quick": true
+}

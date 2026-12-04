@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A failed fastener has a narrowed waist and mating cup-and-cone faces."
+    },
+    "expected": {
+      "behaviour": ["ductile"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "After the tensile test, a metal coupon is visibly necked near the fracture."
+    },
+    "expected": {
+      "behaviour": ["ductile"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "The two halves of a test bar fit into a cup-and-cone shape. The diameter falls sharply near the break."
+    },
+    "expected": {
+      "behaviour": ["ductile"]
+    }
+  }
+]

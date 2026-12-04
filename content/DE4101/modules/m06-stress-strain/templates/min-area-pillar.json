@@ -1,0 +1,119 @@
+{
+  "id": "DE4101.m06.t.min-area-pillar",
+  "title": "Size a squat concrete support",
+  "skills": ["DE4101.LO2.s03", "DE4101.LO2.s04", "DE4101.LO2.s08"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "exam",
+  "params": {
+    "F": {
+      "kind": "choice",
+      "values": [26, 34, 42, 58],
+      "unit": "kN"
+    },
+    "allow": {
+      "kind": "choice",
+      "values": [22, 26, 32, 38],
+      "unit": "MPa"
+    },
+    "E": {
+      "kind": "choice",
+      "values": [32, 33, 35, 38],
+      "unit": "GPa"
+    },
+    "L": {
+      "kind": "choice",
+      "values": [220, 250, 280, 300],
+      "unit": "mm"
+    }
+  },
+  "stem": "A laterally restrained short concrete support carries a concentric {{F|kN}} compressive load. Ignore buckling and assume uniform linear elastic compression. The allowable stress magnitude is {{allow|MPa}}, $E$ is {{E|GPa}} and the loaded height is {{L|mm}}. Report positive magnitudes of area and shortening.",
+  "steps": [
+    {
+      "id": "area",
+      "prompt": "Calculate the minimum area in mm².",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelArea",
+        "check": "(F/(1 kN))/(allow/(1 MPa))*1000 mm^2",
+        "unit": "mm^2",
+        "nonZero": true
+      },
+      "workedSolution": "At the minimum area the compressive stress magnitude reaches the allowable value. Divide {{F|N}} by {{allow|MPa}} using $A=F/\\sigma_\\mathrm{allow}$. Result {{modelArea|mm^2|3sf}}.",
+      "hint": [
+        "The limiting stress is reached at the smallest permissible section."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1000*{{F|kN}}/{{allow|MPa}} STO A",
+          "result": "{{modelArea|mm^2|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "design-area-misses-kilo",
+          "expr": "F/(1000*allow)",
+          "feedback": "Convert the load to newtons before using MPa with mm²."
+        }
+      ]
+    },
+    {
+      "id": "shortening",
+      "prompt": "Calculate the shortening at the minimum area in mm.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "F*L/($area*E)",
+        "check": "(L/E)*allow",
+        "unit": "mm",
+        "nonZero": true
+      },
+      "workedSolution": "With $\\Delta L=FL/(AE)$, use {{F|N}}, the unrounded area ({{modelArea|mm^2|3sf}} shown), {{E|MPa}} and {{L|mm}}. Result {{modelShortening|mm|3sf}}.",
+      "hint": [
+        "Use the area calculated for the limiting load.",
+        "Convert the modulus to MPa."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1000*{{F|kN}}*{{L|mm}}/(A*1000*{{E|GPa}})",
+          "result": "{{modelShortening|mm|10sf}}"
+        }
+      ],
+      "followThrough": ["area"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/min-area-pillar.golden.json",
+  "derived": {
+    "modelArea": "F/allow",
+    "modelShortening": "allow/E*L"
+  },
+  "examStyle": {
+    "section": "Stress and Strain",
+    "typicalMarks": 4
+  },
+  "diagram": {
+    "component": "materials/AxialSection",
+    "props": {
+      "section": {
+        "shape": "'rectangle'"
+      },
+      "compression": true,
+      "force": "F"
+    }
+  }
+}

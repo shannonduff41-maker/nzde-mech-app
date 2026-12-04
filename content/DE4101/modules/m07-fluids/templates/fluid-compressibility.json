@@ -1,0 +1,61 @@
+{
+  "id": "DE4101.m07.t.fluid-compressibility",
+  "title": "Recognise a compressibility measurement",
+  "skills": ["DE4101.LO3.s02"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A closed syringe has no outlet. Trapped air occupies less volume when the piston force rises.",
+        "The volume of a trapped gas decreases as its pressure increases slowly at fixed temperature.",
+        "Two sealed samples, one liquid and one gas, undergo the same pressure increase. The gas volume falls by a greater fraction."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "property",
+      "prompt": "Identify the property that links the change in volume to the change in pressure.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "viscosity",
+            "text": "Viscosity.",
+            "misconception": "m07-viscosity"
+          },
+          {
+            "id": "compressibility",
+            "text": "Compressibility."
+          },
+          {
+            "id": "specific-weight",
+            "text": "Specific weight.",
+            "misconception": "m07-specific-weight"
+          }
+        ],
+        "correct": ["compressibility"]
+      },
+      "workedSolution": "Compressibility measures the fractional volume decrease under a pressure increase. Gases generally change volume much more than liquids for comparable pressure changes.",
+      "hint": ["The volume changes even with no flow through the container."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "schaum-fluids-wp",
+      "chapter": "1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/fluid-compressibility.golden.json",
+  "quick": true,
+  "calculator": false
+}

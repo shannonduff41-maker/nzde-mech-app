@@ -1,0 +1,54 @@
+---
+id: DE4101.m06.l04
+title: 'The tensile test'
+skills: [DE4101.LO2.s05, DE4101.LO2.s06, DE4101.LO2.s07]
+minutes: 8
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A tensile test separates stiffness, strength and ductility. A single breaking load does not tell you how the material deformed along the way.
+
+</Why>
+
+## From specimen to curve
+
+Measure the original gauge diameter and mark the gauge length. Grip the enlarged ends, apply increasing axial tension, and measure load and gauge extension together. Divide by original area and gauge length to plot engineering stress and strain. Initial slope gives $E$. Proportionality ends when the plot departs from its straight line. The elastic limit is the last stress with no permanent strain on unloading. Steel can show an upper yield peak and a lower plateau. For gradual yielding use the intersection with a parallel line offset by two thousandths strain. Maximum engineering stress is the UTS. Fit the unloaded halves together for gauge elongation and measure the narrowest section for area reduction.
+
+## Virtual tensile test
+
+Run steel first and then compare the aluminium trace. Take your own readings from the table before switching to the converted plot. This pre-lab uses fictional measurements for practising the analysis.
+
+<Figure
+  component="materials/TensileLab"
+  props={{ seed: 410604 }}
+  caption="Choose a material, measure the trace and compare your calculations with the model."
+  alt="An interactive tensile test with a selectable material, load–extension chart, data table and answer fields. The Convert control displays engineering stress and strain."
+/>
+
+<WorkedExample template="DE4101.m06.t.tensile-ductility-data" seed={410604} />
+
+[Practise labelling a curve](/practice/DE4101.m06.l04?template=DE4101.m06.t.tensile-curve-label).
+
+<Check template="DE4101.m06.t.tensile-ductility-data" count={1} />
+
+<Check template="DE4101.m06.t.wire-test-e" count={1} />
+
+<Check template="DE4101.m06.t.strain-quick" count={1} />
+
+<Video id="tensile-test-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="26" pages="270–281" />
+  <Cite book="mott-asm" section="Stress–strain behaviour" />
+</FurtherReading>

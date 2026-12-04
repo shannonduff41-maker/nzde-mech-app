@@ -1,0 +1,50 @@
+---
+id: DE4101.m06.l05
+title: 'Fracture and compression tests'
+skills: [DE4101.LO2.s06, DE4101.LO2.s08]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+Two test coupons can reach similar peak stresses yet give very different warning before failure.
+
+</Why>
+
+## Use the evidence around the fracture
+
+A ductile metal can deform permanently before failure. After the maximum engineering tensile stress it may neck locally and leave mating cup-and-cone faces. A brittle material can fracture at small strain with little deformation. Compression data ask a different question. A short specimen loaded concentrically between flat platens reduces the chance that instability controls the result. Record the maximum load before brittle failure and divide its magnitude by the original contact area. Report compressive strength as a positive magnitude.
+
+In a sketch of the compression test, show the platens and the axis of both inward forces.
+
+<Figure
+  component="materials/StressStrainCurve"
+  props={{ material: 'brittle' }}
+  caption="An illustrative brittle tensile curve."
+  alt="Stress rises to fracture with little strain. The maximum and fracture occur at the same point."
+/>
+
+<WorkedExample template="DE4101.m06.t.compression-test-explain" seed={410605} />
+
+<Check template="DE4101.m06.t.compression-test-explain" count={1} />
+
+<Check template="DE4101.m06.t.ductile-brittle" count={1} />
+
+<Check template="DE4101.m06.t.brittle-failure" count={1} />
+
+<Video id="ductility-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="26" pages="270–281" />
+  <Cite book="bolton-es6" chapter="3" />
+</FurtherReading>

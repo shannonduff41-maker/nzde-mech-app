@@ -1,0 +1,112 @@
+{
+  "id": "DE4101.m07.t.hydrostatic-pressure",
+  "title": "Pressure at a tank tapping",
+  "skills": ["DE4101.LO3.s03"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "exam",
+  "params": {
+    "h": {
+      "kind": "choice",
+      "values": [1.35, 2.45, 3.25, 4.65],
+      "unit": "m"
+    }
+  },
+  "stem": "A pressure tap is {{h|m}} vertically below the surface of an open freshwater tank. The water is still, with density {{rho_water|kg/m^3}}. Take $g$ = {{g|m/s^2}} and local atmospheric pressure {{p_atm|kPa|4sf}}. Measure depth downwards.",
+  "steps": [
+    {
+      "id": "gauge",
+      "prompt": "Calculate the gauge pressure in kPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelGauge",
+        "check": "(rho_water*h)*g",
+        "unit": "kPa",
+        "nonZero": true
+      },
+      "workedSolution": "Use $p_g=\\rho gh$ with {{rho_water|kg/m^3}}, {{g|m/s^2}} and the vertical depth {{h|m}}. Convert Pa to kPa. Result {{modelGauge|kPa|3sf}}.",
+      "hint": [
+        "Start at the free surface where gauge pressure is zero.",
+        "Multiply the weight per cubic metre by the vertical depth."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rho_water|kg/m^3}}*{{g|m/s^2}}*{{h|m}}/1000 STO A",
+          "result": "{{modelGauge|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "head-pressure-missing-gravity",
+          "expr": "rho_water*(1 m/s^2)*h",
+          "feedback": "The weight of the column includes gravity. Multiply density by g."
+        }
+      ]
+    },
+    {
+      "id": "absolute",
+      "prompt": "Calculate the absolute pressure in kPa.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "p_atm+$gauge",
+        "check": "g*(p_atm/g+rho_water*h)",
+        "unit": "kPa",
+        "nonZero": true
+      },
+      "workedSolution": "Add ambient pressure {{p_atm|kPa|4sf}} to the unrounded gauge pressure ({{modelGauge|kPa|3sf}} shown). Result {{modelAbsolute|kPa|3sf}}.",
+      "hint": ["Shift the pressure datum to a vacuum."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{p_atm|kPa|4sf}}+A",
+          "result": "{{modelAbsolute|kPa|10sf}}"
+        }
+      ],
+      "followThrough": ["gauge"],
+      "misconceptions": [
+        {
+          "id": "absolute-uses-gauge",
+          "expr": "rho_water*g*h",
+          "feedback": "Add local atmospheric pressure to the gauge reading."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/hydrostatic-pressure.golden.json",
+  "derived": {
+    "modelGauge": "rho_water*g*h",
+    "modelAbsolute": "p_atm+rho_water*g*h"
+  },
+  "examStyle": {
+    "section": "Fluids and Hydrostatics",
+    "typicalMarks": 3
+  },
+  "diagram": {
+    "component": "fluids/TankLayers",
+    "props": {
+      "layers": [
+        {
+          "name": "'Water'",
+          "depth": "h",
+          "density": "rho_water"
+        }
+      ],
+      "showResults": false
+    }
+  }
+}

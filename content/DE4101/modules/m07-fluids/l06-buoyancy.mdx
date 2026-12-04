@@ -1,0 +1,51 @@
+---
+id: DE4101.m07.l06
+title: 'Buoyancy and floating equilibrium'
+skills: [DE4101.LO3.s08]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A retrievable instrument can feel lighter when submerged because the water carries part of its load.
+
+</Why>
+
+## Weigh the displaced fluid
+
+Pressure increases with depth. The resultant fluid force on a submerged body acts upwards and equals the weight of the fluid displaced. If only part of the body is in the water, count just the submerged volume. A body floating freely at rest displaces its own weight in water. A fully immersed body can remain at rest while supported by a line. The line carries the difference between its weight and the upthrust when weight is greater. Take upwards as positive.
+
+<Formula
+  id="archimedes-upthrust"
+  tex="F_B=\rho gV"
+  symbols={{
+    F_B: { unit: 'N', meaning: 'upthrust' },
+    rho: { unit: 'kg/m³', meaning: 'fluid density' },
+    g: { unit: 'm/s²', meaning: 'gravitational acceleration' },
+    V: { unit: 'm³', meaning: 'submerged volume' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m07.t.buoyancy-basic" seed={410706} />
+
+<Check template="DE4101.m07.t.buoyancy-basic" count={1} />
+
+<Check template="DE4101.m07.t.float-displacement" count={1} />
+
+<Check template="DE4101.m07.t.buoyancy-apparent-weight" count={1} />
+
+<Video id="buoyancy-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="29" pages="300–313" />
+</FurtherReading>

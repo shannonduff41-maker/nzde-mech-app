@@ -1,0 +1,64 @@
+---
+id: DE4101.m07.l01
+title: 'Fluid properties'
+skills: [DE4101.LO3.s01, DE4101.LO3.s02]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A litre of oil and a litre of water need the same container space, but they can have different masses and flow quite differently.
+
+</Why>
+
+## Keep mass, weight and volume separate
+
+Density is mass per volume. Specific volume reverses that ratio. Relative density (specific gravity) compares density with a stated reference, usually water for liquids. Specific weight divides weight by volume, so it includes $g$. Viscosity describes resistance to shearing of neighbouring layers. Compressibility describes how much volume changes with pressure. A liquid can be viscous while remaining nearly incompressible.
+
+<Formula
+  id="fluid-density"
+  tex="\rho=m/V"
+  symbols={{
+    rho: { unit: 'kg/m³', meaning: 'density' },
+    m: { unit: 'kg', meaning: 'mass' },
+    V: { unit: 'm³', meaning: 'volume' },
+  }}
+/>
+
+<Formula
+  id="fluid-specific-weight"
+  tex="\gamma=\rho g"
+  symbols={{
+    gamma: { unit: 'N/m³', meaning: 'specific weight' },
+    rho: { unit: 'kg/m³', meaning: 'density' },
+    g: { unit: 'm/s²', meaning: 'gravitational acceleration' },
+  }}
+/>
+
+<WorkedExample
+  template="DE4101.m07.t.density-sg-specific-weight"
+  seed={410701}
+/>
+
+<Check template="DE4101.m07.t.density-sg-specific-weight" count={1} />
+
+<Check template="DE4101.m07.t.fluid-property-choice" count={1} />
+
+<Check template="DE4101.m07.t.specific-volume" count={1} />
+
+<Video id="fluids-density-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="15" pages="169–174" />
+  <Cite book="schaum-fluids-wp" chapter="1" />
+</FurtherReading>

@@ -1,0 +1,60 @@
+{
+  "id": "DE4101.m07.t.float-displacement",
+  "title": "Displacement volume of a floating body",
+  "skills": ["DE4101.LO3.s08"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "core",
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [2.25, 3.15, 4.45, 5.85],
+      "unit": "kg"
+    }
+  },
+  "stem": "A sealed instrument of mass {{mass|kg}} floats at rest in fresh water of density {{rho_water|kg/m^3}}. Ignore surface tension and other forces. Take upwards as positive.",
+  "steps": [
+    {
+      "id": "displacement",
+      "prompt": "Determine the volume of water displaced in litres.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelDisplacement",
+        "check": "mass*g/(rho_water*g)",
+        "unit": "L",
+        "nonZero": true
+      },
+      "workedSolution": "At equilibrium the water displaced has mass {{mass|kg}}. Use $V=m/\\rho$ with {{rho_water|kg/m^3}} and convert to litres. Result {{modelDisplacement|L|3sf}}.",
+      "hint": ["Balance upthrust with the weight of the instrument."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1000*{{mass|kg}}/{{rho_water|kg/m^3}}",
+          "result": "{{modelDisplacement|L|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "floating-volume-inverts-density",
+          "expr": "(rho_water/mass)/(1 m^-3)*1 L",
+          "feedback": "Divide the displaced mass by water density."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/float-displacement.golden.json",
+  "derived": {
+    "modelDisplacement": "mass/rho_water"
+  },
+  "quick": true
+}

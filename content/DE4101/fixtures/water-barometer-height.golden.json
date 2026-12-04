@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "An evacuated tube stands over an open water cistern."
+    },
+    "expected": {
+      "head": 10.326197757390418,
+      "limit": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "A theoretical barometer uses an ideal vacuum above its water column."
+    },
+    "expected": {
+      "head": 10.326197757390418,
+      "limit": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "Imagine replacing the mercury in a cistern barometer with water and keeping the top evacuated."
+    },
+    "expected": {
+      "head": 10.326197757390418,
+      "limit": null
+    }
+  }
+]

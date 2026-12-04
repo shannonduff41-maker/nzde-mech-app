@@ -63,9 +63,11 @@ function CurvePanel({
 /** Show an illustrative engineering stress–strain curve and magnify yielding when applicable. */
 export function StressStrainCurve({
   material,
+  quiz = false,
   mode = 'light',
 }: {
   material: MaterialKind;
+  quiz?: boolean;
   mode?: DiagramMode;
 }) {
   const { name, points, ultimate, fracture, detail, explanation } =
@@ -98,10 +100,15 @@ export function StressStrainCurve({
           },
         ]
       : visible;
+  const lettered = quiz && material === 'mild-steel';
   return (
     <Diagram
       title={title}
-      description={description}
+      description={
+        lettered
+          ? 'Lettered tensile curve. In the enlargement, A marks the straight initial segment, B its first peak and C the branch after the drop. In the full trace, D is the highest point, E the falling segment and F the last recorded point.'
+          : description
+      }
       world={{ x: 0, y: 0, width: 10, height: detail ? 10.1 : 3.7 }}
       height={detail ? 735 : 350}
       padding={42}
@@ -117,13 +124,21 @@ export function StressStrainCurve({
       <WorldLabel
         at={full(ultimate)}
         dy={ultimate === fracture ? 14 : -12}
-        text={ultimate === fracture ? 'Fracture' : 'UTS'}
+        text={lettered ? 'D' : ultimate === fracture ? 'Fracture' : 'UTS'}
       />
       {ultimate !== fracture && (
         <>
           <Dot at={full(fracture)} open />
-          <WorldLabel at={full(fracture)} dx={-6} dy={16} text="Fracture" />
+          <WorldLabel
+            at={full(fracture)}
+            dx={-6}
+            dy={16}
+            text={lettered ? 'F' : 'Fracture'}
+          />
         </>
+      )}
+      {lettered && (
+        <WorldLabel at={full({ x: 0.202, y: 384 })} dy={-13} text="E" />
       )}
       {detail && (
         <>
@@ -151,30 +166,49 @@ export function StressStrainCurve({
               />
             </>
           )}
-          {detail.features.map(({ label, point, side }) => {
-            const at = small(point);
-            return (
-              <g key={label}>
-                <Dot at={at} />
-                <Line
-                  from={at}
-                  to={{
-                    x: at.x + 0.85,
-                    y: at.y + 0.53 * side * (label === 'Lower yield' ? -1 : 1),
-                  }}
-                />
-                <WorldLabel
-                  at={{
-                    x: at.x + 0.85,
-                    y: at.y + 0.53 * side * (label === 'Lower yield' ? -1 : 1),
-                  }}
-                  dx={30}
-                  dy={side * -8}
-                  text={label}
-                />
-              </g>
-            );
-          })}
+          {lettered && (
+            <>
+              <WorldLabel
+                at={small({ x: 0.0007, y: 140 })}
+                dx={11}
+                dy={12}
+                text="A"
+              />
+              <WorldLabel
+                at={small(detail.features[0]?.point ?? { x: 0, y: 0 })}
+                dy={-14}
+                text="B"
+              />
+              <WorldLabel at={small({ x: 0.009, y: 254 })} dy={-12} text="C" />
+            </>
+          )}
+          {!lettered &&
+            detail.features.map(({ label, point, side }) => {
+              const at = small(point);
+              return (
+                <g key={label}>
+                  <Dot at={at} />
+                  <Line
+                    from={at}
+                    to={{
+                      x: at.x + 0.85,
+                      y:
+                        at.y + 0.53 * side * (label === 'Lower yield' ? -1 : 1),
+                    }}
+                  />
+                  <WorldLabel
+                    at={{
+                      x: at.x + 0.85,
+                      y:
+                        at.y + 0.53 * side * (label === 'Lower yield' ? -1 : 1),
+                    }}
+                    dx={30}
+                    dy={side * -8}
+                    text={label}
+                  />
+                </g>
+              );
+            })}
         </>
       )}
     </Diagram>

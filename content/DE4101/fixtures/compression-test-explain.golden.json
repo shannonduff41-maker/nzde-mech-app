@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "A lab compares the crushing strength of squat mortar samples."
+    },
+    "expected": {
+      "method": null,
+      "reading": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A short ceramic sample must be tested for compressive strength."
+    },
+    "expected": {
+      "method": null,
+      "reading": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A technician compares two batches of plaster using short compression coupons."
+    },
+    "expected": {
+      "method": null,
+      "reading": ["correct"]
+    }
+  }
+]

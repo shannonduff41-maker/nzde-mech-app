@@ -1,0 +1,95 @@
+{
+  "id": "DE4101.m07.t.bulb-thermometer-apparatus",
+  "title": "Interpret a water-column gas thermometer",
+  "skills": ["DE4101.LO3.s03", "DE4101.LO3.s05"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "exam",
+  "params": {
+    "head": {
+      "kind": "choice",
+      "values": [0.18, 0.28, 0.38, 0.48],
+      "unit": "m"
+    }
+  },
+  "stem": "A gas thermometer bulb communicates with the left limb of a U-tube partly filled with water. The open surface on the right stands {{head|m}} above the left surface. Treat the water as static at each reading and ignore gas head. Use {{rho_water|kg/m^3}}, $g$ = {{g|m/s^2}} and ambient pressure {{p_atm|kPa|4sf}}.",
+  "steps": [
+    {
+      "id": "absolute",
+      "prompt": "Calculate the gas pressure in kPa absolute.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelAbsolute",
+        "check": "g*(p_atm/g+rho_water*head)",
+        "unit": "kPa",
+        "nonZero": true
+      },
+      "workedSolution": "Use $p_\\mathrm{abs}=p_\\mathrm{atm}+\\rho gh$ with {{p_atm|kPa|4sf}}, {{rho_water|kg/m^3}}, {{g|m/s^2}} and {{head|m}}. Add the head in kPa. Result {{modelAbsolute|kPa|3sf}}.",
+      "hint": ["The side open to the atmosphere has the higher surface."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{p_atm|kPa|4sf}}+{{rho_water|kg/m^3}}*{{g|m/s^2}}*{{head|m}}/1000",
+          "result": "{{modelAbsolute|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "bulb-uses-gauge-value",
+          "expr": "rho_water*g*head",
+          "feedback": "The bulb pressure is requested relative to vacuum. Add ambient pressure."
+        }
+      ]
+    },
+    {
+      "id": "factors",
+      "prompt": "Explain two ways the column could change without moving the apparatus.",
+      "marks": 2,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "At fixed gas amount, warming the gas tends to increase its pressure and raise the open-side level relative to the bulb side. Increasing the external atmospheric pressure at the same gas temperature tends to reduce the level difference.",
+        "keyPoints": [
+          {
+            "text": "Links changing gas temperature to a change in gas pressure.",
+            "marks": 1
+          },
+          {
+            "text": "Links changing atmospheric pressure to the pressure difference driving the column.",
+            "marks": 1
+          }
+        ]
+      },
+      "hint": ["Consider one cause on each side of the liquid."],
+      "workedSolution": "At fixed gas amount, warming the gas tends to increase its pressure and raise the open-side level relative to the bulb side. Increasing the external atmospheric pressure at the same gas temperature tends to reduce the level difference."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/bulb-thermometer-apparatus.golden.json",
+  "derived": {
+    "modelAbsolute": "p_atm+rho_water*g*head"
+  },
+  "examStyle": {
+    "section": "Fluids and Hydrostatics",
+    "typicalMarks": 4
+  },
+  "diagram": {
+    "component": "fluids/Manometer",
+    "props": {
+      "kind": "'bulb'",
+      "model": {
+        "pressure": "(p_atm + rho_water*g*head) to Pa",
+        "density": "rho_water"
+      },
+      "showResults": false
+    }
+  }
+}

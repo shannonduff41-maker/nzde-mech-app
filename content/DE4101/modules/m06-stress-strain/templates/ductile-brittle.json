@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m06.t.ductile-brittle",
+  "title": "Classify a fractured tensile coupon",
+  "skills": ["DE4101.LO2.s05", "DE4101.LO2.s06", "DE4101.LO2.s08"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A failed fastener has a narrowed waist and mating cup-and-cone faces.",
+        "After the tensile test, a metal coupon is visibly necked near the fracture.",
+        "The two halves of a test bar fit into a cup-and-cone shape. The diameter falls sharply near the break."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "behaviour",
+      "prompt": "Identify the behaviour indicated by the fracture evidence.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "brittle",
+            "text": "Brittle behaviour because fracture eventually occurred.",
+            "misconception": "m06-brittle"
+          },
+          {
+            "id": "ductile",
+            "text": "Ductile behaviour with local plastic narrowing."
+          },
+          {
+            "id": "elastic",
+            "text": "Fully elastic behaviour until fracture.",
+            "misconception": "m06-elastic"
+          }
+        ],
+        "correct": ["ductile"]
+      },
+      "workedSolution": "A permanent neck and a cup-and-cone fracture indicate substantial deformation before failure. The final fractured section is smaller than the original.",
+      "hint": ["Look for permanent shape change beside the break."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bolton-es6",
+      "chapter": "3"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/ductile-brittle.golden.json",
+  "diagram": {
+    "component": "materials/TensileSpecimen",
+    "props": {
+      "gaugeLength": 45,
+      "diameter": 9
+    }
+  },
+  "quick": true,
+  "calculator": false
+}

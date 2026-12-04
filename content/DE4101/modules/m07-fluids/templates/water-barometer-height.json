@@ -1,0 +1,101 @@
+{
+  "id": "DE4101.m07.t.water-barometer-height",
+  "title": "Ideal water barometer and suction lift",
+  "skills": ["DE4101.LO3.s03", "DE4101.LO3.s04"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "An evacuated tube stands over an open water cistern.",
+        "A theoretical barometer uses an ideal vacuum above its water column.",
+        "Imagine replacing the mercury in a cistern barometer with water and keeping the top evacuated."
+      ]
+    }
+  },
+  "stem": "{{scenario}} Use {{p_atm|kPa|4sf}} atmospheric pressure, {{rho_water|kg/m^3}} water density and $g$ = {{g|m/s^2}}. Neglect water vapour pressure in the ideal barometer.",
+  "steps": [
+    {
+      "id": "head",
+      "prompt": "Find the ideal column height in metres.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelHead",
+        "check": "(p_atm/g)/rho_water",
+        "unit": "m",
+        "nonZero": true
+      },
+      "workedSolution": "Balance pressure against liquid head, $h=p_\\mathrm{atm}/(\\rho g)$. Use {{p_atm|Pa}}, {{rho_water|kg/m^3}} and {{g|m/s^2}}. Result {{modelHead|m|3sf}}.",
+      "hint": [
+        "Only atmospheric pressure pushes water up towards the ideal vacuum."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1000*{{p_atm|kPa|4sf}}/({{rho_water|kg/m^3}}*{{g|m/s^2}})",
+          "result": "{{modelHead|m|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "water-head-uses-mercury-density",
+          "expr": "p_atm/(rho_Hg*g)",
+          "feedback": "An equal pressure supports a taller column of less-dense water."
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "prompt": "Explain why a real pump cannot lift water through the full ideal height on its suction side.",
+      "marks": 2,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "The pressure at the inlet must remain above the vapour pressure, with a margin for pump operation. Flow losses and elevation reduce the pressure available at the inlet.",
+        "keyPoints": [
+          {
+            "text": "Water can vapourise or cavitate as absolute inlet pressure approaches vapour pressure.",
+            "marks": 1
+          },
+          {
+            "text": "Suction line losses and required inlet pressure margin reduce the usable lift.",
+            "marks": 1
+          }
+        ]
+      },
+      "hint": [
+        "Consider the pressure required to keep water liquid at the pump inlet."
+      ],
+      "workedSolution": "The pressure at the inlet must remain above the vapour pressure, with a margin for pump operation. Flow losses and elevation reduce the pressure available at the inlet."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/water-barometer-height.golden.json",
+  "derived": {
+    "modelHead": "p_atm/(rho_water*g)"
+  },
+  "examStyle": {
+    "section": "Fluids and Hydrostatics",
+    "typicalMarks": 4
+  },
+  "diagram": {
+    "component": "fluids/Barometer",
+    "props": {
+      "liquid": "'Water'",
+      "density": "rho_water",
+      "atmosphere": "(p_atm) to Pa",
+      "showHeight": false,
+      "showPressure": true
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "DE4101.m07.t.mercury-barometer",
+  "title": "Calculate pressure from mercury column height",
+  "skills": ["DE4101.LO3.s04"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "exam",
+  "params": {
+    "head": {
+      "kind": "choice",
+      "values": [716, 733, 748, 768],
+      "unit": "mm"
+    }
+  },
+  "stem": "At a coastal observation hut, the vertical height of a sealed mercury barometer column above its cistern is {{head|mm}}. Neglect vapour pressure and capillarity. Use {{rho_Hg|kg/m^3}} and $g$ = {{g|m/s^2}}.",
+  "steps": [
+    {
+      "id": "pressure",
+      "prompt": "Determine atmospheric pressure in kPa.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelPressure",
+        "check": "(head/(1 mm))*(133.322 Pa)*((rho_Hg*g*1 mm)/(133.322 Pa))",
+        "unit": "kPa",
+        "nonZero": true
+      },
+      "workedSolution": "Use $p_\\mathrm{atm}=\\rho gh$. Multiply {{rho_Hg|kg/m^3}} by {{g|m/s^2}} and {{head|m}}. The conventional 1 mmHg equals 133.322 Pa. For this actual column use the stated density and gravity, which give 133.416 Pa per mm. Result {{modelPressure|kPa|3sf}}.",
+      "hint": [
+        "Balance at the level of the cistern free surface.",
+        "Convert the measured height from millimetres to metres."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rho_Hg|kg/m^3}}*{{g|m/s^2}}*{{head|mm}}/10^6",
+          "result": "{{modelPressure|kPa|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "barometer-adds-atmosphere",
+          "expr": "p_atm+rho_Hg*g*head",
+          "feedback": "The column balances absolute atmospheric pressure with vacuum above it."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/mercury-barometer.golden.json",
+  "derived": {
+    "modelPressure": "rho_Hg*g*head"
+  },
+  "examStyle": {
+    "section": "Fluids and Hydrostatics",
+    "typicalMarks": 2
+  },
+  "diagram": {
+    "component": "fluids/Barometer",
+    "props": {
+      "liquid": "'Mercury'",
+      "density": "rho_Hg",
+      "atmosphere": "(rho_Hg*g*head) to Pa",
+      "showHeight": true,
+      "showPressure": false
+    }
+  }
+}

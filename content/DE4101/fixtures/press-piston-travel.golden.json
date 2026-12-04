@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "small": 11,
+      "large": 28,
+      "stroke": 18
+    },
+    "expected": {
+      "output": 2.7780612244897958
+    }
+  },
+  {
+    "params": {
+      "small": 13,
+      "large": 36,
+      "stroke": 24
+    },
+    "expected": {
+      "output": 3.12962962962963
+    }
+  },
+  {
+    "params": {
+      "small": 15,
+      "large": 44,
+      "stroke": 36
+    },
+    "expected": {
+      "output": 4.183884297520661
+    }
+  }
+]

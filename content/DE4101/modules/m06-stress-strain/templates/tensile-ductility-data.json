@@ -1,0 +1,125 @@
+{
+  "id": "DE4101.m06.t.tensile-ductility-data",
+  "title": "Measure ductility after fracture",
+  "skills": [
+    "DE4101.LO2.s02",
+    "DE4101.LO2.s05",
+    "DE4101.LO2.s06",
+    "DE4101.LO2.s07"
+  ],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "core",
+  "params": {
+    "d": {
+      "kind": "choice",
+      "values": [8, 9, 10, 11],
+      "unit": "mm"
+    },
+    "L": {
+      "kind": "choice",
+      "values": [40, 45, 50, 55],
+      "unit": "mm"
+    },
+    "afterD": {
+      "kind": "choice",
+      "values": [5.2, 6.1, 6.7, 7.3],
+      "unit": "mm"
+    },
+    "afterL": {
+      "kind": "choice",
+      "values": [57, 58, 60, 61],
+      "unit": "mm"
+    }
+  },
+  "stem": "A tensile coupon starts with diameter {{d|mm}} and gauge length {{L|mm}}. When the broken halves are fitted together unloaded, the marks are {{afterL|mm}} apart and the smallest diameter is {{afterD|mm}}. Extension and loss of area are reported as positive.",
+  "steps": [
+    {
+      "id": "elongation",
+      "prompt": "Calculate percentage elongation after fracture. Enter the number before the percent sign.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelElongation",
+        "check": "100*afterL/L-100",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Use $100(L_f-L_0)/L_0$. Subtract {{L|mm}} from {{afterL|mm}}, then divide by {{L|mm}} and multiply by 100. The result is a percentage. Result {{modelElongation|1|3sf}}.",
+      "hint": [
+        "Use the fitted unloaded halves.",
+        "Use the original gauge length as the denominator."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "100*({{afterL|mm}}-{{L|mm}})/{{L|mm}}",
+          "result": "{{modelElongation|1|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "elongation-final-denominator",
+          "expr": "100*(afterL-L)/afterL",
+          "feedback": "Use the original marked length as the reference."
+        }
+      ]
+    },
+    {
+      "id": "reduction",
+      "prompt": "Calculate the percentage reduction of area. Enter the number before the percent sign.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelReduction",
+        "check": "100*(d-afterD)*(d+afterD)/d^2",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Use $100(1-d_f^2/d_0^2)$. Square the ratio of {{afterD|mm}} to {{d|mm}}, subtract from one, then multiply by 100. The result is a percentage. Result {{modelReduction|1|3sf}}.",
+      "hint": [
+        "Area depends on diameter squared.",
+        "Use the neck diameter for the smallest section."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "100*(1-({{afterD|mm}}/{{d|mm}})^2)",
+          "result": "{{modelReduction|1|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "reduction-uses-diameters",
+          "expr": "100*(d-afterD)/d",
+          "feedback": "The diameter ratio must be squared to obtain the area ratio."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/tensile-ductility-data.golden.json",
+  "derived": {
+    "modelElongation": "100*(afterL-L)/L",
+    "modelReduction": "100*(1-afterD^2/d^2)"
+  },
+  "diagram": {
+    "component": "materials/TensileSpecimen",
+    "props": {
+      "gaugeLength": "L",
+      "diameter": "d"
+    }
+  },
+  "constraints": ["afterL/L < 1.40", "afterD/d < 0.88"]
+}

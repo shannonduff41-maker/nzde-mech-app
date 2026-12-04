@@ -1,0 +1,63 @@
+---
+id: DE4101.m06.l02
+title: 'Strain and Young’s modulus'
+skills: [DE4101.LO2.s02, DE4101.LO2.s03]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A detector rod can change length under load even while it stays below the stress that would leave a permanent set.
+
+</Why>
+
+## Convert extension to strain
+
+Compare the extension with the original gauge length. Strain has no units because the two lengths use the same unit. In the proportional range of a uniaxial test, stress rises linearly with strain. Young’s modulus is the slope. Higher $E$ means less strain for the same stress. Elastic strain recovers on unloading. The extension formula applies to a uniform member with a constant axial force and a linear elastic response.
+
+<Formula
+  id="axial-strain"
+  tex="\varepsilon = \delta/L"
+  symbols={{
+    varepsilon: { unit: '1', meaning: 'strain ratio' },
+    delta: { unit: 'mm', meaning: 'signed length change' },
+    L: { unit: 'mm', meaning: 'original gauge length' },
+  }}
+/>
+
+<Formula
+  id="youngs-modulus-and-extension"
+  tex="\delta = \frac{F L}{A E}"
+  symbols={{
+    delta: { unit: 'mm', meaning: 'length change' },
+    F: { unit: 'N', meaning: 'axial force' },
+    L: { unit: 'mm', meaning: 'original length' },
+    A: { unit: 'mm²', meaning: 'original cross-sectional area' },
+    E: { unit: 'MPa', meaning: 'Young’s modulus' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m06.t.tie-bar-extension" seed={410602} />
+
+<Check template="DE4101.m06.t.tie-bar-extension" count={1} />
+
+<Check template="DE4101.m06.t.strain-quick" count={1} />
+
+<Check template="DE4101.m06.t.elastic-recovery" count={1} />
+
+<Video id="axial-modulus-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="26" pages="270–281" />
+  <Cite book="bolton-es6" chapter="3" />
+</FurtherReading>

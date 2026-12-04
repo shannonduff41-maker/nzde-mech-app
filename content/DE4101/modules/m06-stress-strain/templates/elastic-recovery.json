@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m06.t.elastic-recovery",
+  "title": "Distinguish elastic recovery from plastic strain",
+  "skills": ["DE4101.LO2.s02", "DE4101.LO2.s03", "DE4101.LO2.s06"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A tensile specimen is unloaded after a small force in the initial linear elastic range.",
+        "A rod is pulled gently within its proportional limit and then the tension is removed.",
+        "A seated test sample develops elastic strain only. The machine returns its force to zero."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "recovery",
+      "prompt": "Explain what happens on removing the load.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "stiffer",
+            "text": "The modulus is the total change in length.",
+            "misconception": "m06-stiffer"
+          },
+          {
+            "id": "permanent",
+            "text": "All extension is permanent even in the initial straight region.",
+            "misconception": "m06-permanent"
+          },
+          {
+            "id": "recover",
+            "text": "The elastic part of the extension is recovered."
+          }
+        ],
+        "correct": ["recover"]
+      },
+      "workedSolution": "In this linear elastic loading cycle, the strain returns to zero at zero stress. Plastic extension would require loading beyond the elastic range.",
+      "hint": ["The sample is still in the linear elastic range."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/elastic-recovery.golden.json",
+  "diagram": {
+    "component": "materials/StressStrainCurve",
+    "props": {
+      "material": "'mild-steel'"
+    }
+  },
+  "quick": true,
+  "calculator": false
+}

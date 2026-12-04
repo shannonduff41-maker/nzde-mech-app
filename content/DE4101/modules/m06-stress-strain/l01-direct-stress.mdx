@@ -1,0 +1,50 @@
+---
+id: DE4101.m06.l01
+title: 'Direct stress'
+skills: [DE4101.LO2.s01]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A slender rod can carry the same force as a thicker rod while putting much more demand on its material.
+
+</Why>
+
+## Use the loaded section
+
+Direct stress is the axial force spread over the cross-section. Use the area perpendicular to the load. A rectangular face uses width times thickness, a solid round section uses $\pi d^2/4$, and a tube uses the outside circle area minus the bore area. Take tension as positive and compression as negative when the question asks for signed stress. With force in newtons and area in square millimetres, the numerical result is in megapascals.
+
+<Formula
+  id="direct-stress"
+  tex="\sigma = F/A"
+  symbols={{
+    sigma: { unit: 'MPa', meaning: 'signed direct stress' },
+    F: { unit: 'N', meaning: 'signed axial force' },
+    A: { unit: 'mm²', meaning: 'cross-sectional area' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m06.t.direct-stress" seed={410601} />
+
+<Check template="DE4101.m06.t.direct-stress" count={1} />
+
+<Check template="DE4101.m06.t.hollow-stress" count={1} />
+
+<Check template="DE4101.m06.t.rectangular-stress" count={1} />
+
+<Video id="axial-stress-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="26" pages="270–281" />
+</FurtherReading>

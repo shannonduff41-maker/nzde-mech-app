@@ -1,0 +1,70 @@
+{
+  "id": "DE4101.m07.t.mercury-column-height",
+  "title": "Calculate mercury column height",
+  "skills": ["DE4101.LO3.s04"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "core",
+  "params": {
+    "p": {
+      "kind": "choice",
+      "values": [95.4, 98.7, 100, 102],
+      "unit": "kPa"
+    }
+  },
+  "stem": "A mercury barometer at a weather station reads absolute atmospheric pressure {{p|kPa}}. Ignore vapour pressure and capillarity. Use density {{rho_Hg|kg/m^3}} and $g$ = {{g|m/s^2}}.",
+  "steps": [
+    {
+      "id": "head",
+      "prompt": "Calculate the vertical mercury-column height in mm.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelHead",
+        "check": "(p/(133.322 Pa))*1 mm*(133.322 Pa/(rho_Hg*g*1 mm))",
+        "unit": "mm",
+        "nonZero": true
+      },
+      "workedSolution": "Use $h=p/(\\rho g)$ with {{p|Pa}}, {{rho_Hg|kg/m^3}} and {{g|m/s^2}}. Convert the calculated height from metres to millimetres. Result {{modelHead|mm|3sf}}.",
+      "hint": ["Solve the pressure balance for vertical height."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "10^6*{{p|kPa}}/({{rho_Hg|kg/m^3}}*{{g|m/s^2}})",
+          "result": "{{modelHead|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "barometer-assumes-water",
+          "expr": "p/(rho_water*g)",
+          "feedback": "Use mercury density for a mercury barometer."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "29",
+      "pages": "300–313"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/mercury-column-height.golden.json",
+  "derived": {
+    "modelHead": "p/(rho_Hg*g)"
+  },
+  "diagram": {
+    "component": "fluids/Barometer",
+    "props": {
+      "liquid": "'Mercury'",
+      "density": "rho_Hg",
+      "atmosphere": "(p) to Pa",
+      "showHeight": false,
+      "showPressure": true
+    }
+  },
+  "quick": true
+}

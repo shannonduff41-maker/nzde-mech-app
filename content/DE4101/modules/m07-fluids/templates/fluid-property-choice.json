@@ -1,0 +1,61 @@
+{
+  "id": "DE4101.m07.t.fluid-property-choice",
+  "title": "Identify viscosity in a flow observation",
+  "skills": ["DE4101.LO3.s02"],
+  "outcomes": ["DE4101.LO3"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Two equal-density oils resist shearing by different amounts at the same temperature.",
+        "A syrup layer takes a larger shear force than water when driven at the same shear rate.",
+        "Two liquid layers are forced to slide at the same rate in different instruments. One liquid needs a larger shear stress."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "property",
+      "prompt": "Identify the property that explains the resistance to shearing.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "density",
+            "text": "Density.",
+            "misconception": "m07-density"
+          },
+          {
+            "id": "compressibility",
+            "text": "Compressibility.",
+            "misconception": "m07-compressibility"
+          },
+          {
+            "id": "viscosity",
+            "text": "Viscosity."
+          }
+        ],
+        "correct": ["viscosity"]
+      },
+      "workedSolution": "Viscosity describes how much shear stress is needed to slide adjacent layers past one another at a given rate for a Newtonian fluid.",
+      "hint": ["Concentrate on the sliding layers."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "15",
+      "pages": "169–174"
+    },
+    {
+      "book": "schaum-fluids-wp",
+      "chapter": "1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/fluid-property-choice.golden.json",
+  "quick": true,
+  "calculator": false
+}

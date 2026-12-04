@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "ultimate": 336,
+      "safety": 2.8
+    },
+    "expected": {
+      "allow": 120.00000000000001
+    }
+  },
+  {
+    "params": {
+      "ultimate": 390,
+      "safety": 3.2
+    },
+    "expected": {
+      "allow": 121.875
+    }
+  },
+  {
+    "params": {
+      "ultimate": 438,
+      "safety": 3.6
+    },
+    "expected": {
+      "allow": 121.66666666666666
+    }
+  }
+]

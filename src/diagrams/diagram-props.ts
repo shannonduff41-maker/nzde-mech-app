@@ -173,6 +173,29 @@ export const diagramSchemas = {
       })
       .optional(),
   }),
+  'materials/TensileLab': z.strictObject({
+    seed: z.int().min(0).max(0xffffffff),
+  }),
+  'fluids/HydraulicPress': z.strictObject({ small: positive, large: positive }),
+  'fluids/DamWall': z.strictObject({
+    depth: positive,
+    density: positive,
+    showResults: bool,
+  }),
+  'materials/AxialSection': z.strictObject({
+    section: z.discriminatedUnion('shape', [
+      z.strictObject({
+        shape: z.literal('rectangle'),
+        sides: z.tuple([positive, positive]).optional(),
+      }),
+      z.strictObject({
+        shape: z.literal('annulus'),
+        diameters: z.tuple([positive, positive]),
+      }),
+    ]),
+    compression: z.boolean(),
+    force: positive.optional(),
+  }),
   'materials/TieBar': z.strictObject({
     length: positive,
     diameter: positive,
@@ -183,10 +206,12 @@ export const diagramSchemas = {
     diameter: positive,
   }),
   'materials/StressStrainCurve': z.strictObject({
+    quiz: bool,
     material: z.enum(['mild-steel', 'aluminium', 'brittle']),
   }),
   'fluids/Manometer': z.strictObject({
     kind: z.enum(['u-tube', 'bulb']).optional(),
+    showResults: bool,
     model: z.strictObject({
       pressure: number,
       reference: number.optional(),
@@ -201,9 +226,12 @@ export const diagramSchemas = {
     atmosphere: positive.optional(),
     vapourPressure: number.nonnegative().optional(),
     liquid: text,
+    showHeight: bool,
+    showPressure: bool,
   }),
   'fluids/TankLayers': z.strictObject({
     layers: z.array(fluid.extend({ name: text })).min(1),
+    showResults: bool,
   }),
   'electrical/Circuit': z.strictObject({
     netlist: z.strictObject({

@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "F": 230,
+      "small": 11,
+      "large": 31
+    },
+    "expected": {
+      "pressure": 0.3047295476473334
+    }
+  },
+  {
+    "params": {
+      "F": 315,
+      "small": 13,
+      "large": 36
+    },
+    "expected": {
+      "pressure": 0.3094679449009076
+    }
+  },
+  {
+    "params": {
+      "F": 405,
+      "small": 15,
+      "large": 44
+    },
+    "expected": {
+      "pressure": 0.26635434690999016
+    }
+  }
+]

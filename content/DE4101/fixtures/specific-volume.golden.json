@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "mass": 735,
+      "volume": 0.8
+    },
+    "expected": {
+      "volume": 0.0010884353741496598
+    }
+  },
+  {
+    "params": {
+      "mass": 915,
+      "volume": 1.05
+    },
+    "expected": {
+      "volume": 0.0011475409836065574
+    }
+  },
+  {
+    "params": {
+      "mass": 1225,
+      "volume": 1.25
+    },
+    "expected": {
+      "volume": 0.0010204081632653062
+    }
+  }
+]

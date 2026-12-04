@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m06.t.brittle-failure",
+  "title": "Recognise brittle material behaviour",
+  "skills": ["DE4101.LO2.s05", "DE4101.LO2.s06", "DE4101.LO2.s08"],
+  "outcomes": ["DE4101.LO2"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A cast-iron coupon snaps abruptly in tension with little permanent strain.",
+        "In a tension test a cast-iron coupon fractures suddenly with no visible local narrowing.",
+        "A specimen gives no detectable plastic extension before a nearly flat fracture."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "behaviour",
+      "prompt": "Identify the behaviour from the reported observation.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "brittle",
+            "text": "Brittle fracture with little plastic strain."
+          },
+          {
+            "id": "ductile",
+            "text": "Ductile fracture with appreciable deformation.",
+            "misconception": "m06-ductile"
+          },
+          {
+            "id": "proof",
+            "text": "A visible upper and lower yield plateau.",
+            "misconception": "m06-proof"
+          }
+        ],
+        "correct": ["brittle"]
+      },
+      "workedSolution": "The small permanent strain and sudden fracture indicate a brittle response. The peak engineering stress coincides with fracture in this idealised trace.",
+      "hint": ["Inspect how much deformation remains at failure."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "26",
+      "pages": "270–281"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/brittle-failure.golden.json",
+  "diagram": {
+    "component": "materials/StressStrainCurve",
+    "props": {
+      "material": "'brittle'"
+    }
+  },
+  "quick": true,
+  "calculator": false
+}

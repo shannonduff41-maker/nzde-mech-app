@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "material": "steel",
+      "seed": 10
+    },
+    "expected": {
+      "modulus": 203.8663917067035,
+      "yieldStress": 284.8618833435979,
+      "strength": 428.8780082485922,
+      "elongation": 23.0475,
+      "reduction": 46.71
+    }
+  },
+  {
+    "params": {
+      "material": "aluminium",
+      "seed": 11
+    },
+    "expected": {
+      "modulus": 73.05176513683601,
+      "yieldStress": 236.18008371964675,
+      "strength": 343.1507897015737,
+      "elongation": 16.514,
+      "reduction": 29.44
+    }
+  },
+  {
+    "params": {
+      "material": "steel",
+      "seed": 12
+    },
+    "expected": {
+      "modulus": 207.97955280662669,
+      "yieldStress": 285.04650307758453,
+      "strength": 429.13477822344714,
+      "elongation": 23.05,
+      "reduction": 48.16
+    }
+  }
+]

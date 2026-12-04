@@ -10,8 +10,10 @@ import type { ManometerModel } from './hydrostatics';
 export function Manometer({
   kind = 'u-tube',
   model,
+  showResults = true,
   mode,
 }: {
+  showResults?: boolean;
   kind?: 'u-tube' | 'bulb';
   model: ManometerModel;
   mode: DiagramMode;
@@ -31,7 +33,7 @@ export function Manometer({
   const separation = range * 0.8;
   const rightX = (y: number) => separation + (y - bottom) * run;
   const open = model.reference === undefined;
-  const description = `The left ${kind === 'bulb' ? 'gas bulb' : 'tap'} is at ${valueText(model.pressure / 1000)} kPa and the right limb is at ${valueText((model.reference ?? lessonAtmosphere) / 1000)} kPa on the same pressure datum. ${model.leftLiquid ? `The left tap sits above ${valueText(lighterDepth)} m of liquid at ${valueText(model.leftLiquid.density)} kg/m³. ` : ''}The continuous liquid has density ${valueText(model.density)} kg/m³. ${difference === 0 ? 'Its levels are equal.' : `Its right level is ${valueText(Math.abs(difference))} m ${difference > 0 ? 'above' : 'below'} the left level.`} Right limb at ${valueText(angle)}° to horizontal. Gas head is negligible.`;
+  const description = `The left ${kind === 'bulb' ? 'gas bulb' : 'tap'} ${showResults ? `is at ${valueText(model.pressure / 1000)} kPa and the right limb is at ${valueText((model.reference ?? lessonAtmosphere) / 1000)} kPa on the same pressure datum.` : open ? 'communicates with the left limb and the right limb is open to atmosphere.' : 'and the right tap act on opposite limbs.'} ${model.leftLiquid ? `The left tap sits above ${valueText(lighterDepth)} m of liquid at ${valueText(model.leftLiquid.density)} kg/m³. ` : ''}The continuous liquid has density ${valueText(model.density)} kg/m³. ${difference === 0 ? 'Its levels are equal.' : `Its right level is ${valueText(Math.abs(difference))} m ${difference > 0 ? 'above' : 'below'} the left level.`} Right limb at ${valueText(angle)}° to horizontal. Gas head is negligible.`;
   return (
     <Diagram
       title={

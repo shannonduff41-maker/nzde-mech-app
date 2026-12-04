@@ -1,0 +1,53 @@
+[
+  {
+    "params": {
+      "h": 1.35,
+      "displacement": 0.65,
+      "mass": 735,
+      "volume": 0.8
+    },
+    "expected": {
+      "location": ["base"],
+      "gauge": 13.243500000000001,
+      "absolute": 114.5435,
+      "density": 918.75,
+      "sg": 0.91875,
+      "upthrust": 6.376500000000001,
+      "compressibility": ["air"]
+    }
+  },
+  {
+    "params": {
+      "h": 2.45,
+      "displacement": 0.78,
+      "mass": 915,
+      "volume": 1.05
+    },
+    "expected": {
+      "location": ["base"],
+      "gauge": 24.0345,
+      "absolute": 125.33449999999999,
+      "density": 871.4285714285714,
+      "sg": 0.8714285714285714,
+      "upthrust": 7.651800000000001,
+      "compressibility": ["air"]
+    }
+  },
+  {
+    "params": {
+      "h": 3.25,
+      "displacement": 0.92,
+      "mass": 1225,
+      "volume": 1.25
+    },
+    "expected": {
+      "location": ["base"],
+      "gauge": 31.8825,
+      "absolute": 133.1825,
+      "density": 980.0,
+      "sg": 0.98,
+      "upthrust": 9.025200000000002,
+      "compressibility": ["air"]
+    }
+  }
+]

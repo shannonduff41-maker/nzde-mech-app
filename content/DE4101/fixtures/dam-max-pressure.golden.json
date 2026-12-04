@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "h": 1.35
+    },
+    "expected": {
+      "location": ["base"],
+      "base": 13.243500000000001
+    }
+  },
+  {
+    "params": {
+      "h": 2.45
+    },
+    "expected": {
+      "location": ["base"],
+      "base": 24.0345
+    }
+  },
+  {
+    "params": {
+      "h": 3.25
+    },
+    "expected": {
+      "location": ["base"],
+      "base": 31.8825
+    }
+  }
+]
