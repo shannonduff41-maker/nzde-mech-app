@@ -32,7 +32,7 @@
       "hint": [
         "Trace the vertical force’s line of action.",
         "A force downwards to the right of the pivot makes the handle turn clockwise.",
-        "Start with -{{force|N}} × {{arm|m}} in the calculator."
+        "$M = -{{force|N}} \\times {{arm|m}}$."
       ],
       "calc": [
         {

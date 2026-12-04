@@ -32,7 +32,7 @@
       "hint": [
         "Measure the perpendicular arm from the shaft to the rod force.",
         "The upward pull on the right gives an anticlockwise turn.",
-        "Start with {{force|N}} × {{arm|m}} in the calculator."
+        "$M = {{force|N}} \\times {{arm|m}}$."
       ],
       "calc": [
         {

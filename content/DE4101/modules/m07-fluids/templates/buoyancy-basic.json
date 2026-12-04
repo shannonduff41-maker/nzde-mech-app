@@ -25,7 +25,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $F_B=\\rho gV$. Multiply {{rho_water|kg/m^3}} by {{g|m/s^2}} and the displaced volume {{displacement|m^3}}. Take upthrust as positive. Result {{modelUpthrust|N|3sf}}.",
-      "hint": ["Use the volume below the water surface."],
+      "hint": [
+        "Use the volume below the water surface.",
+        "$F_B = {{rho_water|kg/m^3}} \\times {{g|m/s^2}} \\times {{displacement|m³}}$."
+      ],
       "calc": [
         {
           "mode": {

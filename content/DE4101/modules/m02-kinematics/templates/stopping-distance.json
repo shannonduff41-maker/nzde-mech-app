@@ -41,7 +41,7 @@
       "hint": [
         "Find the distance while speed is unchanged.",
         "Multiply the initial speed by the reaction time.",
-        "The model result is {{coast|m|3sf}}."
+        "$s_r = {{speed|m/s}} \\times {{reaction|s}}$."
       ],
       "calc": [
         {
@@ -68,7 +68,7 @@
       "hint": [
         "Split from the moment of the signal to the full stop.",
         "Use v² = u² + 2as for the braking part with v = 0.",
-        "The model result is {{total|m|3sf}}."
+        "$s = s_r + ({{speed|m/s}})^{2} \\div (2 \\times {{decel|m/s²}})$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

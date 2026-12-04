@@ -46,7 +46,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $\\sigma=F/A$. Divide {{F|kN}} by π times the square of half of {{d|mm}}. One kN/mm² is one GPa. Result {{modelStress|GPa|3sf}}.",
-      "hint": ["Use the undeformed wire diameter."],
+      "hint": [
+        "Use the undeformed wire diameter.",
+        "$\\sigma = {{F|kN}} \\div (\\pi \\times ({{d|mm}} \\div 2)^{2})$."
+      ],
       "calc": [
         {
           "mode": {
@@ -77,7 +80,10 @@
         "nonZero": true
       },
       "workedSolution": "Subtract {{L|mm}} from {{newL|mm|4sf}} and divide by {{L|mm}}. Result {{modelStrain|1|3sf}}.",
-      "hint": ["The change in gauge length is obtained by subtraction."],
+      "hint": [
+        "The change in gauge length is obtained by subtraction.",
+        "$\\varepsilon = ({{newL|mm|4sf}} - {{L|mm}}) \\div {{L|mm}}$."
+      ],
       "calc": [
         {
           "mode": {
@@ -108,7 +114,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $E=\\sigma/\\varepsilon$. Divide the unrounded stress ({{modelStress|GPa|3sf}} shown) by the unrounded strain ({{modelStrain|1|3sf}} shown). Result {{modelModulus|GPa|3sf}}.",
-      "hint": ["Use the slope of the straight-line response."],
+      "hint": [
+        "Use the slope of the straight-line response.",
+        "$E = \\sigma\\div [({{newL|mm|4sf}}-{{L|mm}})\\div {{L|mm}}]$. Use your full-precision stress from the earlier working."
+      ],
       "calc": [
         {
           "mode": {

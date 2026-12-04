@@ -22,13 +22,16 @@ it('checks the model value again when identical calculator entries accompany a d
         marks: 1,
         workedSolution: 'Multiply the given length by two.',
         answer: { type: 'numeric', unit: 'm', expr: '4 m', check: '2 m + 2 m' },
-        calc: [{ mode: { angle: 'deg' }, keys: '2 × 2', result: '4' }],
+        calc: [{ mode: { angle: 'deg' }, keys: '24÷2(1+2)', result: '4' }],
       },
     ],
     cite: [{ book: 'bird-sme', chapter: '1' }],
     goldenCases: 'scaled-length.golden.json',
   });
-  const replay = prepareCalculatorEntries(template);
+  const warnings: unknown[] = [];
+  const replay = prepareCalculatorEntries(template, (field) =>
+    warnings.push(field),
+  );
   const step = template.steps[0];
   if (!replay || !step) throw new Error('Expected a worked calculator step.');
   const { id, prompt, marks, answer } = step;
@@ -54,6 +57,7 @@ it('checks the model value again when identical calculator entries accompany a d
   }
   expect(() => replay(item('4 m'), true)).not.toThrow();
   expect(() => replay(item('4 m'), true)).not.toThrow();
+  expect(warnings).toEqual([['steps', 0, 'calc', 0, 'keys']]);
   expect(() => replay(item('5 m'), true)).toThrow(
     'Calculator result "4" must match replay "4" and the model answer "5".',
   );

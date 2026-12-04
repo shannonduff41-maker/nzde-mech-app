@@ -35,7 +35,10 @@
         "nonZero": true
       },
       "workedSolution": "With no oil loss, $A_s x_s=A_o x_o$. Multiply {{stroke|mm}} by the squared ratio of {{small|mm}} to {{large|mm}}. Result {{modelOutput|mm|3sf}}.",
-      "hint": ["The volume displaced by one piston enters the other cylinder."],
+      "hint": [
+        "The volume displaced by one piston enters the other cylinder.",
+        "$x_o={{stroke|mm}}\\times ({{small|mm}}\\div {{large|mm}})^2$."
+      ],
       "calc": [
         {
           "mode": {

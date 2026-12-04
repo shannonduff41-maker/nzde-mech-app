@@ -46,7 +46,7 @@
       "hint": [
         "Plot the three consecutive intervals along the time axis.",
         "Add the two half-base-times-height areas and the rectangle.",
-        "The model result is {{distance|m|3sf}}."
+        "$s = {{peak|m/s}} \\times ({{ramp|s}} \\div 2 + {{cruise|s}} + {{brake|s}} \\div 2)$."
       ],
       "calc": [
         {

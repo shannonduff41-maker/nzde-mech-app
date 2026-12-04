@@ -32,7 +32,8 @@
       "workedSolution": "Use $\\varepsilon=\\Delta L/L_0$. Divide {{delta|mm}} by {{L|mm}} to obtain a dimensionless ratio. Result {{modelStrain|1|3sf}}.",
       "hint": [
         "Look for the undeformed length between the marks.",
-        "Write millimetres in both the numerator and denominator."
+        "Write millimetres in both the numerator and denominator.",
+        "$\\varepsilon = {{delta|mm}} \\div {{L|mm}}$."
       ],
       "calc": [
         {

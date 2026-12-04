@@ -46,7 +46,7 @@
       "hint": [
         "One initial velocity is negative.",
         "After coupling there is one common velocity.",
-        "The model result is {{common|m/s|3sf}}."
+        "$v_c = ({{massA|kg}} \\times {{uA|m/s}} - {{massB|kg}} \\times {{speedB|m/s}}) \\div ({{massA|kg}} + {{massB|kg}})$."
       ],
       "calc": [
         {

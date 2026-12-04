@@ -62,7 +62,7 @@
       "hint": [
         "Look for a vertical line reflecting both the outline and the holes.",
         "The width of the lower rectangle gives the centreline.",
-        "Start with {{wide|mm}} ÷ 2 in the calculator."
+        "$\\bar x = {{wide|mm}} \\div 2$."
       ],
       "calc": [
         {
@@ -97,7 +97,7 @@
       "hint": [
         "The holes are identical circles.",
         "Double the area of one hole.",
-        "Start with 2 × pi × {{radius|mm}}² in the calculator."
+        "$A_h = 2 \\times \\pi \\times ({{radius|mm}})^{2}$."
       ],
       "calc": [
         {
@@ -132,7 +132,7 @@
       "hint": [
         "The two rectangles share an edge so their areas add.",
         "Subtract both holes from the combined area.",
-        "Start with {{wide|mm}} × {{high|mm}}+{{stemWidth|mm}} × {{stemHeight|mm}}-A in the calculator."
+        "$A = A_r + A_s - A_h$. The lower and upper rectangles have areas $A_r = {{wide|mm}}\times {{high|mm}}$ and $A_s = {{stemWidth|mm}}\times {{stemHeight|mm}}$. Use your unrounded hole area $A_h$."
       ],
       "calc": [
         {
@@ -168,7 +168,7 @@
       "hint": [
         "Use each centre’s height from the base.",
         "Treat a cut-out as a negative area at its own centre.",
-        "Start by finding the moment of the lower rectangle using its area and half of {{high|mm}}."
+        "$Q_x = A_r y_r + A_s y_s - A_h y_h$. The three heights above the base are $y_r = {{high|mm}}div 2$, $y_s = {{webY|mm}}$ and $y_h = {{holeY|mm}}$. Use the unrounded areas."
       ],
       "calc": [
         {
@@ -204,7 +204,7 @@
       "hint": [
         "The first moment has dimensions of length cubed.",
         "Divide by the remaining area to obtain a length.",
-        "Use C for the signed first moment and B for the net area."
+        "$\\bar y = Q_x \\div A$. Use your unrounded first moment and net area. In the area substitution $A = A_r + A_s - A_h$, the two rectangles contribute $A_r = {{wide|mm}}\\times {{high|mm}}$ and $A_s = {{stemWidth|mm}}\\times {{stemHeight|mm}}$."
       ],
       "calc": [
         {
@@ -240,7 +240,7 @@
       "hint": [
         "Uniform layers balance halfway through the plate.",
         "Use the thickness, not the height.",
-        "Start with {{thickness|mm}} ÷ 2 in the calculator."
+        "$z = {{thickness|mm}} \\div 2$."
       ],
       "calc": [
         {

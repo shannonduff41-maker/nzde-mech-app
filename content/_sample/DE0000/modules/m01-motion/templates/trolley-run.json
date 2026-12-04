@@ -37,7 +37,7 @@
       "hint": [
         "How much does the speed increase in one second?",
         "Multiply acceleration by the duration to find the total change in speed.",
-        "Add that change to the speed at the start of the run."
+        "$v = {{u|m/s}} + ({{a|m/s²}})\\times {{t|s}}$."
       ],
       "workedSolution": "Acceleration is the increase in speed per second. Add the total increase to the initial speed: $v = u + at = {{u|m/s}} + ({{a|m/s^2}})({{t|s}})$."
     },
@@ -56,7 +56,7 @@
       "hint": [
         "Sketch how the speed changes with time.",
         "A straight speed–time line spends equal time above and below its midpoint.",
-        "Add the initial and final speeds, then divide by two."
+        "$\\bar v = ({{u|m/s}} + v)\\div 2$. Use your full-precision value from the earlier working."
       ],
       "workedSolution": "Uniform acceleration gives a straight speed–time line. Its mean height lies halfway between the initial and final speeds: $\\bar v = (u + v)/2 = ({{u|m/s}} + {{final_speed|m/s}})/2$."
     },
@@ -74,7 +74,7 @@
       "hint": [
         "Which feature of a speed–time graph gives distance?",
         "A rectangle at the mean speed has the same area as the region below the speed–time line.",
-        "Multiply your mean speed by the time interval."
+        "$s=\\bar v\\times {{t|s}}$. Use your full-precision value from the earlier working."
       ],
       "workedSolution": "The area under the speed–time line is the distance travelled. The equivalent rectangle has height $\\bar v$ and width $t$, so $s = \\bar vt = ({{mean_speed|m/s}})({{t|s}})$."
     }

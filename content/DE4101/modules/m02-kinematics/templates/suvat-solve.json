@@ -41,7 +41,7 @@
       "hint": [
         "Choose the relation that omits time.",
         "Use squared velocities and twice the displacement.",
-        "The model result is {{acc|m/s²|3sf}}."
+        "$a = (({{finish|m/s}})^{2} - ({{start|m/s}})^{2}) \\div (2 \\times {{lengthIn|m}})$."
       ],
       "calc": [
         {
@@ -75,7 +75,7 @@
       "hint": [
         "Acceleration is change in velocity per second.",
         "Rearrange v = u + at and carry your earlier value.",
-        "The model result is {{time|s|3sf}}."
+        "$t = ({{finish|m/s}} - {{start|m/s}}) \\div a$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

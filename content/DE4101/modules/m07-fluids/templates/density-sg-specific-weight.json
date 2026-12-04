@@ -32,7 +32,8 @@
       "workedSolution": "Use $\\rho=m/V$. Divide {{mass|kg}} by {{volume|m^3}}. In the keystrokes, grams and litres both contribute a factor of 0.001, so those factors cancel. Result {{modelDensity|kg/m^3|3sf}}.",
       "hint": [
         "Use the mass with the container excluded.",
-        "Convert volume with 1 L = 0.001 m³."
+        "Convert volume with 1 L = 0.001 m³.",
+        "$\\rho = {{mass|kg|4sf}} \\div {{volume|m³}}$."
       ],
       "calc": [
         {
@@ -64,7 +65,10 @@
         "nonZero": true
       },
       "workedSolution": "Divide the unrounded liquid density ({{modelDensity|kg/m^3|3sf}} shown) by {{rho_water|kg/m^3}}. Result {{modelSg|1|3sf}}.",
-      "hint": ["Compare equal volumes of liquid and water."],
+      "hint": [
+        "Compare equal volumes of liquid and water.",
+        "$\\mathrm{SG} = \\rho \\div {{rho_water|kg/m^3}}$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {
@@ -96,7 +100,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $\\gamma=\\rho g$. Multiply the full-precision density ({{modelDensity|kg/m^3|3sf}} shown) by {{g|m/s^2}} and convert to kN/m³. Result {{modelGamma|kN/m^3|3sf}}.",
-      "hint": ["Find weight per volume, not mass per volume."],
+      "hint": [
+        "Find weight per volume, not mass per volume.",
+        "$\\gamma = \\rho \\times {{g|m/s^2}}$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {

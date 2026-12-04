@@ -33,7 +33,7 @@
       "hint": [
         "Kilo describes a factor of one thousand.",
         "Multiply the drive’s numerical output by 1000 and use W.",
-        "One kilowatt is one thousand watts. Multiply the number shown in {{powerIn|kW}} by 1000. {{value|W|3sf}}."
+        "$P = {{powerIn|kW}}\\times\\frac{1000\\,\\text{W}}{1\\,\\text{kW}}$."
       ],
       "misconceptions": [
         {

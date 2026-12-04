@@ -36,7 +36,7 @@
       "hint": [
         "Consider how much work is done in one second.",
         "For a parallel force, multiply force by speed.",
-        "The model result is {{powerOut|W|3sf}}."
+        "$P = {{force|N}} \\times {{speed|m/s}}$."
       ],
       "calc": [
         {

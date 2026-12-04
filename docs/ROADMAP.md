@@ -333,8 +333,19 @@ Deps: P1-28. Owner scope change on 4 December 2026. Complete before P1-29–P1-3
 - [ ] Verify and both browser projects pass with axe, Lighthouse, the 200 kB budget,
       500-seed validation and ≥85% line coverage in new and touched source files.
 
+### P1-33 Honest hints, Casio calculator order and single production deploy
+Deps: P1-28, P1-32. Complete before P1-29. Addresses findings 1, 2 and 7 of the 4 December 2026 critical review.
+
+**AC:**
+- [ ] Content validation rejects own-answer interpolation and direct calculator-entry hints. Numeric hint ladders end at a substituted equation with units or an explicit reveal. Repair all existing leaks.
+- [ ] Authored reveal rungs use the same state as Reveal, earn zero mastery credit for that step and grade Again in review. Tests cover grading and marking.
+- [ ] The calculator follows fx-991ES PLUS priority for implicit multiplication, unary minus, powers, functions and registers. Validation warns on ungrouped implicit divisors and replays every authored calculator line.
+- [ ] Worked calculator steps show Math mode key caps, decimal conversion with S⇔D and a readable screen-reader sequence on both browser projects.
+- [ ] Vercel Git previews remain enabled. The Deploy workflow is the sole production publisher after successful main CI. The reviewer checks the first deployment after merge.
+- [ ] CI=1 pnpm verify, both Playwright projects and at least 85% per-file line coverage for new and touched source files pass with recorded evidence.
+
 ### P1-29 DE4101 content: M8 Electricity, M9 NZ system, M10 Heat and humidity
-Deps: P1-26, P1-22, P1-32
+Deps: P1-26, P1-22, P1-33
 - `series-parallel-network` TS generator (independent nodal analysis), AC templates, energy
   cost (3.6 MJ/kWh, plus a spot-the-error item), NZ system and safety items (key-point
   self-marked plus objective variants), heat chains, method of mixtures, window conduction,
@@ -368,7 +379,7 @@ reviewers sign off on the release checklist.
 **Suggested parallel waves** (one Codex task per item):
 1. P1-01 → 2. P1-02, P1-03, P1-05, P1-10 → 3. P1-04, P1-11, P1-12 → 4. P1-06, P1-21,
 P1-22 → 5. P1-07, P1-19, P1-20 → 6. P1-08, P1-09, P1-13 → 7. P1-14 → 8. P1-15, P1-16 → 9. P1-17, P1-18, P1-22b →
-10. P1-26 → 11. P1-27, P1-28 → 12. P1-32 → 13. P1-29 → 14. P1-30 → 15. P1-31.
+10. P1-26 → 11. P1-27, P1-28 → 12. P1-32 → 13. P1-33 → 14. P1-29 → 15. P1-30 → 16. P1-31.
 
 ---
 

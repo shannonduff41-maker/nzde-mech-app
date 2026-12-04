@@ -1,4 +1,5 @@
 import { prepareCalculatorEntries } from './calculator-entries.ts';
+import { prepareHintChecks } from './hints.ts';
 import { getDiagramSchema } from '../../diagrams/diagram-props.ts';
 import { compileExpression } from '../../engine/expr.ts';
 import { firstDifference } from '../../engine/generators/accuracy.ts';
@@ -95,7 +96,9 @@ function checkUsedParams(
     const field = ['steps', index];
     text(step.prompt);
     text(step.workedSolution);
-    step.hint.forEach(text);
+    step.hint.forEach((hint) => {
+      text(typeof hint === 'string' ? hint : hint.text);
+    });
     step.calc?.forEach(({ keys, result }) => {
       text(keys);
       text(result);
@@ -149,6 +152,7 @@ export function checkTemplate(
   additionalSeeds: Iterable<number> = [],
   golden?: Located<z.infer<typeof GoldenCases>>,
   generator?: RegisteredGenerator,
+  warn?: Issue,
 ): void {
   const file = `content/${source.path}`;
   const compile = (expression: string, field: Field) =>
@@ -163,7 +167,14 @@ export function checkTemplate(
       undefined,
       true,
     );
-    const calculatorEntries = prepareCalculatorEntries(template);
+    const calculatorEntries = prepareCalculatorEntries(template, (field) => {
+      warn?.(
+        source,
+        field,
+        'Implicit multiplication immediately after division follows Casio priority. Group the denominator and write × explicitly.',
+      );
+    });
+    const hints = prepareHintChecks(template);
     const graph = new Map(
       Object.entries(template.derived).map(([name, expression]) => [
         name,
@@ -308,6 +319,7 @@ export function checkTemplate(
       );
       verifyDiagram(item.diagramProps);
       calculatorEntries?.(item, true);
+      hints?.sample(item);
     }
     seed = undefined;
     checkUsedParams(template, compile);
@@ -320,6 +332,7 @@ export function checkTemplate(
             (index, value, scope) => checks[index]?.(value, scope),
           );
           calculatorEntries?.(item, true);
+          hints?.sample(item);
           const { steps, diagramProps } = item;
           verifyDiagram(diagramProps);
           const expected = Object.fromEntries(
@@ -356,6 +369,7 @@ export function checkTemplate(
         }
       }
     }
+    hints?.verify();
   } catch (error) {
     if (!(error instanceof TemplateIssue)) throw error;
     issue(

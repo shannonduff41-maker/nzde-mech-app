@@ -34,7 +34,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $\\sigma_\\mathrm{allow}=\\sigma_\\mathrm{u}/n$. Divide {{ultimate|MPa}} by {{safety}}. Result {{modelAllow|MPa|3sf}}.",
-      "hint": ["The factor reduces the ultimate-stress value."],
+      "hint": [
+        "The factor reduces the ultimate-stress value.",
+        "$\\sigma_\\mathrm{allow} = {{ultimate|MPa}} \\div {{safety}}$."
+      ],
       "calc": [
         {
           "mode": {
@@ -65,7 +68,10 @@
         "nonZero": true
       },
       "workedSolution": "Divide {{F|N}} by the unrounded working stress ({{modelAllow|MPa|3sf}} shown) to find the smallest area this simple tensile limit permits. Result {{modelArea|mm^2|3sf}}.",
-      "hint": ["Treat the working stress as the limiting force per area."],
+      "hint": [
+        "Treat the working stress as the limiting force per area.",
+        "$A = {{F|N}} \\div \\sigma_\\mathrm{allow}$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {

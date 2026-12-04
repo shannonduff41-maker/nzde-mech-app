@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Practice hints now stop at the substituted equation. Revealed answers earn zero mastery credit for the step and schedule the card for relearning.
+- Calculator instructions show fx-991ES PLUS Math mode keys, and calculations follow Casio’s priority for omitted multiplication.
+- Production publishes through GitHub Actions after CI succeeds. Pull requests keep Vercel previews.
+
 - Rename the app MechStudy and focus the catalogue on ten mechanical engineering theory subjects.
 - Show lesson completion per subject and overall. Upgrade saved data and older backups while
   preserving study records for the retained subjects.

@@ -33,7 +33,7 @@
       "hint": [
         "The same duration contains more milliseconds than seconds.",
         "Multiply the duration in seconds by 1000.",
-        "A second contains 1000 ms. Multiply the numerical duration {{duration|s}} by 1000. {{value|ms|3sf}}."
+        "$t = {{duration|s}}\\times\\frac{1000\\,\\text{ms}}{1\\,\\text{s}}$."
       ],
       "misconceptions": [
         {

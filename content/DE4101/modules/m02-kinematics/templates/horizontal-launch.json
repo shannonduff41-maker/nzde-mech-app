@@ -36,7 +36,7 @@
       "hint": [
         "Use only the vertical data to find time.",
         "Rearrange h = gt²/2.",
-        "The model result is {{fall|s|3sf}}."
+        "$t = \\sqrt{2 \\times {{heightIn|m}} \\div {{g|m/s²}}}$."
       ],
       "calc": [
         {
@@ -70,7 +70,7 @@
       "hint": [
         "Horizontal acceleration is zero in this model.",
         "Use distance = horizontal speed × flight time.",
-        "The model result is {{rangeX|m|3sf}}."
+        "$x = {{horizontal|m/s}} \\times t$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

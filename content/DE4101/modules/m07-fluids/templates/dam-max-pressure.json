@@ -52,7 +52,10 @@
         "nonZero": true
       },
       "workedSolution": "At the base, $p_g=\\rho gh$. Substitute {{rho_water|kg/m^3}}, {{g|m/s^2}} and {{h|m}}. Result {{modelBase|kPa|3sf}}.",
-      "hint": ["The base is at the full water depth."],
+      "hint": [
+        "The base is at the full water depth.",
+        "$p_g = {{rho_water|kg/m^3}} \\times {{g|m/s^2}} \\times {{h|m}}$. Express the pressure in kPa."
+      ],
       "calc": [
         {
           "mode": {

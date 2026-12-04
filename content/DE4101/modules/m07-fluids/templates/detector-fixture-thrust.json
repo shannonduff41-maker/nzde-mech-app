@@ -35,7 +35,10 @@
         "nonZero": true
       },
       "workedSolution": "Walking from the right mercury surface to the left means descending {{head|m}}. Use $\\Delta p=\\rho gh$ with {{rho_Hg|kg/m^3}} and {{g|m/s^2}}. Result {{modelDifference|kPa|3sf}}.",
-      "hint": ["Start on the right, which is the reference tap."],
+      "hint": [
+        "Start on the right, which is the reference tap.",
+        "$\\Delta p = {{rho_Hg|kg/m^3}} \\times {{g|m/s^2}} \\times {{head|m}}$. Express the pressure in kPa."
+      ],
       "calc": [
         {
           "mode": {
@@ -66,7 +69,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $F=\\Delta p A$. Multiply the unrounded pressure difference ({{modelDifference|kPa|3sf}} shown) by the circular face area from {{d|mm}}, with equal areas on both sides. Result {{modelForce|N|3sf}}.",
-      "hint": ["Use the thrust-producing pressure difference."],
+      "hint": [
+        "Use the thrust-producing pressure difference.",
+        "$F = \\Delta p \\times \\pi \\times ({{d|mm}} \\div 2)^{2}$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {

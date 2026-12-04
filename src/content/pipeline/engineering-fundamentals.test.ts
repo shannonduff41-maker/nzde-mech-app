@@ -240,7 +240,8 @@ test('keeps hints specific to a small set of related questions', () => {
   for (const { data } of catalogue.templates.values()) {
     if (!data.id.startsWith('DE4101.')) continue;
     for (const { hint } of data.steps)
-      for (const text of hint) {
+      for (const rung of hint) {
+        const text = typeof rung === 'string' ? rung : rung.text;
         const ids = owners.get(text) ?? new Set<string>();
         ids.add(data.id);
         owners.set(text, ids);

@@ -35,7 +35,10 @@
       "hint": [
         "Find the tension at the counterweight first.",
         "An ideal fixed pulley changes the rope direction.",
-        "Start with {{counter|N}} in the calculator."
+        {
+          "text": "$T_L={{counter|N}}$. The fixed pulley redirects the rope while its tension stays equal on both sides.",
+          "reveals": true
+        }
       ],
       "calc": [
         {
@@ -69,7 +72,7 @@
       "hint": [
         "The horizontal projections have opposite directions.",
         "Use the cosines of the rope angles measured from horizontal.",
-        "Start with the horizontal projection of the left tension, A times cos of {{alpha}}°."
+        "$T_R = T_L \\times \\cos({{alpha}}{}^\\circ) \\div \\cos({{beta}}{}^\\circ)$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {
@@ -104,7 +107,7 @@
       "hint": [
         "Both rope slopes create upward components.",
         "Add the two sine projections to balance the vertical weight.",
-        "The first upward projection is the stored left tension A times sin of {{alpha}}°."
+        "$W = T_L \\times \\sin({{alpha}}{}^\\circ) + T_R \\times \\sin({{beta}}{}^\\circ)$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {

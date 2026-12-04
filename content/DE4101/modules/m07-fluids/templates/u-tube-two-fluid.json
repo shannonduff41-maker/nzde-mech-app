@@ -37,7 +37,8 @@
       "workedSolution": "Descend {{head|m}} through mercury at {{rho_Hg|kg/m^3}}, then rise {{lightH|m}} through oil at {{oilR|kg/m^3}}. With {{g|m/s^2}} use $p_g=g(\\rho_\\mathrm{Hg}h_\\mathrm{Hg}-\\rho_\\mathrm{oil}h_\\mathrm{oil})$. Result {{modelGauge|kPa|3sf}}.",
       "hint": [
         "Match pressure at the mercury interface first.",
-        "The last move is upwards through oil."
+        "The last move is upwards through oil.",
+        "$p_g = {{rho_Hg|kg/m^3}} \\times {{g|m/s^2}} \\times {{head|m}} - {{oilR|kg/m^3}} \\times {{g|m/s^2}} \\times {{lightH|m}}$. Express the pressure in kPa."
       ],
       "calc": [
         {

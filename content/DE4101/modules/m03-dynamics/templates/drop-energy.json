@@ -41,7 +41,7 @@
       "hint": [
         "Measure the initial height above the chosen datum.",
         "The mass starts above the evaluation level.",
-        "The model result is {{peStart|J|3sf}}."
+        "$E_{p,1} = {{massIn|kg}} \\times {{g|m/s²}} \\times {{initial|m}}$."
       ],
       "calc": [
         {
@@ -68,7 +68,7 @@
       "hint": [
         "The datum does not shift during the drop.",
         "Use the remaining height above the floor.",
-        "The model result is {{peEnd|J|3sf}}."
+        "$E_{p,2} = {{massIn|kg}} \\times {{g|m/s²}} \\times {{level|m}}$."
       ],
       "calc": [
         {
@@ -95,7 +95,7 @@
       "hint": [
         "Account for the potential energy at both heights.",
         "Only the loss of potential energy becomes kinetic energy.",
-        "The model result is {{ke|J|3sf}}."
+        "$E_k= {{massIn|kg}}\\times {{g|m/s²}}\\times ({{initial|m}}-{{level|m}})$."
       ],
       "calc": [
         {
@@ -130,7 +130,7 @@
       "hint": [
         "Velocity is downwards. Find its magnitude from kinetic energy.",
         "Square root is the last step.",
-        "The model result is {{speed|m/s|3sf}}."
+        "$v = \\sqrt{2 \\times E_k \\div {{massIn|kg}}}$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

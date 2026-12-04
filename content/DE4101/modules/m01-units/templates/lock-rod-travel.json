@@ -33,7 +33,7 @@
       "hint": [
         "Use the millimetre as one thousandth of a metre.",
         "Multiply the rod travel’s magnitude in metres by 1000.",
-        "Expand the metre as one thousand millimetres. Multiply the number in {{lengthIn|m}} by 1000. {{value|mm|3sf}}."
+        "$s = {{lengthIn|m}}\\times\\frac{1000\\,\\text{mm}}{1\\,\\text{m}}$."
       ],
       "misconceptions": [
         {

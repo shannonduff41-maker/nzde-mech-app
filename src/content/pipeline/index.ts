@@ -19,6 +19,11 @@ export async function validateContent(root: string) {
     const path = field.length ? field.map(String).join('.') : '<document>';
     errors.push(`content/${source.path}:${String(line)} [${path}] ${message}`);
   };
+  const warn: Issue = (source, field, message, line = source.line(field)) => {
+    warnings.push(
+      `content/${source.path}:${String(line)} [${field.join('.')}] ${message}`,
+    );
+  };
   const { sources, contentVersion } = await readSources(root, issue);
   const catalogue = readCatalogue(sources, false, issue);
   const sample = readCatalogue(sources, true, issue);
@@ -72,6 +77,7 @@ export async function validateContent(root: string) {
           registry
             .get(id.split('.')[0] ?? '')
             ?.get(template.data.generator ?? '')?.data,
+          warn,
         );
       }
     }

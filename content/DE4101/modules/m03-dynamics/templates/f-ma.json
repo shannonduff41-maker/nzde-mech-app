@@ -41,7 +41,7 @@
       "hint": [
         "Account for the leftwards resistance.",
         "Subtract the opposing force from the drive.",
-        "The model result is {{net|N|3sf}}."
+        "$F_\\mathrm{net} = {{drive|N}} - {{dragIn|N}}$."
       ],
       "calc": [
         {
@@ -75,7 +75,7 @@
       "hint": [
         "Mass is the divisor in Newton’s second law.",
         "Use the net force and keep its sign.",
-        "The model result is {{acc|m/s²|3sf}}."
+        "$a = F_\\mathrm{net} \\div {{massIn|kg}}$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

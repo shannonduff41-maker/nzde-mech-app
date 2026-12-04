@@ -33,7 +33,7 @@
       "hint": [
         "The requested unit is larger than the one in the cutter specification.",
         "Divide the stroke’s number in mm by 1000.",
-        "Divide {{lengthIn|mm}} by 1000 on the numerical scale so the stroke is expressed in metres. {{value|m|3sf}}."
+        "$s = {{lengthIn|mm}}\\times\\frac{1\\,\\text{m}}{1000\\,\\text{mm}}$."
       ],
       "misconceptions": [
         {

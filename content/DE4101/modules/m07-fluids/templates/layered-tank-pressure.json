@@ -36,7 +36,8 @@
       },
       "workedSolution": "Add the two head contributions $p_g=g(\\rho_1h_1+\\rho_2h_2)$. Use {{oilR|kg/m^3}} over {{oilH|m}} and {{rho_water|kg/m^3}} over {{h|m}}, with {{g|m/s^2}}. Result {{modelBase|kPa|3sf}}.",
       "hint": [
-        "Keep the layers separate until their pressure increments are found."
+        "Keep the layers separate until their pressure increments are found.",
+        "$p_g = ({{oilR|kg/m^3}} \\times {{oilH|m}} + {{rho_water|kg/m^3}} \\times {{h|m}}) \\times {{g|m/s^2}}$. Express the pressure in kPa."
       ],
       "calc": [
         {

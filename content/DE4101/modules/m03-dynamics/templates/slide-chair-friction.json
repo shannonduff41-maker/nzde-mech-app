@@ -35,7 +35,7 @@
       "hint": [
         "Use the reaction perpendicular to the supporting surface.",
         "Multiply the kinetic coefficient by the printed normal reaction.",
-        "The model result is {{friction|N|3sf}}."
+        "$F_f = {{coeff}} \\times {{reaction|N}}$."
       ],
       "calc": [
         {

@@ -203,3 +203,11 @@ memory. The print flow needs neither a PDF library nor a file upload.
 **Decision** Name the app MechStudy. Keep subject order, sources, original practice and mock structure. Remove the six retired subjects and their dedicated workflows. Supersede the progress calculation in ADR-0020 and retire the workflows in ADR-0021.
 **Decision** Count each published lesson marked complete once, per subject and overall. Prior study still satisfies prerequisites. Keep existing content IDs, route addresses, IndexedDB name, PWA manifest ID and start URL for compatibility.
 **Consequences** Database v5 removes retired records atomically. Backup v5 accepts v0–v4 after checksum verification and filters retired records before preview. Remaining records and identities survive. A build check and browser audit guard learner wording. Export/import is the device transfer mechanism.
+
+## ADR-0024 — Explicit reveals and Casio calculator replay — 5 December 2026 — Accepted
+
+**Context** A hint could show a marked result and still count towards recall. Worked calculator authors and learners need the same fx-991ES PLUS priority.
+**Decision** Preserve plain-text rungs and add an explicit final reveal object. Store reveal use with the existing response flag and grade the review Again when that flag is set on any step.
+**Decision** Share the restricted calculation path between interactive use and replay. Present physical Math mode keys and a conditional S⇔D instruction for exact displays.
+**Decision** Keep Vercel’s automatic branch previews and disable automatic Git deployments of main. The existing Deploy workflow publishes production after main CI.
+**Consequences** Existing attempts retain their recorded credit. New reveals need no storage migration. Authors see a warning when a divisor relies on omitted multiplication.

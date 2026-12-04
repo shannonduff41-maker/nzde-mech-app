@@ -210,6 +210,8 @@ test('shows calculator keystrokes only as part of revealed worked steps', async 
   const detail = summary.locator('..');
   await expect(detail).toHaveJSProperty('open', !testInfo.project.use.isMobile);
   if (testInfo.project.use.isMobile) await summary.click();
-  await expect(detail.getByText(/STO A/u)).toBeVisible();
+  await expect(detail.getByText('STO', { exact: true })).toBeVisible();
+  const keys = await detail.locator('ol kbd').allTextContents();
+  expect(keys.slice(-3)).toEqual(['SHIFT', 'STO', 'A']);
   await axe(page);
 });

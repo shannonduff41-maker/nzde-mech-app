@@ -1,10 +1,7 @@
+import { calculatorTokens } from './calculator-tokens.ts';
 import { compileExpression } from './expr.ts';
 import { math, parse } from './math.ts';
-import {
-  formatNumber,
-  fromSuperscript,
-  normaliseMinus,
-} from '../units/notation.ts';
+import { formatNumber } from '../units/notation.ts';
 
 import type { MathNode } from 'mathjs';
 
@@ -72,12 +69,54 @@ function realCubeRoots(source: string) {
     }
     return node;
   }
-  return parse(source).transform(transform).toString();
+  return parse(source)
+    .transform(transform)
+    .toString({ parenthesis: 'all', implicit: 'show' });
 }
 
 const trig = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan'];
-const tokens =
-  /(?:[0-9.+*/^(),\s-]|(?<![a-z])(?:ANS|[A-DFMXY]|pi|sqrt|root|log|ln|exp|asin|acos|atan|sin|cos|tan)(?![a-z])|[eE])+/u;
+const registerPattern = /^[A-FMXY]$/u;
+const valueName = /^(?:[A-FMXYe]|pi|ANS)$/u;
+
+function sourceFor(tokens: readonly string[]) {
+  return tokens
+    .map((token, index) => {
+      if (token === 'RCL' && registerPattern.test(tokens[index + 1] ?? ''))
+        return '';
+      const previous = tokens[index - 1];
+      // Group a bare divisor so mathjs cannot apply its special a/b c rule.
+      // Keep register and constant names separate from neighbouring digits or names.
+      if ((previous === '/' && /^[.\d]/u.test(token)) || valueName.test(token))
+        return `(${token})`;
+      return token;
+    })
+    .join(' ');
+}
+
+/** Find omitted multiplication in a divisor that lacks explicit grouping. */
+export function hasImplicitDivisor(input: string): boolean {
+  if (!/[÷/]/u.test(input)) return false;
+  const { expression } = splitStore(input);
+  const tokens = calculatorTokens(expression);
+  if (
+    !tokens.some((token, index) => {
+      const next = tokens[index + 1] ?? '';
+      return (
+        (/^[.\d)]/u.test(token) || valueName.test(token)) &&
+        /^(?:\(|[a-zA-FMXY]|ANS|RCL)/u.test(next) &&
+        !(next === '(' && /^[a-z]{2,}/u.test(token) && token !== 'pi')
+      );
+    })
+  )
+    return false;
+  let found = false;
+  parse(sourceFor(tokens)).traverse((node) => {
+    if (!math.isOperatorNode(node) || node.fn !== 'divide') return;
+    const rhs = node.args[1];
+    if (math.isOperatorNode(rhs) && rhs.implicit) found = true;
+  });
+  return found;
+}
 
 function internal(value: unknown): number {
   if (
@@ -99,34 +138,23 @@ export function calculate(
   input: string,
   { angle, ans, memory, variables }: Registers,
 ): number {
-  const expression = normaliseMinus(input.trim())
-    .replaceAll('÷', '/')
-    .replace(/(?<=[\d.])\s*EXP\s*(?=[+-]?\d)/giu, 'e')
-    .replace(
-      /(?<=[\d.])\s*×\s*10([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/gu,
-      (_, exponent: string) => `e${fromSuperscript(exponent)}`,
-    )
-    .replaceAll('×', '*')
-    .replaceAll('π', 'pi')
-    .replaceAll('√', 'sqrt')
-    .replaceAll('²', '^2')
-    .replaceAll('⁻¹', '^(-1)')
-    .replace(/\bRCL\s+([A-FXYM])\b/gu, '$1');
+  const tokens = calculatorTokens(input);
   if (
-    !expression ||
-    expression.length > 256 ||
-    tokens.exec(expression)?.[0] !== expression
+    tokens.some(
+      (token, index) =>
+        token === 'STO' ||
+        (token === 'RCL' && !registerPattern.test(tokens[index + 1] ?? '')),
+    )
   )
-    throw new SyntaxError(
-      'Enter a calculator expression of up to 256 characters.',
-    );
+    throw new SyntaxError('Use a named register after RCL.');
   if (
-    [...expression.matchAll(/\d(?:\.\d*)?[eE]([+-]?\d+)/gu)].some(
-      ([, exponent]) => Math.abs(Number(exponent)) > 99,
-    )
+    tokens.some((token) => {
+      const exponent = /\d[eE]([+-]?\d+)$/u.exec(token)?.[1];
+      return exponent !== undefined && Math.abs(Number(exponent)) > 99;
+    })
   )
     throw new RangeError('Enter an exponent from −99 to 99.');
-  const source = expression
+  const source = sourceFor(tokens)
     .replace(
       /\b(sin|cos|tan|asin|acos|atan)\s*\(/gu,
       (_, name: string) =>
@@ -147,18 +175,22 @@ export function calculate(
   );
 }
 
+function splitStore(input: string) {
+  const store = /\s+STO\s+([A-FXYM])\s*$/u.exec(input);
+  return {
+    expression: store ? input.slice(0, store.index) : input,
+    register: calculatorRegisterNames.find((name) => name === store?.[1]),
+  };
+}
+
 /** Replay one linear entry, optionally storing its result in a named register. */
 export function calculatorEntry(
   input: string,
   angle: AngleMode,
   state: CalculatorState,
 ): CalculatorState {
-  const store = /\s+STO\s+([A-FXYM])\s*$/u.exec(input);
-  const register = calculatorRegisterNames.find((name) => name === store?.[1]);
-  const ans = calculate(store ? input.slice(0, store.index) : input, {
-    ...state,
-    angle,
-  });
+  const { expression, register } = splitStore(input);
+  const ans = calculate(expression, { ...state, angle });
   return {
     ans,
     memory: register === 'M' ? ans : state.memory,

@@ -37,7 +37,7 @@
       "hint": [
         "Find the mid-width line.",
         "Keep the origin fixed when accounting for the offset.",
-        "Start with {{left|mm}}+{{width|mm}} ÷ 2 in the calculator."
+        "$\\bar x = {{left|mm}} + {{width|mm}} \\div 2$."
       ],
       "calc": [
         {

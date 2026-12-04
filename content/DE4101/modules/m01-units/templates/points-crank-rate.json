@@ -33,7 +33,7 @@
       "hint": [
         "Keep the time unit as seconds in both speeds.",
         "Divide only the length scale by 1000.",
-        "Only the length unit changes. Divide the magnitude of {{speed|mm/s}} by 1000 to obtain metres per second. {{value|m/s|3sf}}."
+        "$v = {{speed|mm/s}}\\times\\frac{1\\,\\text{m}}{1000\\,\\text{mm}}$."
       ],
       "misconceptions": [
         {

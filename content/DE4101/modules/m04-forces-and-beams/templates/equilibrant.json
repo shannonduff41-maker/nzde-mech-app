@@ -32,7 +32,7 @@
       "hint": [
         "A balancing force cancels both components.",
         "Both components of the equilibrant are negative here.",
-        "Start with 180+atan({{fy|N}} ÷ {{fx|N}}) in the calculator."
+        "$\\theta=180^\\circ+\\tan^{-1}({{fy|N}}\\div {{fx|N}})$."
       ],
       "calc": [
         {

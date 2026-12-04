@@ -18,13 +18,13 @@ export function reviewGrade(
   const byStep = new Map(
     responses.map((response) => [response.stepId, response]),
   );
-  const recalled = result.steps.filter(
-    ({ stepId }) => !byStep.get(stepId)?.revealed,
-  );
-  if (!recalled.some(({ awarded }) => awarded > 0)) return 'Again';
-  if (recalled.length !== result.steps.length || result.awarded < result.max)
-    return 'Hard';
-  const hinted = recalled.some(
+  if (
+    result.steps.some(({ stepId }) => byStep.get(stepId)?.revealed) ||
+    !result.steps.some(({ awarded }) => awarded > 0)
+  )
+    return 'Again';
+  if (result.awarded < result.max) return 'Hard';
+  const hinted = result.steps.some(
     ({ stepId }) => (byStep.get(stepId)?.usedHints ?? 0) > 0,
   );
   return !hinted && elapsedMs <= quickMsPerMark * result.max ? 'Easy' : 'Good';

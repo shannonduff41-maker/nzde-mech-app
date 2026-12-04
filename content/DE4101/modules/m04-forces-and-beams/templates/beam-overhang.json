@@ -42,7 +42,7 @@
       "hint": [
         "Loads on opposite sides of B give opposite moment senses.",
         "The tip load is on the negative-moment side of B.",
-        "Start with {{centre|kN}} ÷ 2-{{tip|kN}} × {{tail|m}} ÷ {{span|m}} in the calculator."
+        "$R_A = ({{centre|kN}}\\times {{half|m}} - {{tip|kN}}\\times {{tail|m}})\\div {{span|m}}$."
       ],
       "calc": [
         {
@@ -76,7 +76,7 @@
       "hint": [
         "Both applied loads contribute to the total downward force.",
         "Use the remaining share after reaction A.",
-        "Start by adding the downward force magnitudes. Keep the reaction you already found for the subtraction."
+        "$R_B = {{centre|kN}} + {{tip|kN}} - R_A$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

@@ -37,7 +37,8 @@
       "workedSolution": "Use $\\sigma=4F/[\\pi(d^2-b^2)]$. Divide four times {{F|N}} by π times the difference of the squared diameters {{d|mm}} and {{b|mm}}. Result {{modelStress|MPa|3sf}}.",
       "hint": [
         "Only the annulus carries load.",
-        "Subtract the inner circle area from the outer one."
+        "Subtract the inner circle area from the outer one.",
+        "$\\sigma = {{F|N}} \\div (\\pi \\times (({{d|mm}} \\div 2)^{2} - ({{b|mm}} \\div 2)^{2}))$."
       ],
       "calc": [
         {

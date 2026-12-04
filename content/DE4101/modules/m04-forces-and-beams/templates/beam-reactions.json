@@ -47,7 +47,7 @@
       "hint": [
         "Use only the distance covered by the first distributed load.",
         "The area under a constant line load is its rate times its length.",
-        "Start with {{rateOne|kN/m}} × ({{endOne|m}}-{{startOne|m}}) in the calculator."
+        "$W_1 = {{rateOne|kN/m}} \\times ({{endOne|m}} - {{startOne|m}})$."
       ],
       "calc": [
         {
@@ -82,7 +82,7 @@
       "hint": [
         "Use only the distance covered by the second distributed load.",
         "The area under a constant line load is its rate times its length.",
-        "Start with {{rateTwo|kN/m}} × ({{span|m}}-{{startTwo|m}}) in the calculator."
+        "$W_2 = {{rateTwo|kN/m}} \\times ({{span|m}} - {{startTwo|m}})$."
       ],
       "calc": [
         {
@@ -117,7 +117,7 @@
       "hint": [
         "Use only the distance covered by the uniform self-weight.",
         "The area under a constant line load is its rate times its length.",
-        "Start with {{rateWeight|kN/m}} × {{span|m}} in the calculator."
+        "$W_b = {{rateWeight|kN/m}} \\times {{span|m}}$."
       ],
       "calc": [
         {
@@ -152,7 +152,7 @@
       "hint": [
         "Stay within the second load patch when placing its equivalent force.",
         "Average the two endpoints measured from A.",
-        "Start with ({{startTwo|m}}+{{span|m}}) ÷ 2 in the calculator."
+        "$x_2=({{startTwo|m}}+{{span|m}})\\div 2$."
       ],
       "calc": [
         {
@@ -187,7 +187,7 @@
       "hint": [
         "All four loads contribute to vertical equilibrium.",
         "Count each overlapping distribution once over its own interval.",
-        "Start the vertical load sum with the hoist load {{point|kN}} and add the three stored equivalent forces."
+        "$W_\\mathrm{total} = {{point|kN}} + W_1 + W_2 + W_b$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {
@@ -223,7 +223,7 @@
       "hint": [
         "Take moments about A to remove its unknown reaction.",
         "Multiply each load by its own distance from A before dividing by the span.",
-        "Start the moment sum about A with the hoist’s contribution, {{point|kN}} × {{pointAt|m}}."
+        "$R_B = ({{point|kN}} \\times {{pointAt|m}} + W_1 \\times {{armsOne|m}} + W_2 \\times x_2 + W_b \\times {{span|m}} \\div 2) \\div {{span|m}}$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {
@@ -259,7 +259,7 @@
       "hint": [
         "Now sum the vertical forces.",
         "Subtract the reaction at B from the total downward load.",
-        "Start by adding the downward force magnitudes. Keep the reaction you already found for the subtraction."
+        "$R_A = W_\\mathrm{total} - R_B$. To use the original loads, substitute $W_\\mathrm{total} = {{point|kN}} + W_1 + W_2 + W_b$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {

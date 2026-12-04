@@ -27,7 +27,7 @@
       "hint": [
         "Isolate the moving assembly.",
         "Count the 2 supporting strands at that assembly.",
-        "Start with {{load|N}} ÷ 2 in the calculator."
+        "$T = {{load|N}} \\div 2$."
       ],
       "calc": [
         {

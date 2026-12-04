@@ -83,7 +83,7 @@
       "hint": [
         "Add a tab and subtract each hole or notch.",
         "Use half the product of base and rise for every triangle.",
-        "Start with {{width|mm}} × {{height|mm}} in the calculator."
+        "$A = A_r - A_h + A_t$. Use $A_r = {{width|mm}}\\times {{height|mm}}$ and $A_h = \\pi ({{radius|mm}})^2$. For the triangles, $A_t = {{triSign}}\\times {{triCount}}\\times {{base|mm}}\\times {{rise|mm}}\\div 2$ includes their sign and count."
       ],
       "calc": [
         {
@@ -118,7 +118,7 @@
       "hint": [
         "Use a single datum when recording every x-coordinate.",
         "Subtract the drilled hole’s first moment about that datum.",
-        "Start the horizontal moment sum with the blank area times half of {{width|mm}}."
+        "$\\bar x = (A_r x_r - A_h x_h + A_t x_t)\\div A$. Use $x_r = {{width|mm}}\\div 2$ and $x_h = {{holeX|mm}}$. For $x_t$, measure one third of the triangle base inwards from its right-angle corner, or use the centreline for a mirrored pair. Carry the unrounded areas."
       ],
       "calc": [
         {
@@ -154,7 +154,7 @@
       "hint": [
         "Use a single datum when recording every y-coordinate.",
         "Subtract the drilled hole’s first moment about that datum.",
-        "Start the vertical moment sum with the blank area times half of {{height|mm}}."
+        "$\\bar y = (A_r y_r - A_h y_h + A_t y_t)\\div A$. Use $y_r = {{height|mm}}\\div 2$, $y_h = {{holeY|mm}}$ and $y_t = {{rise|mm}}\\div 3$. Carry the unrounded areas."
       ],
       "calc": [
         {

@@ -32,7 +32,8 @@
       "workedSolution": "Use $\\sigma=F/A$ and $A=\\pi d^2/4$. Divide four times {{F|N}} by π times the square of {{d|mm}}. A newton per square millimetre is one megapascal. Result {{modelStress|MPa|3sf}}.",
       "hint": [
         "Use the section perpendicular to the pull.",
-        "The radius is half of {{d|mm}}."
+        "The radius is half of {{d|mm}}.",
+        "$\\sigma = {{F|N}} \\div (\\pi \\times ({{d|mm}} \\div 2)^{2})$."
       ],
       "calc": [
         {

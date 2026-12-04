@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
 
+import { HintText } from './hint-text';
 import styles from './practice.module.css';
 import { Button } from '../components/button';
-import { TemplateText } from '../lesson/template-text';
 
 import type { ReactNode } from 'react';
 
-const levels = ['Nudge', 'Method', 'First step'];
+const levels = ['Nudge', 'Method', 'First step', 'Substitution'];
 
 /** Show authored cues in sequence and make the solution reveal an explicit choice. */
 export function HintLadder({
@@ -41,7 +41,7 @@ export function HintLadder({
             {hints.slice(0, used).map((hint, index) => (
               <li key={levels[index]}>
                 <strong>{levels[index]}. </strong>
-                <TemplateText html={hint} />
+                <HintText html={hint} />
               </li>
             ))}
           </ol>

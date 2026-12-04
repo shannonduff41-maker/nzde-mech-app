@@ -25,7 +25,10 @@
         "nonZero": true
       },
       "workedSolution": "At equilibrium the water displaced has mass {{mass|kg}}. Use $V=m/\\rho$ with {{rho_water|kg/m^3}} and convert to litres. Result {{modelDisplacement|L|3sf}}.",
-      "hint": ["Balance upthrust with the weight of the instrument."],
+      "hint": [
+        "Balance upthrust with the weight of the instrument.",
+        "$V = {{mass|kg}} \\div {{rho_water|kg/m^3}}$."
+      ],
       "calc": [
         {
           "mode": {

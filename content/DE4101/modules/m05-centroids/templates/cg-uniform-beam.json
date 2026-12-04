@@ -27,7 +27,7 @@
       "hint": [
         "Imagine equal slices along the length.",
         "For a uniform body take the midpoint of that distance.",
-        "Start with {{length|m}} ÷ 2 in the calculator."
+        "$x = {{length|m}} \\div 2$."
       ],
       "calc": [
         {

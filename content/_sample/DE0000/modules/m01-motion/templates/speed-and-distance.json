@@ -34,8 +34,7 @@
       "hint": [
         "How much speed is gained in each second?",
         "Find the speed gained over the whole interval.",
-        "Add the gain to the starting speed.",
-        "Add {{start_speed|m/s}} to the velocity gained over {{t|s}}. The final speed is {{v|m/s|3sf}}."
+        "$v = {{start_speed|m/s}} + ({{a|m/s²}})\\times {{t|s}}$."
       ],
       "workedSolution": "Uniform acceleration gives the same speed increase each second. Multiply acceleration by elapsed time, then add that change to the starting speed. Substitute into $v = u + at$ to get $v = {{start_speed|m/s}} + ({{a|m/s^2}})({{t|s}})$."
     },
@@ -61,8 +60,7 @@
       "hint": [
         "What does the area under the velocity–time line represent?",
         "For uniform acceleration, multiply the mean speed by elapsed time.",
-        "Find the mean of the starting and final speeds, then multiply it by {{t|s}}.",
-        "Using {{start_speed|m/s}} and {{v|m/s}} for the two speeds gives a distance of {{s|m|3sf}}."
+        "$s=({{start_speed|m/s}}+v)\\times {{t|s}}\\div 2$. Use your full-precision value from the earlier working."
       ]
     }
   ],

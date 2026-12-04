@@ -27,7 +27,8 @@
       },
       "workedSolution": "From the open surface, descend by {{head|m}} through mercury. Use $p_g=\\rho gh$ with {{rho_Hg|kg/m^3}} and {{g|m/s^2}}. Result {{modelGauge|kPa|4sf}}.",
       "hint": [
-        "The open surface is above the gas-side surface. Walk from the open surface to the gas side."
+        "The open surface is above the gas-side surface. Walk from the open surface to the gas side.",
+        "$p_g = {{rho_Hg|kg/m^3}} \\times {{g|m/s^2}} \\times {{head|m}}$. Express the pressure in kPa."
       ],
       "calc": [
         {
@@ -60,7 +61,10 @@
         "sigFigs": 4
       },
       "workedSolution": "Use $p_\\mathrm{abs}=p_\\mathrm{atm}+p_g$. Add the signed gauge pressure ({{modelGauge|kPa|4sf}} shown) to {{p_atm|kPa|4sf}}, using full precision. Result {{modelAbsolute|kPa|4sf}}.",
-      "hint": ["Use the gauge pressure with its sign."],
+      "hint": [
+        "Use the gauge pressure with its sign.",
+        "$p_\\mathrm{abs} = {{p_atm|kPa|4sf}} + p_g$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {

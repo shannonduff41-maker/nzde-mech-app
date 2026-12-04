@@ -40,7 +40,7 @@
       "hint": [
         "Write the hours and minutes as two separate durations.",
         "Convert hours with 3600 s/h and minutes with 60 s/min, then add.",
-        "Convert the two durations independently. $t=( {{hours|h}} \\times \\frac{3600\\,\\text{s}}{1\\,\\text{h}})+( {{minutes|min}} \\times \\frac{60\\,\\text{s}}{1\\,\\text{min}})$. {{value|s|3sf}}."
+        "$t={{hours|h}}\\times\\frac{3600\\,\\text{s}}{1\\,\\text{h}}+{{minutes|min}}\\times\\frac{60\\,\\text{s}}{1\\,\\text{min}}$."
       ],
       "calc": [
         {

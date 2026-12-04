@@ -40,7 +40,7 @@
       "hint": [
         "Convert the stroke to metres before calculating work in joules.",
         "Divide the useful work by the fractional efficiency.",
-        "The model result is {{input|J|3sf}}."
+        "$E_\\mathrm{in} = {{force|N}} \\times {{stroke|m}} \\div {{eff}}$."
       ],
       "calc": [
         {

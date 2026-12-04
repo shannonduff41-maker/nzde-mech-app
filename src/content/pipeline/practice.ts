@@ -8,6 +8,7 @@ import type {
   RuntimeQuestionTemplate,
 } from '../../engine/templates/instantiate.ts';
 import type { PracticePresentation } from '../practice.ts';
+import type { QuestionTemplate } from '../schema/question.ts';
 
 function modelAnswer({
   answerSpec: answer,
@@ -49,6 +50,18 @@ export function preparePractice(
   return presentPractice(template, instantiate(template, seed, 'mathml'));
 }
 
+function presentHints(
+  hints: QuestionTemplate['steps'][number]['hint'],
+  render: (text: string) => string,
+) {
+  const last = hints.at(-1);
+  return {
+    hints: hints.filter((hint) => typeof hint === 'string').map(render),
+    ...(last &&
+      typeof last !== 'string' && { revealHintHtml: render(last.text) }),
+  };
+}
+
 /** Render shared question feedback from an already instantiated item. */
 export function presentPractice(
   template: RuntimeQuestionTemplate,
@@ -69,7 +82,7 @@ export function presentPractice(
     ...(item.table && { table: item.table }),
     steps: item.steps.map((step, index) => ({
       promptHtml: step.promptHtml,
-      hints: (template.steps[index]?.hint ?? []).slice(0, 3).map(render),
+      ...presentHints(template.steps[index]?.hint ?? [], render),
       solutionHtml: render(template.steps[index]?.workedSolution ?? ''),
       modelAnswer: generated?.modelAnswer ?? modelAnswer(step),
       ...(step.answerSpec.type === 'hotspot' && step.answerSpec.regions

@@ -31,7 +31,7 @@
       "hint": [
         "Trace the tether arrow onto the vertical axis.",
         "The vertical component of the tether force uses sin of the printed angle.",
-        "Start with {{force|N}} × sin({{angle}}) in the calculator."
+        "$F_y = {{force|N}} \\times \\sin({{angle}}{}^\\circ)$."
       ],
       "calc": [
         {

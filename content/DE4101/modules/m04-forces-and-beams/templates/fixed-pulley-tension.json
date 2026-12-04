@@ -27,7 +27,10 @@
       "hint": [
         "Isolate the hanging load.",
         "Count the 1 supporting strand at that assembly.",
-        "Start with {{load|N}} ÷ 1 in the calculator."
+        {
+          "text": "$T={{load|N}}$. The single supporting strand carries the whole load.",
+          "reveals": true
+        }
       ],
       "calc": [
         {

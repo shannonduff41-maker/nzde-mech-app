@@ -32,7 +32,7 @@
       "hint": [
         "Use the horizontal symmetry line through the disc centre.",
         "Add one radius to the lowest point elevation.",
-        "Start with {{bottom|mm}}+{{radius|mm}} in the calculator."
+        "$\\bar y = {{bottom|mm}} + {{radius|mm}}$."
       ],
       "calc": [
         {

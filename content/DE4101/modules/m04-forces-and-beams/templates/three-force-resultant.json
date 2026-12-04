@@ -41,7 +41,7 @@
       "hint": [
         "Use cos for the horizontal projection.",
         "Add the three components with their signs.",
-        "Start with {{fOne|N}} × cos({{turn}}) in the calculator."
+        "$R_x = {{fOne|N}} \\times \\cos({{turn}}{}^\\circ) + {{fTwo|N}} \\times \\cos({{secondAngle}}{}^\\circ) + {{fThree|N}} \\times \\cos({{thirdAngle}}{}^\\circ)$."
       ],
       "calc": [
         {
@@ -76,7 +76,7 @@
       "hint": [
         "Use sin for the vertical projection.",
         "Add the three components with their signs.",
-        "Start with {{fOne|N}} × sin({{turn}}) in the calculator."
+        "$R_y = {{fOne|N}} \\times \\sin({{turn}}{}^\\circ) + {{fTwo|N}} \\times \\sin({{secondAngle}}{}^\\circ) + {{fThree|N}} \\times \\sin({{thirdAngle}}{}^\\circ)$."
       ],
       "calc": [
         {
@@ -111,7 +111,7 @@
       "hint": [
         "The signed components form the perpendicular legs of a right triangle.",
         "Square both components before taking the square root.",
-        "Use the squares of the stored components A and B before taking the square root."
+        "$R = \\sqrt{(R_x)^{2} + (R_y)^{2}}$. Substitute your two signed components in N at full precision."
       ],
       "calc": [
         {
@@ -147,7 +147,7 @@
       "hint": [
         "Sketch the signs of the horizontal and vertical totals before using inverse trig.",
         "A one-argument inverse tangent identifies a line. Pick the ray in the correct quadrant.",
-        "Read the stored horizontal component and use its sign together with the vertical total to place the angle."
+        "$\\theta=\\big[\\cos^{-1}(({{fOne|N}}-{{fThree|N}}\\div\\sqrt{2})\\div R)+{{turn}}{}^\\circ\\big]\\bmod 360^\\circ$. Use your full-precision values from the earlier working."
       ],
       "calc": [
         {

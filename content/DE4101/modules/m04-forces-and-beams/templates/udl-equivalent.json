@@ -37,7 +37,7 @@
       "hint": [
         "The whole patch has one constant intensity.",
         "Multiply the intensity by the length of that patch.",
-        "Start with {{rate|kN/m}} × {{loaded|m}} in the calculator."
+        "$F = {{rate|kN/m}} \\times {{loaded|m}}$."
       ],
       "calc": [
         {
@@ -71,7 +71,7 @@
       "hint": [
         "Mark the middle of the loaded interval.",
         "Include the distance between A and the start of the distribution.",
-        "Start with {{offset|m}}+{{loaded|m}} ÷ 2 in the calculator."
+        "$x = {{offset|m}} + {{loaded|m}} \\div 2$."
       ],
       "calc": [
         {

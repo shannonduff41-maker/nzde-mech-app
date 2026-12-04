@@ -40,7 +40,7 @@
       "hint": [
         "Rotate the smaller vector to oppose the larger one.",
         "Subtract the smaller magnitude from the larger.",
-        "The model result is {{low|N|3sf}}."
+        "$R_{\\min} = {{forceA|N}} - {{forceB|N}}$."
       ],
       "misconceptions": [
         {
@@ -64,7 +64,7 @@
       "hint": [
         "Which orientation means the smaller force contributes all of its magnitude?",
         "Point both forces in the same direction and add.",
-        "The model result is {{high|N|3sf}}."
+        "$R_{\\max} = {{forceA|N}} + {{forceB|N}}$."
       ]
     }
   ],

@@ -27,7 +27,7 @@
       "hint": [
         "Imagine equal slices along the thickness.",
         "For a uniform body take the midpoint of that distance.",
-        "Start with {{thickness|mm}} ÷ 2 in the calculator."
+        "$z = {{thickness|mm}} \\div 2$."
       ],
       "calc": [
         {

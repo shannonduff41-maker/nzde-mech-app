@@ -51,7 +51,7 @@
       "hint": [
         "Follow cart B alone through the contact.",
         "Multiply its mass by the change of its signed velocity.",
-        "The model result is {{impB|N·s|3sf}}."
+        "$J_B = {{massB|kg}} \\times ({{outB|m/s}} - {{entryB|m/s}})$."
       ],
       "calc": [
         {
@@ -85,7 +85,7 @@
       "hint": [
         "Apply Newton’s third law to the two contact impulses.",
         "Divide A’s negative impulse by its mass, then add to its initial velocity.",
-        "The model result is {{endA|m/s|3sf}}."
+        "$v_A = {{entryA|m/s}} - J_B \\div {{massA|kg}}$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

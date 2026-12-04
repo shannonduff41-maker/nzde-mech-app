@@ -41,7 +41,7 @@
       "hint": [
         "The trace between the given velocities is straight.",
         "Find the mean velocity before multiplying by elapsed time.",
-        "The model result is {{travel|mm|3sf}}."
+        "$s = ({{start|mm/s}} + {{endSpeed|mm/s}}) \\times {{duration|s}} \\div 2$."
       ],
       "calc": [
         {

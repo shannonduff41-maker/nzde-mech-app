@@ -33,7 +33,7 @@
       "hint": [
         "The throw in metres is a fraction of the number in millimetres.",
         "A millimetre is one thousandth of a metre.",
-        "A metre contains 1000 mm. Divide the numerical value of {{lengthIn|mm}} by 1000. {{value|m|3sf}}."
+        "$s = {{lengthIn|mm}}\\times\\frac{1\\,\\text{m}}{1000\\,\\text{mm}}$."
       ],
       "misconceptions": [
         {

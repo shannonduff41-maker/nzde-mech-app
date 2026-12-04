@@ -41,7 +41,7 @@
       "hint": [
         "Use final momentum minus initial momentum.",
         "The sign is opposite the approach velocity.",
-        "The model result is {{force|N|3sf}}."
+        "$F = (-{{massIn|kg}} \\times {{speed|m/s}}) \\div {{duration|s}}$."
       ],
       "calc": [
         {

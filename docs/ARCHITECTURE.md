@@ -215,7 +215,7 @@ export const Step = z.object({
   prompt: z.string(),                     // MDX-lite with {{param}} interpolation and $KaTeX$
   marks: z.number().positive(),
   answer: AnswerSpec,
-  hint: z.array(z.string()).max(4).default([]),  // graduated hints
+  hint: z.array(z.union([z.string(), z.object({ text: z.string(), reveals: z.literal(true) })])).max(4).default([]),
   followThrough: z.array(z.string()).default([]),// ids of earlier steps whose student values feed this step
   misconceptions: z.array(z.object({     // detectable wrong answers
     id: z.string(),                       // misconceptions.json id
@@ -645,12 +645,24 @@ one short numeric, notation, choice or match step. Quick 5 uses a separate draft
 up to five distinct eligible templates from a module. The profile setting
 `showRailContext` defaults to true and filters tagged practice and review templates.
 
+An ordinary numeric hint ends the ladder at a unit-bearing substitution. Keep the calculation
+unevaluated. During validation the checker compares interpolated quantities with the canonical
+answer across seeded and golden instances. A rung that provides the answer or direct keystrokes
+must be the last rung and use `{ text, reveals: true }`. The shared practice player exposes
+that rung through Reveal and records the existing response flag. Inline checks use their
+saved rung count to record the same flag when marked.
+
 A numeric worked step may include `calc` entries with `mode.angle` and an optional
 `norm`, `sci` or `eng` display, linear `keys`, and a numeric `result` in the answer unit.
 Interpolation into these fields supplies bare magnitudes. For each seed the validator
 replays from empty registers, carrying state between entries and steps. Each result must
 agree with the replay and the model answer at the display’s ten significant digits.
 Use `expression STO A`, `RCL A` and bare register names for A–F, X, Y and M.
+Replay and the interactive calculator share the Casio priority sequence. Omitted
+multiplication binds more tightly than × or ÷. The validator warns on ungrouped
+implicit multiplication in a divisor. The worked panel translates the linear author
+notation into physical key instructions for MthIO with MathO output. It labels the
+S⇔D operation for exact displays and provides a spoken sequence.
 
 The tensile lab is a lazy diagram registry entry with a reproducible load–extension dataset.
 The accuracy harness checks a fit in engineering stress–strain coordinates against an
@@ -798,9 +810,8 @@ respectively. Dashboard consumers can call `loadDailyReviewCount(now?)` in
 `src/routes/review/review-queue.ts` to count the currently available queue, including
 new cards within the remaining allowance.
 
-Template scores keep the original marking feedback. For scheduling, revealed steps
-contribute zero recall marks. Zero recall is Again, partial recall is Hard, and full
-recall is Good. Full recall within 30 seconds per available mark without a hint is Easy.
+Template scores keep the original marking feedback. For scheduling, any reveal or zero
+recall grades Again. Partial recall without a reveal is Hard, and full recall is Good. Full recall within 30 seconds per available mark without a hint is Easy.
 Timing runs from presentation to submission. The same rule grades typed concept recall
 as a one-mark response. Self-graded concept cards use the learner’s selected grade.
 
@@ -1208,7 +1219,9 @@ Vercel serves fingerprinted files under `/assets/` with an immutable one-year ca
 Missing asset paths return a 404. App routes still use the navigation shell rewrite.
 
 The deploy workflow builds and publishes to Vercel after CI passes on a push to `main`, when all three
-Vercel secrets are configured. `vercel.json` defines the production HTTP security headers,
+Vercel secrets are configured. The Git integration provides branch previews.
+`git.deploymentEnabled.main: false` in `vercel.json` routes production publishing through the
+Deploy workflow alone. The same configuration defines the production HTTP security headers,
 including CSP's `frame-ancestors`. Vite also emits the directives supported by a CSP
 meta element in the static build.
 

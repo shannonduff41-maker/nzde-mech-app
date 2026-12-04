@@ -36,7 +36,7 @@
       "hint": [
         "Use the approach speed before the buffer stops the motion.",
         "Square the speed before multiplying by half the translating mass.",
-        "The approach energy is {{energy|J|3sf}}."
+        "$E_k = {{massIn|kg}} \\times ({{speed|m/s}})^{2} \\div 2$."
       ],
       "misconceptions": [
         {

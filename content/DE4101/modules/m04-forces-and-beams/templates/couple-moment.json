@@ -32,7 +32,7 @@
       "hint": [
         "Find the perpendicular gap between the two vertical lines.",
         "Both moments about the midpoint have the same sense.",
-        "Start with {{force|N}} × {{gap|m}} in the calculator."
+        "$M = {{force|N}} \\times {{gap|m}}$."
       ],
       "calc": [
         {

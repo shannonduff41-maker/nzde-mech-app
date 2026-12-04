@@ -33,7 +33,7 @@
       "hint": [
         "Change metres to kilometres and seconds to hours.",
         "Use the factor 3600 ÷ 1000 on the m/s magnitude.",
-        "Multiply the numerical value in m/s by 3.6, because a metre is one thousandth of a kilometre and an hour contains 3600 seconds. Use {{speed|m/s}} × 3.6. {{value|km/h|3sf}}."
+        "$v = {{speed|m/s}}\\times\\frac{3600\\,\\text{s}}{1\\,\\text{h}}\\times\\frac{1\\,\\text{km}}{1000\\,\\text{m}}$."
       ],
       "calc": [
         {

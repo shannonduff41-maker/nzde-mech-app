@@ -23,8 +23,7 @@
       "hint": [
         "How much does the velocity change from the beginning to the end?",
         "Find acceleration by dividing that change by the elapsed time.",
-        "Calculate the difference between the final and starting speeds, then divide by {{t|s}}.",
-        "The acceleration is ${{a||3sf}} \\times 10^0\\,\\text{m}/\\text{s}^2$."
+        "$a=({{endSpeed|m/s}}-{{start_speed|m/s}})\\div {{t|s}}$. Then normalise to engineering notation."
       ]
     }
   ],

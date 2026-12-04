@@ -32,7 +32,7 @@
       "hint": [
         "Isolate the knot, and use the counterweight to label the horizontal rope.",
         "Combine the two perpendicular component magnitudes.",
-        "Enter the horizontal leg {{counter|N}} squared and the vertical leg {{load|N}} squared."
+        "$T = \\sqrt{({{counter|N}})^{2} + ({{load|N}})^{2}}$."
       ],
       "calc": [
         {
@@ -66,7 +66,7 @@
       "hint": [
         "Draw the right triangle with tension in the stay as its hypotenuse.",
         "The hanging display weight is the side opposite the requested angle.",
-        "Divide the display weight {{load|N}} by the stored stay tension A before using inverse sine."
+        "$\\theta=\\sin^{-1}({{load|N}}\\div T)$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

@@ -41,7 +41,7 @@
       "hint": [
         "Separate the outward drive from the inward resistance.",
         "Add the forces with their stated signs.",
-        "The model net force is {{net|N|3sf}}."
+        "$F_\\mathrm{net} = {{drive|N}} - {{dragIn|N}}$."
       ],
       "calc": [
         {
@@ -75,7 +75,7 @@
       "hint": [
         "The equivalent mass translates along the rod axis.",
         "Use the force after accounting for sliding resistance.",
-        "The outward acceleration is {{acc|m/s²|3sf}}."
+        "$a = F_\\mathrm{net} \\div {{massIn|kg}}$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

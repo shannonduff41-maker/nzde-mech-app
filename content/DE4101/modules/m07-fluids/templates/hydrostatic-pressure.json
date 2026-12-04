@@ -27,7 +27,8 @@
       "workedSolution": "Use $p_g=\\rho gh$ with {{rho_water|kg/m^3}}, {{g|m/s^2}} and the vertical depth {{h|m}}. Convert Pa to kPa. Result {{modelGauge|kPa|3sf}}.",
       "hint": [
         "Start at the free surface where gauge pressure is zero.",
-        "Multiply the weight per cubic metre by the vertical depth."
+        "Multiply the weight per cubic metre by the vertical depth.",
+        "$p_g = {{rho_water|kg/m^3}} \\times {{g|m/s^2}} \\times {{h|m}}$. The pressure increment is in Pa. Express it in kPa."
       ],
       "calc": [
         {
@@ -59,7 +60,10 @@
         "nonZero": true
       },
       "workedSolution": "Add ambient pressure {{p_atm|kPa|4sf}} to the unrounded gauge pressure ({{modelGauge|kPa|3sf}} shown). Result {{modelAbsolute|kPa|3sf}}.",
-      "hint": ["Shift the pressure datum to a vacuum."],
+      "hint": [
+        "Shift the pressure datum to a vacuum.",
+        "$p_\\mathrm{abs} = {{p_atm|kPa|4sf}} + p_g$. Use your full-precision value from the earlier working."
+      ],
       "calc": [
         {
           "mode": {

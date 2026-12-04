@@ -367,3 +367,76 @@ test('opens both five-item checkpoints and keeps manometer answers out of the fi
   await expect(diagram).not.toHaveAccessibleDescription(/kPa/u);
   await axe(page);
 });
+
+test('shows unevaluated beam hints and accessible Math mode keys', async ({
+  page,
+}, info) => {
+  await allowStudyAhead(page);
+  await page.goto(
+    '/practice/DE4101.m04.l06?template=DE4101.m04.t.beam-overhang',
+  );
+  const first = page.getByRole('region', { name: 'Step 1', exact: true });
+  for (const name of ['Show hint', 'Show next hint', 'Show next hint']) {
+    await first.getByRole('button', { name, exact: true }).click();
+  }
+  const equation = first.locator('math annotation');
+  await expect(equation).toContainText('R_A');
+  await expect(equation).toContainText('kN');
+  await expect(equation).toContainText('\\div');
+  await expect(first.getByText('Worked solution', { exact: true })).toHaveCount(
+    0,
+  );
+
+  const viewport = page.viewportSize();
+  if (!viewport) throw new Error('Expected a configured browser viewport.');
+  await page.setViewportSize({ width: 320, height: 844 });
+  const hint = first.getByRole('region', { name: /Hint equation/u });
+  await hint.focus();
+  await expect(hint).toBeFocused();
+  expect(
+    await hint.evaluate((element) => element.getBoundingClientRect().right),
+  ).toBeLessThanOrEqual(320);
+  await page.setViewportSize(viewport);
+
+  await page.goto(
+    '/practice/DE4101.m02.l04?template=DE4101.m02.t.horizontal-launch',
+  );
+  await first.getByRole('textbox', { name: 'Answer', exact: true }).fill('1');
+  await page.getByRole('button', { name: 'Check answers' }).click();
+  await first.getByText('View worked solution', { exact: true }).click();
+  const panel = first
+    .locator('details')
+    .filter({ has: page.getByText('On your fx-991ES PLUS', { exact: true }) })
+    .last();
+  const summary = panel.getByText('On your fx-991ES PLUS', { exact: true });
+  if ((await panel.getAttribute('open')) === null) await summary.press('Enter');
+  await expect(panel.getByText('Use Math mode (MthIO, MathO).')).toBeVisible();
+  await expect(panel.locator('kbd').filter({ hasText: /^√■$/u })).toBeVisible();
+  await expect(
+    panel.locator('kbd').filter({ hasText: /^STO$/u }),
+  ).toBeVisible();
+  await expect(
+    panel.locator('kbd').filter({ hasText: /^S⇔D$/u }),
+  ).toBeVisible();
+  const accessible = await panel.ariaSnapshot();
+  expect(accessible).toContain('Press square root,');
+  expect(accessible).toContain(
+    'Shift, R C L, whose shifted function is store, A',
+  );
+  expect(accessible).toContain('press the S to D key for the decimal display');
+  await axe(page);
+  await page.evaluate(() => document.fonts.ready);
+  await panel.evaluate((element) => {
+    element.scrollIntoView({ block: 'center' });
+  });
+  await info.attach('Math mode calculator steps', {
+    body: await page.screenshot({ scale: 'css' }),
+    contentType: 'image/png',
+  });
+  for (const width of [360, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBe(width);
+  }
+});

@@ -42,7 +42,7 @@
       "hint": [
         "Divide the crank plate into non-overlapping strips.",
         "Multiply each strip’s area by the height of its own centre before adding.",
-        "Start with the web area, {{web|mm}} × {{clear|mm}}, using the clear height given for this section."
+        "$\\bar y = (A_w y_w + A_t y_t)\\div (A_w + A_t)$. The web and top flange have areas $A_w = {{web|mm}}\\times {{clear|mm}}$ and $A_t = {{flange|mm}}\\times {{thick|mm}}$ at heights $y_w = {{webY|mm}}$ and $y_t = {{topY|mm}}$."
       ],
       "calc": [
         {

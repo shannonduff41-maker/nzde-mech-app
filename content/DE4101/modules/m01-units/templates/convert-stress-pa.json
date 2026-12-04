@@ -33,7 +33,7 @@
       "hint": [
         "Separate the force and area terms in a pascal.",
         "Count square millimetres in a square metre along both axes.",
-        "Expand Pa as N/m² and replace each square metre by one million square millimetres. Divide {{stress|Pa}} by one million on the numerical scale to obtain {{value|N/mm²|3sf}}."
+        "$\\sigma = {{stress|Pa}}\\times\\frac{1\\,\\text{N/mm²}}{10^6\\,\\text{Pa}}$."
       ],
       "misconceptions": [
         {

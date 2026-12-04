@@ -33,7 +33,7 @@
       "hint": [
         "Replace N/mm² with the equivalent MPa.",
         "Divide the number in MPa by 1000 to express it in GPa.",
-        "One N/mm² is one MPa. Divide the numerical value of {{stress|N/mm²}} by 1000 to move from MPa to GPa. {{value|GPa|3sf}}."
+        "$\\sigma = {{stress|N/mm²}}\\times\\frac{1\\,\\text{GPa}}{1000\\,\\text{N/mm²}}$."
       ],
       "calc": [
         {

@@ -30,7 +30,10 @@
         "nonZero": true
       },
       "workedSolution": "Use $v=V/m$. Divide {{volume|m^3}} by {{mass|kg}}. Result {{modelVolume|m^3/kg|3sf}}.",
-      "hint": ["Specific volume tells you the space occupied by one kilogram."],
+      "hint": [
+        "Specific volume tells you the space occupied by one kilogram.",
+        "$v = {{volume|m³}} \\div {{mass|kg|4sf}}$."
+      ],
       "calc": [
         {
           "mode": {

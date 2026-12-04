@@ -32,12 +32,18 @@ listed in the curriculum. Use generic mechanical engineering subject names in le
   `quick: true`. Prefer a numeric keypad, short choice or compact match format. Give
   immediate feedback and show the working. Keep all skills eligible for ordinary sampling.
 - Use `calc` keystrokes in numeric problems where the step needs a calculator. State the
-  angle and display mode, use verified fx-991ES PLUS linear entries, and carry intermediates
+  angle and display mode, use verified fx-991ES PLUS linear notation for the MthIO key panel,
+  and carry intermediates
   in Ans or named registers. Check the physical key path against the Casio guide. Identify
   hand calculations and table lookups, and give the table value and source. Omit keystroke blocks for non-numeric problems.
+  Group divisors and write each multiplication explicitly, for example `1/(2*pi*f*C)`.
 - Interpolate each numeric worked solution with that instance’s own givens and result.
   Write hints for the specific item and reuse an identical hint string on at most three
-  templates.
+  templates. End a numeric ladder with an unevaluated equation using the printed givens and
+  SI units. Refer to an earlier answer at full precision when the next part depends on it.
+  Save key sequences for the worked solution. For an intentional show-me rung use
+  `{ "text": "...", "reveals": true }` as the last hint. It gives zero mastery credit for
+  that step and grades Again in review.
 - Accept extra significant figures when the numerical answer is within tolerance. The
   marking policy change is scheduled for P1-17b.
 

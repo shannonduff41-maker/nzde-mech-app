@@ -46,7 +46,7 @@
       "hint": [
         "Draw the incoming velocities with opposite arrows.",
         "Subtract the leftward momentum magnitude from the rightward momentum.",
-        "The model result is {{mom|kg·m/s|3sf}}."
+        "$p = {{massA|kg}} \\times {{uA|m/s}} - {{massB|kg}} \\times {{speedB|m/s}}$."
       ],
       "calc": [
         {
@@ -80,7 +80,7 @@
       "hint": [
         "Both carts share one velocity after they lock.",
         "Divide your signed total momentum by the combined mass.",
-        "The model result is {{common|m/s|3sf}}."
+        "$v_c = p \\div ({{massA|kg}} + {{massB|kg}})$. Use your full-precision value from the earlier working."
       ],
       "calc": [
         {

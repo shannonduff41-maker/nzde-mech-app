@@ -41,7 +41,7 @@
       "hint": [
         "Keep the sign of acceleration as printed.",
         "A negative answer describes backwards motion.",
-        "The model result is {{finalVelocity|m/s|3sf}}."
+        "$v = {{start|m/s}} + {{accel|m/s²}} \\times {{duration|s}}$."
       ],
       "calc": [
         {
