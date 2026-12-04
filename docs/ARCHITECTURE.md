@@ -1218,10 +1218,13 @@ settings](BRANCH-PROTECTION.md).
 Vercel serves fingerprinted files under `/assets/` with an immutable one-year cache.
 Missing asset paths return a 404. App routes still use the navigation shell rewrite.
 
-The deploy workflow builds and publishes to Vercel after CI passes on a push to `main`, when all three
-Vercel secrets are configured. The Git integration provides branch previews.
-`git.deploymentEnabled.main: false` in `vercel.json` routes production publishing through the
-Deploy workflow alone. The same configuration defines the production HTTP security headers,
+Vercel's Git integration is the single production deployer: it publishes each push to `main`
+and provides branch previews. It deploys main without waiting for main CI, so pull requests
+merge only after CI is green on their final head commit. The Deploy workflow skips cleanly while the
+`VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` secrets are absent. Moving production
+to that CI-gated workflow is a possible future change: add the secrets and set
+`git.deploymentEnabled.main: false` in the same change, so only one deployer is active. The
+`vercel.json` configuration defines the production HTTP security headers,
 including CSP's `frame-ancestors`. Vite also emits the directives supported by a CSP
 meta element in the static build.
 
