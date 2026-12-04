@@ -64,3 +64,7 @@
   border-block-end: 1px solid var(--border);
   text-align: end;
 }
+
+.table th:first-child {
+  white-space: nowrap;
+}
