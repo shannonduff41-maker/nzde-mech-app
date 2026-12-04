@@ -15,7 +15,7 @@ export async function outlineLoader({ params }: LoaderFunctionArgs) {
     loadStudyGates(),
     loadPaper(code).then((authored) => authored ?? loadExamplePaper(code)),
   ]);
-  if (!paper) throw new Error('Paper does not exist.');
+  if (!paper) throw new Error('Subject does not exist.');
   const module = params.module
     ? paper.modules.find(({ id }) => id === `${code}.${params.module ?? ''}`)
     : undefined;
@@ -36,7 +36,6 @@ export async function outlineLoader({ params }: LoaderFunctionArgs) {
     module: !!module,
     access: gates.access(id),
     children,
-    official: gates.officialPasses.has(code),
     hasPractice: paper.templates.length > 0,
     hasQuick:
       !!module &&
@@ -47,7 +46,6 @@ export async function outlineLoader({ params }: LoaderFunctionArgs) {
             module.lessons.some(({ templates }) => templates.includes(id))),
       ),
 
-    studio: !module ? paper.paper.studio : undefined,
     hasCheckpoint: !!module?.checkpoint.items.length,
     mocks:
       !module && paper.blueprint
@@ -68,25 +66,15 @@ export function StudyOutline() {
     module,
     access,
     children,
-    official,
     hasPractice,
     hasQuick,
-    studio,
     hasCheckpoint,
     mocks,
   } = useLoaderData<typeof outlineLoader>();
   return (
     <>
       <h1>{title}</h1>
-      {!module && (
-        <p>
-          {code}
-          {official && ' · Passed officially'}
-        </p>
-      )}
-      {!access.reasons.length && !official && (
-        <p>{studyStatusLabels[access.status]}</p>
-      )}
+      {!access.reasons.length && <p>{studyStatusLabels[access.status]}</p>}
       {summary && <p>{summary}</p>}
       <GateNotice access={access} />
       {!access.blocked && children.length > 0 && (
@@ -113,11 +101,11 @@ export function StudyOutline() {
         </section>
       )}
       {!access.blocked && children.length === 0 && (
-        <p>Study material for this paper is in development.</p>
+        <p>Study material for this subject is in development.</p>
       )}
       {!access.blocked && hasPractice && (
         <StudyLink to={`/practice/${id}`} status="Practice">
-          Practise this {module ? 'module' : 'paper'}
+          Practise this {module ? 'module' : 'subject'}
         </StudyLink>
       )}
       {!access.blocked && hasQuick && (
@@ -129,25 +117,6 @@ export function StudyOutline() {
         <StudyLink to={`/checkpoint/${id}`} status="Timed">
           {example ? 'Example checkpoint' : 'Checkpoint'}
         </StudyLink>
-      )}
-      {!access.blocked && studio && (
-        <section aria-labelledby="paper-studio">
-          <h2 id="paper-studio">Assessment studio</h2>
-          <ul className={styles.routeLinks}>
-            <li>
-              <StudyLink to={`/p/${code}/studio`} status="Fictional practice">
-                Case files and completion
-              </StudyLink>
-            </li>
-            {studio.rehearsal && (
-              <li>
-                <StudyLink to={`/p/${code}/rehearsal`} status="Practice">
-                  Rehearsal timer and self-review
-                </StudyLink>
-              </li>
-            )}
-          </ul>
-        </section>
       )}
       {!access.blocked && mocks.length > 0 && (
         <section aria-labelledby="paper-mocks">

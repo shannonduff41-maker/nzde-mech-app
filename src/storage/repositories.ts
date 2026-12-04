@@ -150,21 +150,15 @@ export function createRepositories(db: StudyDatabase) {
           now,
         );
       },
-      async savePlan(
-        change: {
-          name: string;
-          planStart: string | undefined;
-          planEnd: string | undefined;
-          reviewCap: number;
-        },
+      async saveStudyProfile(
+        { name, reviewCap }: { name: string; reviewCap: number },
         officialPasses?: ReadonlyMap<string, boolean>,
         now = new Date(),
       ) {
-        const { reviewCap, ...plan } = change;
         return patchProfile(
           (draft) => ({
             ...draft,
-            ...plan,
+            name,
             settings: {
               ...draft.settings,
               reviewCap,

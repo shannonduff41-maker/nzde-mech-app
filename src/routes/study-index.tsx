@@ -28,19 +28,19 @@ export default function StudyIndex() {
               to={`/p/${code}`}
               status={
                 official
-                  ? 'Passed officially'
+                  ? 'Prior study'
                   : access.ahead
                     ? 'Study ahead'
                     : studyStatusLabels[access.status]
               }
             >
-              {code} {title}
+              {title}
             </StudyLink>
           </li>
         ))}
       </ul>
       <StudyLink to="/p/DE0000" status="Example">
-        Example paper
+        Example subject
       </StudyLink>
     </>
   );

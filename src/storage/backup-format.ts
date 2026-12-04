@@ -8,7 +8,10 @@ import {
   v2Tables,
   migrateV3Tables,
   v3Tables,
+  v4Tables,
+  migrateV4Tables,
 } from './legacy-storage';
+import { retainTheoryRecords } from './retired-subjects';
 import {
   backupTables,
   contentVersionId,
@@ -16,7 +19,7 @@ import {
   timestamp,
 } from './schema';
 
-export const backupVersion = 4;
+export const backupVersion = 5;
 export const backupFormat = 'diploma-mech-backup';
 
 const fields = {
@@ -41,6 +44,11 @@ const formats = z.discriminatedUnion('version', [
   z.strictObject({ ...fields, version: z.literal(3), tables: v3Tables }),
   z.strictObject({
     ...fields,
+    version: z.literal(4),
+    tables: v4Tables.refine(hasEvidenceReferences),
+  }),
+  z.strictObject({
+    ...fields,
     version: z.literal(backupVersion),
     tables: backupTables.refine(hasEvidenceReferences),
   }),
@@ -58,14 +66,14 @@ export async function readBackup(json: string) {
     raw = JSON.parse(json);
   } catch {
     throw new BackupFileError(
-      'This file couldn’t be read as a backup. Choose a Diploma Mech JSON backup.',
+      'This file couldn’t be read as a backup. Choose a MechStudy JSON backup.',
     );
   }
 
   const identification = header.safeParse(raw);
   if (!identification.success || raw === null || typeof raw !== 'object') {
     throw new BackupFileError(
-      'This file isn’t a Diploma Mech backup. Choose a backup downloaded from Settings.',
+      'This file isn’t a MechStudy backup. Choose a backup downloaded from Settings.',
     );
   }
   const { version } = identification.data;
@@ -74,10 +82,11 @@ export async function readBackup(json: string) {
     version !== 1 &&
     version !== 2 &&
     version !== 3 &&
+    version !== 4 &&
     version !== backupVersion
   ) {
     throw new BackupFileError(
-      'This backup version isn’t supported. Try the version of Diploma Mech that created it.',
+      'This backup version isn’t supported. Try the version of MechStudy that created it.',
     );
   }
 
@@ -101,18 +110,22 @@ export async function readBackup(json: string) {
   }
 
   const { exportedAt, contentVersion } = payload;
-  const tables =
-    payload.version === backupVersion
+  const legacyTables =
+    payload.version === backupVersion || payload.version === 4
       ? payload.tables
       : payload.version === 3
         ? migrateV3Tables(payload.tables)
         : payload.version === 2
           ? migrateV2Tables(payload.tables)
           : await migrateLegacyTables(payload.tables);
-  if (!backupTables.refine(hasEvidenceReferences).safeParse(tables).success) {
+  if (!hasEvidenceReferences(legacyTables)) {
     throw new BackupFileError(
       'This backup has missing or invalid data. Try another backup file.',
     );
   }
+  const tables =
+    payload.version === backupVersion
+      ? retainTheoryRecords(payload.tables)
+      : migrateV4Tables(v4Tables.parse(legacyTables));
   return { exportedAt, contentVersion, version, tables };
 }

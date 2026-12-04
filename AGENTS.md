@@ -1,13 +1,11 @@
 # AGENTS.md — standing instructions for every coding agent (Codex) on this repo
 
-You are building **Diploma Mech**, an offline-first study application that teaches the full
-New Zealand Diploma in Engineering (Level 6) (Mechanical Engineering), Open Polytechnic
-programme **NZ261204** (16 papers, 240 credits), for one learner: Shannon Duff. She is a
-KiwiRail signals technician studying part-time. The aim is ambitious and literal: **a learner
-who genuinely completes this app has learned everything the diploma assesses.** The quality
-bar is "AAA": correct, complete, accessible, fast and polished. Every PR is reviewed against
-`docs/REVIEW.md` by three independent reviewers, and a PR that fails any blocking criterion is
-not merged.
+You are building **MechStudy**, an offline-first mechanical engineering theory study app.
+Shannon Duff, a KiwiRail signals technician studying part-time, is the primary learner.
+The app teaches ten subjects through original lessons, diagrams, problem sets and timed
+mock exams. Learner-facing copy uses generic subject names. Subject IDs are internal
+and remain stable for links and saved data. Lesson completion is the progress measure.
+Every PR is reviewed against `docs/REVIEW.md` by three independent reviewers.
 
 Read these before starting any task, in this order:
 
@@ -121,11 +119,10 @@ access during tests.
     (`101 300 Pa`), never commas.
   - Prefer engineering notation (exponent a multiple of 3) for answers, and teach scientific
     notation where the curriculum asks for it.
-  - Use `g = 9.81 m/s²` and `p_atm = 101.3 kPa` unless a question states otherwise. These match
-    the official DE4101 data sheet.
+  - Use `g = 9.81 m/s²` and `p_atm = 101.3 kPa` unless a question states otherwise. Use the authored formula and data sheet for context.
   - Temperature differences may be written in K or °C. Absolute temperatures in gas-law
     work must be in K.
-  - 1 kWh = 3.6 MJ. (One official past paper states a wrong value. Never copy it.)
+  - 1 kWh = 3.6 MJ.
 - Electrical symbols follow AS/NZS (IEC 60617). Technical drawing follows **AS 1100**
   (third-angle projection by default, AS 1100.101/.201 line types and dimensioning).
 - Sign conventions must be stated in every worked example that uses one (for example
@@ -140,8 +137,8 @@ access during tests.
    in your own words, with your own numbers and your own diagrams. Short technical terms,
    standard formulae and physical constants are fine. Quoting more than a short phrase
    (15 words or more) from any book is a blocking failure.
-2. **Never reproduce official Open Polytechnic exam papers or assessment briefs.** They are
-   copyright and licensed for Shannon's personal use only. Mock exams must be *original*
+2. **Never reproduce published exam papers or assessment briefs.** Respect the
+   copyright and licence of source material. Mock exams must be *original*
    questions that mirror the **structure, topic, mark allocation and difficulty** described in
    `docs/CURRICULUM.md`, with different scenarios and numbers.
 3. **Cite for further reading.** Every lesson ends with a "Further reading" block of `Cite`
@@ -153,8 +150,7 @@ access during tests.
    validator checks this. Every worked example must be reproducible by the generator code or
    a test.
 5. **Academic integrity.** The app teaches and gives practice on *fictional* scenarios. It
-   must never generate, draft or "improve" text for Shannon's actual graded submissions
-   (DE4103 assessments and so on), and it must say so where she might expect it.
+   must never generate, draft or "improve" text for any actual graded submissions, and it must say so where she might expect it.
 6. No AI or LLM calls at runtime. All content is authored and committed.
 
 ## 6. Quality gates (CI blocks merge if any fail)

@@ -1,8 +1,6 @@
 {
   "code": "DE0000",
   "title": "Sample mechanics",
-  "level": 4,
-  "credits": 15,
   "status": "complete",
   "order": 1,
   "prerequisites": [],

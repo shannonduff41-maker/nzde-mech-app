@@ -8,19 +8,11 @@ import type {
   MasteryConfig,
   Module,
   Paper,
-  Programme,
 } from '../../content/schema/index.ts';
 
 export type GatePaper = Pick<
   Paper,
-  | 'code'
-  | 'title'
-  | 'status'
-  | 'credits'
-  | 'level'
-  | 'modules'
-  | 'prerequisites'
-  | 'hasLab'
+  'code' | 'title' | 'status' | 'modules' | 'prerequisites' | 'hasLab'
 > & {
   outcomes: readonly Outcome[];
   assessment: readonly Pick<Paper['assessment'][number], 'kind'>[];
@@ -34,16 +26,9 @@ export type GateModule = Pick<
   lessons: readonly Pick<Module['lessons'][number], 'id' | 'skills'>[];
 };
 
-type CreditRule = NonNullable<
-  Programme['papers'][number]['creditPrerequisite']
->;
 export interface GateCatalogue {
   papers: readonly GatePaper[];
   modules: readonly GateModule[];
-  creditRequirements?: readonly Pick<
-    Programme['papers'][number],
-    'code' | 'creditPrerequisite'
-  >[];
 }
 
 export type StudyAttemptEvidence = MasteryEvidence & {
@@ -58,7 +43,6 @@ type Progress = {
 };
 export interface PaperAssessment {
   mocks?: readonly MockAssessment[];
-  studioComplete?: boolean;
   labComplete?: boolean;
 }
 
@@ -70,7 +54,6 @@ export interface StudyEvidence<
   progress: readonly Progress[];
   officialPasses: ReadonlySet<string>;
   assessments?: ReadonlyMap<string, PaperAssessment>;
-  objectiveOutcomeEvidence?: (event: Event) => boolean;
 }
 
 /** Find the first cycle and return only its closed path, in traversal order. */
@@ -101,25 +84,16 @@ export function prerequisiteCycle(
   }
 }
 
-/** Build named and structural prerequisite edges. Credit counts are pooled awards. */
-export function gateGraph({
-  papers,
-  modules,
-  creditRequirements,
-}: GateCatalogue) {
+/** Build named and structural prerequisite edges. */
+export function gateGraph({ papers, modules }: GateCatalogue) {
   const edges = new Map<string, readonly string[]>();
   const moduleById = new Map(modules.map((entry) => [entry.id, entry]));
   const previous = new Map<string, string>();
   const parent = new Map<string, string>();
-  const creditRules = new Map<string, CreditRule>();
-  for (const { code, creditPrerequisite } of creditRequirements ?? []) {
-    if (creditPrerequisite) creditRules.set(code, creditPrerequisite);
-  }
   const gated = new Set<string>();
   for (const paper of papers) {
     edges.set(paper.code, paper.prerequisites);
-    if (paper.prerequisites.length || creditRules.has(paper.code))
-      gated.add(paper.code);
+    if (paper.prerequisites.length) gated.add(paper.code);
     paper.modules.forEach((id, index) => {
       const module = moduleById.get(id);
       if (!module) return;
@@ -146,7 +120,6 @@ export function gateGraph({
     modules: moduleById,
     parent,
     previous,
-    creditRules,
     gated,
   };
 }
@@ -171,38 +144,6 @@ export function prerequisiteProblem(graph: ReturnType<typeof gateGraph>) {
       id: cycle[0]?.split(' ')[0],
       message: `Prerequisite cycle: ${cycle.join(' → ')}.`,
     };
-
-  // Treat every reachable study node as passable to validate the authoring, without
-  // assuming the learner will already hold official passes to break a circular dependency.
-  const reachable = new Set<string>();
-  const creditCount = (id: string, rule: CreditRule) =>
-    graph.papers
-      .filter(
-        ({ code, level }) =>
-          code !== id &&
-          level >= rule.minimumLevel &&
-          reachable.has(completion(code)),
-      )
-      .reduce((total, { credits }) => total + credits, 0);
-  let previous: number;
-  do {
-    previous = reachable.size;
-    for (const [id, required] of dependencies) {
-      if (reachable.has(id) || !required.every((key) => reachable.has(key)))
-        continue;
-      const rule = graph.creditRules.get(id);
-      if (!rule || creditCount(id, rule) >= rule.minimumCredits)
-        reachable.add(id);
-    }
-  } while (reachable.size > previous);
-  for (const [id, rule] of graph.creditRules) {
-    const credits = creditCount(id, rule);
-    if (credits < rule.minimumCredits)
-      return {
-        id,
-        message: `Credit prerequisite for ${id} requires ${String(rule.minimumCredits)} credits at Level ${String(rule.minimumLevel)} or above, but only ${String(credits)} can be earned before this gate opens. Check the credit threshold and prerequisite paths.`,
-      };
-  }
 }
 
 /** Determine whether the submitted work meets the configured paper assessment requirements. */
@@ -211,10 +152,9 @@ export function passesPaperAssessment(
   result: PaperAssessment | undefined,
   cfg: MasteryConfig,
 ) {
-  if (!result || (paper.hasLab && !result.labComplete)) return false;
-  if (!paper.assessment.some(({ kind }) => kind === 'exam'))
-    return result.studioComplete === true;
-  const qualifying = (result.mocks ?? []).filter(
+  if (paper.hasLab && !result?.labComplete) return false;
+  if (!paper.assessment.some(({ kind }) => kind === 'exam')) return true;
+  const qualifying = (result?.mocks ?? []).filter(
     ({ percent, sections }) =>
       percent >= cfg.mockPassPercent &&
       sections.length > 0 &&
@@ -275,8 +215,8 @@ export function unlockState<Event extends StudyAttemptEvidence>(
   const passed = new Set(study.officialPasses);
   const workedScopes = new Set<string>();
   const released = new Set<Event>();
-  // A pooled award or newly eligible ahead attempt can unlock another part of the DAG.
-  // Each pass adds an award, an evidence event or an eligible checkpoint.
+  // A completed subject or newly eligible ahead attempt can unlock another part of the DAG.
+  // Each pass adds a completion, an evidence event or an eligible checkpoint.
   for (;;) {
     const previousAwards = passed.size;
     const byOutcome = new Map<string, Event[]>();
@@ -290,20 +230,16 @@ export function unlockState<Event extends StudyAttemptEvidence>(
       string,
       { current: boolean; past: boolean; worked: boolean }
     >();
-    function result(lo: Outcome, scope: string, paperOutcome = false) {
+    function result(lo: Outcome, scope: string) {
       const key = `${scope}:${lo.id}`;
       const cached = scoreCache.get(key);
       if (cached) return cached;
       const events = byOutcome.get(lo.id) ?? [];
-      const relevant =
-        paperOutcome && study.objectiveOutcomeEvidence
-          ? events.filter(study.objectiveOutcomeEvidence)
-          : events;
       const checks = checkpoints.filter(({ moduleId }) =>
         lo.checkpointModules?.includes(moduleId),
       );
-      const current = isMastered(lo, relevant, checks, now, cfg);
-      const history = outcomeHistory(lo, relevant, checks, now, cfg);
+      const current = isMastered(lo, events, checks, now, cfg);
+      const history = outcomeHistory(lo, events, checks, now, cfg);
       const summary = {
         current,
         past: current || history.mastered,
@@ -330,7 +266,7 @@ export function unlockState<Event extends StudyAttemptEvidence>(
               lo.id,
             );
           });
-          const score = result({ ...lo, checkpointModules }, paper.code, true);
+          const score = result({ ...lo, checkpointModules }, paper.code);
           outcomes.set(
             lo.id,
             status([], score.current, score.past, byOutcome.has(lo.id)).status,
@@ -364,21 +300,8 @@ export function unlockState<Event extends StudyAttemptEvidence>(
               .filter((code) => !passed.has(code))
               .map(
                 (code) =>
-                  `Master ${code} ${papers.get(code)?.title ?? ''} or record an official pass in Settings.`,
+                  `Master ${papers.get(code)?.title ?? 'the prerequisite subject'} or record prior study in Settings.`,
               );
-        const rule = graph.creditRules.get(id);
-        if (rule && !passed.has(id)) {
-          const credits = graph.papers
-            .filter(
-              ({ code, level }) =>
-                code !== id && level >= rule.minimumLevel && passed.has(code),
-            )
-            .reduce((total, { credits }) => total + credits, 0);
-          if (credits < rule.minimumCredits)
-            reasons.push(
-              `Earn ${String(rule.minimumCredits)} credits at Level ${String(rule.minimumLevel)} or above. You have ${String(credits)}.`,
-            );
-        }
         const score = paperResults.get(id);
         const started =
           [...progress.keys()].some((lessonId) =>

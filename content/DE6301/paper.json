@@ -1,8 +1,6 @@
 {
   "code": "DE6301",
   "title": "Fluid Mechanics",
-  "level": 6,
-  "credits": 15,
   "status": "planned",
   "order": 9,
   "prerequisites": ["DE4101", "DE4102", "DE5305"],

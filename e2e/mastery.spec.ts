@@ -15,15 +15,15 @@ async function axe(page: Page) {
   expect(report.violations).toEqual([]);
 }
 
-test('official passes update individual requirements, persist offline and can be withdrawn', async ({
+test('prior study records update individual requirements, persist offline and can be withdrawn', async ({
   page,
   context,
 }, testInfo) => {
   const requirement = page.getByText(
-    'Master DE4101 Engineering Fundamentals or record an official pass in Settings.',
+    'Master Engineering Science or record prior study in Settings.',
   );
   const other = page.getByText(
-    'Master DE4102 Engineering Mathematics 1 or record an official pass in Settings.',
+    'Master Engineering Mathematics 1 or record prior study in Settings.',
   );
   await page.goto(paper);
   await expect(page.getByText('Locked because…')).toBeVisible();
@@ -40,7 +40,7 @@ test('official passes update individual requirements, persist offline and can be
 
   await page.getByRole('link', { name: 'Open study settings' }).click();
   const fundamentals = page.getByRole('checkbox', {
-    name: 'DE4101 Engineering Fundamentals',
+    name: 'Engineering Science',
   });
   await expect(fundamentals).not.toBeChecked();
   await fundamentals.press('Space');
@@ -55,7 +55,7 @@ test('official passes update individual requirements, persist offline and can be
 
   await page.goto('/settings');
   const mathematics = page.getByRole('checkbox', {
-    name: 'DE4102 Engineering Mathematics 1',
+    name: 'Engineering Mathematics 1',
   });
   await mathematics.click();
   await expect(mathematics).toBeChecked();
@@ -64,7 +64,7 @@ test('official passes update individual requirements, persist offline and can be
   await context.setOffline(true);
   await page.goto(paper);
   await expect(
-    page.getByRole('heading', { name: 'Electrical Fundamentals' }),
+    page.getByRole('heading', { name: 'Electrical Principles' }),
   ).toBeVisible();
   await expect(page.getByText('Locked because…')).toHaveCount(0);
   await page.goto('/settings');

@@ -1,8 +1,6 @@
 {
   "code": "DE5304",
-  "title": "Electrical Fundamentals",
-  "level": 5,
-  "credits": 15,
+  "title": "Electrical Principles",
   "status": "planned",
   "order": 12,
   "prerequisites": ["DE4101", "DE4102"],

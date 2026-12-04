@@ -30,7 +30,7 @@ test('keyboard-only navigation reaches all primary destinations, breadcrumbs and
     await expect(main).toBeFocused();
   }
 
-  await expect(heading('Diploma Mech')).toBeVisible();
+  await expect(heading('MechStudy')).toBeVisible();
   await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Skip to main content' });
   await expect(skip).toBeFocused();
@@ -40,7 +40,7 @@ test('keyboard-only navigation reaches all primary destinations, breadcrumbs and
 
   await open(nav.getByRole('link', { name: 'Study' }), 'Study', 'Shift+Tab');
   await open(
-    main.getByRole('link', { name: 'Example paper' }),
+    main.getByRole('link', { name: 'Example subject' }),
     'Sample mechanics',
   );
   await open(
@@ -53,7 +53,7 @@ test('keyboard-only navigation reaches all primary destinations, breadcrumbs and
   );
   await open(nav.getByRole('link', { name: 'Study' }), 'Study', 'Shift+Tab');
   await open(
-    main.getByRole('link', { name: 'Example paper' }),
+    main.getByRole('link', { name: 'Example subject' }),
     'Sample mechanics',
   );
   await open(
@@ -114,7 +114,7 @@ test('keyboard-only navigation reaches all primary destinations, breadcrumbs and
   await page.reload();
   await expect(main.getByRole('radio', { name: /^E-ink/ })).toBeChecked();
 
-  await open(nav.getByRole('link', { name: 'Home' }), 'Diploma Mech');
+  await open(nav.getByRole('link', { name: 'Home' }), 'MechStudy');
 });
 
 test('tabs, disclosure, toast and modal respond to the keyboard', async ({
@@ -165,9 +165,7 @@ test('unknown routes provide a keyboard recovery path', async ({ page }) => {
   ).toBeVisible();
   await tabTo(page, main.getByRole('link', { name: 'Return home' }));
   await page.keyboard.press('Enter');
-  await expect(
-    main.getByRole('heading', { name: 'Diploma Mech' }),
-  ).toBeVisible();
+  await expect(main.getByRole('heading', { name: 'MechStudy' })).toBeVisible();
   await expect(main).toBeFocused();
 });
 
@@ -197,7 +195,7 @@ test.describe('network fault injection', () => {
     await tabTo(page, main.getByRole('link', { name: 'Return home' }));
     await page.keyboard.press('Enter');
     await expect(
-      main.getByRole('heading', { name: 'Diploma Mech' }),
+      main.getByRole('heading', { name: 'MechStudy' }),
     ).toBeVisible();
   });
 });
@@ -218,7 +216,7 @@ for (const [width, height] of viewports) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await expect(
-      page.getByRole('heading', { name: 'Diploma Mech', level: 1 }),
+      page.getByRole('heading', { name: 'MechStudy', level: 1 }),
     ).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     expect(

@@ -1,6 +1,7 @@
 import Dexie from 'dexie';
 
 import { databaseVersion } from './database-info';
+import { retainTheoryRecords } from './retired-subjects';
 
 import type { BackupTables } from './schema';
 import type { Transaction } from 'dexie';
@@ -69,6 +70,89 @@ async function updateSchemaVersion(transaction: Transaction, version: number) {
   });
 }
 
+const v4Stores = {
+  ...v2Stores,
+  watchLater: 'id',
+  mistakes: 'id,skillId,at',
+} satisfies Record<keyof BackupTables, string>;
+
+async function upgradeV4(transaction: Transaction) {
+  const read = <Name extends keyof BackupTables>(name: Name) =>
+    transaction.table<BackupTables[Name][number]>(name).toArray();
+  const [
+    profile,
+    attempts,
+    evidence,
+    cards,
+    reviewLog,
+    lessonProgress,
+    checkpoints,
+    exams,
+    notes,
+    drafts,
+    watchLater,
+    mistakes,
+  ] = await Promise.all([
+    read('profile'),
+    read('attempts'),
+    read('evidence'),
+    read('cards'),
+    read('reviewLog'),
+    read('lessonProgress'),
+    read('checkpoints'),
+    read('exams'),
+    read('notes'),
+    read('drafts'),
+    read('watchLater'),
+    read('mistakes'),
+  ]);
+  const retained = retainTheoryRecords({
+    profile,
+    attempts,
+    evidence,
+    cards,
+    reviewLog,
+    lessonProgress,
+    checkpoints,
+    exams,
+    notes,
+    drafts,
+    watchLater,
+    mistakes,
+  });
+  function removeRows<Name extends keyof typeof retained>(
+    name: Name,
+    rows: (typeof retained)[Name],
+    key: keyof (typeof retained)[Name][number],
+  ) {
+    const kept = new Set(
+      retained[name].map((row: (typeof retained)[Name][number]) => row[key]),
+    );
+    return transaction
+      .table(name)
+      .bulkDelete(
+        rows
+          .filter((row: (typeof retained)[Name][number]) => !kept.has(row[key]))
+          .map((row: (typeof retained)[Name][number]) => row[key]),
+      );
+  }
+  await Promise.all([
+    transaction.table('profile').bulkPut(retained.profile),
+    removeRows('attempts', attempts, 'id'),
+    removeRows('evidence', evidence, 'id'),
+    removeRows('cards', cards, 'cardId'),
+    removeRows('reviewLog', reviewLog, 'id'),
+    removeRows('lessonProgress', lessonProgress, 'lessonId'),
+    removeRows('checkpoints', checkpoints, 'id'),
+    removeRows('exams', exams, 'id'),
+    removeRows('notes', notes, 'id'),
+    removeRows('drafts', drafts, 'id'),
+    removeRows('watchLater', watchLater, 'id'),
+    removeRows('mistakes', mistakes, 'id'),
+  ]);
+  await updateSchemaVersion(transaction, databaseVersion);
+}
+
 const migrations: readonly {
   version: number;
   stores: Record<string, string | null>;
@@ -82,13 +166,14 @@ const migrations: readonly {
     upgrade: (transaction) => updateSchemaVersion(transaction, 3),
   },
   {
+    version: 4,
+    stores: v4Stores,
+    upgrade: (transaction) => updateSchemaVersion(transaction, 4),
+  },
+  {
     version: databaseVersion,
-    stores: {
-      ...v2Stores,
-      watchLater: 'id',
-      mistakes: 'id,skillId,at',
-    } satisfies Record<keyof BackupTables, string>,
-    upgrade: (transaction) => updateSchemaVersion(transaction, databaseVersion),
+    stores: v4Stores,
+    upgrade: upgradeV4,
   },
 ];
 

@@ -15,7 +15,7 @@ test('route changes reset the phone scroll area and focus main', async ({
   await dialogButton.scrollIntoViewIfNeeded();
   await nav.getByRole('link', { name: 'Home' }).click();
   await expect(
-    main.getByRole('heading', { name: 'Diploma Mech' }),
+    main.getByRole('heading', { name: 'MechStudy' }),
   ).toBeInViewport();
   await expect(main).toBeFocused();
 
@@ -138,8 +138,8 @@ test('primary study rows have a full-width tap target at least 44 px tall', asyn
   for (const path of [
     '/',
     '/study',
-    '/p/DE4103',
-    '/p/DE4103/m/m01',
+    '/p/DE4101',
+    '/p/DE4101/m/m01',
     '/p/DE0000/m/m01/l/l01',
     '/checkpoint/DE0000.m01',
     '/exam/DE0000/mock-a',

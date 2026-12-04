@@ -5,7 +5,6 @@ import {
   Books,
   Card,
   Cards,
-  CaseFile,
   Cite,
   Constants,
   ExamBlueprint,
@@ -19,14 +18,13 @@ import {
   ParamSpec,
   Programme,
   QuestionTemplate,
-  SelfAssessmentRubric,
   Step,
 } from './index.ts';
 import { contentJsonSchemas } from './json-schema.ts';
 import settings from '../../../.vscode/settings.json';
 import architecture from '../../../docs/ARCHITECTURE.md?raw';
 
-const code = 'DE6101d';
+const code = 'DE4102';
 const outcome = `${code}.LO1`;
 const skill = `${outcome}.s01`;
 const module = `${code}.m01`;
@@ -47,15 +45,12 @@ const learningOutcome = {
 const paper = {
   code,
   title: 'Schema sample',
-  level: 6,
-  credits: 15,
   status: 'in-development',
   order: 1,
   prerequisites: [],
   hasLab: false,
   assessment: [assess],
   outcomes: [learningOutcome],
-  plannedStart: '2026-11',
   modules: [module],
   books: [citation.book],
 };
@@ -242,33 +237,6 @@ const decimalChoiceBlueprint = {
   sections: examSections(code, [1], [0.5, 0.5, 0.5, 0.5]),
   totalMarks: 2.5,
 };
-const bands = [80, 65, 50, 40, 0].map((minPercent) => ({
-  minPercent,
-  label: `Band ${String(minPercent)}`,
-  descriptor: 'Sample descriptor.',
-}));
-const rubric = { bands };
-const artefact = {
-  id: 'sample-artefact',
-  title: 'Sample artefact',
-  prompt: 'Write a practice email.',
-  outcomes: [outcome],
-  skills: [skill],
-  autoChecks: [
-    { kind: 'word-count', min: 10, max: 50 },
-    { kind: 'section', heading: 'Introduction' },
-    { kind: 'greeting' },
-  ],
-  rubric,
-  exemplar: 'Sample exemplar.',
-};
-const caseFile = {
-  id: 'sample-case',
-  title: 'Sample case',
-  fictional: true,
-  brief: 'A fictional brief.',
-  artefacts: [artefact],
-};
 const card = {
   id: `${module}.c.sample-term`,
   lesson,
@@ -285,21 +253,7 @@ const templateCard = {
 const books = {
   'sample-book': { title: 'Sample book', authors: ['Sample author'] },
 };
-const programme = {
-  code: 'NZ261204',
-  title: 'Schema sample',
-  provider: 'Sample provider',
-  credits: 15,
-  papers: [
-    {
-      code,
-      order: 1,
-      credits: 15,
-      prerequisites: [],
-      creditPrerequisite: { minimumCredits: 105, minimumLevel: 4 },
-    },
-  ],
-};
+const programme = { papers: [{ code, order: 1, prerequisites: [] }] };
 const mastery = {
   masteredPercent: 80,
   workingPercent: 70,
@@ -352,7 +306,6 @@ describe('valid content fixture', () => {
     });
     expect(Books.parse(books)).toEqual(books);
     expect(Cards.parse([card, templateCard])).toEqual([card, templateCard]);
-    expect(CaseFile.parse(caseFile)).toEqual(caseFile);
     expect(Programme.parse(programme)).toEqual(programme);
     expect(MasteryConfig.parse(mastery)).toEqual(mastery);
     expect(Constants.parse(constants)).toEqual(constants);
@@ -451,7 +404,7 @@ describe('valid content fixture', () => {
     },
   );
 
-  it('accepts boundary values for reading time, choice count, study dates and rubric bands', () => {
+  it('accepts boundary values for reading time and choice count', () => {
     expect(
       ExamBlueprint.parse({
         ...blueprint,
@@ -460,19 +413,6 @@ describe('valid content fixture', () => {
         sections: examSections(code, [], [5, 5]),
       }).rules.chooseN,
     ).toBe(1);
-    expect(
-      Paper.parse({ ...paper, plannedEnd: paper.plannedStart }).plannedEnd,
-    ).toBe(paper.plannedStart);
-    expect(
-      Paper.parse({ ...paper, plannedStart: undefined, plannedEnd: '2026-12' })
-        .plannedEnd,
-    ).toBe('2026-12');
-    const boundedBands = bands.map((band, index) =>
-      index === 0 ? { ...band, minPercent: 100 } : band,
-    );
-    expect(SelfAssessmentRubric.parse({ bands: boundedBands }).bands).toEqual(
-      boundedBands,
-    );
   });
 
   it('parses the ARCHITECTURE §3.3 template as written', () => {
@@ -502,22 +442,14 @@ describe('invalid content fixtures', () => {
       Paper,
       { ...paper, code: 'DE6101D' },
       ['code'],
-      /Expected an ID like DE4101 or DE6101d/,
-    ],
-    ['paper credit count', Paper, { ...paper, credits: 14 }, ['credits'], /15/],
-    [
-      'paper planned month',
-      Paper,
-      { ...paper, plannedStart: '2026-13' },
-      ['plannedStart'],
-      /YYYY-MM/,
+      /Expected an ID like DE####/,
     ],
     [
       'paper prerequisite ID',
       Paper,
       { ...paper, prerequisites: ['NZ261204'] },
       ['prerequisites', 0],
-      /DE6101d/,
+      /DE####/,
     ],
     [
       'assessment weight under 100',
@@ -555,7 +487,7 @@ describe('invalid content fixtures', () => {
       LearningOutcome,
       { ...learningOutcome, id: `${code}.lo1` },
       ['id'],
-      /DE4101\.LO2/,
+      /DE####\.LO2/,
     ],
     [
       'skill ID',
@@ -565,7 +497,7 @@ describe('invalid content fixtures', () => {
         skills: [{ ...learningOutcome.skills[0], id: `${outcome}.s1` }],
       },
       ['skills', 0, 'id'],
-      /DE4101\.LO2\.s03/,
+      /DE####\.LO2\.s03/,
     ],
     [
       'unknown Bloom level',
@@ -582,7 +514,7 @@ describe('invalid content fixtures', () => {
       Module,
       { ...moduleData, id: `${code}.m1` },
       ['id'],
-      /DE4101\.m05/,
+      /DE####\.m05/,
     ],
     [
       'missing checkpoint items',
@@ -596,7 +528,7 @@ describe('invalid content fixtures', () => {
       LessonFrontmatter,
       { ...frontmatter, id: `${module}.l1` },
       ['id'],
-      /DE4101\.m05\.l02/,
+      /DE####\.m05\.l02/,
     ],
     [
       'lesson duration',
@@ -738,7 +670,7 @@ describe('invalid content fixtures', () => {
       ExamBlueprint,
       { ...blueprint, totalMarks: 6 },
       ['totalMarks'],
-      /"DE6101d" blueprint lists totalMarks as 6, but compulsory section marks \(5\) must sum to that total/,
+      /"DE4102" blueprint lists totalMarks as 6, but compulsory section marks \(5\) must sum to that total/,
     ],
     [
       'blueprint pool size',
@@ -776,7 +708,7 @@ describe('invalid content fixtures', () => {
       Programme,
       { ...programme, papers: [{ ...programme.papers[0], code: 'DE601' }] },
       ['papers', 0, 'code'],
-      /DE6101d/,
+      /DE####/,
     ],
     [
       'mastery credit cap',
@@ -795,7 +727,7 @@ describe('invalid content fixtures', () => {
         },
       },
       ['sample-error', 'fixLesson'],
-      /DE4101\.m05\.l02/,
+      /DE####\.m05\.l02/,
     ],
     [
       'glossary definition',
@@ -830,42 +762,6 @@ describe('invalid content fixtures', () => {
       },
       ['tables', 'data', 'source'],
       /Cite a source for the table/,
-    ],
-    [
-      'case fiction flag',
-      CaseFile,
-      { ...caseFile, fictional: false },
-      ['fictional'],
-      /true/,
-    ],
-    [
-      'artefact word-count bounds',
-      CaseFile,
-      {
-        ...caseFile,
-        artefacts: [
-          {
-            ...artefact,
-            autoChecks: [{ kind: 'word-count', min: 60, max: 50 }],
-          },
-        ],
-      },
-      ['artefacts', 0, 'autoChecks', 0, 'max'],
-      /Maximum word count must be at least the minimum/,
-    ],
-    [
-      'rubric band count',
-      SelfAssessmentRubric,
-      { bands: bands.slice(1) },
-      ['bands'],
-      /exactly five bands/,
-    ],
-    [
-      'rubric band order',
-      SelfAssessmentRubric,
-      { bands: [...bands].reverse() },
-      ['bands', 1, 'minPercent'],
-      /Band "Band 40" needs a lower minimum than "Band 0"/,
     ],
   ])(
     'rejects %s with the precise field path and diagnostic',
@@ -1277,13 +1173,6 @@ describe('document-level authoring rules', () => {
       `Module ID "${module}" is already listed in paper "${code}".`,
     ],
     [
-      'paper ends before it starts',
-      Paper,
-      { ...paper, plannedEnd: '2026-10' },
-      ['plannedEnd'],
-      `Planned end for paper "${code}" must be in or after 2026-11.`,
-    ],
-    [
       'lesson from another module',
       Module,
       {
@@ -1336,62 +1225,20 @@ describe('document-level authoring rules', () => {
       Programme,
       {
         ...programme,
-        credits: 30,
         papers: [firstPaper, { ...firstPaper, order: 2 }],
       },
       ['papers', 1, 'code'],
-      `Paper code "${code}" is already used in programme "${programme.code}".`,
+      `Duplicate subject ID "${code}".`,
     ],
     [
       'duplicate programme order',
       Programme,
       {
         ...programme,
-        credits: 30,
         papers: [firstPaper, { ...firstPaper, code: 'DE4101' }],
       },
       ['papers', 1, 'order'],
-      `Paper "DE4101" repeats order 1 in programme "${programme.code}".`,
-    ],
-    [
-      'programme credits mismatch',
-      Programme,
-      { ...programme, credits: 240 },
-      ['credits'],
-      `Programme "${programme.code}" credits must equal the sum of its paper credits (15).`,
-    ],
-    [
-      'duplicate rubric band label',
-      SelfAssessmentRubric,
-      {
-        bands: bands.map((band, index) =>
-          index === 1 ? { ...band, label: 'Band 80' } : band,
-        ),
-      },
-      ['bands', 1, 'label'],
-      'Rubric band label "Band 80" is already used.',
-    ],
-    [
-      'top rubric band above 100',
-      SelfAssessmentRubric,
-      {
-        bands: bands.map((band, index) =>
-          index === 0 ? { ...band, minPercent: 101 } : band,
-        ),
-      },
-      ['bands', 0, 'minPercent'],
-      'Rubric band "Band 80" needs a minimum of at most 100%.',
-    ],
-    [
-      'bottom rubric band above zero',
-      SelfAssessmentRubric,
-      {
-        bands: bands.map((band, index) =>
-          index === 4 ? { ...band, minPercent: 1 } : band,
-        ),
-      },
-      ['bands', 4, 'minPercent'],
-      'Lowest rubric band "Band 0" must start at 0%.',
+      `Repeated subject order 1.`,
     ],
     [
       'empty template outcomes',
@@ -1474,20 +1321,6 @@ describe('document-level authoring rules', () => {
       ['sample', 'cite'],
       'List at least one source when adding citations to a glossary entry.',
     ],
-    [
-      'empty artefact outcomes',
-      CaseFile,
-      { ...caseFile, artefacts: [{ ...artefact, outcomes: [] }] },
-      ['artefacts', 0, 'outcomes'],
-      'List at least one learning outcome for the artefact.',
-    ],
-    [
-      'empty artefact skills',
-      CaseFile,
-      { ...caseFile, artefacts: [{ ...artefact, skills: [] }] },
-      ['artefacts', 0, 'skills'],
-      'List at least one skill for the artefact.',
-    ],
   ])(
     'rejects %s at the authoring field',
     (_name, schema, input, path, message) => {
@@ -1561,14 +1394,5 @@ describe('JSON Schema export', () => {
       'properties.rules.required',
       expect.arrayContaining(['chooseN']),
     );
-    expect(schemas.get('self-assessment-rubric.json')).toMatchObject({
-      properties: {
-        bands: {
-          minItems: 5,
-          maxItems: 5,
-          items: { properties: { minPercent: { minimum: 0, maximum: 100 } } },
-        },
-      },
-    });
   });
 });

@@ -6,34 +6,24 @@ import { describe, expect, it } from 'vitest';
 import { contentIndex, loadPaper } from './load';
 
 describe('programme content', () => {
-  it('exposes all 16 papers and 240 credits in study order in the dashboard index', () => {
+  it('exposes all ten theory subjects in study order in the dashboard index', () => {
     const { papers, programme } = contentIndex;
-    expect(programme?.code).toBe('NZ261204');
-    expect(programme?.credits).toBe(240);
     expect(papers.map(({ code }) => code)).toEqual([
       'DE4102',
-      'DE4103',
       'DE4101',
-      'DE3301',
-      'DE4301',
       'DE5305',
       'DE5301',
       'DE5306',
       'DE6301',
       'DE5302',
-      'DE6310',
       'DE5304',
       'DE6302',
       'DE6309',
-      'DE6101d',
-      'DE6102d',
     ]);
-    expect(papers.reduce((sum, { credits }) => sum + credits, 0)).toBe(240);
     expect(programme?.papers).toMatchObject(
-      papers.map(({ code, order, credits, prerequisites }) => ({
+      papers.map(({ code, order, prerequisites }) => ({
         code,
         order,
-        credits,
         prerequisites,
       })),
     );
@@ -66,19 +56,18 @@ describe('programme content', () => {
 
   it('loads cited reference data and realistic seeds with a paper', async () => {
     const shared = (await loadPaper('DE4101'))?.shared;
-    if (!shared)
-      throw new Error('Expected the Engineering Fundamentals bundle.');
+    if (!shared) throw new Error('Expected the Engineering Science bundle.');
     expect(
       Object.values(shared.constants.tables).flatMap(({ rows }) => rows),
     ).toContainEqual(
       expect.objectContaining({ material: 'ammonia', meltingPoint: -75 }),
     );
-    expect(Object.keys(shared.glossary).length).toBeGreaterThanOrEqual(80);
+    expect(Object.keys(shared.glossary).length).toBeGreaterThan(60);
     const misconceptions = Object.values(shared.misconceptions);
-    expect(misconceptions.length).toBeGreaterThanOrEqual(40);
+    expect(misconceptions.length).toBeGreaterThan(25);
     expect(
       new Set(misconceptions.map(({ fixLesson }) => fixLesson.split('.')[0])),
-    ).toEqual(new Set(['DE4101', 'DE4103']));
+    ).toEqual(new Set(['DE4101']));
     expect(shared.constants.values).toMatchObject({
       g: { value: 9.81, unit: 'm/s²' },
       p_atm: { value: 101.3, unit: 'kPa' },

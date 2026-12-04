@@ -164,7 +164,6 @@ export function checkReferences(
     gateGraph({
       papers: [...papers.values()].map(({ data }) => data),
       modules: [...modules.values()].map(({ data }) => data),
-      creditRequirements: c.programme?.data.papers ?? [],
     }),
   );
   if (problem?.id) {
@@ -503,30 +502,6 @@ export function checkReferences(
       });
     });
   }
-  for (const { source, data } of c.cases.values()) {
-    const paper = paperFolder(source.path);
-    ref(source, ['id'], 'paper', paper, papers.has(paper));
-    const ids = new Set<string>();
-    data.artefacts.forEach(({ id, outcomes, skills }, i) => {
-      const field = ['artefacts', i];
-      if (ids.has(id))
-        issue(
-          source,
-          [...field, 'id'],
-          `Duplicate studio artefact ID "${id}".`,
-        );
-      ids.add(id);
-      mapped(source, field, outcomes, skills);
-      skills.forEach((skill, j) => {
-        if (!outcomes.includes(skill.slice(0, skill.lastIndexOf('.'))))
-          issue(
-            source,
-            [...field, 'skills', j],
-            `Skill "${skill}" must belong to a listed outcome.`,
-          );
-      });
-    });
-  }
   if (c.misconceptions) {
     const { source, data } = c.misconceptions;
     for (const [id, { fixLesson }] of Object.entries(data)) {
@@ -672,20 +647,6 @@ export function checkReferences(
               'Use a practice session for hotspot or grid-sketch questions.',
               line,
             );
-          if (
-            count !== undefined &&
-            templates
-              .get(value)
-              ?.data.steps.some(
-                ({ answer }) => answer.type === 'self-marked' && answer.writing,
-              )
-          )
-            issue(
-              source,
-              ['Check', 'template'],
-              'Open writing drills in a practice session.',
-              line,
-            );
           if (seed !== undefined)
             for (let i = 0; i < (count ?? 1); i++)
               addSeed(value, (seed + i) >>> 0);
@@ -746,12 +707,6 @@ function checkLink(
       );
     }
     if (href.startsWith('/p/')) {
-      const [, studioPaper, tool] =
-        /^p\/([^/]+)\/(studio|rehearsal)$/u.exec(path) ?? [];
-      const studio = studioPaper
-        ? c.papers.get(studioPaper)?.data.studio
-        : undefined;
-      if (studio && (tool === 'studio' || studio.rehearsal)) return;
       const [, code, module, lesson] =
         /^p\/([^/]+)(?:\/m\/([^/]+)(?:\/l\/([^/]+))?)?\/?$/u.exec(path) ?? [];
       if (code && c.papers.has(code)) {

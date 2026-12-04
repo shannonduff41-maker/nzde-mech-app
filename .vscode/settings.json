@@ -28,10 +28,6 @@
       "url": "./reports/schema/exam-blueprint.json"
     },
     {
-      "fileMatch": ["/content/DE*/studio/cases/*.json"],
-      "url": "./reports/schema/case-file.json"
-    },
-    {
       "fileMatch": ["/content/_shared/books.json"],
       "url": "./reports/schema/books.json"
     },

@@ -11,24 +11,24 @@ function identifier(pattern: string, example: string) {
     .regex(new RegExp(`^${pattern}$`), `Expected an ID like ${example}.`);
 }
 
-export const PaperCode = identifier(paper, 'DE4101 or DE6101d');
-export const ModuleId = identifier(module, 'DE4101.m05');
+export const PaperCode = identifier(paper, 'DE####');
+export const ModuleId = identifier(module, 'DE####.m05');
 export const LessonId = identifier(
   String.raw`${module}\.l[0-9]{2}`,
-  'DE4101.m05.l02',
+  'DE####.m05.l02',
 );
-export const OutcomeId = identifier(outcome, 'DE4101.LO2');
+export const OutcomeId = identifier(outcome, 'DE####.LO2');
 export const SkillId = identifier(
   String.raw`${outcome}\.s[0-9]{2}`,
-  'DE4101.LO2.s03',
+  'DE####.LO2.s03',
 );
 export const TemplateId = identifier(
   String.raw`${module}\.t\.${slug}`,
-  'DE4101.m05.t.tie-bar-extension',
+  'DE####.m05.t.tie-bar-extension',
 );
 export const CardId = identifier(
   String.raw`${module}\.c\.${slug}`,
-  'DE4101.m05.c.youngs-modulus-def',
+  'DE####.m05.c.youngs-modulus-def',
 );
 export const Slug = identifier(slug, 'bird-sme');
 

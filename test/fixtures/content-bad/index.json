@@ -336,11 +336,6 @@
     "message": "is not in section"
   },
   {
-    "file": "studio-skill.json",
-    "target": "DE0000/studio/cases/test-track.json",
-    "message": "Skill \"DE0000.LO2.s01\" must belong to a listed outcome."
-  },
-  {
     "file": "broken-route.mdx",
     "target": "DE0000/modules/m01-motion/l01-motion.mdx",
     "message": "Broken link \"/p/DE0000/course/m01/l/l01\""

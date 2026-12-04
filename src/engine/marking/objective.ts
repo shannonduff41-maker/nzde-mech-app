@@ -234,14 +234,7 @@ export function markObjective(
       const points = new Map(
         answer.keyPoints.map(({ marks }, i) => [String(i), marks]),
       );
-      const ticks =
-        answer.writing && typeof raw === 'object' && !Array.isArray(raw)
-          ? raw.comparing === true &&
-            typeof raw.draft === 'string' &&
-            raw.draft.trim()
-            ? raw.ticks
-            : null
-          : raw;
+      const ticks = raw;
       if (
         !Array.isArray(ticks) ||
         !unique(ticks) ||

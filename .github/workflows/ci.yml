@@ -30,7 +30,6 @@ jobs:
           pnpm lint:nz-english
           pnpm format:check
           pnpm content:validate
-          pnpm content:originality
           pnpm content:report
       - name: Upload content coverage
         uses: actions/upload-artifact@v7

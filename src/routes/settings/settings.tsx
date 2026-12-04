@@ -54,7 +54,7 @@ export default function Settings() {
         ))}
       </fieldset>
       <section aria-labelledby="profile-heading">
-        <h2 id="profile-heading">Study profile and plan</h2>
+        <h2 id="profile-heading">Study profile</h2>
         <ProfileForm profile={profile} />
       </section>
       <StudySettings profile={profile} />

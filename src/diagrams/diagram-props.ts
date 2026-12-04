@@ -1,4 +1,3 @@
-import { drawingStudies } from './drawing/study-variants.ts';
 import { z } from '../content/schema/zod-browser.ts';
 
 const number = z.number();
@@ -293,8 +292,6 @@ export const diagramSchemas = {
     left: number,
     right: number,
   }),
-  'presentation/SlidePreviews': z.strictObject({}),
-  'drawing/DrawingStudy': z.strictObject({ variant: z.enum(drawingStudies) }),
   'drawing/IsoView': z.strictObject({
     voxels,
     millimetresPerUnit: positive.optional(),

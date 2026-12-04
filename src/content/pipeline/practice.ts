@@ -78,12 +78,6 @@ export function presentPractice(
       ...(calc?.[index] ? { calc: calc[index] } : {}),
     })),
     ...(diagram && { diagram }),
-    ...(diagram?.component === 'drawing/DrawingStudy' &&
-      item.steps.some(
-        ({ answerSpec }) =>
-          answerSpec.type === 'hotspot' &&
-          answerSpec.diagram === diagram.component,
-      ) && { diagramInAnswer: true }),
     ...(generated?.answerControl && { answerControl: generated.answerControl }),
     ...(generated?.solutionDiagram && {
       solutionDiagram: generated.solutionDiagram,

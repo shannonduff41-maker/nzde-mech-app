@@ -1,14 +1,8 @@
 import { dashboardContent } from 'virtual:content/dashboard';
 
-import {
-  creditTracker,
-  recentMistakes,
-  studyPace,
-  studyStreak,
-} from './dashboard-data';
+import { subjectProgress, recentMistakes, studyStreak } from './dashboard-data';
 import { allowsContext } from '../../content/contexts';
 import { contentIndex } from '../../content/load';
-import { reviewDay } from '../../engine/srs/queue';
 import { hasDashboardRecords } from '../../storage/initial-reads';
 import { loadStudyGates } from '../study-gates';
 
@@ -18,16 +12,13 @@ export function lessonPath(id: string) {
 }
 
 function currentStudy(
-  tiles: ReturnType<typeof creditTracker>['tiles'],
+  tiles: ReturnType<typeof subjectProgress>['tiles'],
   gates: Awaited<ReturnType<typeof loadStudyGates>>,
-  now: Date,
   showRailContext: boolean,
 ) {
   const { modules } = dashboardContent;
-  const today = reviewDay(now).slice(0, 7);
   const unfinished = tiles.filter(
-    ({ code, official, earned }) =>
-      !official && !earned && !gates.access(code).blocked,
+    ({ code, status }) => status !== 'mastered' && !gates.access(code).blocked,
   );
   const candidates = unfinished.filter((paper) =>
     paper.modules.some(
@@ -36,13 +27,6 @@ function currentStudy(
   );
   const paper =
     candidates.find(({ status }) => status === 'in-progress') ??
-    candidates.find(
-      ({ plannedStart, plannedEnd }) =>
-        plannedStart &&
-        plannedStart <= today &&
-        plannedEnd &&
-        today <= plannedEnd,
-    ) ??
     candidates[0] ??
     unfinished[0];
   if (!paper) return;
@@ -114,9 +98,10 @@ export async function loadDashboard(now = new Date()) {
         await import('../review/review-queue')
       ).loadDailyReviewCount(now, gatesPromise)
     : 0;
-  const tracker = creditTracker(
+  const tracker = subjectProgress(
     contentIndex.papers,
-    gates.officialPasses,
+    dashboardContent.modules,
+    progress,
     (id) => gates.access(id).status,
   );
   const knownMistakes = recentMistakes(activity.attempts, now);
@@ -143,13 +128,10 @@ export async function loadDashboard(now = new Date()) {
     current: currentStudy(
       tracker.tiles,
       gates,
-      now,
       profile?.settings.showRailContext !== false,
     ),
-    outcomeStatus: gates.outcomeStatus,
     due,
     mistakes,
-    pace: studyPace(tracker.total, profile?.planStart, profile?.planEnd),
     streak: studyStreak(
       [
         ...activity.activity,

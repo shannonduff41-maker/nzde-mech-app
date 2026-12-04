@@ -67,16 +67,6 @@
     "term": "Rated capacity",
     "definition": "The capacity specified for equipment under stated conditions, such as its mounting, temperature or duty cycle."
   },
-  "centre-line": {
-    "term": "Centre line",
-    "definition": "A draughting line that marks an axis of symmetry or the centres of features such as holes.",
-    "cite": [
-      {
-        "book": "as1100",
-        "section": "Line types"
-      }
-    ]
-  },
   "centre-of-gravity": {
     "term": "Centre of gravity",
     "definition": "The point through which the resultant weight of a body acts. In a uniform gravitational field it coincides with the centre of mass."
@@ -136,16 +126,6 @@
   "dew-point": {
     "term": "Dew point",
     "definition": "The temperature at which air becomes saturated with water vapour when cooled at constant pressure without changing its moisture content."
-  },
-  "dimension-line": {
-    "term": "Dimension line",
-    "definition": "A drawing line that shows the extent and direction of a stated dimension.",
-    "cite": [
-      {
-        "book": "as1100",
-        "section": "Dimensioning"
-      }
-    ]
   },
   "direct-current": {
     "term": "Direct current (DC)",
@@ -216,16 +196,6 @@
   "gauge-pressure": {
     "term": "Gauge pressure",
     "definition": "Pressure relative to the local atmospheric pressure. It can be positive or negative."
-  },
-  "hatching": {
-    "term": "Hatching",
-    "definition": "Lines used in a sectional drawing to identify material that the cutting plane passes through.",
-    "cite": [
-      {
-        "book": "as1100",
-        "section": "Sections"
-      }
-    ]
   },
   "head": {
     "term": "Pressure head",
@@ -315,26 +285,6 @@
     "term": "Oblique drawing",
     "definition": "A pictorial drawing that shows the front face in its true shape and draws depth along angled parallel lines."
   },
-  "orthographic-projection": {
-    "term": "Orthographic projection",
-    "definition": "Projection using parallel sight lines perpendicular to the view plane, often used to show separate front, top and side views.",
-    "cite": [
-      {
-        "book": "boundy-ed",
-        "section": "Orthographic projection"
-      }
-    ]
-  },
-  "paraphrase": {
-    "term": "Paraphrase",
-    "definition": "A restatement that preserves a source’s meaning in your own wording and structure. Cite the source when borrowing its ideas.",
-    "cite": [
-      {
-        "book": "silyn-roberts",
-        "chapter": "14"
-      }
-    ]
-  },
   "partial-pressure": {
     "term": "Partial pressure",
     "definition": "In an ideal gas mixture, the pressure a component would exert alone in the same volume at the same temperature."
@@ -382,16 +332,6 @@
   "radiation": {
     "term": "Thermal radiation",
     "definition": "Energy transferred by electromagnetic waves emitted because of temperature. It can travel through a vacuum."
-  },
-  "recommendation": {
-    "term": "Recommendation",
-    "definition": "The action a report proposes, supported by the findings and the criteria used to evaluate the options.",
-    "cite": [
-      {
-        "book": "silyn-roberts",
-        "chapter": "8"
-      }
-    ]
   },
   "relative-density": {
     "term": "Relative density",
@@ -470,16 +410,6 @@
   "thermal-equilibrium": {
     "term": "Thermal equilibrium",
     "definition": "A condition in which systems in thermal contact are at the same temperature and there is no net heat transfer between them."
-  },
-  "third-angle-projection": {
-    "term": "Third-angle projection",
-    "definition": "An orthographic arrangement in which the top view sits above the front view and the right-side view sits to its right.",
-    "cite": [
-      {
-        "book": "as1100",
-        "section": "Projection and view placement"
-      }
-    ]
   },
   "title-block": {
     "term": "Title block",

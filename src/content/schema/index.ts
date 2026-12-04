@@ -31,6 +31,5 @@ export {
   Misconceptions,
   Programme,
 } from './shared.ts';
-export { CaseFile, SelfAssessmentRubric } from './studio.ts';
 export { Resource, Resources } from './resources.ts';
 export { CalculatorEntry } from './calculator.ts';

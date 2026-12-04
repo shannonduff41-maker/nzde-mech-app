@@ -487,7 +487,7 @@ export function AssessmentRun({
         <StudyLink to={source.returnTo} status="Study">
           {running
             ? 'Leave sitting'
-            : `Return to ${source.checkpoint ? 'module' : 'paper'}`}
+            : `Return to ${source.checkpoint ? 'module' : 'subject'}`}
         </StudyLink>
       </footer>
       <Dialog

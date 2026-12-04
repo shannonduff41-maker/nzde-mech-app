@@ -1,48 +1,28 @@
-# Diploma Mech
+# MechStudy
 
-An offline-first study app that teaches the whole **New Zealand Diploma in Engineering
-(Level 6) (Mechanical Engineering)**, Open Polytechnic NZ261204: 16 papers, 240 credits. The
-goal is literal: finish the app and you have learned, practised and been tested on every
-learning outcome of the diploma, to the standard of the real exams and assessments.
+MechStudy is an offline-first mechanical engineering theory study app. Work through
+lessons, diagrams, problem sets, checkpoints and timed mocks with a scientific calculator.
+Original examples draw on published engineering references. Lessons cite further reading.
 
-> Status: **specification stage.** This repository currently holds the blueprint. Code is
-> built task by task from `docs/ROADMAP.md`.
+## Study subjects
 
-## What it does
+The study catalogue preserves this order.
 
-- Every official learning outcome is mapped to modules, lessons, interactive textbook-style
-  diagrams, worked examples and unlimited randomised practice.
-- Step-by-step marking like an NZDE examiner: units, tolerances, method marks and
-  follow-through (consequential) credit.
-- Spaced repetition, so nothing learned is forgotten.
-- Mastery gating, so each module unlocks only when the last one is truly mastered.
-- Timed mock exams that mirror the real papers (structure, marks, reading time, data
-  sheet).
-- An assessment studio for internally assessed papers, using fictional briefs and the real
-  marking-band structure.
-- A dashboard showing progress against all 240 credits.
-- Works offline on phone and PC (PWA). Progress stays on the device, with backup by export.
+1. Engineering Mathematics 1
+2. Engineering Science
+3. Statics and Dynamics
+4. Thermodynamics and Heat Transfer
+5. Engineering Materials
+6. Fluid Mechanics
+7. Strength of Materials
+8. Electrical Principles
+9. Mechanics of Machines
+10. Applied Thermodynamics
 
-## Phase 1
-
-The foundation (engine, content schema, UI shell, dashboard, PWA, CI), plus two complete
-papers: **DE4103 Technical Literacy** and **DE4101 Engineering Fundamentals**. The other 14
-papers appear on the dashboard with their outcomes and prerequisites, and are built in
-Phases 2–4.
-
-## Documents
-
-| File | Purpose |
-|---|---|
-| [`AGENTS.md`](AGENTS.md) | Standing instructions for coding agents: stack, commands, conventions, quality gates, definition of done |
-| [`docs/PRODUCT.md`](docs/PRODUCT.md) | Vision, user, features, mastery model, UX principles |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Layout, content schema, generator/marker interfaces, diagrams, storage, PWA, testing |
-| [`docs/CURRICULUM.md`](docs/CURRICULUM.md) | All 16 papers and outcomes. Full DE4103 and DE4101 breakdowns. Exam analysis and blueprints |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Ordered, PR-sized tasks with acceptance criteria |
-| [`docs/REVIEW.md`](docs/REVIEW.md) | The three reviewer rubrics used on every PR |
-| [`docs/DIAGRAM-STYLE.md`](docs/DIAGRAM-STYLE.md) | Textbook diagram style (Meriam / Schaum / Çengel / AS 1100) and design tokens |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Architecture decision records |
-| [`docs/BRANCH-PROTECTION.md`](docs/BRANCH-PROTECTION.md) | GitHub settings for protecting `main` |
+Engineering Science is being authored first. The study list shows material as it becomes
+available. Overall and subject progress count unique published lessons marked complete.
+Mastery and mock results are shown separately. Study records stay on the device, with
+JSON export and import in Settings.
 
 ## Development
 
@@ -56,7 +36,7 @@ pnpm dev        # http://localhost:5173
 pnpm verify     # install, static checks, tests, build, browser smoke and Lighthouse
 ```
 
-Open `/` to see the Diploma Mech hello route. Run `pnpm build` before running `pnpm lhci`
+Open `/` to see the MechStudy dashboard. Run `pnpm build` before running `pnpm lhci`
 on its own. Lighthouse reports land in `reports/lighthouse/`. The Playwright HTML report
 in `playwright-report/` includes the 1440 × 900 desktop and 390 × 844 phone captures.
 

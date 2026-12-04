@@ -284,17 +284,6 @@ export const AnswerSpec = z.discriminatedUnion(
           z.strictObject({ kind: z.literal('paper-sketch') }),
         ])
         .optional(),
-      writing: z
-        .strictObject({
-          email: z
-            .strictObject({ min: z.int().positive(), max: z.int().positive() })
-            .refine(({ min, max }) => min <= max, {
-              path: ['max'],
-              error: 'Maximum word count must be at least the minimum.',
-            })
-            .optional(),
-        })
-        .optional(),
       keyPoints: z
         .array(z.strictObject({ text: Text, marks: z.number().positive() }))
         .min(1)
@@ -357,12 +346,12 @@ export const Step = z
         : hasTotal(pointMarks, marks) &&
           (rubric?.kind !== 'paper-sketch' ||
             pointMarks.every((points) => points === 1));
-    if (!valid || (rubric && answer.writing)) {
+    if (!valid) {
       ctx.addIssue({
         code: 'custom',
         path: ['answer', 'keyPoints'],
         message: rubric
-          ? 'A descriptive rubric counts up to its stated limit, or a paper sketch awards one mark per point. The award must match the step marks. Use either a rubric or a writing drill.'
+          ? 'A descriptive rubric counts up to its stated limit, or a paper sketch awards one mark per point. The award must match the step marks.'
           : `Key-point marks for self-marked step "${id}" must sum to its ${String(marks)} marks.`,
       });
     }
@@ -417,7 +406,6 @@ export const QuestionTemplate = z
     calculator: z.boolean().default(true),
     contexts: Contexts.optional(),
     quick: z.boolean().optional(),
-    printPrompt: Text.optional(),
   })
   .superRefine((template, ctx) => {
     checkSkillOutcomes(template, `template "${template.id}"`, ctx);

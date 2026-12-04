@@ -25,7 +25,7 @@ export default function FormulaBook() {
       <h1>Formula book</h1>
       <div className={styles.lessonBody}>
         {sheet ?? (
-          <p>Formulas and data sheets for this paper will appear here.</p>
+          <p>Formulas and data sheets for this subject will appear here.</p>
         )}
       </div>
     </article>

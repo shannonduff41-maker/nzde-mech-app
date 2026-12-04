@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 import { routes } from './routes';
+import { findProhibitedWording } from '../scripts/lint-visible-text.mjs';
 
 // These fresh contexts exercise the route and its assets directly from the preview.
 test.use({ serviceWorkers: 'block' });
@@ -34,7 +35,7 @@ for (const theme of themes) {
       const response = await page.goto(path);
       expect(response?.ok()).toBe(true);
       await expect(page).toHaveTitle(
-        path === '/' ? 'Diploma Mech' : `${heading} | Diploma Mech`,
+        path === '/' ? 'MechStudy' : `${heading} | MechStudy`,
       );
       await expect(
         page
@@ -42,6 +43,32 @@ for (const theme of themes) {
           .getByRole('heading', { level: 1, name: heading, exact: true }),
       ).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+
+      const learnerText = await page
+        .locator('body')
+        .evaluate((body) => [
+          document.title,
+          'innerText' in body ? body.innerText : body.textContent,
+          ...[
+            ...body.querySelectorAll(
+              '[aria-label], [title], [alt], svg title, svg desc',
+            ),
+          ]
+            .filter(
+              (element) =>
+                element.getClientRects().length || element.closest('svg'),
+            )
+            .flatMap((element) => [
+              ...['aria-label', 'title', 'alt'].map(
+                (name) => element.getAttribute(name) ?? '',
+              ),
+              ...(element.matches('svg title, svg desc')
+                ? [element.textContent]
+                : []),
+            ]),
+        ]);
+      for (const copy of learnerText)
+        expect(findProhibitedWording(copy)).toBeUndefined();
 
       const axe = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
       expect(axe.violations).toEqual([]);

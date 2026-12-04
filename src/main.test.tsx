@@ -19,13 +19,13 @@ test('the application entry point renders the dashboard in the shell', async () 
 
   const heading = await screen.findByRole('heading', {
     level: 1,
-    name: 'Diploma Mech',
+    name: 'MechStudy',
   });
-  expect(heading.textContent).toBe('Diploma Mech');
+  expect(heading.textContent).toBe('MechStudy');
   expect(
     within(screen.getByRole('main')).getByRole('heading', { level: 1 }),
   ).toBe(heading);
-  expect(screen.getByText('0 of 240 credits')).toBeTruthy();
+  expect(screen.getByText('0% complete overall')).toBeTruthy();
 });
 
 test('the application entry point reports a missing root', async () => {

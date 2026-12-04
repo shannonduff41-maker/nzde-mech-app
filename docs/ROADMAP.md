@@ -9,7 +9,7 @@ run as parallel Codex tasks. Suggested waves are given at the end of Phase 1.
 
 ---
 
-## Phase 1 — Foundation + DE4103 + DE4101 (32 tasks)
+## Phase 1 — Foundation and Engineering Science
 
 ### P1-01 Repository scaffold and toolchain
 Deps: none
@@ -23,7 +23,7 @@ Deps: none
 - All scripts from AGENTS §2 exist (stubs allowed for content scripts, which must exit 0 with a
   "no content" message).
 - Keep the existing `README.md` and `docs/*` (update README "Development" if needed). Add `CHANGELOG.md`. `docs/DECISIONS.md` already holds ADR-0001…0003: append, never rewrite.
-**AC:** `pnpm verify` passes on a clean clone · a hello route renders "Diploma Mech" · lint
+**AC:** `pnpm verify` passes on a clean clone · a hello route renders "MechStudy" · lint
 fails on `Math.random()` and on a hex colour in a diagram file (proved by a test fixture or
 a documented lint check) · Playwright smoke test passes on both profiles.
 
@@ -69,8 +69,7 @@ Deps: P1-03
 Deps: P1-01
 - Zod schemas for every type in ARCHITECTURE §3 (Paper, LearningOutcome, Module, Lesson
   frontmatter, Cite, QuestionTemplate, Step, AnswerSpec union, ParamSpec, ExamBlueprint,
-  Card, Book, Programme, MasteryConfig, Misconception, Glossary, Constants, CaseFile for the
-  assessment studio, SelfAssessmentRubric with five bands).
+  Card, Book, Programme, MasteryConfig, Misconception, Glossary and Constants).
 - JSON Schema export to `reports/schema/`. VS Code `json.schemas` mapping in
   `.vscode/settings.json`.
 **AC:** a valid fixture passes and ≥ 25 invalid fixtures fail with precise messages ·
@@ -195,11 +194,10 @@ review flow is axe-clean.
 ### P1-16 Mastery engine and gating
 Deps: P1-11, P1-14
 - Pure functions in `src/engine/mastery` per ARCHITECTURE §8, config from `mastery.json`.
-  Unlock graph for lessons → modules → papers (incl. credit-count prerequisites and official
-  results). "Locked because…" explanations. Study-ahead override with "ahead" tagging.
+  Unlock graph for lessons → modules → subjects (including prior study). "Locked because…" explanations. Study-ahead override with "ahead" tagging.
 **AC:** ≥ 60 tests incl. boundaries (79/80, 69/70), stale evidence (31 days), hint-heavy
-evidence, self-marked caps, and DAG cycle detection · UI shows lock reasons · toggling an
-official pass for DE4101 unlocks DE5304's DE4101 requirement.
+evidence, self-marked caps, and DAG cycle detection · UI shows lock reasons · recording prior study for Engineering Science satisfies the corresponding
+Electrical Principles requirement.
 
 ### P1-17 Checkpoints and mock exam engine
 Deps: P1-14, P1-16
@@ -215,16 +213,13 @@ the results report sums correctly · the exam route is axe-clean.
 
 ### P1-18 Dashboard
 Deps: P1-15, P1-16, P1-20
-- 240-credit tracker (16 tiles in study order, statuses, official-pass badges), current-paper
-  card, review queue, LO heatmap, weak spots (top 5 misconceptions, 14 days), study plan
-  (programme credits complete and optional chosen weekly pace), low-key streak.
-- Onboarding: name, optional plan dates (prefilled from programme.json), official results already
-  achieved (DE4102), daily review cap.
-**AC:** with seeded fake progress, the tracker shows correct credits and statuses · heatmap
-colours have text equivalents · Lighthouse ≥ 90 performance on mobile · onboarding is skippable
-and editable later in settings.
+- Subject and overall lesson progress, current subject, review queue, outcome heatmap,
+  recent misconceptions and study activity. Optional profile setup for name, prior study
+  and daily review cap.
+**AC:** completing a lesson updates both progress bars · heatmap colours have text
+equivalents · Lighthouse mobile performance ≥ 90 · setup can be skipped and edited later.
 
-### P1-17b Exam engine: real OP exam rules
+### P1-17b Exam engine: timed exam rules
 Deps: P1-17, P1-18
 - Support 70- and 100-mark blueprints with compulsory questions, choice groups and half marks.
   Count explicit nominations in order, then the earliest answers. Show the counted questions
@@ -251,18 +246,13 @@ Deps: P1-10, P1-06
 Lighthouse PWA installable · update flow tested with two builds · no runtime network requests
 after load (e2e asserts no requests to external origins).
 
-### P1-20 Programme and shared content
+### P1-20 Subject catalogue and shared content
 Deps: P1-06
-- `content/_shared/`: `programme.json` (all 16 papers from CURRICULUM A.2), `books.json`
-  (A.3), `constants.json` (g, p_atm, ρ_water 1000 kg/m³, ρ_Hg 13 600 kg/m³, typical E values,
-  data-sheet c/L/k tables from D.1, saturation-pressure table for humidity, each with a
-  source), `mastery.json`, `misconceptions.json` (seed ≥ 40 entries for DE4101/DE4103),
-  `glossary.json` (≥ 80 terms).
-- `paper.json` for **all 16 papers** with official LOs (Part B), assessment splits,
-  prerequisites, lab flags and planned dates. Status: DE4103/DE4101 `in-development`, others
-  `planned`.
-**AC:** validator passes · the dashboard index lists 16 papers with 240 credits · every
-constant has a source · the glossary uses NZ English (spot-check list in the PR).
+- Maintain the ten subjects in the order in CURRICULUM A.2. Preserve outcome and
+  prerequisite mappings, source catalogues, constants, mastery settings, misconceptions
+  and NZ English glossary entries.
+**AC:** validator passes · the catalogue contains the ten theory subjects · each constant
+has a source · the glossary uses NZ English.
 
 ### P1-21 Diagram kit: mechanics and materials components
 Deps: P1-12
@@ -299,39 +289,6 @@ video facade (zero YouTube requests until activation, privacy-enhanced iframe, o
 Watch later) and rail toggle · exact CSP addition · PWA/offline suite green · a deliberately
 wrong calculator result and a 3 s.f. given are both rejected.
 
-### P1-23 DE4103 content: M1 Information and M2 Writing
-Deps: P1-13, P1-14, P1-20, P1-22b
-- Lessons, cards, templates, checkpoints for DE4103 M1 and M2 exactly as CURRICULUM C.3.
-  Referencing builders for APA 7 and IEEE (field-level marking). Decision-matrix template with
-  independent check.
-**AC:** `content:report` shows LO1 and LO3 fully covered · every lesson has Further reading
-with valid citations · reviewer spot-check: no sentence of ≥ 15 words matches Silyn-Roberts
-(include the self-check method in the PR) · NZ English lint (a custom word list: color/center/
-analyze …) passes · checkpoints pass the e2e smoke test.
-
-### P1-24 DE4103 content: M3 Sketching and drawing
-Deps: P1-22, P1-23
-- All M3 lessons. **`iso-to-ortho`** and **`ortho-to-iso`** TS generators per CURRICULUM C.3
-  (voxel solids, third angle, hidden edges at exam level, independent ray-cast check),
-  `scale-calc`, line-type and dimensioning hotspot drills.
-**AC:** generator harness passes 1000 seeds · `iso-to-ortho` marking awards partial credit
-per view · a teaching-quality review of 10 random instances is attached as screenshots ·
-LO4 fully covered in the report.
-
-### P1-25 DE4103 content: M4 Oral, M5 Interpersonal, M6 Assessment studio
-Deps: P1-23, P1-24, P1-11
-- M4 and M5 lessons and SJT items. Rehearsal recorder (MediaRecorder, local only, explicit
-  consent, delete button, works offline). Timer.
-- Assessment studio: writing editor (plain text + headings, word count, autosave to
-  `drafts`), auto-check rules per artefact (subject line, greeting, request sentence, sections
-  present, citations present, figure captions), five-band self-assessment rubric, top-band
-  exemplars revealed after submission, and three fictional case files end to end.
-  Integrity notice.
-**AC:** DE4103 completion rule (CURRICULUM C.4) is computable and shown · all five LOs covered
-in the report · the recorder never uploads (test asserts no network) · drafts are exported in
-backups · `paper.json` status → `complete` · full DE4103 e2e: lesson → practice → checkpoint →
-studio artefact → self-assessment.
-
 ### P1-26 DE4101 content: M1 Units, M2 Kinematics, M3 Dynamics
 Deps: P1-13, P1-14, P1-20, P1-21, P1-22b
 - Per CURRICULUM D.3 incl. `vt-sketch` grid generator, collisions with direction, pile driver
@@ -357,8 +314,27 @@ Deps: P1-26, P1-22
 **AC:** as P1-26 · the virtual lab's E estimate is within ±3% of the simulated true E for
 1000 seeds (harness) · LO2 and LO3 fully covered.
 
+### P1-32 Theory-only + generalise
+Deps: P1-28. Owner scope change on 4 December 2026. Complete before P1-29–P1-31.
+- Keep the ten theory subjects in their existing order. Remove the six retired subjects and
+  their dedicated content, tools, routes, fixtures, checks and roadmap work.
+- Rename the app MechStudy and generalise learner-facing copy, including accessible text,
+  install metadata and reports. Keep installed app identity and saved study IDs stable.
+- Show lesson completion per subject and overall. Retain local backup export and import,
+  and upgrade older databases and backups to drop retired subject records.
+- Keep rail contexts, sources, subject structure and the existing quality budgets.
+
+**AC:**
+- [ ] Exactly ten theory subjects remain in order, with no retired features or dependants.
+- [ ] MechStudy wording appears throughout. The build rejects prohibited learner-facing copy.
+- [ ] Dashboard bars count completed published lessons per subject and overall.
+- [ ] Database migration and old-backup import preserve surviving records and remove retired records.
+- [ ] Scope documents agree, ADR is appended, and the PR lists each roadmap edit and removal.
+- [ ] Verify and both browser projects pass with axe, Lighthouse, the 200 kB budget,
+      500-seed validation and ≥85% line coverage in new and touched source files.
+
 ### P1-29 DE4101 content: M8 Electricity, M9 NZ system, M10 Heat and humidity
-Deps: P1-26, P1-22
+Deps: P1-26, P1-22, P1-32
 - `series-parallel-network` TS generator (independent nodal analysis), AC templates, energy
   cost (3.6 MJ/kWh, plus a spot-the-error item), NZ system and safety items (key-point
   self-marked plus objective variants), heat chains, method of mixtures, window conduction,
@@ -381,54 +357,48 @@ attached as `reports/mock-verification/*.md`).
 Deps: all of the above
 - Global search (local index: lessons, formulas, glossary), formula book per paper, settings
   completeness (themes, font size, reduced motion, caps, thresholds, study-ahead, storage,
-  backup reminder, official results), about/sources page, licences page.
+  backup reminder, prior study), about/sources page, licences page.
 - Full a11y audit (manual checklist in REVIEW C-section), performance pass, bundle budgets,
   content-wide NZ English and SI lint, broken-link check, final `reports/coverage.md`.
 - Deploy to production, tag `v1.0.0`, release notes.
 **AC:** every gate in AGENTS §6 passes on `main` · the production URL works offline on Android
-Chrome (manual check recorded) · coverage report shows DE4103 and DE4101 at 100% · all three
+Chrome (manual check recorded) · coverage report shows DE4101 at 100% · all three
 reviewers sign off on the release checklist.
 
 **Suggested parallel waves** (one Codex task per item):
 1. P1-01 → 2. P1-02, P1-03, P1-05, P1-10 → 3. P1-04, P1-11, P1-12 → 4. P1-06, P1-21,
 P1-22 → 5. P1-07, P1-19, P1-20 → 6. P1-08, P1-09, P1-13 → 7. P1-14 → 8. P1-15, P1-16 → 9. P1-17, P1-18, P1-22b →
-10. P1-23, P1-26 → 11. P1-24, P1-27 → 12. P1-25, P1-28, P1-29 → 13. P1-30 → 14. P1-31.
+10. P1-26 → 11. P1-27, P1-28 → 12. P1-32 → 13. P1-29 → 14. P1-30 → 15. P1-31.
 
 ---
 
-## Phase 2 — DE3301, DE4301, DE5305, DE5301
+## Phase 2 — DE5305, DE5301
 
 For each paper, run this standard sequence (task IDs `P2-<paper>-NN`):
 
 1. **Sources and skills (docs only).** Confirm the source list (flag gaps), write the skills
    breakdown per LO, module/lesson/template plan, and the exam blueprint from CURRICULUM
-   Part E (exam papers) or the assessment-studio plan (internal papers). Append to
+   Part E. Append to
    CURRICULUM.md. AC: reviewed and approved by the teaching and accuracy reviewers before any
    content PR.
 2. **Diagram components** needed by the paper (e.g. trusses, friction blocks, bending-stress
    sections and torsion shafts for DE5305; P–v/T–s diagrams, compressors, heat exchangers and
-   multi-layer walls for DE5301; workshop safety signage and machine schematics for DE3301;
-   projection/section/assembly views for DE4301).
+   multi-layer walls for DE5301).
 3. **Content PRs, one or two modules each,** with the same AC as P1-26.
-4. **Exams/studio + lab companion,** with the same AC as P1-30 (DE5305: section-properties
+4. **Mock exams and simulations,** with the same AC as P1-30 (DE5305: section-properties
    table; DE5301: property tables from licence-clean sources).
 5. **Paper release:** status `complete`, coverage 100%, three-reviewer sign-off.
 
-Engine additions expected in Phase 2: `table-lookup` param kind with interpolation (steam/air
-tables, section properties), a practical-log feature for DE3301 (record workshop tasks,
-hours and trainer sign-off as local records with a PDF export), and tool-agnostic CAD
-exercises for DE4301 (drawing-reading and standards drills; model-from-drawing checklists).
+Engine additions expected in Phase 2 include interpolated property tables.
 
-## Phase 3 — DE5306, DE6301, DE5302, DE6310
+## Phase 3 — DE5306, DE6301, DE5302
 Same sequence. Engine additions: Moody chart/friction-factor solver (Colebrook with an
 independent Swamee–Jain check), pump-curve intersections, beam-deflection solver
 (Macaulay vs numerical integration check), Mohr's circle component, column (Euler/Rankine)
-templates, a fatigue (S–N) chart component, and manufacturing-process selection matrices.
+templates and a fatigue (S–N) chart component.
 
-## Phase 4 — DE5304, DE6302, DE6309, DE6101d, DE6102d, DE4102 (revision)
+## Phase 4 — DE5304, DE6302, DE6309, DE4102 (revision)
 Same sequence. Engine additions: AC phasor diagrams and complex-number marking, vibration
 (natural frequency) and gear-train solvers, psychrometric-chart component, combustion
-stoichiometry balancer (independent check by atom balance), project-management tools
-(Gantt/critical-path generator with independent CPM check, cost-estimate spreadsheets),
-DE6102d project-studio (spec → design → plan → report → presentation) and DE4102 revision
-built from its exam structure (Part E).
+stoichiometry balancer (independent check by atom balance), and DE4102 revision
+built from its mock exam structure (Part E).

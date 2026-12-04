@@ -374,7 +374,7 @@ test('mini-mock locks reading, times one multipart question and backs up its fee
   const { readFile } = await import('node:fs/promises');
   const backup = await readFile(await file.path(), 'utf8');
   expect(JSON.parse(backup)).toMatchObject({
-    version: 4,
+    version: 5,
     tables: { mistakes },
   });
 });

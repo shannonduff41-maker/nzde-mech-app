@@ -20,21 +20,9 @@ const CheckAnswer = lazy(() =>
   })),
 );
 
-const WritingAnswer = lazy(() =>
-  import('../lesson/writing-answer').then((module) => ({
-    default: module.WritingAnswer,
-  })),
-);
-
 const SketchAnswer = lazy(() =>
   import('./sketch-answer').then((module) => ({
     default: module.SketchAnswer,
-  })),
-);
-
-const DrawingHotspots = lazy(() =>
-  import('../../diagrams/drawing/drawing-hotspots').then((module) => ({
-    default: module.DrawingHotspots,
   })),
 );
 
@@ -194,22 +182,6 @@ export function StepCard({
               }}
             />
           </label>
-        ) : answer.type === 'self-marked' && answer.writing ? (
-          <Suspense fallback={<p role="status">Loading writing drill…</p>}>
-            <WritingAnswer answer={answer} raw={raw} onChange={setRaw} />
-          </Suspense>
-        ) : answer.type === 'hotspot' &&
-          diagram?.component === 'drawing/DrawingStudy' &&
-          answer.diagram === diagram.component ? (
-          <Suspense fallback={<p role="status">Loading drawing…</p>}>
-            <DrawingHotspots
-              variant={diagram.props.variant}
-              mode={theme}
-              regions={regions ?? answer.regions ?? answer.targets}
-              selected={Array.isArray(raw) ? raw : []}
-              onSelect={setRaw}
-            />
-          </Suspense>
         ) : answer.type === 'hotspot' ? (
           <div className={styles.entry}>
             {!answer.regions && (

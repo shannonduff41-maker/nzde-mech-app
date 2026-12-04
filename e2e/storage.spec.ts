@@ -61,7 +61,7 @@ async function download(page: Page, testInfo: TestInfo, name: string) {
   await page.getByRole('button', { name: 'Download backup' }).click();
   const file = await downloading;
   expect(file.suggestedFilename()).toMatch(
-    /^diploma-mech-backup-\d{4}-\d{2}-\d{2}\.json$/,
+    /^mechstudy-backup-\d{4}-\d{2}-\d{2}\.json$/,
   );
   const path = testInfo.outputPath(name);
   await file.saveAs(path);
@@ -245,7 +245,7 @@ test('a damaged file shows a readable error and the preview reflows at 320 px', 
     buffer: Buffer.from('{'),
   });
   await expect(page.getByRole('alert')).toHaveText(
-    'This file couldn’t be read as a backup. Choose a Diploma Mech JSON backup.',
+    'This file couldn’t be read as a backup. Choose a MechStudy JSON backup.',
   );
   const file = await download(page, testInfo, 'reflow.json');
   await picker.setInputFiles(file);

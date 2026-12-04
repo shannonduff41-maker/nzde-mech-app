@@ -1,5 +1,5 @@
 {
-  "name": "diploma-mech",
+  "name": "mechstudy",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -23,8 +23,7 @@
     "lhci": "lhci autorun",
     "verify": "node scripts/verify.mjs",
     "resources:verify": "node scripts/resources-verify.ts",
-    "lint:nz-english": "node scripts/lint-nz-english.mjs",
-    "content:originality": "node scripts/content-originality.mjs"
+    "lint:nz-english": "node scripts/lint-nz-english.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",

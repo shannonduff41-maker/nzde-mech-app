@@ -1,6 +1,5 @@
 import styles from './dashboard.module.css';
 import { lessonPath } from './loader';
-import { Badge } from '../../ui/components/badge';
 import { StudyLink } from '../../ui/components/study-link';
 
 import type { loadDashboard } from './loader';
@@ -16,12 +15,11 @@ export function CurrentPaper({
   ).length;
   return (
     <section className={styles.panel} aria-labelledby="current-paper">
-      <h2 id="current-paper">Current paper</h2>
+      <h2 id="current-paper">Current subject</h2>
       {current ? (
         <>
           <h3>{current.paper.title}</h3>
           <div className={styles.chips}>
-            <Badge>{current.paper.code}</Badge>
             <span>
               {mastered} of {outcomes.length} outcomes mastered
               {outcomes.length > 0 &&
@@ -44,7 +42,7 @@ export function CurrentPaper({
               to={`/p/${current.paper.code}`}
               status={current.module ? 'Study' : 'Outline'}
             >
-              Open paper
+              Open subject
             </StudyLink>
           )}
           {current.hasMock && (
@@ -63,9 +61,9 @@ export function CurrentPaper({
         </>
       ) : (
         <>
-          <p>You’re up to date with the papers currently open to you.</p>
+          <p>You’re up to date with the subjects currently open to you.</p>
           <StudyLink to="/study" status="Study">
-            Browse papers
+            Browse subjects
           </StudyLink>
         </>
       )}

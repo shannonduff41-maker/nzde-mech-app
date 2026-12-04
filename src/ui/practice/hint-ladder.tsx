@@ -64,7 +64,7 @@ export function HintLadder({
               requested.current = true;
               onReveal();
             }}
-            aria-label="Reveal solution for this step (no mastery credit)"
+            aria-label="Reveal solution for this step (does not count towards mastery)"
           >
             Reveal solution
           </Button>

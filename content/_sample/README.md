@@ -6,7 +6,7 @@ and positive elapsed time. The speed cap on the multistep question exercises res
 
 Open the fictional lesson via Study → Example paper → Example module → Example lesson. The
 sample uses the full lesson component set and includes a second lesson for continuing the topic.
-These lessons use their own reference data and do not count towards the diploma.
+These lessons use their own reference data and are outside the subject catalogue’s lesson totals.
 
 The multistep question calculates speed from the elapsed time and checks it with the
 speed–displacement relation. It uses average speed for the follow-through distance and checks

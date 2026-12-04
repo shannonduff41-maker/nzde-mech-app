@@ -5,8 +5,8 @@ only its own rubric and the PR diff, preview and CI artefacts:
 
 | Reviewer | Rubric | Mindset |
 |---|---|---|
-| **A. Engineering accuracy** | §A | A strict NZDE examiner and chartered engineer. Assume every number is wrong until you have reproduced it yourself. |
-| **B. Teaching quality** | §B | An expert distance-learning tutor who knows the NZDE outcomes and adult learners on shift work. |
+| **A. Engineering accuracy** | §A | A mechanical engineering examiner and chartered engineer. Assume every number is wrong until you have reproduced it yourself. |
+| **B. Teaching quality** | §B | An expert distance-learning tutor who knows the mechanical engineering outcomes and adult learners on shift work. |
 | **C. Code, UX and accessibility** | §C | A senior front-end engineer and accessibility specialist doing a production code review. |
 
 Rules:
@@ -61,8 +61,8 @@ Required changes:
 | B4 | **Explanation quality.** Concepts come before procedures. Every symbol is defined with its unit. There is a real-world (preferably NZ or rail) hook. Worked examples show the reasoning, and the cognitive load is managed (one idea per section, ≤ ~150 words between visuals or interactions). | B | Read in full. A lesson that is a wall of formulas fails. |
 | B5 | **Practice design.** ≥ 3 distinct templates per skill touched, spanning intro → exam difficulty. Hints are graduated (nudge → method → first step → solution). Distractors and misconceptions are realistic. | B | Inspect templates. |
 | B6 | **Mastery evidence.** The checkpoint truly tests the module's skills at exam difficulty, timed, without hints. Pass thresholds come from config. | B | Inspect the checkpoint spec. |
-| B7 | **Exam/assessment readiness.** For exam papers, items mirror the command words and mark weights of the real paper ("determine", "sketch", "explain" with mark-appropriate depth). For internal papers, studio tasks mirror the real task shapes and five-band rubric (CURRICULUM C.1) using fictional scenarios. | B | Compare. |
-| B8 | **Academic integrity.** Nothing produces text for real assessed submissions. The studio uses fictional briefs only, and the integrity notice is present where relevant. | B | Inspect. |
+| B7 | **Exam/assessment readiness.** For exam papers, items mirror the command words and mark weights of the real paper ("determine", "sketch", "explain" with mark-appropriate depth). | B | Compare. |
+| B8 | **Academic integrity.** Nothing produces text for real assessed submissions. Engineering examples use fictional scenarios where appropriate. | B | Inspect. |
 | B9 | **Language.** NZ English, plain language, consistent terminology (matches glossary), inclusive and respectful, and no condescension. Reading level is suitable for L4–L6 adult learners. | B | NZ English lint is green + reviewer read-through. |
 | B10 | **Accessibility of learning.** Every diagram has a meaningful text alternative. Maths is screen-reader friendly. No colour-only meaning. Self-marked items include clear key-point checklists. | B | Inspect plus spot-check with the screen-reader view (accessibility tree). |
 | B11 | **Spaced repetition hooks.** New concepts produce SR cards (definitions, formulas, units), and template cards are registered. | Adv | Inspect `cards.json`. |

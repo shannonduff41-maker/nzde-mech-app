@@ -11,7 +11,7 @@ const messages = {
   idle: '',
   ready: 'Update ready.',
   applying: 'Preparing the update…',
-  'other-tab': 'Update ready. Close other Diploma Mech tabs to reload.',
+  'other-tab': 'Update ready. Close other MechStudy tabs to reload.',
   reload: 'Update ready.',
 };
 

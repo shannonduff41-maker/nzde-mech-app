@@ -196,3 +196,10 @@ memory. The print flow needs neither a PDF library nor a file upload.
 **Context** Marking can identify a blank, a deduction or an authored distractor. It cannot infer why the learner gave an arbitrary wrong answer.
 **Decision** Record blank losses as time / unattempted, the marker's deductions as unit or rounding, and authored misread distractors as misread. Attribute remaining lost marks to method. Count nominations first, then first answers, then blank questions in paper order within each group.
 **Consequences** Store each counted step loss with its template's primary skill in the same transaction as submission. Practice adds one fresh item per recent unresolved skill in scope. A later practice attempt covers that repeat and the original log remains in the backup.
+
+## ADR-0023 — Mechanical engineering theory and lesson progress — 4 December 2026 — Accepted
+
+**Context** Shannon narrowed the product to ten theory subjects and requested general mechanical engineering wording.
+**Decision** Name the app MechStudy. Keep subject order, sources, original practice and mock structure. Remove the six retired subjects and their dedicated workflows. Supersede the progress calculation in ADR-0020 and retire the workflows in ADR-0021.
+**Decision** Count each published lesson marked complete once, per subject and overall. Prior study still satisfies prerequisites. Keep existing content IDs, route addresses, IndexedDB name, PWA manifest ID and start URL for compatibility.
+**Consequences** Database v5 removes retired records atomically. Backup v5 accepts v0–v4 after checksum verification and filters retired records before preview. Remaining records and identities survive. A build check and browser audit guard learner wording. Export/import is the device transfer mechanism.

@@ -192,10 +192,10 @@ async function sign(payload: Record<string, unknown>) {
   });
 }
 
-test('registers the v4 tables, indexes and typed repository entry points', async () => {
+test('registers the v5 tables, indexes and typed repository entry points', async () => {
   await seed();
-  expect(db.verno).toBe(4);
-  expect(await repo.meta.get('schemaVersion')).toMatchObject({ value: 4 });
+  expect(db.verno).toBe(5);
+  expect(await repo.meta.get('schemaVersion')).toMatchObject({ value: 5 });
   expect(db.evidence.schema.indexes.map(({ name }) => name)).toEqual([
     'uid',
     'skillId',
@@ -260,7 +260,7 @@ test('upgrades an existing v1 database in place and identifies its v1 backup row
     expect(await upgraded.evidence.toArray()).toStrictEqual(imported.evidence);
     expect(await upgraded.notes.toArray()).toStrictEqual(imported.notes);
     expect(await upgraded.meta.get('schemaVersion')).toMatchObject({
-      value: 4,
+      value: 5,
     });
     const preview = await prepareImport(legacyFile, upgraded);
     expect(preview.mergeCounts).toMatchObject({ added: 0, updated: 0 });
@@ -300,14 +300,14 @@ test('export → wipe → preview → replace reproduces all tables, including W
     at,
   });
   const file = await backup();
-  expect(file.fileName).toBe('diploma-mech-backup-2026-11-22.json');
+  expect(file.fileName).toBe('mechstudy-backup-2026-11-22.json');
   const original = await snapshot();
   await db.transaction('rw', db.tables, async () => {
     await Promise.all(db.tables.map((table) => table.clear()));
   });
   const preview = await prepareImport(file.json, db);
   expect(preview).toMatchObject({
-    version: 4,
+    version: 5,
     exportedAt: at,
     contentVersion: 'sample-content',
   });
@@ -341,7 +341,7 @@ describe('backup file verification', () => {
     [
       'wrong product',
       (json: string) => json.replace(backupFormat, 'different-app'),
-      'This file isn’t a Diploma Mech backup.',
+      'This file isn’t a MechStudy backup.',
     ],
     [
       'tampered data',
@@ -356,7 +356,7 @@ describe('backup file verification', () => {
     ],
     [
       'unsupported version',
-      (json: string) => json.replace('"version": 4', '"version": 5'),
+      (json: string) => json.replace('"version": 5', '"version": 6'),
       'This backup version isn’t supported.',
     ],
     [
@@ -399,7 +399,7 @@ describe('backup file verification', () => {
       const { tables } = await readBackup((await backup()).json);
       const signed = await sign({
         format: backupFormat,
-        version: 4,
+        version: 5,
         exportedAt: at,
         contentVersion: 'sample-content',
         tables: corrupt(tables),
@@ -886,6 +886,8 @@ test('setup and profile edits preserve unrelated flags and recorded result detai
   await repo.profile.save({
     id: 'me',
     name: 'Learner',
+    planStart: '2026-07-01',
+    planEnd: '2029-12-31',
     settings: { studyAhead: true },
     officialResults: {
       DE4102: { passed: true, percent: 75, at: '2026-10-22' },
@@ -896,20 +898,18 @@ test('setup and profile edits preserve unrelated flags and recorded result detai
   await repo.profile.skipOnboarding(now);
   const skipped = await repo.profile.get('me');
   expect(skipped?.name).toBe('Learner');
-  expect(skipped?.planStart).toBeUndefined();
+  expect(skipped?.planStart).toBe('2026-07-01');
   expect(skipped?.settings.onboardingComplete).toBe(true);
   const plan = {
     name: 'Shannon',
-    planStart: '2026-07-01',
-    planEnd: '2029-12-31',
     reviewCap: 0,
   };
   await Promise.all([
-    repo.profile.savePlan(
+    repo.profile.saveStudyProfile(
       plan,
       new Map([
         ['DE4102', false],
-        ['DE4103', true],
+        ['DE5306', true],
         ['DE4101', false],
       ]),
       now,
@@ -919,8 +919,8 @@ test('setup and profile edits preserve unrelated flags and recorded result detai
   expect(await repo.profile.get('me')).toEqual({
     id: 'me',
     name: plan.name,
-    planStart: plan.planStart,
-    planEnd: plan.planEnd,
+    planStart: '2026-07-01',
+    planEnd: '2029-12-31',
     settings: {
       reviewCap: 0,
       studyAhead: true,
@@ -929,15 +929,10 @@ test('setup and profile edits preserve unrelated flags and recorded result detai
     },
     officialResults: {
       DE4102: { passed: false, percent: 75, at: '2026-10-22' },
-      DE4103: { passed: true },
+      DE5306: { passed: true },
     },
     updatedAt: at,
   });
-
-  await repo.profile.savePlan({ ...plan, planEnd: undefined }, undefined, now);
-  const cleared = await repo.profile.get('me');
-  expect(cleared).not.toHaveProperty('planEnd');
-  expect(cleared?.planStart).toBe(plan.planStart);
 });
 
 test('upgrades a checksummed v3 backup with an empty mistake log', async () => {
@@ -960,6 +955,235 @@ test('upgrades a checksummed v3 backup with an empty mistake log', async () => {
   const old = await readBackup(file);
   expect(old.tables.mistakes).toEqual([]);
   expect(old.tables.meta).toContainEqual(
-    expect.objectContaining({ key: 'schemaVersion', value: 4 }),
+    expect.objectContaining({ key: 'schemaVersion', value: 5 }),
   );
 });
+
+test.each(['database upgrade', 'backup merge', 'backup replace'] as const)(
+  'preserves theory records and removes retired-subject data during %s',
+  async (entry) => {
+    await seed();
+    await repo.lesson.updateProgress(lessonId, { complete: true });
+    const kept = await snapshot();
+    const attemptUid = 'f6861d2d-71ee-4609-b817-8ce3762a9a2c';
+    const oldTemplate = 'DE4103.m01.t.source';
+    const oldSkill = 'DE4103.LO1.s01';
+    const oldLesson = 'DE4103.m01.l01';
+    const oldCard = 'DE4103.m01.c.source';
+    const oldDraft = {
+      caseId: 'studio:DE4103:practice-case',
+      artefactId: 'summary',
+      text: 'Fictional draft',
+    };
+    const uid = () => crypto.randomUUID();
+    const data = {
+      ...kept,
+      profile: kept.profile.map((row) => ({
+        ...row,
+        officialResults: { ...row.officialResults, DE6101d: { passed: true } },
+        paperCompletion: {
+          DE4103: { studioComplete: true },
+          DE4101: { labComplete: true },
+        },
+      })),
+      attempts: [
+        ...kept.attempts,
+        {
+          ...attempt,
+          id: 2,
+          uid: attemptUid,
+          templateId: oldTemplate,
+          loId: 'DE4103.LO1',
+          skillId: oldSkill,
+          additionalSkills: [],
+        },
+      ],
+      evidence: [
+        ...kept.evidence,
+        ...kept.evidence.slice(0, 1).map((row) => ({
+          ...row,
+          id: 3,
+          uid: `${attemptUid}:${oldSkill}`,
+          attemptUid: attemptUid,
+          templateId: oldTemplate,
+          skillId: oldSkill,
+          loId: 'DE4103.LO1',
+        })),
+      ],
+      cards: [
+        ...kept.cards,
+        ...kept.cards.map((row) => ({ ...row, cardId: oldCard })),
+      ],
+      reviewLog: [
+        ...kept.reviewLog,
+        ...kept.reviewLog.map((row) => ({
+          ...row,
+          id: 2,
+          uid: uid(),
+          cardId: oldCard,
+        })),
+      ],
+      lessonProgress: [
+        ...kept.lessonProgress,
+        ...kept.lessonProgress.map((row) => ({ ...row, lessonId: oldLesson })),
+      ],
+      checkpoints: [
+        ...kept.checkpoints,
+        ...kept.checkpoints.map((row) => ({
+          ...row,
+          id: 2,
+          uid: uid(),
+          moduleId: 'DE4103.m01',
+        })),
+      ],
+      exams: [
+        ...kept.exams,
+        ...kept.exams.map((row) => ({
+          ...row,
+          id: 2,
+          uid: uid(),
+          paper: 'DE6102d',
+        })),
+      ],
+      notes: [
+        ...kept.notes,
+        { ...note, id: 2, uid: uid(), lessonId: oldLesson },
+      ],
+      drafts: [
+        ...kept.drafts,
+        ...[
+          oldDraft,
+          { ...oldDraft, caseId: 'studio:DE4103:rehearsal' },
+          { ...oldDraft, caseId: `${oldLesson}:${oldTemplate}` },
+          {
+            caseId: 'weak-spots',
+            artefactId: 'practice:old-version',
+            text: JSON.stringify({ templateId: oldTemplate }),
+          },
+          {
+            caseId: 'weak-spots',
+            artefactId: 'practice:kept-version',
+            text: JSON.stringify({ templateId }),
+          },
+          {
+            caseId: 'weak-spots',
+            artefactId: 'practice:damaged-version',
+            text: 'not JSON',
+          },
+        ].map((row, i) => ({ ...row, id: i + 2, uid: uid(), updatedAt: at })),
+      ],
+      watchLater: ['DE4101', 'DE4301'].map((code) => ({
+        id: `${code}/video`,
+        videoId: 'abc123DEF45',
+        title: 'Video',
+        updatedAt: at,
+      })),
+      mistakes: [templateId, oldTemplate].map((template, i) => ({
+        id: `mistake-${String(i)}`,
+        examUid: uid(),
+        questionId: 'q1',
+        stepId: 's1',
+        cause: 'method',
+        marks: 1,
+        skillId: i ? oldSkill : skillId,
+        templateId: template,
+        seed: 2,
+        at,
+      })),
+      meta: kept.meta.map((row) =>
+        row.key === 'schemaVersion' ? { ...row, value: 4 } : row,
+      ),
+    };
+    const expected = {
+      ...kept,
+      profile: kept.profile.map((row) => ({
+        ...row,
+        paperCompletion: { DE4101: { labComplete: true } },
+      })),
+      drafts: [...kept.drafts, ...data.drafts.slice(-2)],
+      watchLater: data.watchLater.slice(0, 1),
+      mistakes: data.mistakes.slice(0, 1),
+    };
+    const options = { indexedDB: new IDBFactory(), IDBKeyRange };
+    const restored = new StudyDatabase('retired-subject-data', options);
+    try {
+      if (entry === 'database upgrade') {
+        const old = new Dexie(restored.name, options);
+        const stores = Object.fromEntries(
+          db.tables.map(({ name, schema }) => [
+            name,
+            [schema.primKey, ...schema.indexes].map(({ src }) => src).join(','),
+          ]),
+        );
+        old.version(4).stores(stores);
+        try {
+          await old.transaction('rw', old.tables, async () => {
+            await Promise.all(
+              Object.entries(data).map(([name, rows]) =>
+                old.table(name).bulkPut(rows),
+              ),
+            );
+          });
+        } finally {
+          old.close();
+        }
+      } else {
+        const file = await sign({
+          format: backupFormat,
+          version: 4,
+          exportedAt: at,
+          contentVersion: 'sample-content',
+          tables: data,
+        });
+        const preview = await prepareImport(file, restored);
+        expect(preview.upgraded).toBe(true);
+        const { meta, ...filtered } = (await readBackup(file)).tables;
+        expect(meta).toContainEqual(
+          expect.objectContaining({ key: 'schemaVersion', value: 5 }),
+        );
+        const { meta: expectedMeta, ...study } = expected;
+        expect(expectedMeta).toContainEqual(
+          expect.objectContaining({ key: 'schemaVersion', value: 5 }),
+        );
+        expect(filtered).toEqual(study);
+        await preview.apply(entry === 'backup merge' ? 'merge' : 'replace');
+      }
+      const tables = backupTables.parse(
+        Object.fromEntries(
+          await Promise.all(
+            restored.tables.map(async (table): Promise<[string, unknown]> => [
+              table.name,
+              await table.toArray(),
+            ]),
+          ),
+        ),
+      );
+      expect(tables.meta).toContainEqual(
+        expect.objectContaining({ key: 'schemaVersion', value: 5 }),
+      );
+      for (const key of Object.keys(backupTables.shape)) {
+        if (key === 'meta' || (entry === 'backup merge' && key === 'drafts'))
+          continue;
+        expect(Reflect.get(tables, key), key).toEqual(
+          Reflect.get(expected, key),
+        );
+      }
+      if (entry === 'backup merge') {
+        expect(
+          tables.drafts.map(({ uid: identity, text }) => ({
+            uid: identity,
+            text,
+          })),
+        ).toEqual(
+          expected.drafts.map(({ uid: identity, text }) => ({
+            uid: identity,
+            text,
+          })),
+        );
+      }
+      expect(await restored.drafts.count()).toBe(expected.drafts.length);
+    } finally {
+      await restored.delete();
+    }
+  },
+);

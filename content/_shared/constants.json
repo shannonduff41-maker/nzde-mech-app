@@ -3,12 +3,12 @@
     "g": {
       "value": 9.81,
       "unit": "m/s²",
-      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Rounded standard gravity (9.80665 m/s²), NIST SP 811 Appendix B (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). Use the stated local value when given."
+      "source": "docs/CURRICULUM.md §D.1, Engineering Science data, formulae and tables. Rounded standard gravity (9.80665 m/s²), NIST SP 811 Appendix B (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). Use the stated local value when given."
     },
     "p_atm": {
       "value": 101.3,
       "unit": "kPa",
-      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. The exact standard atmosphere is 101.325 kPa, NIST SP 811 Appendix B (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). Use the stated ambient pressure when given."
+      "source": "docs/CURRICULUM.md §D.1, Engineering Science data, formulae and tables. The exact standard atmosphere is 101.325 kPa, NIST SP 811 Appendix B (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors). Use the stated ambient pressure when given."
     },
     "rho_water": {
       "value": 1000,
@@ -53,7 +53,7 @@
   },
   "tables": {
     "specificHeatCapacity": {
-      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Representative teaching values for the indicated materials and phases. Specific heat varies with temperature and composition. The steam value is for sensible heating of steam.",
+      "source": "docs/CURRICULUM.md §D.1, Engineering Science data, formulae and tables. Representative teaching values for the indicated materials and phases. Specific heat varies with temperature and composition. The steam value is for sensible heating of steam.",
       "units": {
         "c": "J/(kg·K)"
       },
@@ -129,7 +129,7 @@
       ]
     },
     "latentHeat": {
-      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Approximate teaching values near standard atmospheric pressure. The sheet gives −75 °C for ammonia melting. The normal melting point is about −77.7 °C, from NBSIR 77-1409, §2, Eq. (13) (https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir77-1409.pdf). For comparison, NISTIR 5078 Table 1 gives about 2256.4 kJ/kg for water vaporisation at 100 °C (https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf). Material property calculations use the values and conditions supplied in the problem.",
+      "source": "docs/CURRICULUM.md §D.1, Engineering Science data, formulae and tables. Approximate teaching values near standard atmospheric pressure. The sheet gives −75 °C for ammonia melting. The normal melting point is about −77.7 °C, from NBSIR 77-1409, §2, Eq. (13) (https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir77-1409.pdf). For comparison, NISTIR 5078 Table 1 gives about 2256.4 kJ/kg for water vaporisation at 100 °C (https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf). Material property calculations use the values and conditions supplied in the problem.",
       "units": {
         "fusion": "kJ/kg",
         "meltingPoint": "°C",
@@ -168,7 +168,7 @@
       ]
     },
     "thermalConductivity": {
-      "source": "docs/CURRICULUM.md §D.1, DE4101 Data, Formulae and Tables. Representative values for worked problems. Conductivity varies with temperature, composition, and for materials such as timber and insulation, direction or condition.",
+      "source": "docs/CURRICULUM.md §D.1, Engineering Science data, formulae and tables. Representative values for worked problems. Conductivity varies with temperature, composition, and for materials such as timber and insulation, direction or condition.",
       "units": {
         "k": "W/(m·K)"
       },

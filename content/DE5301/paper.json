@@ -1,11 +1,9 @@
 {
   "code": "DE5301",
   "title": "Thermodynamics and Heat Transfer",
-  "level": 5,
-  "credits": 15,
   "status": "planned",
   "order": 7,
-  "prerequisites": ["DE4101", "DE4102", "DE4103"],
+  "prerequisites": ["DE4101", "DE4102"],
   "hasLab": true,
   "assessment": [
     {
@@ -43,8 +41,6 @@
       "skills": []
     }
   ],
-  "plannedStart": "2028-07",
-  "plannedEnd": "2028-10",
   "modules": [],
   "books": ["cengel-thermo-9e"]
 }

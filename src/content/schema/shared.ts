@@ -66,75 +66,43 @@ export const Book = z.strictObject({
 });
 export const Books = z.record(Slug, Book);
 
+/** The ordered subject catalogue and its theory prerequisites. */
 export const Programme = z
   .strictObject({
-    code: z
-      .string()
-      .regex(/^NZ[0-9]{6}$/, 'Expected a programme code like NZ261204.'),
-    title: Text,
-    provider: Text,
-    credits: z.int().positive(),
-    planStart: z.iso.date().optional(),
-    planEnd: z.iso.date().optional(),
     papers: z
       .array(
         z.strictObject({
           code: PaperCode,
           order: z.int().positive(),
-          credits: z.literal(15),
           prerequisites: z.array(PaperCode),
-          creditPrerequisite: z
-            .strictObject({
-              minimumCredits: z.int().positive(),
-              minimumLevel: z.int().min(3).max(7),
-            })
-            .optional(),
         }),
       )
       .min(1),
   })
-  .superRefine(({ code, credits, papers, planStart, planEnd }, ctx) => {
-    if (planStart && planEnd && planEnd < planStart) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['planEnd'],
-        message: 'Planned end must be on or after the planned start.',
-      });
-    }
+  .superRefine(({ papers }, ctx) => {
     reportDuplicates(
       papers,
-      (paper) => paper.code,
-      (paper, index) => {
+      ({ code }) => code,
+      ({ code }, index) => {
         ctx.addIssue({
           code: 'custom',
           path: ['papers', index, 'code'],
-          message: `Paper code "${paper.code}" is already used in programme "${code}".`,
+          message: `Duplicate subject ID "${code}".`,
         });
       },
     );
     reportDuplicates(
       papers,
       ({ order }) => order,
-      (paper, index) => {
+      ({ order }, index) => {
         ctx.addIssue({
           code: 'custom',
           path: ['papers', index, 'order'],
-          message: `Paper "${paper.code}" repeats order ${String(paper.order)} in programme "${code}".`,
+          message: `Repeated subject order ${String(order)}.`,
         });
       },
     );
-    const total = papers.reduce((sum, paper) => sum + paper.credits, 0);
-    if (credits !== total) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['credits'],
-        message: `Programme "${code}" credits must equal the sum of its paper credits (${String(total)}).`,
-      });
-    }
-  })
-  .describe(
-    'Paper codes and study orders must be unique. Programme credits must equal the sum of its paper credits.',
-  );
+  });
 
 export const MasteryConfig = z.strictObject({
   masteredPercent: Percent,

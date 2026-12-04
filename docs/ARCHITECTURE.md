@@ -1,4 +1,4 @@
-# ARCHITECTURE.md — Diploma Mech
+# ARCHITECTURE.md — MechStudy
 
 ## 1. Overview
 
@@ -34,7 +34,7 @@ src/pwa     (service worker registration, update UX)
 │  ├─ _shared/
 │  │  ├─ books.json               # bibliography: id → full reference (+ page-offset notes)
 │  │  ├─ mastery.json             # thresholds & weights (PRODUCT §3.3)
-│  │  ├─ programme.json           # NZ261204: papers, order, credits, prerequisites
+│  │  ├─ programme.json           # ordered subjects and prerequisites
 │  │  ├─ glossary.json
 │  │  ├─ misconceptions.json      # global misconception catalogue (id, description, fix lesson)
 │  │  └─ constants.json           # g, p_atm, ρ_water … with sources
@@ -55,8 +55,7 @@ src/pwa     (service worker registration, update UX)
 │  │  │  ├─ formula-sheet.mdx     # the app's own data sheet mirroring the official one
 │  │  │  └─ mock-a.json …         # fixed original mock papers (template refs + seeds)
 │  │  └─ fixtures/                # golden cases for tests (hand-verified)
-│  ├─ DE4103/ …
-│  └─ DE3301/ … (Phase 1: paper.json only, with status "planned")
+│  └─ DE4102/ … (unpublished subjects have status "planned")
 ├─ scripts/
 │  ├─ content-validate.ts         # CLI used by CI & build
 │  ├─ content-report.ts           # coverage matrix → reports/coverage.md + .json
@@ -142,17 +141,12 @@ export const Assessment = z.object({
 export const Paper = z.object({
   code: PaperCode,
   title: z.string(),
-  level: z.number().int().min(3).max(7),
-  credits: z.literal(15),
   status: z.enum(['planned','in-development','complete']),
   order: z.number().int(),                // Shannon's study order 1..16
   prerequisites: z.array(PaperCode),
-  prerequisiteNote: z.string().optional(),// e.g. "105 credits at L4+"
   hasLab: z.boolean(),
   assessment: z.array(Assessment).refine(a => sum(a.map(x=>x.weightPercent)) === 100),
   outcomes: z.array(LearningOutcome).min(1),
-  plannedStart: z.string().optional(),    // ISO yyyy-mm
-  plannedEnd: z.string().optional(),
   modules: z.array(z.string()),           // ordered module ids
   books: z.array(z.string()),             // ids from books.json
 });
@@ -368,7 +362,7 @@ from `constants.json`, which the validator checks. Lesson MDX supports named imp
 attributes and Markdown. Use Markdown links to routable content and `Figure` for diagrams.
 The dimension check supports arithmetic equations, grouped exponents, fractions, roots
 and named symbols supplied in the table. Inline checks use templates from their lesson’s
-own paper. Diagram-selection and sketch questions use the practice player.
+own subject. Diagram-selection and sketch questions use the practice player.
 
 Each paper can publish a `resources.json` array of YouTube and MIT OpenCourseWare records
 keyed by stable, paper-local IDs and aligned with a skill or outcome. Lessons may reference
@@ -412,9 +406,8 @@ the template's skills. Time per mark divides elapsed writing time by available m
 
 ### 3.6 Shared catalogues and cards
 
-- `programme.json` holds `code`, `title`, `provider`, total `credits`, and a `papers` list.
-  Each paper entry has `code`, `order`, `credits` and `prerequisites`. The optional
-  `creditPrerequisite` gives `minimumCredits` and `minimumLevel` for a credit-count gate.
+- `programme.json` is the ordered subject catalogue. Entries carry an internal code,
+  study order and named prerequisites. Learners see the subject title.
 - `books.json` maps book IDs to records with `title`, `authors` and optional `year`, `edition`,
   `publisher` and `pageOffsetNote`.
 - `cards.json` is a list of cards with `id`, `lesson` and `kind`. A `concept` card has `front`,
@@ -428,20 +421,6 @@ the template's skills. Time per mark divides elapsed writing time by available m
 - `constants.json` maps names under `values` to `value`, `unit` and `source`. Its `tables` map
   names to a `source`, column `units` and `rows` keyed by column name. Table cells can be text
   or numbers. This allows label columns and numeric lookup columns in the same row.
-
-### 3.7 Assessment studio
-
-`content/<PAPER_CODE>/studio/cases/*.json` holds case files with `id`, `title`, `brief`,
-`fictional: true` and an `artefacts` list. Each artefact has `id`, `title`, `prompt`, outcome and
-skill IDs, `autoChecks`, a self-assessment `rubric` and an `exemplar`. Auto-checks can specify
-word-count bounds, a required section heading, subject line, greeting, request sentence,
-sign-off, citations or figure captions. Each rubric has exactly five `bands`, each with a
-unique `label`, `minPercent` and `descriptor`. Minimum percentages decrease from the top
-band (at most 100%) to the bottom band (0%). Optional exemplar drawings reuse the
-validated isometric and third-angle diagram props. A paper with `studio` metadata
-exposes a fictional practice workspace after its lesson modules. The studio does not
-add another timed checkpoint. All configured studios must map their artefacts to the
-paper's outcomes in the coverage report.
 
 ## 4. Content build pipeline
 
@@ -472,7 +451,7 @@ with its own `_shared/` directory and no references to or from the programme cat
 `src/content/load.ts` exposes the eager index and `loadPaper(code)` for runtime consumers.
 The index carries the programme, paper metadata and content version. Each dynamic paper
 module exports `paperContent` with ordered modules, lesson frontmatter and MDX source,
-templates, cards, exam data, studio cases and generator modules. Reference catalogues load
+templates, cards, exam data and generator modules. Reference catalogues load
 with the papers that use them. Loaded templates carry their shared constants and the
 catalogue content version, ready for `instantiate(template, seed)`. Lessons expose a lazy compiled component alongside
 their source and metadata. MDX compilation strips frontmatter, produces native MathML with KaTeX,
@@ -786,11 +765,7 @@ Rules:
   per tick up to its count. A paper-sketch rubric awards one mark per significant point
   or label. The mock exposes key points after the written or paper response is locked.
   A template `table` maps editable cells to independently marked numeric, notation or
-  text steps and can interleave them with supplied data. A self-marked practice step with
-  `writing` stores its draft and
-  selected key points together. Editing clears the selections. The optional `email` bounds
-  enable formative checks for common wording and layout, with content assessed by the
-  learner's checklist. For evidence on a skill, pass the mark and the same responses to
+  text steps and can interleave them with supplied data. For evidence on a skill, pass the mark and the same responses to
   `calculateMasteryCredit`. The self-marked credit is capped at 0.6 of the step's available
   marks until the caller supplies `objectivePass: true` for that skill. Each hint then
   multiplies credit for that step by 0.8, and a reveal gives zero credit. Divide the total
@@ -849,16 +824,10 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
   for the skills in each declared prerequisite module and requires a pass in the immediately
   preceding module's checkpoint. Past attainment is reconstructed from the saved events;
   a lapsed outcome needs refresh and a gate earned by prior study stays open.
-- Named paper prerequisites accept in-app mastery or an official pass. Credit prerequisites
-  sum the credits of distinct qualifying papers at or above the required level. A paper
-  cannot count towards its own entry requirements. Content validation checks explicit
-  and implicit prerequisite cycles, including paths through paper completion. It also
-  checks that credit gates are reachable through the programme.
-- An exam paper requires distinct qualifying mocks and, where applicable, completion of
-  the lab companion. Internal papers require studio completion alongside objective mastery.
-  The runtime consumes submitted exam results keyed by blueprint section ID and `paperCompletion`
-  flags for the later studio and lab runners. Retakes of a fixed mock share its identity.
-  Generated mock identity includes the seed.
+- Named subject prerequisites accept in-app mastery or prior study saved in Settings.
+  Validation checks explicit and implicit prerequisite cycles. Subject mastery can require
+  distinct qualifying mocks and simulation preparation. Retakes of a fixed mock share its
+  identity. Generated mock identity includes the seed.
 - The study-ahead override allows access while showing the unmet requirements. The saved
   attempt keeps its ahead tag, including after evidence becomes eligible. Credit becomes
   eligible when the template's module and the module where the learner practised are open.
@@ -966,7 +935,7 @@ Dexie database `diploma-mech`, versioned:
 
 | Table | Key | Contents |
 |---|---|---|
-| `profile` | `id='me'` | name, plan dates, official results, settings |
+| `profile` | `id='me'` | name, prior study, settings and legacy plan dates |
 | `attempts` | `++id`, unique `uid`, idx `[templateId+at]`, `loId`, `skillId` | item instance ref (templateId, seed, contentVersion), responses, MarkResult, context (practice/review/checkpoint/exam), timestamps |
 | `evidence` | `++id`, unique `uid`, idx `skillId`, `loId`, `at` | mastery evidence events (derived from attempts; rebuildable) |
 | `cards` | `cardId` | FSRS card state |
@@ -975,14 +944,14 @@ Dexie database `diploma-mech`, versioned:
 | `checkpoints` | `++id`, unique `uid`, idx `moduleId` | results |
 | `exams` | `++id`, unique `uid`, idx `paper` | timed exam and checkpoint sittings, deadlines, responses and reports |
 | `notes` | `++id`, unique `uid`, idx `lessonId` | notes, bookmarks |
-| `drafts` | `++id`, unique `uid` | writing-practice drafts (DE4103 studio) |
+| `drafts` | `++id`, unique `uid` | lesson, practice and review drafts |
 | `meta` | key | schema version, last backup date, content version seen |
 | `watchLater` | paper and resource ID | YouTube ID, title, optional start time and saved timestamp |
 | `mistakes` | sitting, part, step and cause | template and skill, lost marks, seed and submission timestamp |
 
 - Every write goes through a small repository layer with typed functions, and nothing in UI
   code touches Dexie directly.
-- **Export**: `diploma-mech-backup-YYYY-MM-DD.json` = `{ format: 'diploma-mech-backup', version, exportedAt, contentVersion, tables: {...}, sha256 }`.
+- **Export**: `mechstudy-backup-YYYY-MM-DD.json` = `{ format: 'diploma-mech-backup', version, exportedAt, contentVersion, tables: {...}, sha256 }`.
   **Import** validates with Zod, verifies the checksum and previews the file and the counts
   of records to add, update and keep. Settings offers merge and replace.
 - `navigator.storage.persist()` is requested on first meaningful use. Storage usage is shown
@@ -1003,7 +972,7 @@ ahead scope and identifies objective unaided success from the saved marks and re
 Older attempts and backups remain readable. Settings updates official results and the
 study-ahead preference with transactional profile patches.
 
-The IndexedDB and backup format versions are tracked independently. Settings writes v3
+The IndexedDB and backup format versions are tracked independently. Settings writes v5
 backups with the Pacific/Auckland date in the filename. It checks the original file with
 Zod and SHA-256 before upgrading older backups (ADR-0012). Database upgrades run in
 `migrations.ts`.
@@ -1060,15 +1029,6 @@ locks answers and starts marking when the sitting next runs. Self-marked answers
 prose and collect rubric selections on the review screen before the transaction completes
 (ADR-0018). Retakes of fixed mocks keep their authored question seeds.
 
-Studio text, submission status and selected rubric band share one draft row per artefact
-under a paper-qualified case key. The editor saves each edit in order and checks for competing
-writes. Submission freezes the current text and opens model comparison. Revising the text
-opens a new draft and clears its band. The existing export and import include these rows and
-the written rehearsal review. Completion is recalculated from the latest rows after a merge
-or restore. All artefacts must qualify within the same case. Papers can also require a
-rehearsal review. Paper outcomes for studios use objective evidence, with self-marked items
-available for feedback and module practice.
-
 Version 3 introduced a Watch later table keyed by paper and resource ID. V0–v2 backups are
 verified in their original formats and upgraded with an empty list. Export, preview,
 merge and replace include the list. Saved entries store the video ID, title, and optional
@@ -1081,34 +1041,34 @@ Practice adds a fresh same-skill item for the latest unresolved event in its exi
 scope and keeps the ordinary question sequence. Mini-mocks produce practice evidence
 and mistake events but do not qualify as full mock results for readiness (ADR-0022).
 
+Version 5 filters retired subject IDs from the existing tables in one IndexedDB upgrade
+transaction. The schema keeps the same shared tables, including drafts, and deletes retired
+studio and rehearsal drafts. Backup import validates the original envelope and checksum,
+then applies the same filter before preview, merge or replace. Retained rows and IDs survive,
+including profile preferences, study-ahead data, evidence and local practice drafts.
+
 ### 10.1 Dashboard profile and progress
 
-The dashboard evaluates one mastery snapshot and shares that evaluation with the daily
-review count. A native IndexedDB check lets an empty dashboard open without loading
-the full repositories. Existing or older study records still use the repository path. The programme index supplies credit values and plan defaults. A paper counts
-once towards the total if mastered (including later refresh) or officially passed. The LO
-heatmap shows current mastery states. Exam readiness uses the latest valid submitted mock
-as a proxy.
+The dashboard evaluates one mastery snapshot and shares it with the daily review count.
+The progress bars use completed published lesson IDs, deduplicated, over the number of
+published lessons. The overall total is weighted by the number of lessons. A subject
+awaiting its first lesson contributes zero and the example catalogue is separate. Progress
+is independent of mastery, review scores and prior study. The outcome panel shows current
+mastery. Settings and onboarding patch a shared profile transactionally.
 
-Settings and onboarding patch the same profile transactionally. Setup completion is an
-optional `onboardingComplete` setting, so existing backups need no migration. Both plan dates
-are optional and clearing either removes it from the profile. Programme progress is the
-fraction of credits completed. When both dates are saved, the study plan shows a weekly
-pace based on the full programme and selected interval. The dashboard uses Pacific/Auckland
-calendar days for streaks and a 14-day rolling window for misconception counts.
-Each misconception counts once per saved attempt.
-Quick 5 uses the ordinary module question pool and review uses the existing FSRS queue.
-Fix my mistakes revisits previously missed templates as a separate, explicit entry point.
+The dashboard uses Pacific/Auckland calendar days for streaks and a 14-day rolling window
+for misconceptions, counted once per attempt. Quick 5 uses the ordinary module question pool.
+Fix my mistakes revisits previously missed templates.
 
 ## 11. PWA
 
 - `vite-plugin-pwa` with `injectManifest` and a custom `sw.ts`: precache the app shell, the
   content index, fonts and **all complete-paper content chunks** (they are small). Runtime
   cache: none needed (no network data).
-- Manifest: name "Diploma Mech", short name "DipMech", theme colour from tokens, maskable
+- Manifest: name and short name "MechStudy", theme colour from tokens, maskable
   PNG at 512 px, separate standard PNGs at 192/512 px and an opaque 180 px Apple
   touch icon. Vite generates the PNGs from `scripts/pwa-icon.svg` and precaches them.
-  Display is `standalone` with `start_url: /` and `scope: /`.
+  Display is `standalone` with stable `id: /`, `start_url: /` and `scope: /`.
 - First install claims the page after precaching. Navigation requests use the cached
   shell, including direct links. The build precaches emitted lazy route and paper
   bundles, their imports and the self-hosted fonts. Revisit the broad emitted-asset
@@ -1130,13 +1090,9 @@ Fix my mistakes revisits previously missed templates as a separate, explicit ent
 
 The YouTube facade uses local text and creates an iframe only after activation while
 online. Offline, it offers the direct Watch later link and a local save action. Runtime
-navigation fallback is same-origin. OCW links and video media stay on their own origins,
-outside the service-worker precache. Production permits only the privacy-enhanced YouTube
-origin in `frame-src`. The rehearsal route uses an audio-only MediaRecorder after explicit
-consent. Microphone tracks stop on completion or exit. Audio lives in page memory and plays
-from a revocable object URL permitted by `media-src 'self' blob:`. The timer and written
-self-review work without microphone or MediaRecorder access. The network-dependent `pnpm resources:verify` command runs separately
-from the build and CI.
+navigation fallback is same-origin. OCW links and video media stay outside the service-worker
+precache. Production allows the privacy-enhanced YouTube player in its frame policy.
+The optional network-dependent `pnpm resources:verify` command runs separately.
 
 ## 12. Routing and UI
 
@@ -1157,22 +1113,21 @@ Theme tokens live in `src/ui/tokens.css`. Settings applies `light`, `high-contra
 to the document and remembers the preference locally. Startup applies the stored theme
 while the router loads the first page. The base components live in
 `src/ui/components/`. `/dev/components` exercises their interactive states for axe and keyboard
-checks. Lighthouse CI audits the dashboard, example lesson and mock exam, the DE4103
-referencing and freehand-sketching lessons, the weak-spots entry and a loaded three-step practice question. The drawing audit sets the local study-ahead
-preference through Settings. Lighthouse clears its browser and service-worker
-caches before navigation, so the audit measures the accessible lesson from a cold
-network load.
+checks. Lighthouse audits the dashboard, an example lesson and mock, two Engineering Science
+lessons, weak-spots practice and a loaded three-step practice question. Cached browser
+storage is cleared before measuring a cold load. `/about` describes the app and the lesson
+source references.
 
 Core UI components: `UnitInput` (a numeric field + unit field with a unit picker and a
 superscript keyboard on mobile), `Calculator` (fx-991ES PLUS-style functions, history, deg/rad),
 `StepCard`, `HintLadder`, `WorkedSolution`, `Timer` (exam phases), `FormulaSheetPanel`,
-`MasteryRing`, `CreditTracker`, `Heatmap`. Each has unit tests and an axe test.
+native lesson progress bars and the outcome heatmap.
 
 `/review` opens the next eligible card or resumes a saved review. Template reviews
 reuse the practice player, including its answer controls and generator-backed marking.
 The review result shows the recorded grade and next due time in Pacific/Auckland.
 
-Study lists the programme papers and uses the same gates for outlines and direct lesson links.
+Study lists the subjects and uses the same gates for outlines and direct lesson links.
 Locked routes explain the next requirements and link to Settings. Practice and review apply
 the gates to their scoped lesson or module and the template's owning module. The content index
 identifies routes with potential locks so unconditional lesson and practice links can open
@@ -1212,18 +1167,6 @@ panel or a native modal bottom sheet on phones. The timer updates visually and a
 phase transitions and the 30-, 10- and 5-minute warning thresholds through a polite live
 region. The question grid identifies answered, flagged and reviewed questions in text.
 
-The paper outline links to `/p/:paper/studio` and, where enabled, `/p/:paper/rehearsal`.
-A studio case and artefact extend the studio path. Completion shows objective learning
-outcomes, qualifying artefacts per case and any required rehearsal review. Studio drafts
-accept headings on their own line and show structural checks alongside a word count.
-
-A module can opt into printable practice sheets with `printPractice`. The practice player
-opens the reusable sheet on demand with its current question and source diagram. A template
-can provide a paper-specific instruction via `printPrompt`. Print CSS strips the app chrome
-and uses the selected grid, question marks and Pacific/Auckland print date. The browser
-produces any saved PDF. If file sharing is available, the learner can select that PDF and
-share it through the platform's file share sheet.
-
 Performance: route-level code splitting and self-hosted fonts with `font-display: swap`.
 Lessons render native MathML without a KaTeX font download. Avoid layout shift (diagrams have a fixed aspect ratio). The build checks
 that each entry and its static imports total at most 200 000 bytes of gzip JavaScript and
@@ -1247,8 +1190,7 @@ process, including when Vitest is collecting coverage. It checks all 500 seeds p
 template and retains the 20-second limit.
 
 The real-content integration suite runs the full validator once in a single Vitest
-worker. Generator discovery, the generator property harness and Technical Literacy
-assertions use that result, including the live generator registrations. Tests that
+worker. Generator discovery, and the generator property harness use that result, including the live generator registrations. Tests that
 change content validate their own temporary fixture trees independently. The CLI
 and production build each validate their own inputs.
 

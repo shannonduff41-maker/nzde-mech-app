@@ -1,8 +1,6 @@
 {
   "code": "DE4101",
-  "title": "Engineering Fundamentals",
-  "level": 4,
-  "credits": 15,
+  "title": "Engineering Science",
   "status": "in-development",
   "order": 3,
   "prerequisites": [],
@@ -326,8 +324,6 @@
       ]
     }
   ],
-  "plannedStart": "2027-07",
-  "plannedEnd": "2027-10",
   "modules": [
     "DE4101.m01",
     "DE4101.m02",

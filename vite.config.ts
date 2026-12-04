@@ -8,6 +8,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 import { initialJsBudget } from './scripts/initial-js-budget';
+import { checkVisibleText } from './scripts/lint-visible-text.mjs';
 import {
   iconBackground,
   manifestIcons,
@@ -58,6 +59,18 @@ export default defineConfig({
   worker: { format: 'es' },
   resolve: { alias: { '@lesson': lessonComponents } },
   plugins: [
+    {
+      name: 'mechstudy-visible-text',
+      apply: 'build',
+      async buildStart() {
+        const files = await checkVisibleText(
+          fileURLToPath(new URL('./', import.meta.url)),
+        );
+        this.info(
+          `Learner-facing wording checked in ${String(files)} source files.`,
+        );
+      },
+    },
     lessonMdx(),
     react(),
     contentPlugin(),
@@ -71,8 +84,8 @@ export default defineConfig({
       includeManifestIcons: false,
       manifest: {
         id: '/',
-        name: 'Diploma Mech',
-        short_name: 'DipMech',
+        name: 'MechStudy',
+        short_name: 'MechStudy',
         theme_color: iconBackground,
         background_color: '#ffffff',
         display: 'standalone',
