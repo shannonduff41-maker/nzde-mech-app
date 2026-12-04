@@ -35,7 +35,7 @@
       },
       "hint": [
         "Start by multiplying the unit of mass by the unit of velocity.",
-        "The full name is kilogram metre per second."
+        "Write the mass unit, then the velocity unit (a length unit per a time unit), each spelled out in full."
       ],
       "workedSolution": "The full name is kilogram metre per second."
     },
@@ -54,7 +54,7 @@
       },
       "hint": [
         "Velocity already has seconds in the denominator. Multiplying by mass adds kilograms and leaves the other units unchanged.",
-        "The symbol is kg·m/s. Preserve the upper- and lowercase letters."
+        "Write the mass symbol, then the velocity symbol. Preserve the upper- and lowercase letters."
       ],
       "workedSolution": "The symbol is kg·m/s. Preserve the upper- and lowercase letters."
     }

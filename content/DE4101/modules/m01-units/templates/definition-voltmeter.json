@@ -35,7 +35,7 @@
       "workedSolution": "A voltmeter measures between two nodes, across the component. Draw it in parallel.",
       "hint": [
         "Find the two nodes whose potential difference you need.",
-        "Complete it using “parallel”."
+        "Complete it by describing how the voltmeter is connected relative to the component, without carrying its load current."
       ]
     }
   ],

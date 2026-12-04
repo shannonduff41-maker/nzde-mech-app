@@ -40,7 +40,7 @@
       "workedSolution": "An ohmic conductor at constant temperature has constant resistance, so current and potential difference are proportional.",
       "hint": [
         "Heating can change the resistance of the same conductor. Think about the condition that rules it out.",
-        "Complete it using “constant temperature”."
+        "Complete it with the condition that must be held steady so heating cannot change the resistance."
       ]
     }
   ],

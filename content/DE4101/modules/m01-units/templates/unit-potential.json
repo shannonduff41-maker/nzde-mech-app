@@ -35,7 +35,7 @@
       },
       "hint": [
         "This quantity is energy transferred per unit charge.",
-        "The full name is volt."
+        "Energy per unit charge has its own special SI name; a joule for each coulomb is that unit."
       ],
       "workedSolution": "The full name is volt."
     },
@@ -54,7 +54,7 @@
       },
       "hint": [
         "Its symbol is a single uppercase letter from the name of the unit.",
-        "The symbol is V. Preserve the upper- and lowercase letters."
+        "The symbol is a single capital letter. Preserve the case."
       ],
       "workedSolution": "The symbol is V. Preserve the upper- and lowercase letters."
     }

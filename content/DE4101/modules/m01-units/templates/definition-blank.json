@@ -35,7 +35,7 @@
       "workedSolution": "Zero net force gives constant velocity, including zero velocity. A non-zero resultant force changes velocity.",
       "hint": [
         "Choose what changes an object’s velocity in the first law.",
-        "Complete it using “unbalanced force”."
+        "Complete it with whatever is left over when the forces on the object do not cancel."
       ]
     }
   ],

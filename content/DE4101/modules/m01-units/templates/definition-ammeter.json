@@ -35,7 +35,7 @@
       "workedSolution": "The same current must pass through the component and the ammeter, so the meter goes in series.",
       "hint": [
         "Make the current pass through the instrument as well as the component.",
-        "Complete it using “series”."
+        "Complete it with the word for components joined end to end in a single path."
       ]
     }
   ],

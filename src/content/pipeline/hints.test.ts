@@ -134,3 +134,84 @@ test('recognises split scientific notation and checks that an ordinary ladder en
     prepareHintChecks(template(['Use the width.']))?.verify(),
   ).toThrow('End the numeric hint ladder with a substituted equation');
 });
+
+function worded(answer: Record<string, unknown>, hint: Hints) {
+  return QuestionTemplate.parse({
+    id: 'DE0000.m01.t.wording',
+    title: 'Worded answer',
+    outcomes: ['DE0000.LO1'],
+    skills: ['DE0000.LO1.s01'],
+    difficulty: 'intro',
+    params: { width: { kind: 'range', min: 2, max: 6, step: 1, unit: 'm' } },
+    stem: 'A rectangular plate is {{width|m}} wide.',
+    derived: {},
+    steps: [
+      {
+        id: 'word',
+        prompt: 'Answer the question.',
+        marks: 1,
+        answer,
+        hint,
+        workedSolution: 'Recall the definition.',
+      },
+    ],
+    cite: [{ book: 'bird-sme', chapter: '1' }],
+    goldenCases: 'word.golden.json',
+  });
+}
+
+const blank = { type: 'blank', accept: ['newton', 'N'] };
+const choice = {
+  type: 'choice',
+  options: [
+    { id: 'a', text: 'Series connection' },
+    { id: 'b', text: 'Parallel connection' },
+    { id: 'c', text: 'Yes' },
+  ],
+  correct: ['b'],
+};
+
+test.each([
+  ['a blank answer in a sentence', blank, ['Name it using the newton.']],
+  ['a blank answer in other case', blank, ['Say “NEWTON”.']],
+  ['a plural of a blank answer', blank, ['Count the newtons.']],
+  ['a blank answer inside a placeholder-free rung', blank, ['Use N.']],
+  ['the correct choice text', choice, ['Pick the parallel connection.']],
+  ['a pointer to the correct option', choice, ['Choose option b.']],
+])('rejects %s in a non-reveal rung', (_name, answer, hint) => {
+  expect(() => prepareHintChecks(worded(answer, hint))).toThrow(
+    /discloses the accepted answer|points at the correct option/u,
+  );
+});
+
+test.each([
+  [
+    'a nudge that avoids the blank answer',
+    blank,
+    ['Combine mass and acceleration.'],
+  ],
+  ['a word that only contains an answer', blank, ['Use a Newtonian view.']],
+  [
+    'a rung that compares both choices',
+    choice,
+    ['Compare series connection with parallel connection.'],
+  ],
+  [
+    'text of a very short correct choice',
+    { ...choice, correct: ['c'] },
+    ['Yes or no depends on the current.'],
+  ],
+  ['a pointer to a wrong option', choice, ['Option a shares one current.']],
+  [
+    'a placeholder in place of an answer',
+    blank,
+    ['Resolve {{width|m}} first.'],
+  ],
+  [
+    'a reveal rung that gives the answer',
+    blank,
+    [{ text: 'It is the newton.', reveals: true }],
+  ],
+])('allows %s', (_name, answer, hint) => {
+  expect(() => prepareHintChecks(worded(answer, hint as Hints))).not.toThrow();
+});

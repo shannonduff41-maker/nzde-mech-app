@@ -43,7 +43,10 @@ listed in the curriculum. Use generic mechanical engineering subject names in le
   SI units. Refer to an earlier answer at full precision when the next part depends on it.
   Save key sequences for the worked solution. For an intentional show-me rung use
   `{ "text": "...", "reveals": true }` as the last hint. It gives zero mastery credit for
-  that step and grades Again in review.
+  that step and grades Again in review. The same rule covers fill-in-the-blank and
+  multiple-choice steps: a non-reveal hint must not contain an accepted blank answer or the
+  correct option’s text, nor point at the correct option by its ID. Describe the idea
+  instead. A hint that compares the correct option with a wrong one is allowed.
 - Accept extra significant figures when the numerical answer is within tolerance. The
   marking policy change is scheduled for P1-17b.
 
