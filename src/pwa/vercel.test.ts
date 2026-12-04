@@ -16,3 +16,8 @@ it('permits privacy-enhanced video frames and local rehearsal blobs in the CSP',
     'frame-src https://www.youtube-nocookie.com',
   ]);
 });
+
+it('keeps Git deployments of main enabled while the Deploy workflow has no secrets', () => {
+  // ADR-0025: the Git integration is the single production deployer.
+  expect(vercel).not.toHaveProperty('git.deploymentEnabled.main', false);
+});

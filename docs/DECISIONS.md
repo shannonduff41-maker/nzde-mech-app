@@ -209,5 +209,11 @@ memory. The print flow needs neither a PDF library nor a file upload.
 **Context** A hint could show a marked result and still count towards recall. Worked calculator authors and learners need the same fx-991ES PLUS priority.
 **Decision** Preserve plain-text rungs and add an explicit final reveal object. Store reveal use with the existing response flag and grade the review Again when that flag is set on any step.
 **Decision** Share the restricted calculation path between interactive use and replay. Present physical Math mode keys and a conditional S⇔D instruction for exact displays.
-**Decision** Keep Vercel’s automatic branch previews and disable automatic Git deployments of main. The existing Deploy workflow publishes production after main CI.
+**Decision** Keep Vercel’s automatic branch previews and disable automatic Git deployments of main. The existing Deploy workflow publishes production after main CI. Superseded by ADR-0025.
 **Consequences** Existing attempts retain their recorded credit. New reveals need no storage migration. Authors see a warning when a divisor relies on omitted multiplication.
+
+## ADR-0025 — Vercel Git integration as the production deployer — 5 December 2026 — Accepted
+
+**Context** The Deploy workflow has never had its Vercel secrets, so it always skipped. After ADR-0024 disabled Git deployments of main, the first merge produced no production deployment.
+**Decision** Re-enable Git deployments of main. The Vercel Git integration is the single production deployer and also provides previews. The Deploy workflow stays and skips cleanly without secrets.
+**Consequences** Each merge to main gives one production deployment, which does not wait for main CI. Pull requests merge only after CI is green on their final head. A later move to the CI-gated workflow must add the secrets and disable Git deployments of main together.

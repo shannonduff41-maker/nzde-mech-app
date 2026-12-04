@@ -341,7 +341,7 @@ Deps: P1-28, P1-32. Complete before P1-29. Addresses findings 1, 2 and 7 of the 
 - [ ] Authored reveal rungs use the same state as Reveal, earn zero mastery credit for that step and grade Again in review. Tests cover grading and marking.
 - [ ] The calculator follows fx-991ES PLUS priority for implicit multiplication, unary minus, powers, functions and registers. Validation warns on ungrouped implicit divisors and replays every authored calculator line.
 - [ ] Worked calculator steps show Math mode key caps, decimal conversion with S⇔D and a readable screen-reader sequence on both browser projects.
-- [ ] Vercel Git previews remain enabled. The Deploy workflow is the sole production publisher after successful main CI. The reviewer checks the first deployment after merge.
+- [ ] Vercel Git previews remain enabled. Exactly one production deployment follows each merge to main. P1-33b made the Vercel Git integration that deployer because the Deploy workflow has no secrets (ADR-0025).
 - [ ] CI=1 pnpm verify, both Playwright projects and at least 85% per-file line coverage for new and touched source files pass with recorded evidence.
 
 ### P1-29 DE4101 content: M8 Electricity, M9 NZ system, M10 Heat and humidity
