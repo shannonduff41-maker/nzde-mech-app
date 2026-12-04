@@ -59,7 +59,7 @@ export function exportBackup(
 
     const sha256 = await Dexie.waitFor(checksum(payload));
     return {
-      fileName: `diploma-mech-backup-${filenameDate.format(now)}.json`,
+      fileName: `mechstudy-backup-${filenameDate.format(now)}.json`,
       json: JSON.stringify({ ...payload, sha256 }, null, 2),
     };
   });

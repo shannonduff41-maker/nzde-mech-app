@@ -69,7 +69,7 @@ const countLabels: Record<keyof BackupTables, string> & Record<string, string> =
     checkpoints: 'Checkpoints',
     exams: 'Timed assessments',
     notes: 'Notes and bookmarks',
-    drafts: 'Writing drafts',
+    drafts: 'Study drafts',
     meta: 'App records',
     watchLater: 'Watch later videos',
     mistakes: 'Mock exam mistakes',

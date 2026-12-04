@@ -10,7 +10,6 @@ import type { PreparedWorkedExample } from './pipeline/worked-example.ts';
 import type {
   Books,
   Cards,
-  CaseFile,
   Constants,
   ExamBlueprint,
   Glossary,
@@ -25,7 +24,6 @@ import type {
 import type { GeneratorRegistry } from '../engine/generators/index.ts';
 import type { MockGate } from '../engine/mastery/assessments.ts';
 import type { GateModule } from '../engine/mastery/gates.ts';
-import type { StudioRequirements } from '../engine/studio/progress.ts';
 import type { RuntimeQuestionTemplate } from '../engine/templates/instantiate.ts';
 import type { ComponentType, ComponentProps } from 'react';
 
@@ -46,8 +44,6 @@ export interface MasteryContent {
   exampleGateModules: GateModule[];
   examplePapers: Paper[];
   mockGates: Record<string, MockGate>;
-  studioGates: Record<string, StudioRequirements>;
-  selfMarkedTemplates: string[];
 }
 
 /** Only the catalogue entries needed to choose a dashboard action and explain mistakes. */
@@ -118,7 +114,6 @@ export interface PaperContent extends LessonPaper {
     string,
     { sections: { id: string; items: { template: string; seed: number }[] }[] }
   >;
-  cases: CaseFile[];
   loadGenerators: () => Promise<GeneratorRegistry>;
 }
 

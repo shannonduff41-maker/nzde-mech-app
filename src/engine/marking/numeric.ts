@@ -269,7 +269,7 @@ export function markNumeric(
       feedback: [
         outcome === 'correct'
           ? 'Correct value.'
-          : 'Follow-through credit for using your earlier answer consistently.',
+          : 'Follow-through marks for using your earlier answer consistently.',
       ],
     },
     ...((missingUnit || submitted === undefined) && examRole !== 'method'

@@ -1,18 +1,12 @@
 import { useLoaderData } from 'react-router';
 
-import { CreditTracker } from './credit-tracker';
 import { CurrentPaper } from './current-paper';
 import styles from './dashboard.module.css';
 import { OutcomeHeatmap } from './outcome-heatmap';
-import { contentIndex } from '../../content/load';
+import { SubjectProgress } from './subject-progress';
 import { StudyLink } from '../../ui/components/study-link';
 
 import type { loadDashboard } from './loader';
-
-const percentFormat = new Intl.NumberFormat('en-NZ', { style: 'percent' });
-const hoursFormat = new Intl.NumberFormat('en-NZ', {
-  maximumFractionDigits: 1,
-});
 
 export default function Dashboard() {
   const data = useLoaderData<typeof loadDashboard>();
@@ -30,16 +24,12 @@ export default function Dashboard() {
           title: 'Continue current module',
           status: 'Study',
         }
-      : { to: '/study', title: 'Choose a paper', status: 'Study' };
+      : { to: '/study', title: 'Choose a subject', status: 'Study' };
   return (
     <>
       <header className={styles.intro}>
-        {contentIndex.programme && (
-          <p className={styles.qualification}>
-            {contentIndex.programme.code} · Mechanical Engineering
-          </p>
-        )}
-        <h1>Diploma Mech</h1>
+        <h1>MechStudy</h1>
+        <p>Mechanical engineering study</p>
         {data.name && <p>Kia ora, {data.name}.</p>}
       </header>
       <div className={styles.today}>
@@ -61,31 +51,13 @@ export default function Dashboard() {
       </div>
       {data.onboarding && (
         <StudyLink to="/onboarding" status="Optional">
-          Set up your study plan
+          Set up your study profile
         </StudyLink>
       )}
       <CurrentPaper current={data.current} />
       <div className={styles.overview}>
-        <CreditTracker
-          tracker={data.tracker}
-          outcomeStatus={data.outcomeStatus}
-        />
+        <SubjectProgress progress={data.tracker} />
         <OutcomeHeatmap outcomes={data.current?.outcomes ?? []} />
-        <section className={styles.panel} aria-labelledby="study-plan">
-          <h2 id="study-plan">Study plan</h2>
-          <p className={styles.metric}>
-            {percentFormat.format(data.tracker.fractionComplete)} of programme
-            credits complete
-          </p>
-          {data.pace !== null && (
-            <p>
-              About {hoursFormat.format(data.pace)} h/week at your chosen pace
-            </p>
-          )}
-          <StudyLink to="/settings#profile-heading" status="Settings">
-            Edit study plan
-          </StudyLink>
-        </section>
       </div>
       <div className={styles.today}>
         <section className={styles.panel} aria-labelledby="weak-spots">

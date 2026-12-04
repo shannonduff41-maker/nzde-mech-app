@@ -32,7 +32,7 @@ export function OutcomeHeatmap({
           ))}
         </ul>
       ) : (
-        <p>Choose a paper to see its learning outcomes.</p>
+        <p>Choose a subject to see its learning outcomes.</p>
       )}
     </section>
   );

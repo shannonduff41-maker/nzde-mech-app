@@ -99,7 +99,7 @@ const validAttempt = newAttempt
     {
       path: ['skillCredits'],
       message:
-        'Mastery credit must belong to a skill assessed by this attempt.',
+        'Mastery evidence must belong to a skill assessed by this attempt.',
     },
   )
   .refine(({ aheadFrom, ahead }) => !aheadFrom || ahead === true, {
@@ -167,7 +167,7 @@ export const examRow = z.strictObject({
 
 const schemaMetaRow = z.strictObject({
   key: z.literal('schemaVersion'),
-  value: z.literal(4),
+  value: z.literal(5),
   ...mutable,
 });
 const commonMetaRows = [
@@ -184,6 +184,10 @@ const commonMetaRows = [
 ];
 export const metaRow = z.discriminatedUnion('key', [
   schemaMetaRow,
+  ...commonMetaRows,
+]);
+export const v4MetaRow = z.discriminatedUnion('key', [
+  schemaMetaRow.extend({ value: z.literal(4) }),
   ...commonMetaRows,
 ]);
 export const v3MetaRow = z.discriminatedUnion('key', [
@@ -259,7 +263,9 @@ export type Attempt = z.infer<typeof attemptRow>;
 export type Evidence = z.infer<typeof evidenceRow>;
 
 /** Validate that each evidence identity names its attempt and skill. */
-export function hasEvidenceReferences(tables: BackupTables) {
+export function hasEvidenceReferences(
+  tables: Pick<BackupTables, 'attempts' | 'evidence'>,
+) {
   const attempts = new Set(tables.attempts.map(({ uid }) => uid));
   return tables.evidence.every(
     ({ attemptUid, skillId, uid }) =>

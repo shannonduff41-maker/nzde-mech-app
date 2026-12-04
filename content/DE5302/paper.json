@@ -1,8 +1,6 @@
 {
   "code": "DE5302",
-  "title": "Strength of Materials 1",
-  "level": 5,
-  "credits": 15,
+  "title": "Strength of Materials",
   "status": "planned",
   "order": 10,
   "prerequisites": ["DE5305"],

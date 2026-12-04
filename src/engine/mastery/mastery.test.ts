@@ -221,8 +221,6 @@ function paper(code: string, patch: Partial<GatePaper> = {}): GatePaper {
   return {
     code,
     title: code,
-    credits: 15,
-    level: 4,
     status: 'complete',
     prerequisites: [],
     modules: [],
@@ -251,17 +249,10 @@ describe('programme gates', () => {
   const catalogue: GateCatalogue = {
     papers: [
       paper('P', { modules: ['P.m01', 'P.m02'], outcomes: [lo] }),
-      paper('Q', { prerequisites: ['P'], level: 5 }),
-      paper('R', { prerequisites: ['P'], level: 3 }),
-      paper('S'),
+      paper('Q', { prerequisites: ['P'] }),
+      paper('R', { prerequisites: ['P'] }),
     ],
     modules: [module('P.m01'), module('P.m02', ['P.m01'])],
-    creditRequirements: [
-      {
-        code: 'S',
-        creditPrerequisite: { minimumCredits: 30, minimumLevel: 4 },
-      },
-    ],
   };
   const evaluate = (study: Partial<StudyEvidence> = {}) =>
     unlockState(
@@ -301,25 +292,6 @@ describe('programme gates', () => {
       expect(
         evaluate({ officialPasses: new Set(passes) }).state('Q').status,
       ).toBe(status);
-    },
-  );
-  test.each([
-    [[], 'locked', 0],
-    [['P'], 'locked', 15],
-    [['P', 'Q'], 'available', 30],
-    [['P', 'R'], 'locked', 15],
-    [['P', 'unknown'], 'locked', 15],
-    [['Q', 'R'], 'locked', 15],
-    [['S'], 'available', 0],
-  ] satisfies [string[], string, number][])(
-    'eligible credits for %j',
-    (official, status, credits) => {
-      const gate = evaluate({ officialPasses: new Set(official) }).state('S');
-      expect(gate.status).toBe(status);
-      if (status === 'locked')
-        expect(gate.reasons.join(' ')).toContain(
-          `You have ${String(credits)}.`,
-        );
     },
   );
   test('inherits specific reasons from its module on a direct lesson link', () => {
@@ -463,16 +435,14 @@ describe('programme gates', () => {
         .status,
     ).toBe('needs-refresh');
   });
-  test('paper mastery opens named requirements and counts towards the credit gate', () => {
+  test('paper mastery opens named requirements', () => {
     const data = evaluate({
       evidence: [result()],
       checkpoints: [check(80, 0, 'P.m02')],
-      assessments: new Map([['P', { studioComplete: true }]]),
       officialPasses: new Set(['Q']),
     });
     expect(data.state('P').status).toBe('mastered');
     expect(data.state('R').status).toBe('available');
-    expect(data.state('S').status).toBe('available');
   });
   test('planned content cannot award app mastery', () => {
     const graph = gateGraph({
@@ -487,7 +457,6 @@ describe('programme gates', () => {
           checkpoints: [check()],
           officialPasses: new Set(),
           progress: [],
-          assessments: new Map([['P', { studioComplete: true }]]),
         },
         now,
         cfg,
@@ -534,16 +503,6 @@ describe('paper assessments', () => {
     expect(passesPaperAssessment(lab, { mocks, labComplete: true }, cfg)).toBe(
       true,
     );
-  });
-  test('requires the studio completion result on an internal paper', () => {
-    const internal = paper('P');
-    expect(
-      passesPaperAssessment(internal, { mocks: [first, second] }, cfg),
-    ).toBe(false);
-    expect(passesPaperAssessment(internal, { studioComplete: true }, cfg)).toBe(
-      true,
-    );
-    expect(passesPaperAssessment(internal, undefined, cfg)).toBe(false);
   });
 });
 
@@ -603,41 +562,6 @@ test('detects a qualification cycle across paper and module prerequisites', () =
   );
 });
 
-test('rejects credit paths that require the paper being unlocked', () => {
-  const graph = gateGraph({
-    papers: [paper('P'), paper('Q', { prerequisites: ['P'] }), paper('R')],
-    modules: [],
-    creditRequirements: [
-      {
-        code: 'P',
-        creditPrerequisite: { minimumCredits: 30, minimumLevel: 4 },
-      },
-    ],
-  });
-  expect(prerequisiteProblem(graph)?.message).toContain(
-    'only 15 can be earned',
-  );
-});
-
-test('accepts a credit gate reachable through alternative papers', () => {
-  const graph = gateGraph({
-    papers: [
-      paper('P'),
-      paper('Q', { prerequisites: ['P'] }),
-      paper('R'),
-      paper('S'),
-    ],
-    modules: [],
-    creditRequirements: [
-      {
-        code: 'P',
-        creditPrerequisite: { minimumCredits: 30, minimumLevel: 4 },
-      },
-    ],
-  });
-  expect(prerequisiteProblem(graph)).toBeUndefined();
-});
-
 describe('submitted mock evidence', () => {
   const blueprint = {
     totalMarks: 10,
@@ -692,12 +616,6 @@ test('identifies study routes that can skip gate evaluation', () => {
       paper('R'),
     ],
     modules: [module('P.m01'), module('P.m02'), module('Q.m01')],
-    creditRequirements: [
-      {
-        code: 'R',
-        creditPrerequisite: { minimumCredits: 15, minimumLevel: 4 },
-      },
-    ],
   });
   expect([...graph.gated]).toEqual([
     'P.m02',
@@ -705,6 +623,5 @@ test('identifies study routes that can skip gate evaluation', () => {
     'Q',
     'Q.m01',
     'Q.m01.l01',
-    'R',
   ]);
 });

@@ -16,7 +16,7 @@ test('every outcome cell names its mastery state in readable text', () => {
   render(
     <OutcomeHeatmap
       outcomes={states.map(([status], index) => ({
-        id: `DE4103.LO${String(index + 1)}`,
+        id: `DE4101.LO${String(index + 1)}`,
         text: `Learning outcome ${String(index + 1)}`,
         status,
       }))}

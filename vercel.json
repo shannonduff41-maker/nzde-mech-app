@@ -19,7 +19,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; media-src 'self' blob:; form-action 'none'; frame-ancestors 'none'; frame-src https://www.youtube-nocookie.com"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; frame-ancestors 'none'; frame-src https://www.youtube-nocookie.com"
         },
         {
           "key": "X-Content-Type-Options",
@@ -35,7 +35,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), geolocation=(), microphone=(self)"
+          "value": "camera=(), geolocation=(), microphone=()"
         }
       ]
     }

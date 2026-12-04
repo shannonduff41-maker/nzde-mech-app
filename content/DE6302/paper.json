@@ -1,8 +1,6 @@
 {
   "code": "DE6302",
   "title": "Mechanics of Machines",
-  "level": 6,
-  "credits": 15,
   "status": "planned",
   "order": 13,
   "prerequisites": ["DE5302"],

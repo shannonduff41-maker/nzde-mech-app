@@ -101,9 +101,7 @@ test('first visit installs the app, then every registered route opens offline', 
   });
 
   await page.goto('/');
-  await expect(
-    page.getByRole('heading', { name: 'Diploma Mech' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'MechStudy' })).toBeVisible();
   await installed(page);
   const manifest = page.locator('link[rel="manifest"]');
   await expect(manifest).toHaveAttribute('href', '/manifest.webmanifest');
@@ -111,8 +109,8 @@ test('first visit installs the app, then every registered route opens offline', 
   expect(response.ok()).toBe(true);
   expect(await response.json()).toMatchObject({
     id: '/',
-    name: 'Diploma Mech',
-    short_name: 'DipMech',
+    name: 'MechStudy',
+    short_name: 'MechStudy',
     display: 'standalone',
     start_url: '/',
     scope: '/',
@@ -123,7 +121,7 @@ test('first visit installs the app, then every registered route opens offline', 
   await expect(touchIcon).toHaveAttribute('href', '/apple-touch-icon.png');
   await expect(
     page.locator('meta[name="apple-mobile-web-app-title"]'),
-  ).toHaveAttribute('content', 'DipMech');
+  ).toHaveAttribute('content', 'MechStudy');
   if (browserName === 'chromium') {
     const cdp = await context.newCDPSession(page);
     const { installabilityErrors } = await cdp.send(
@@ -172,7 +170,7 @@ test('first visit installs the app, then every registered route opens offline', 
     const navigation = page.getByRole('navigation', { name: 'Primary' });
     await expect(navigation).toBeVisible();
     await expect(
-      page.getByRole('heading', { name: 'Diploma Mech' }),
+      page.getByRole('heading', { name: 'MechStudy' }),
     ).toBeVisible();
 
     await checkIcon(page, '/apple-touch-icon.png', 180);
@@ -188,7 +186,7 @@ test('first visit installs the app, then every registered route opens offline', 
     // Follow links first so the first run of these lazy routes has no network.
     await navigation.getByRole('link', { name: 'Study' }).click();
     for (const name of [
-      'Example paper',
+      'Example subject',
       'Straight-line motion',
       'Speed and distance along a straight track',
       'Practice this lesson',
@@ -334,11 +332,11 @@ test('a second build waits through unsaved input and other tabs, then reloads on
     const other = await context.newPage();
     await other.goto(`${deployment.origin}/`);
     await expect(
-      other.getByRole('heading', { name: 'Diploma Mech' }),
+      other.getByRole('heading', { name: 'MechStudy' }),
     ).toBeVisible();
     await reload.click();
     await expect(
-      page.getByText('Update ready. Close other Diploma Mech tabs to reload.'),
+      page.getByText('Update ready. Close other MechStudy tabs to reload.'),
     ).toBeVisible();
     await expect(version).toHaveCount(0);
     await other.close();
@@ -379,7 +377,7 @@ test('a second build waits through unsaved input and other tabs, then reloads on
       await page.reload();
       await expect(version).toHaveAttribute('content', deployment.buildMarker);
       await expect(
-        page.getByRole('heading', { name: 'Diploma Mech' }),
+        page.getByRole('heading', { name: 'MechStudy' }),
       ).toBeVisible();
     } finally {
       await context.setOffline(false);

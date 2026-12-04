@@ -1,53 +1,37 @@
-# CURRICULUM.md — what the app teaches
+# CURRICULUM.md — what MechStudy teaches
 
-Source of truth for curriculum content. Facts below come from the Open Polytechnic
-programme document and course pages for NZ261204 (fetched 21 Nov 2026), Shannon's programme
-plan, her textbook library, the DE4103 2026 assessment briefs, and the official past exam
-papers (28 papers, 2023 – Feb 2026). **Exam papers and briefs are summarised and analysed here
-in our own words. They must never be reproduced in the app** (AGENTS §5).
+MechStudy covers mechanical engineering theory through lessons, diagrams, worked problems,
+practice, timed checkpoints and original mock exams. This specification uses stable internal
+subject identifiers for content authoring. Learners see the subject names.
 
-Learning-outcome statements are short official statements. They are reproduced so the app can
-map to them, and they are the only official text that may appear verbatim in the app.
+The source library includes Bird, Meriam, Çengel and the references below. Exam analysis
+informs blueprint structure, difficulty and mark allocation. Author original questions,
+scenarios, numbers and solutions.
 
 ---
 
-## Part A — Programme
+## Part A — Subjects and sources
 
-### A.1 Qualification facts
+### A.1 Study format
 
-| Item | Value |
-|---|---|
-| Qualification | New Zealand Diploma in Engineering (Level 6) (Mechanical Engineering), NZ261204 |
-| Provider | Open Polytechnic of New Zealand (part-time, max two courses per trimester) |
-| Size | 16 compulsory papers × 15 credits = **240 credits**. No electives at OP. |
-| Typical paper | 16 weeks, ~10 h/week (DE3301 is 32 weeks) |
-| Exams | Typically 3 h + 10 min reading, closed book, approved non-programmable/approved calculator, formula sheet supplied |
-| Labs | 2½-day compulsory labs for DE4101, DE5305, DE5301, DE6301, DE5302, DE5304, DE6302, DE6309 |
-| Code history | DE5305 replaced DE4302; DE5306 replaced DE4303; DE6310 replaced DE5303; older thermo/SoM exams are filed as MG5030/MG5029 |
+A subject has ordered modules, each with lessons, practice and a timed checkpoint. Full
+mocks typically allow 180 minutes to write after 10 minutes of reading, with a calculator
+and formula sheet. Optional simulations teach measurement and data analysis with modelled data.
 
-### A.2 Papers in Shannon's study order (the dashboard order)
+### A.2 Subject order
 
-| # | Code | Title | Lvl | Assessment (OP) | Lab | Prerequisites | Planned dates | App phase |
-|---:|---|---|---:|---|---|---|---|---|
-| 1 | DE4102 | Engineering Mathematics 1 | 4 | 60% internal, 40% exam | – | none | Jul–Oct 2026 (done) | 4 (revision) |
-| 2 | DE4103 | Technical Literacy | 4 | 100% internal | – | none | Nov 2026 – Feb 2027 (current) | **1** |
-| 3 | DE4101 | Engineering Fundamentals | 4 | 50% internal, 50% exam | ✔ | none | Jul–Oct 2027 | **1** |
-| 4 | DE3301 | Engineering Practice | 3 | 100% internal (32 wks, workshop + local trainer) | – | none | Mar–Oct 2027 | 2 |
-| 5 | DE4301 | Engineering CAD | 4 | internal | – | DE4103 | Nov 2027 – Feb 2028 | 2 |
-| 6 | DE5305 | Mechanics | 5 | 20% assignment, 30% lab, 50% exam | ✔ | DE4101, DE4102, DE4103 | Mar–Jun 2028 | 2 |
-| 7 | DE5301 | Thermodynamics and Heat Transfer | 5 | 50% internal, 50% exam | ✔ | DE4101, DE4102, DE4103 | Jul–Oct 2028 | 2 |
-| 8 | DE5306 | Mechanical Materials | 5 | 30% assignment, 20% lab, 50% exam | ✔ (lab in assessment) | none | Nov 2028 – Feb 2029 | 3 |
-| 9 | DE6301 | Fluid Mechanics | 6 | 50% internal, 50% exam | ✔ | DE4101, DE4102, DE5305 | – | 3 |
-| 10 | DE5302 | Strength of Materials 1 | 5 | 20% internal, 30% practical, 50% exam | ✔ | DE5305 | – | 3 |
-| 11 | DE6310 | Manufacturing Processes and Production | 6 | 100% internal | – | DE5306 | – | 3 |
-| 12 | DE5304 | Electrical Fundamentals | 5 | 50% internal, 50% exam | ✔ | DE4101, DE4102 | – | 4 |
-| 13 | DE6302 | Mechanics of Machines | 6 | 50% internal, 50% exam | ✔ | DE5302 | – | 4 |
-| 14 | DE6309 | Advanced Thermodynamics | 6 | 50% internal, 50% exam | ✔ | DE5301 | – | 4 |
-| 15 | DE6101d | Engineering Management (Mechanical) | 6 | 50% internal, 50% exam | – | ≥ 105 credits at L4+ in the NZDE | – | 4 |
-| 16 | DE6102d | Engineering Project (Mechanical) | 6 | project (design, plan, output, report, presentation) | – | ≥ 45 credits at L5+; DE4103; DE4301 (some providers: DE6101 co-req) | – | 4 |
-
-`content/_shared/programme.json` encodes this table. Credit-count prerequisites (DE6101d,
-DE6102d) are evaluated from mastered/officially passed papers.
+| Order | Internal ID | Subject | Prerequisite subjects (internal IDs) |
+|---:|---|---|---|
+| 1 | DE4102 | Engineering Mathematics 1 | None |
+| 2 | DE4101 | Engineering Science | None |
+| 3 | DE5305 | Statics and Dynamics | DE4101, DE4102 |
+| 4 | DE5301 | Thermodynamics and Heat Transfer | DE4101, DE4102 |
+| 5 | DE5306 | Engineering Materials | None |
+| 6 | DE6301 | Fluid Mechanics | DE4101, DE4102, DE5305 |
+| 7 | DE5302 | Strength of Materials | DE5305 |
+| 8 | DE5304 | Electrical Principles | DE4101, DE4102 |
+| 9 | DE6302 | Mechanics of Machines | DE5302 |
+| 10 | DE6309 | Applied Thermodynamics | DE5301 |
 
 ### A.3 Bibliography (`content/_shared/books.json` ids)
 
@@ -56,14 +40,12 @@ find pages in Shannon's PDFs, but the app shows printed pages.
 
 | id | Reference | Use | Offset note (PDF page → printed) |
 |---|---|---|---|
-| `silyn-roberts` | Silyn-Roberts, H. (2000). *Writing for Science and Engineering: Papers, Presentations and Reports.* Butterworth-Heinemann. | DE4103 primary | printed = PDF − 13. NB: the 2026 DE4103 brief cites the **2020 edition** (pp. 116–117 for report structure). Our copy is the 2000 edition: recommendation report Ch 8 starts at printed p. 113. |
-| `boundy-ed` | Boundy, A. W. *Engineering Drawing* (McGraw-Hill). | DE4103 drawing, DE4301 | Not local (cite by topic/chapter only). |
-| `moaveni-6e` | Moaveni, S. (2020). *Engineering Fundamentals: An Introduction to Engineering* (6th ed., SI). Cengage. | DE4101/DE4103 support | printed = PDF − 29 |
+| `moaveni-6e` | Moaveni, S. (2020). *Engineering Fundamentals: An Introduction to Engineering* (6th ed., SI). Cengage. | DE4101 support | printed = PDF − 29 |
 | `bird-sme` | Bird, J. *Science and Mathematics for Engineering.* Routledge. | DE4101 primary practice text | printed = PDF − 15 |
 | `bolton-es6` | Bolton, W. *Engineering Science* (6th ed.). Routledge. | DE4101 primary theory | contents give printed pages |
 | `bird-may-es2` | Bird, J. O., & May, A. J. C. *Engineering Science 2 Checkbook.* Butterworth. | DE4101 drill | printed = PDF − 5 |
 | `gu-units` | Gu, Y. (2025). *Engineering Dimensions, Units, and Conversions.* CRC Press. | Units | body starts PDF ~20 = printed 1 |
-| `ivanoff-em` | Ivanoff, V. *Engineering Mechanics* (McGraw-Hill). | DE4101 OP prescribed text | Not local; cite chapter only if certain |
+| `ivanoff-em` | Ivanoff, V. *Engineering Mechanics* (McGraw-Hill). | DE4101 reference | Not local; cite chapter only if certain |
 | `cengel-thermo-9e` | Çengel, Y. A., & Boles, M. A. (2018). *Thermodynamics: An Engineering Approach* (9th ed.). | DE4101 humidity, DE5301, DE6309 | Ch 14 Gas–vapour mixtures and air-conditioning (§14-2 specific and relative humidity) |
 | `meriam-statics-9e`, `meriam-dynamics-9e` | Meriam, Kraige & Bolton (2018), *Engineering Mechanics: Statics / Dynamics* (9th ed.). | DE5305; DE4101 stretch | — |
 | `hibbeler-statics-12e` | Hibbeler, *Engineering Mechanics: Statics* (12th ed.) | DE5305 alt | — |
@@ -76,38 +58,24 @@ find pages in Shannon's PDFs, but the app shows printed pages.
 | `darbyshire` | Darbyshire & Gibson, *Mechanical Engineering* | DE5306 | printed = PDF − 19 |
 | `hannah-hillier`, `hannah-stephens` | Hannah & Hillier, *Applied Mechanics*; Hannah & Stephens, *Mechanics of Machines* | DE6302 | — |
 | `rajput-adv-thermo`, `singh-applied-thermo`, `schaum-thermo` | Advanced thermo texts | DE6309 | — |
-| `pmbok-7` | PMI (2021). *PMBOK Guide* (7th ed.) and *The Standard for Project Management* | DE6101d | — |
-| `lombard-solidworks` | Lombard, *Mastering SolidWorks* | DE4301 | — |
-| `as1100` | Standards Australia. AS 1100.101 (General principles) and AS 1100.201 (Mechanical engineering drawing) | DE4103/DE4301 | Cite clause topics only |
 | `nz-esr` | Electricity (Safety) Regulations 2010 (NZ) and AS/NZS 3000 Wiring Rules | DE4101 LO5, DE5304 | Cite by topic |
 
 ---
 
-## Part B — Learning outcomes for all 16 papers
+## Part B — Learning outcomes for the ten subjects
 
-Skills (sub-outcomes, our wording) are given in full for Phase 1 papers in Parts C and D.
+Skills (sub-outcomes, our wording) are given in full for the first subject in Part D.
 Phase 2+ papers get skill breakdowns when they're scheduled (see the ROADMAP Phase 2 template
 task).
 
-**DE4102 Engineering Mathematics 1** (L4; 60% internal / 40% exam)
+**DE4102 Engineering Mathematics 1**
 - LO1 Solve, manipulate and apply mathematical functions, including application of graphs where appropriate.
 - LO2 Apply the rules and principles of trigonometry using both degree and radian measure.
 - LO3 Demonstrate knowledge of differentiation and integration techniques and apply them to problems in an engineering context.
 - LO4 Demonstrate a knowledge of complex numbers.
 - LO5 Use spreadsheets to analyse data in an engineering context to perform calculations and present data in an appropriate format.
 
-**DE4103 Technical Literacy** (L4; 100% internal)
-- LO1 Utilise information obtained from physical or web based resources in technical problem solving and presentations.
-- LO2 Prepare and deliver an oral presentation on a technical subject.
-- LO3 Communicate ideas and technical findings in a written format.
-- LO4 Create and use pictorial sketches and pictorial/orthographic drawings to current drawing standards as a communication technique to present ideas and data.
-- LO5 Demonstrate interpersonal communication skills to develop project outcomes.
-
-**DE3301 Engineering Practice** (L3; 100% internal; 32 weeks; workshop + local trainer)
-- LO1 Operate safely in an engineering environment and explain the safety requirement required by the appropriate regulations.
-- LO2 Operate mechanical engineering equipment.
-
-**DE4101 Engineering Fundamentals** (L4; 50% internal / 50% exam; lab)
+**DE4101 Engineering Science**
 - LO1 Demonstrate an understanding of, and apply, the fundamentals of statics, dynamics and mechanic energy concepts.
 - LO2 Evaluate direct stress and strain, and derive elastic properties from tensile test results.
 - LO3 Demonstrate an understanding of the engineering properties of fluids and apply the fundamentals of hydrostatics.
@@ -115,63 +83,51 @@ task).
 - LO5 Demonstrate awareness of the New Zealand Electricity system and describe some of its safety features.
 - LO6 Demonstrate an understanding of heat energy and transfer, temperature and humidity of air.
 
-**DE4301 Engineering CAD** (L4; internal)
-- LO1 Demonstrate correct draughting practice and the use of different views and projections.
-- LO2 Produce working drawings including projections, perspective, sectional and assemble views.
-- LO3 Produce 3D models of parts and assemblies, and output final drawings.
-- LO4 Explain the CAD/CAM manufacturing process.
-
-**DE5305 Mechanics** (L5; 20% assignment / 30% lab / 50% exam; lab)
+**DE5305 Statics and Dynamics**
 - LO1 Analyse basic theory, principles and applications of forces and moments in mechanics and engineering.
 - LO2 Calculate indirect stresses (bending and torsion) in mechanical components and select appropriate sections from standard tables.
 - LO3 Analyse the forces, moments, torques, work and energy, including conservation of energy, resulting from linear acceleration, rotational acceleration and centripetal acceleration.
 - LO4 Apply the basic principles of fluid analysis.
 
-**DE5301 Thermodynamics and Heat Transfer** (L5; 50/50; lab)
+**DE5301 Thermodynamics and Heat Transfer**
 - LO1 Demonstrate an understanding of thermodynamics principals for temperature, pressure, gas laws, thermal expansion, conservation of energy, change of phase, heating and thermal efficiency.
 - LO2 Apply thermodynamics principals to practical applications for air compressors, refrigeration, heat exchanger, and solar collectors.
 - LO3 Calculate rates of heat transfer through multiple layers and combined modes.
 - LO4 Evaluate and compare the sources on energy in NZ.
 
-**DE5306 Mechanical Materials** (L5; 30% assignment / 20% lab / 50% exam)
+**DE5306 Engineering Materials**
 - LO1 Demonstrate an understanding of basic materials science chemistry.
 - LO2 Describe and test properties of materials used in mechanical engineering.
 - LO3 Describe and specify methods to change engineering material properties.
 - LO4 Determine and apply selection criteria for engineering materials.
 - LO5 Identify and explain likely causes of material failure.
 
-**DE6301 Fluid Mechanics** (L6; 50/50; lab)
+**DE6301 Fluid Mechanics**
 - LO1 Demonstrate an understanding of the basic principles of fluid mechanics.
 - LO2 Describe and assess hydrostatic fluid applications.
 - LO3 Describe and assess hydrodynamic fluid applications.
 - LO4 Demonstrate an understanding of the requirements for fluid machinery.
 - LO5 Produce fluid power systems (pneumatic and hydraulic) to meet operational requirements.
 
-**DE5302 Strength of Materials 1** (L5; 20% internal / 30% practical / 50% exam; lab)
+**DE5302 Strength of Materials**
 - LO1 Demonstrate an understanding of complex states of stress and the effects of dynamic loadings on a mechanical system.
 - LO2 Design jointing systems.
 - LO3 Demonstrate an understanding of beam failure modes and calculate deflections and shear stresses.
 - LO4 Calculate failure loads for concentrically loaded columns.
 
-**DE6310 Manufacturing Processes and Production** (L6; 100% internal)
-- LO1 Select mechanical engineering manufacturing processes for products.
-- LO2 Select equipment and tooling to support mechanical engineering manufacturing processes.
-- LO3 Articulate the importance of quality control.
-- LO4 Apply knowledge of inventory control, scheduling and queuing and simulation of the manufacturing environment.
-
-**DE5304 Electrical Fundamentals** (L5; 50/50; lab)
+**DE5304 Electrical Principles**
 - LO1 Demonstrate an understanding of the electrical principles commonly required by mechanical engineers relating to DC, AC, and Safety.
 - LO2 Demonstrate an understanding of electrical and electronic components relating to Amplifiers, rectifiers, transducers, DC motors, AC motors.
 - LO3 Demonstrate an understanding of electrical and electronic control systems.
 
-**DE6302 Mechanics of Machines** (L6; 50/50; lab)
+**DE6302 Mechanics of Machines**
 - LO1 Identify dynamic loads in rotational equipment and explain the need for balance and how it is achieved.
 - LO2 Analyse mechanical systems to determine natural frequencies and the effects of resonance.
 - LO3 Explain acoustic term and solve for noise level and noise attenuation in an engineering environment.
 - LO4 Explain gear terminology. Solve velocity ratios and forces in gear systems.
 - LO5 Analyse power transmission components for life, force and application.
 
-**DE6309 Advanced Thermodynamics** (L6; 50/50; lab)
+**DE6309 Applied Thermodynamics**
 - LO1 Demonstrate an understanding of the laws of thermodynamics.
 - LO2 Analyse common Internal combustion engine cycles and explain their operation and their effects on the environment.
 - LO3 Demonstrate an understanding of process heating/cooling systems.
@@ -179,160 +135,9 @@ task).
 - LO5 Outline HVAC system operation and equipment and determine heating, cooling and dehumidifying loads.
 - LO6 Determine air/fuel ratios and exhaust analysis for common fuels and describe handling requirements.
 
-**DE6101d Engineering Management (Mechanical strand)** (L6; 50/50)
-- LO1 Identify the parties involved in an engineering project and evaluate the roles and responsibilities that each has.
-- LO2 Apply the fundamentals of project management to a well-defined engineering project.
-- LO3 Appraise the procurement process, evaluate contract documentation and prepare cost estimates for a well-defined engineering project.
-- LO4 Demonstrate how to administer and supervise projects, contracts and engineering works in accordance with the relevant standards and/or codes of practice.
-- LO5 Critically evaluate professional practice principles and their application to an engineering environment.
-
-**DE6102d Engineering Project (Mechanical strand)** (L6; project). The OP page published no
-numbered LOs when fetched. These are the national NZDE outcomes (Ara wording), to be confirmed
-against the iQualify course guide:
-- LO1 Develop preliminary design(s), based on a given specification, for an engineering project relevant to their discipline strand.
-- LO2 Develop a plan or design parameters considering functionality, safety, environmental, cultural and ethical issues.
-- LO3 Undertake well-defined planning and produce as project output.
-- LO4 Produce supporting documentation relevant to project output.
-- LO5 Evaluate compliance of the project output against specification.
-- LO6 Present findings to an audience in a professional manner.
-
 ---
 
-## Part C — DE4103 Technical Literacy (Phase 1, complete)
-
-### C.1 How DE4103 is assessed (2026 offering, Set A v4.0)
-
-100% internal. There are no past exams, so the app's "mock" for this paper is the
-**Assessment studio**: fictional briefs with the same task shapes and marking-band rubrics.
-
-| Assessment | Weight | LOs | Task shape (our summary) | Status of info |
-|---|---|---|---|---|
-| Pre-assessment tasks | – | – | Choose an engineering-related problem, get it approved, agree to team contact | Seen |
-| AS1 | ? | likely LO4 (+ others) | Tutor notes link Week 2 sketching and drawing to the AS1/AS2 pre-assessment tasks | **Brief not seen. Confirm in iQualify** (store as config, not code) |
-| AS2 Written communication | **10%** | LO1, LO3, LO4, LO5 | T1 research the problem: describe it (5), who is affected and impact (15), evaluation criteria (10), ~300 words → 30. T2 formal email to team manager: summarise earlier talk (8), purpose of funding (7), request support (5), ~250 words → 20. T3 recorded team meeting (Teams; unlisted YouTube link): participation (8), refined problem definition (6), refined criteria (6), ~250 words → 20. T4 email to a *non-technical* company owner requesting research funding: problem + use of funds (10), expected research outputs (10), labelled concept sketch (10), ~300 words → 30. Total 100. | Seen |
-| AS3 Report writing | **30%** | LO1, LO2, LO3, LO4 | Recommendation report comparing **three commercially available solutions**: title/structure/TOC/referencing APA 7 or IEEE, ≥ 2 refs (5); summary (5); introduction: purpose, scope, background, criteria, method (10); solution evaluation with one proportioned, labelled **isometric concept sketch per option**, consistent comparison against criteria (42 = 30 evaluation + 12 sketches); conclusion incl. limitations (10); recommendation + further work (10); ~1200 words. **Drawings:** one scaled, dimensioned isometric drawing **and** one **third-angle orthographic** drawing of a major component of the preferred solution (18). Total 100. | Seen |
-| AS4 (expected: oral presentation, LO2) | ? | LO2 (+LO1, LO4) | AS3 says its visuals feed "your oral presentation in Assessment 4" | **Brief not seen. Confirm** |
-
-Known dates: the tutor confirmed a 17 December 2026 due date (for the current assessment,
-believed to be AS2).
-
-**Marking bands** used in the briefs have five levels. For a 30-mark task they are
-24–30 | 19.5–23.5 | 15–19 | 12–14.5 | 1–11.5, which is roughly ≥ 80% | 65–79% | 50–64% |
-40–49% | < 40%. The app's self-assessment rubric uses these five bands, with our own
-descriptors written to the same criteria: range and relevance of sources; clarity of
-definition; who is affected and how; criteria quality and links to research; email
-conventions and tone; audience fit; sketch proportion, labels and communication; consistent
-comparison; evidence use; structure and navigation; drawing standard compliance.
-
-**Integrity rule (blocking):** the studio uses *fictional* problems only (for example,
-"manual handling of cable drums at a rail depot", "dust ingress in trackside equipment
-cabinets", "workshop hand-tool loss", "slippery steel walkway in winter"). It must not use or
-draft Shannon's own AS topic. The UI states: "Practise here; write your real assessment
-yourself."
-
-### C.2 Skills (`DE4103.LOx.sNN`)
-
-| LO | Skills |
-|---|---|
-| LO1 Information | s01 identify source types (catalogue, spec sheet, standard, journal, website, expert/supplier contact) and when each is appropriate · s02 search effectively (keywords, Boolean, filters, site:, standards search) · s03 evaluate source credibility (currency, relevance, authority, accuracy, purpose) · s04 read and extract data from spec sheets and catalogues (ratings, units, tolerances) · s05 define an engineering problem (statement, stakeholders, impacts, constraints) · s06 write measurable evaluation criteria and weight them · s07 compute and interpret a weighted decision matrix · s08 reference in APA 7 and IEEE (in-text + list) · s09 paraphrase, summarise and quote properly; avoid plagiarism |
-| LO2 Oral | s01 structure a technical talk (opening, signposting, body, conclusion, call to action) · s02 design slides (one message per slide, figure-led, legible, accessible) · s03 present data visually (choose chart type, label axes and units) · s04 deliver (pace, voice, eye contact, notes, timing) · s05 handle questions · s06 self-evaluate a recording against a rubric |
-| LO3 Written | s01 analyse audience and purpose · s02 write professional emails (subject, greeting, purpose first, context, clear request, sign-off) · s03 write for a non-technical reader (plain language, jargon removal) · s04 formal letters and memos · s05 recommendation-report structure and the job of each section · s06 write summaries, introductions, conclusions and recommendations, and tell them apart · s07 figures and tables (numbering, captions, referring in text) · s08 editorial conventions (numbers, units, SI in text, abbreviations, lists) · s09 concise, clear style (active voice where apt, cut wordiness, avoid ambiguity and nominalisations) · s10 revise and proofread systematically |
-| LO4 Drawing | s01 freehand sketching technique (lines, circles, proportion, construction boxes) · s02 isometric sketching and drawing (30° axes, isometric circles/ellipses, true lengths on axes) · s03 oblique (cavalier/cabinet) and perspective basics · s04 orthographic projection: first versus third angle, AS 1100 projection symbols, view alignment · s05 select and arrange views (front, top, side; minimum necessary views) · s06 line types (visible, hidden, centre, dimension, projection/extension, cutting plane, hatching) per AS 1100 · s07 dimensioning rules (units mm, placement, chain/parallel/datum, no duplicates, diameters, radii) · s08 scales and title blocks · s09 simple sections · s10 convert between isometric and orthographic (both ways) · s11 labelled concept sketches for non-technical readers |
-| LO5 Interpersonal | s01 active listening and questioning · s02 giving and receiving feedback · s03 meeting roles, agenda, minutes, actions · s04 online meeting etiquette and recording consent · s05 resolving disagreement constructively · s06 cultural competence in NZ workplaces (respectful practice, Te Tiriti o Waitangi principles at an awareness level) · s07 contributing to team decisions to develop project outcomes |
-
-### C.3 Modules, lessons and practice
-
-Estimated total: ~45 h of app time (the paper is ~160 h including assessment work).
-
-**M1 Finding and using technical information** (LO1; 8 h)
-| Lesson | Skills | Practice templates (type) | Further reading |
-|---|---|---|---|
-| l01 Where engineers get information | s01 | `source-type-match` (match), `which-source-mcq` (choice) | silyn-roberts Ch 4 (lit review, printed 78–); moaveni-6e Ch 4 |
-| l02 Searching like a pro | s02 | `boolean-query-build` (order/blank), `search-result-pick` (choice) | moaveni-6e Ch 4 |
-| l03 Is this source any good? | s03 | `source-credibility-rate` (multi-choice with misconceptions such as "a vendor site is neutral") | silyn-roberts Ch 4 |
-| l04 Reading spec sheets and catalogues | s04 | `spec-sheet-extract` (numeric with units from a generated spec sheet: rated load, IP rating, power, mass; unit conversions) | moaveni-6e Ch 6 (units) |
-| l05 Defining the problem | s05 | `problem-statement-critique` (choice), `stakeholder-impact-sort` (match) | moaveni-6e Ch 3 (design process, printed 56–) |
-| l06 Evaluation criteria and weighting | s06 | `criteria-measurable` (choice: measurable versus vague), `criteria-rewrite` (self-marked) | moaveni-6e Ch 3 |
-| l07 Weighted decision matrix | s07 | `decision-matrix` (numeric: weighted totals, normalised weights, winner; independent check = matrix-vector product vs row-sum loop) | moaveni-6e Ch 3 |
-| l08 Referencing APA 7 and IEEE | s08 | `ref-build-apa`, `ref-build-ieee` (order fragments; field-level marking), `ref-spot-error` (choice), `in-text-cite` (blank) | silyn-roberts Ch 14 (printed 167–188) |
-| l09 Paraphrasing and academic integrity | s09 | `paraphrase-judge` (choice: acceptable versus patchwriting) | silyn-roberts Ch 14 |
-Checkpoint: 10 items, 15 min.
-
-**M2 Writing technical documents** (LO3; 12 h)
-| Lesson | Skills | Practice | Further reading |
-|---|---|---|---|
-| l01 Audience and purpose | s01 | `audience-pick` | silyn-roberts Introduction, Ch 1 (printed 1–13) |
-| l02 Professional emails | s02 | `email-order-parts` (order), `email-fix-tone` (choice), studio drill `email-manager` (self-assessed + auto-checks: subject line, greeting, purpose in first two sentences, explicit request, sign-off, word count) | silyn-roberts Ch 11 (printed 134–140) |
-| l03 Writing for non-technical readers | s03 | `jargon-swap` (match), `plain-rewrite` (self-marked with key points) | silyn-roberts Ch 17 (printed 210–234) |
-| l04 Letters and memos | s04 | `letter-parts` (hotspot on a generated letter) | silyn-roberts Ch 10 (printed 123–133) |
-| l05 Anatomy of a recommendation report | s05 | `report-section-order` (order), `which-section` (choice: "where does this sentence belong?") | silyn-roberts Ch 8 (printed 113–117), Ch 2 (printed 14–63) |
-| l06 Summary vs introduction vs conclusion vs recommendation | s06 | `section-classify` (choice), `summary-checklist` (self-marked) | silyn-roberts Ch 3 (printed 64–77) |
-| l07 Figures, tables and captions | s07 | `caption-fix` (choice), `figure-ref` (blank) | silyn-roberts Ch 2 |
-| l08 Editorial conventions: numbers, units and SI | s08 | `si-in-text` (choice/blank: "25 kN" not "25kn"), `number-style` | silyn-roberts Ch 15 (printed 189–198), App 1 (printed 268–270) |
-| l09 Clear, concise style | s09 | `wordiness-cut` (choice), `active-passive` (choice), `ambiguity-spot` | silyn-roberts Ch 17 |
-| l10 Revising and proofreading | s10 | `proof-hunt` (hotspot: find the 5 errors in a generated paragraph) | silyn-roberts Ch 16 (printed 199–209) |
-Checkpoint: 12 items, 20 min.
-
-**M3 Sketching and engineering drawing** (LO4; 14 h). This is the most interactive module.
-| Lesson | Skills | Practice | Further reading |
-|---|---|---|---|
-| l01 Freehand sketching technique | s01 | `sketch-steps-order`; `IsoGrid` free sketch with self-check overlay | boundy-ed (sketching) |
-| l02 Isometric sketching and drawing | s02 | `iso-axis-angles` (numeric), `iso-ellipse-pick` (choice), **`ortho-to-iso` generator** (choose the correct isometric of given orthographic views from 4; distractors = mirrored, missing feature, wrong hidden edge) | boundy-ed (pictorial) |
-| l03 Oblique and perspective | s03 | `oblique-depth-scale` (numeric: cabinet ½ depth), `pictorial-type-id` | boundy-ed |
-| l04 Orthographic projection: first vs third angle | s04 | `projection-symbol-id`, `view-placement` (drag views into third-angle positions) | as1100; boundy-ed |
-| l05 Choosing views | s05 | **`iso-to-ortho` generator** (voxel models 3×3×3 to 5×4×4: draw front/top/right views on an `OrthoGrid`, auto-marked per view; hidden edges required at higher difficulty) | as1100 |
-| l06 Line types | s06 | `line-type-match` (match on a generated drawing), `hidden-line-spot` (hotspot) | as1100 |
-| l07 Dimensioning | s07 | `dimension-errors` (hotspot: duplicate, missing, crossing, wrong units), `diameter-radius-symbol` | as1100 |
-| l08 Scales and title blocks | s08 | `scale-calc` (numeric: drawing length ↔ real length at 1:2, 1:5, 2:1 …), `title-block-parts` | as1100 |
-| l09 Simple sections | s09 | `section-view-pick` (choice), `hatch-rules` | as1100 |
-| l10 Concept sketches that sell an idea | s11 | studio drill: labelled concept sketch checklist (self-assessed) | silyn-roberts Ch 13 (poster/visual communication, printed 151–166) |
-Checkpoint: 8 items incl. 2 `iso-to-ortho`, 25 min.
-
-`iso-to-ortho` generator spec: random connected voxel solid (seeded), always resting on the
-ground, at least one step or notch. `solve` computes each view by projecting occupancy along
-the view axis and extracting visible boundary edges. `independentCheck` ray-casts a grid of
-sample points per view, then compares the edge sets. Marking compares the student's segments
-with the expected set after snapping to the grid: per view, 1 mark if exact and 0.5 if it
-differs by ≤ 1 segment. Hidden edges are required for "exam" difficulty. The projection
-arrangement follows **third angle** (top above front, right view to the right of front).
-
-**M4 Oral presentation** (LO2; 6 h)
-| Lesson | Skills | Practice | Further reading |
-|---|---|---|---|
-| l01 Structuring a technical talk | s01 | `talk-order` (order), `signpost-pick` | silyn-roberts Ch 18 (printed 235–262) |
-| l02 Slide design | s02 | `slide-critique` (hotspot on generated slides: too much text, unreadable chart, low contrast) | silyn-roberts Ch 18 |
-| l03 Presenting data | s03 | `chart-choice` (choice), `axis-label-fix` | silyn-roberts Ch 18; moaveni-6e Ch 14 |
-| l04 Delivery and timing | s04 | `timing-calc` (numeric: slides vs minutes), rehearsal timer | silyn-roberts Ch 18–19 (printed 263–267) |
-| l05 Questions and self-review | s05, s06 | **Rehearsal recorder** (MediaRecorder; stays on device; optional), rubric self-review | silyn-roberts Ch 19 |
-Checkpoint: 6 items + a rehearsal self-review (counts as self-marked).
-
-**M5 Interpersonal communication in teams** (LO5; 4 h)
-| Lesson | Skills | Practice | Further reading |
-|---|---|---|---|
-| l01 Listening and questioning | s01 | situational-judgement items `sjt-listening` (choice with rationale) | moaveni-6e Ch 3 §3.3 Teamwork |
-| l02 Feedback that helps | s02 | `feedback-rewrite` (choice) | moaveni-6e §3.3 |
-| l03 Running a good meeting | s03, s04 | `agenda-order`, `minutes-actions` (extract actions from a generated transcript) | silyn-roberts Ch 11 (memos) |
-| l04 Disagreement and decisions | s05, s07 | `sjt-conflict` | moaveni-6e §3.3 |
-| l05 Working respectfully in NZ teams | s06 | `sjt-culture` (awareness level; respectful, non-tokenistic wording reviewed by the teaching-quality reviewer) | moaveni-6e Ch 5 (ethics) |
-Checkpoint: 8 SJT items.
-
-**M6 Assessment studio** (all LOs; 6 h). It contains three fictional case files. Each one
-runs end to end through the AS2/AS3/AS4 task shapes: problem definition → criteria →
-manager email → meeting plan and refined criteria → owner email with concept sketch →
-recommendation report outline and full practice report (3 options) → isometric and
-third-angle drawings of one component → 5-minute talk plan. Each artefact has:
-an auto-check list (structure, word count, required elements), a five-band self-assessment
-rubric, and an app-written exemplar at the top band to compare against *after* submission.
-Drafts are saved in the `drafts` table and exportable.
-
-### C.4 DE4103 completion rule
-
-All five LOs mastered (objective items) **plus** all M6 case-file artefacts for one case
-self-assessed in the top two bands, **plus** one rehearsal self-review completed.
-
----
-
-## Part D — DE4101 Engineering Fundamentals (Phase 1, complete)
+## Part D — DE4101 Engineering Science (Phase 1)
 
 ### D.1 Exam analysis (Jun 2025, Oct 2025, Feb 2026)
 
@@ -535,14 +340,11 @@ plus unlimited generated mocks. Mock timing: 10 min reading (inputs locked, calc
 formula sheet available), then 180 min. Results are reported per section and per LO with
 time spent per question vs the 1.8 min/mark budget.
 
-### D.5 Internal assessment and lab (50% + lab)
+### D.5 Simulations and data analysis
 
-DE4101 internal assessment briefs are not yet available (Shannon starts in Jul 2027). The app
-provides: an assignment-style practice set per module (longer, multi-part, show-your-working
-problems with full worked solutions); a **lab companion** for the 2½-day lab (pre-lab theory,
-virtual tensile test, hydrostatics, Ohm's-law and specific-heat simulations, data-processing
-drills with uncertainty, a lab-report structure checklist). Update this section when the
-2027 briefs arrive.
+Use extended multi-step problems with full worked solutions. In the lab companion, use
+the virtual tensile test and formative hydrostatics, circuit and heating simulations to
+teach interpretation of measurements and uncertainty.
 
 ### D.6 DE4101 completion rule
 
@@ -551,7 +353,7 @@ no section < 40% + lab companion pre-labs completed.
 
 ---
 
-## Part E — Phase 2+ papers: assessment structure from past exams (for blueprints)
+## Part E — Future subject mock blueprints
 
 | Paper | Past exams | Structure (summary) | Notes for authors |
 |---|---|---|---|
@@ -561,13 +363,9 @@ no section < 40% + lab companion pre-labs completed.
 | DE5302 | 2023, May 2024 (MG5029), Jun 2025 | **70 marks: answer any 7 of 8 × 10.** Fixed topics: Complex stress; Impact; Joints; Bending shear; Beam deflection; Column; Fatigue; Stress calculation. Section-property tables (RHS etc.) supplied | Very regular. Blueprint pools per topic |
 | DE5304 | Sept 2024, Oct 2025A | 6 sections, 100 marks: Electrical basics (19), Electronics basics (15–18), DC and AC circuit analysis (24), Measuring and testing (10–12), Transducers and control (13–15), DC/AC machines (14–17) | Bishop is light on machines/control: flag the gap |
 | DE5306 | Jun 2025, Oct 2025A | Section A 10 × 1-mark MCQs; Section B 7 questions totalling 90 marks | Darbyshire only; needs a materials-science source |
-| DE6101d | 2023, May 2024, Jun 2025 | 4 × 25 marks: Contract administration; Project management (2025: a second contract-admin section); Cost estimation for tendering; Professional practice (short answers) | PMBOK + NZ contracts (NZS 3910-type) reference needed |
 | DE6301 | 2023, Sept 2024, Oct 2025 | 5 × 20 marks, all compulsory: buoyancy/stability; pumps and similarity laws; hydraulic/pneumatic circuits (accumulators etc.); hydrostatic gates; pipe flow with losses (fittings, valves) and momentum force on reducers; section-properties table | Schaum + Çengel style |
 | DE6302 | Sept 2024, Oct 2025A | Section A compulsory short questions (20) + any 5 of 6 × 10 in Section B. Total 70 (2025) / scaled to 100 (2024). Belt drives (V-belts), balancing, vibration, noise, gears | Hannah & Stephens |
 | DE6309 | Sept 2024, Oct 2025A | All questions, 8 questions, 100 marks: Fuels and combustion; Air compressors (multi-stage); Ideal cycles (Otto/Diesel); Gas turbine; Steam (Rankine with reheat/regeneration); Refrigeration; HVAC (psychrometric mixing); nozzles | Çengel 9e + Rajput; steam tables and psychrometric chart needed (licence-clean data) |
-| DE3301, DE4301, DE6310, DE6102d | none (internal/project) | Assessment-studio model like DE4103 | DE3301: workshop safety (HSWA 2015, WorkSafe), machine operation theory, records of practical log; DE4301: drawing standards + CAD workflow exercises (tool-agnostic), CAD/CAM theory |
 
-Known source gaps (from the inventory): no local textbooks for DE3301, DE6102d, DE6310;
-Çengel *Fluid Mechanics* and *Engineering Drawing* (Boundy) exist only in Drive (> 100 MB);
-DE4101's prescribed Ivanoff isn't available; no NZ contracts text for DE6101d; DE5306 needs
-a materials-science book. Phase 2+ planning tasks must list sources before authoring.
+Known source gaps: Çengel’s *Fluid Mechanics* is available in Drive, the Ivanoff
+reference is unavailable locally, and DE5306 needs a materials-science book. Phase 2+ planning tasks must list sources before authoring.

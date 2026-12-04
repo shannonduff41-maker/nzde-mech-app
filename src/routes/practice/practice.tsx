@@ -68,7 +68,7 @@ export default function Practice() {
           <p>
             {scope === 'weak-spots'
               ? 'Questions you missed will appear here after practice.'
-              : 'Choose a lesson, module or paper with practice questions.'}
+              : 'Choose a lesson, module or subject with practice questions.'}
           </p>
           <StudyLink to="/study" status="Study">
             Browse study material

@@ -1,5 +1,6 @@
 import { checksum } from './checksum';
 import { evidenceFromAttempt, evidenceUid } from './evidence';
+import { retainTheoryRecords } from './retired-subjects';
 import {
   backupTables,
   checkpointRow,
@@ -14,12 +15,16 @@ import {
   tableRows,
   v2MetaRow,
   v3MetaRow,
+  v4MetaRow,
 } from './schema';
 
 import type { BackupTables } from './schema';
 import type { z } from 'zod';
 
-export const v3Tables = backupTables.omit({ mistakes: true }).extend({
+export const v4Tables = backupTables.extend({
+  meta: tableRows(v4MetaRow, 'key'),
+});
+export const v3Tables = v4Tables.omit({ mistakes: true }).extend({
   meta: tableRows(v3MetaRow, 'key'),
 });
 export const v2Tables = v3Tables.omit({ watchLater: true }).extend({
@@ -58,7 +63,7 @@ export async function migrateLegacyTables({
   ...tables
 }: Omit<LegacyTables, 'evidence'> & {
   evidence?: LegacyTables['evidence'];
-}): Promise<BackupTables> {
+}): Promise<z.infer<typeof v4Tables>> {
   const [attempts, checkpoints, reviewLog, exams, notes, drafts] =
     await Promise.all([
       identify('attempts', tables.attempts),
@@ -99,7 +104,7 @@ export async function migrateLegacyTables({
 /** Add the watch-later table when importing a pre-resource backup. */
 export function migrateV2Tables(
   tables: z.infer<typeof v2Tables>,
-): BackupTables {
+): z.infer<typeof v4Tables> {
   return migrateV3Tables({
     ...tables,
     meta: tables.meta.map((row) =>
@@ -111,12 +116,24 @@ export function migrateV2Tables(
 
 export function migrateV3Tables(
   tables: z.infer<typeof v3Tables>,
-): BackupTables {
+): z.infer<typeof v4Tables> {
   return {
     ...tables,
     meta: tables.meta.map((row) =>
       row.key === 'schemaVersion' ? { ...row, value: 4 } : row,
     ),
     mistakes: [],
+  };
+}
+
+/** Upgrade the verified backup while discarding data for retired subjects. */
+export function migrateV4Tables(
+  tables: z.infer<typeof v4Tables>,
+): BackupTables {
+  return {
+    ...retainTheoryRecords(tables),
+    meta: tables.meta.map((row) =>
+      row.key === 'schemaVersion' ? { ...row, value: 5 } : row,
+    ),
   };
 }

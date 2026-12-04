@@ -49,7 +49,7 @@ function timedAssessment(path: string, title: string): RouteObject {
 const routes: RouteObject[] = [
   {
     index: true,
-    handle: { title: 'Diploma Mech', section: 'home' },
+    handle: { title: 'MechStudy', section: 'home' },
     lazy: async () => {
       const [{ default: Component }, { loadDashboard }] = await Promise.all([
         import('./routes/dashboard/dashboard'),
@@ -60,7 +60,7 @@ const routes: RouteObject[] = [
   },
   {
     path: 'onboarding',
-    handle: { title: 'Set up your study plan', section: 'home' },
+    handle: { title: 'Set up your study profile', section: 'home' },
     action: async (args) =>
       (await import('./routes/settings/profile-action')).profileAction(args),
     lazy: async () => {
@@ -80,27 +80,9 @@ const routes: RouteObject[] = [
   },
   {
     path: 'p/:paper',
-    handle: { title: 'Paper', section: 'study' },
+    handle: { title: 'Subject', section: 'study' },
     children: [
       { index: true, lazy: outline },
-      {
-        path: 'studio/:caseId?/:artefactId?',
-        handle: { title: 'Assessment studio' },
-        lazy: async () => {
-          const { default: Component, loader } =
-            await import('./routes/studio/studio');
-          return { Component, loader };
-        },
-      },
-      {
-        path: 'rehearsal',
-        handle: { title: 'Oral rehearsal' },
-        lazy: async () => {
-          const { default: Component, loader } =
-            await import('./routes/studio/rehearsal');
-          return { Component, loader };
-        },
-      },
       {
         path: 'm/:module',
         handle: { title: 'Module' },
@@ -142,7 +124,7 @@ const routes: RouteObject[] = [
     {
       title: 'Formulas',
       section: 'formulas',
-      description: 'Choose a paper to open its formula book.',
+      description: 'Choose a subject to open its formula book.',
       links: [{ to: samplePaper, label: 'Example formula book' }],
     },
     [
@@ -164,8 +146,15 @@ const routes: RouteObject[] = [
     links: [
       { to: '/search', label: 'Search' },
       { to: '/settings', label: 'Settings' },
+      { to: '/about', label: 'About MechStudy' },
       { to: `/exam/${samplePaper}/mock-a`, label: 'Example mock exam' },
     ],
+  }),
+  page('about', {
+    title: 'About MechStudy',
+    section: 'more',
+    description:
+      'MechStudy is an offline-first mechanical engineering study app. Explore theory through lessons, diagrams, worked examples, practice and timed mock exams. Lessons list their sources under Further reading.',
   }),
   page('search', {
     title: 'Search',
@@ -208,7 +197,7 @@ const routes: RouteObject[] = [
   }),
   page('*', {
     title: 'Page not found',
-    description: 'This address doesn’t match a page in Diploma Mech.',
+    description: 'This address doesn’t match a page in MechStudy.',
     links: [{ to: '/', label: 'Return home' }],
   }),
 ];
@@ -221,7 +210,7 @@ export const appRoutes: RouteObject[] = [
     ErrorBoundary: ShellError,
     HydrateFallback: () => (
       <main>
-        <p role="status">Loading Diploma Mech…</p>
+        <p role="status">Loading MechStudy…</p>
       </main>
     ),
     children: [

@@ -1,8 +1,6 @@
 {
   "code": "DE4102",
   "title": "Engineering Mathematics 1",
-  "level": 4,
-  "credits": 15,
   "status": "planned",
   "order": 1,
   "prerequisites": [],
@@ -48,8 +46,6 @@
       "skills": []
     }
   ],
-  "plannedStart": "2026-07",
-  "plannedEnd": "2026-10",
   "modules": [],
   "books": ["bird-sme"]
 }

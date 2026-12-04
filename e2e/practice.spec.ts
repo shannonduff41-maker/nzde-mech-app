@@ -39,7 +39,7 @@ async function rows(page: Page, table: string): Promise<unknown[]> {
   );
 }
 
-test('marks three steps with an early misconception and two follow-through credits', async ({
+test('marks three steps with an early misconception and two follow-through marks', async ({
   page,
   context,
 }, testInfo) => {
@@ -130,8 +130,8 @@ test('marks three steps with an early misconception and two follow-through credi
   await expect(page.getByRole('heading', { name: 'Results' })).toBeFocused();
   await expect(page.getByText('2 / 3 marks')).toBeVisible();
   await expect(first.getByText(/Add the starting speed/u)).toBeVisible();
-  await expect(second.getByText(/Follow-through credit/u)).toBeVisible();
-  await expect(third.getByText(/Follow-through credit/u)).toBeVisible();
+  await expect(second.getByText(/Follow-through marks/u)).toBeVisible();
+  await expect(third.getByText(/Follow-through marks/u)).toBeVisible();
   await second.getByText('View worked solution').click();
   await expect(
     second.getByText('Worked solution', { exact: true }),

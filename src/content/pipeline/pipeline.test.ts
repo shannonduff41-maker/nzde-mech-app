@@ -302,7 +302,7 @@ describe('shared validator', () => {
     );
     const { errors } = await validateContent(root);
     expect(errors).toContain(
-      'content/_sample/DE0000/paper.json:10 [assessment] Assessment weights must sum to 100.',
+      'content/_sample/DE0000/paper.json:8 [assessment] Assessment weights must sum to 100.',
     );
     expect(
       errors.some((error) =>

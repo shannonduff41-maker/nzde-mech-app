@@ -3,7 +3,6 @@ import { Suspense } from 'react';
 import { afterEach, expect, test } from 'vitest';
 
 import { diagramSchemas } from './diagram-props';
-import { drawingStudies } from './drawing/study-variants';
 import { getDiagram } from './registry';
 
 const forces = [{ angle: 90, magnitude: 86, label: 'P' }];
@@ -86,8 +85,6 @@ const figures = {
     right: 6,
     layers: [{ name: 'Glass', thickness: 0.006, conductivity: 0.79 }],
   },
-  'presentation/SlidePreviews': {},
-  'drawing/DrawingStudy': { variant: drawingStudies[0] },
   'drawing/IsoView': { voxels: [voxel] },
   'drawing/OrthoViews': { voxels: [voxel] },
   'drawing/OrthoGrid': {},

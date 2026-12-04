@@ -1,48 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  creditTracker,
-  recentMistakes,
-  studyPace,
-  studyStreak,
-} from './dashboard-data';
+import { subjectProgress, recentMistakes, studyStreak } from './dashboard-data';
 import { contentIndex } from '../../content/load';
-
-import type { UnlockStatus } from '../../engine/mastery/access';
 
 const now = new Date('2026-11-28T11:30:00.000Z');
 
 describe('dashboard calculations', () => {
-  it('counts credits once if both mastered and officially passed and retains past credit', () => {
-    const tracker = creditTracker(
-      contentIndex.papers,
-      new Set(['DE4102', 'DE4103']),
-      (id) => {
-        const statuses = new Map<string, UnlockStatus>([
-          ['DE4103', 'mastered'],
-          ['DE4101', 'in-progress'],
-          ['DE3301', 'needs-refresh'],
-          ['DE4301', 'locked'],
-        ]);
-        return statuses.get(id) ?? 'available';
-      },
-    );
-    expect(tracker).toMatchObject({
-      earned: 45,
-      total: 240,
-      officialCredits: 30,
-      masteredCredits: 30,
-      fractionComplete: 45 / 240,
-    });
-    expect(tracker.tiles.slice(0, 5)).toMatchObject([
-      { code: 'DE4102', official: true, earned: 15, status: 'available' },
-      { code: 'DE4103', official: true, earned: 15, status: 'mastered' },
-      { code: 'DE4101', official: false, earned: 0, status: 'in-progress' },
-      { code: 'DE3301', official: false, earned: 15, status: 'needs-refresh' },
-      { code: 'DE4301', official: false, earned: 0, status: 'locked' },
-    ]);
-  });
-
   it('returns at most five misconceptions and counts each once per attempt within 14 days', () => {
     const attempt = (at: string, ...ids: string[]) => ({
       at,
@@ -78,13 +41,32 @@ describe('dashboard calculations', () => {
     expect(studyStreak(['2026-11-26T22:00:00.000Z'], now)).toBe(0);
   });
 
-  it('bases the chosen pace on the full workload and date range', () => {
-    expect(studyPace(15, '2026-11-29', '2026-12-12')).toBe(75);
-    expect(studyPace(15, '2026-12-06', '2026-12-12')).toBe(150);
-    expect(studyPace(15, '2026-11-28', '2026-11-28')).toBe(1050);
-    expect(studyPace(15, '2026-11-29', '2026-11-28')).toBeNull();
-    expect(studyPace(15, undefined, '2026-11-28')).toBeNull();
-    expect(studyPace(15, '2026-11-28')).toBeNull();
-    expect(studyPace(0, '2026-11-29', '2026-12-12')).toBeNull();
+  it('counts distinct completed published lessons and weights the overall bar by lessons', () => {
+    const first = 'DE4101.m01.l01';
+    const tracker = subjectProgress(
+      contentIndex.papers,
+      {
+        'DE4101.m01': {
+          lessons: [{ id: first }, { id: first }, { id: 'DE4101.m01.l02' }],
+        },
+      },
+      [
+        { lessonId: first, completed: now.toISOString() },
+        { lessonId: first, completed: now.toISOString() },
+        { lessonId: 'DE4101.m01.l02' },
+        { lessonId: 'DE0000.m01.l01', completed: now.toISOString() },
+      ],
+      () => 'available',
+    );
+    expect(tracker).toMatchObject({ completed: 1, total: 2 });
+    expect(tracker.tiles.slice(0, 2)).toMatchObject([
+      { code: 'DE4102', completed: 0, total: 0 },
+      { code: 'DE4101', completed: 1, total: 2 },
+    ]);
+    expect(subjectProgress([], {}, [], () => 'available')).toEqual({
+      completed: 0,
+      total: 0,
+      tiles: [],
+    });
   });
 });

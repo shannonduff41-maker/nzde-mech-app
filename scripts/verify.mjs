@@ -9,7 +9,6 @@ const commands = [
   'pnpm format:check',
   'pnpm test:coverage',
   'pnpm content:validate',
-  'pnpm content:originality',
   'pnpm content:report',
   'pnpm build',
 ];

@@ -19,21 +19,13 @@ export interface PracticePresentation {
   }[];
   table?: RuntimeQuestionTemplate['table'];
   diagram?: { component: string; props: Record<string, unknown> };
-  diagramInAnswer?: boolean;
   answerControl?: DiagramSpec;
   solutionDiagram?: DiagramSpec;
 }
 
 export type PracticeTemplate = Pick<
   RuntimeQuestionTemplate,
-  | 'id'
-  | 'title'
-  | 'difficulty'
-  | 'skills'
-  | 'calculator'
-  | 'contexts'
-  | 'quick'
-  | 'printPrompt'
+  'id' | 'title' | 'difficulty' | 'skills' | 'calculator' | 'contexts' | 'quick'
 > & {
   steps: Pick<
     RuntimeQuestionTemplate['steps'][number],

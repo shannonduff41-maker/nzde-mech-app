@@ -11,7 +11,7 @@ type Change = Parameters<
   typeof studyRepositories.profile.updateStudySettings
 >[0];
 
-/** Record official passes and the study-ahead preference on this device. */
+/** Record prior study and the study-ahead preference on this device. */
 export function StudySettings({ profile }: { profile: Profile }) {
   const [pending, setPending] = useState<Change>();
   const saving = pending !== undefined;
@@ -75,8 +75,8 @@ export function StudySettings({ profile }: { profile: Profile }) {
         <span>Show rail-context problems</span>
       </label>
       <fieldset className={styles.themes}>
-        <legend>Official results</legend>
-        <p>Tick the papers you have officially passed.</p>
+        <legend>Prior study</legend>
+        <p>Select subjects you’ve already studied to satisfy prerequisites.</p>
         {contentIndex.papers.map(({ code, title }) => (
           <label className={styles.choice} key={code}>
             <input
@@ -95,9 +95,7 @@ export function StudySettings({ profile }: { profile: Profile }) {
                   });
               }}
             />
-            <span>
-              {code} {title}
-            </span>
+            <span>{title}</span>
           </label>
         ))}
       </fieldset>

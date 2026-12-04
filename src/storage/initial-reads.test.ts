@@ -160,7 +160,7 @@ test('opening practice upgrades a v3 database and preserves the existing draft a
     showRailContext: false,
   });
   expect(await studyDatabase.meta.get('schemaVersion')).toMatchObject({
-    value: 4,
+    value: 5,
   });
   expect(await studyDatabase.mistakes.toArray()).toEqual([]);
 });

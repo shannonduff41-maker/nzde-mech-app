@@ -75,31 +75,17 @@ test('credits both consequential steps and rejects leaving out the initial speed
 });
 
 test.each([
-  ['report-section-order', ' → '],
-  ['jargon-swap', ' ↔ '],
-  ['proof-hunt', ', '],
-])('formats the authored feedback for %s', async (name, separator) => {
-  const technicalLiteracy = await loadPaper('DE4103');
-  const authored = technicalLiteracy?.templates.find(({ id }) =>
-    id.endsWith(`.${name}`),
-  );
-  const answer = authored?.steps[0]?.answer;
-  if (!authored || !answer) throw new Error('Missing feedback fixture.');
-  const display = preparePractice(authored, 2026);
-  const model = display.steps[0]?.modelAnswer;
-  switch (answer.type) {
-    case 'order':
-      expect(model).toBe(answer.items.join(separator));
-      break;
-    case 'match':
-      expect(model?.split(', ')).toContain(answer.pairs[0]?.join(separator));
-      break;
-    case 'hotspot':
-      expect(model?.split(separator)).toEqual(
-        answer.targets.map(({ label }) => label),
-      );
-      break;
-    default:
-      throw new Error('Unexpected feedback fixture.');
-  }
+  ['DE4101.m01.t.si-unit-fluids', ' ↔ '],
+  ['DE4101.m01.t.definition-specific-heat', 'one kelvin'],
+  ['DE4101.m06.t.tensile-curve-label', 'steep segment'],
+])('presents a readable model answer for %s', async (id, text) => {
+  const mechanics = await loadPaper('DE4101');
+  const authored = mechanics?.templates.find((entry) => entry.id === id);
+  if (!authored) throw new Error('Missing Engineering Science template.');
+  const view = preparePractice(authored, 2026);
+  expect(
+    view.steps.some(({ modelAnswer }) =>
+      modelAnswer.toLowerCase().includes(text),
+    ),
+  ).toBe(true);
 });

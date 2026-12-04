@@ -1,8 +1,6 @@
 {
   "code": "DE6309",
-  "title": "Advanced Thermodynamics",
-  "level": 6,
-  "credits": 15,
+  "title": "Applied Thermodynamics",
   "status": "planned",
   "order": 14,
   "prerequisites": ["DE5301"],

@@ -1,8 +1,6 @@
 {
   "code": "DE5306",
-  "title": "Mechanical Materials",
-  "level": 5,
-  "credits": 15,
+  "title": "Engineering Materials",
   "status": "planned",
   "order": 8,
   "prerequisites": [],
@@ -54,8 +52,6 @@
       "skills": []
     }
   ],
-  "plannedStart": "2028-11",
-  "plannedEnd": "2029-02",
   "modules": [],
   "books": ["darbyshire"]
 }

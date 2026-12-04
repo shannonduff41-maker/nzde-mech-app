@@ -1,11 +1,9 @@
 {
   "code": "DE5305",
-  "title": "Mechanics",
-  "level": 5,
-  "credits": 15,
+  "title": "Statics and Dynamics",
   "status": "planned",
   "order": 6,
-  "prerequisites": ["DE4101", "DE4102", "DE4103"],
+  "prerequisites": ["DE4101", "DE4102"],
   "hasLab": true,
   "assessment": [
     {
@@ -49,8 +47,6 @@
       "skills": []
     }
   ],
-  "plannedStart": "2028-03",
-  "plannedEnd": "2028-06",
   "modules": [],
   "books": ["meriam-statics-9e", "meriam-dynamics-9e", "hibbeler-statics-12e"]
 }

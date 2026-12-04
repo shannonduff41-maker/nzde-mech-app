@@ -32,7 +32,7 @@ export function App() {
     ...(sectionLink && !pages.some((page) => page.to === sectionLink.to)
       ? [{ title: sectionLink.label, to: sectionLink.to }]
       : []),
-    ...pages,
+    ...pages.filter((page) => page.to !== '/'),
   ];
 
   const page = matches.at(-1)?.loaderData;
@@ -45,7 +45,7 @@ export function App() {
       : current?.title;
   useLayoutEffect(() => {
     document.title =
-      pathname === '/' || !title ? 'Diploma Mech' : `${title} | Diploma Mech`;
+      pathname === '/' || !title ? 'MechStudy' : `${title} | MechStudy`;
   }, [pathname, title]);
 
   useEffect(() => {
@@ -70,9 +70,9 @@ export function App() {
       <header className={styles.header}>
         <Link className={styles.brand} to="/">
           <span className={styles.mark} aria-hidden="true">
-            DM
+            MS
           </span>
-          Diploma Mech
+          MechStudy
         </Link>
       </header>
       <nav className={styles.primary} aria-label="Primary">

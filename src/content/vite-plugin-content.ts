@@ -86,7 +86,7 @@ export function contentPlugin(): Plugin {
   let pending: ReturnType<typeof validateContent> | undefined;
   const load = () => (pending ??= validateContent(root));
   return {
-    name: 'diploma-mech-content',
+    name: 'mechstudy-content',
     configResolved(config) {
       root = resolve(config.root, 'content');
       reports = resolve(config.root, 'reports');
@@ -259,32 +259,6 @@ export function contentPlugin(): Plugin {
           exampleGateModules: gateModules(sample),
           examplePapers: [...sample.papers.values()].map(({ data }) => data),
           mockGates: Object.fromEntries(mockGates),
-          studioGates: Object.fromEntries(
-            [...c.papers.values()].flatMap(({ data }) =>
-              data.studio
-                ? [
-                    [
-                      data.code,
-                      {
-                        rehearsal: data.studio.rehearsal,
-                        cases: records(c.cases.values(), data.code).map(
-                          ({ id, artefacts }) => ({
-                            id,
-                            artefacts: artefacts.map(({ id }) => id),
-                          }),
-                        ),
-                      },
-                    ],
-                  ]
-                : [],
-            ),
-          ),
-          selfMarkedTemplates: [...c.templates.values()].flatMap(({ data }) =>
-            c.papers.get(data.id.split('.')[0] ?? '')?.data.studio &&
-            data.steps.some(({ answer }) => answer.type === 'self-marked')
-              ? [data.id]
-              : [],
-          ),
         };
         return `export const gateContent = ${encode(metadata)};`;
       }
@@ -293,7 +267,6 @@ export function contentPlugin(): Plugin {
           ...gateGraph({
             papers: [...catalogue.papers.values()].map(({ data }) => data),
             modules: [...catalogue.modules.values()].map(({ data }) => data),
-            creditRequirements: catalogue.programme?.data.papers ?? [],
           }).gated,
         ];
         const data: ContentIndex = {
@@ -441,7 +414,6 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
               difficulty,
               skills,
               calculator,
-              printPrompt,
               contexts,
               quick,
               steps,
@@ -451,7 +423,6 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
               difficulty,
               skills,
               calculator,
-              printPrompt,
               contexts,
               quick,
               steps: steps.map(({ id, marks, answer }) => ({
@@ -507,7 +478,6 @@ export const generators = createGeneratorRegistry([${registrations}]);`;
             data,
           ]),
         ),
-        cases: records(c.cases.values(), code),
       };
       const mdx = Object.fromEntries(
         bookLessons.map(({ data, source }) => [data.id, source.text]),

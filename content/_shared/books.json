@@ -1,17 +1,4 @@
 {
-  "silyn-roberts": {
-    "title": "Writing for Science and Engineering: Papers, Presentations and Reports",
-    "authors": ["H. Silyn-Roberts"],
-    "year": 2000,
-    "publisher": "Butterworth-Heinemann",
-    "pageOffsetNote": "Printed page = PDF page − 13. The recommendation report chapter (Chapter 8) starts at printed page 113 in this edition. The 2026 DE4103 brief cites pages 116–117 of the 2020 edition for report structure."
-  },
-  "boundy-ed": {
-    "title": "Engineering Drawing",
-    "authors": ["A. W. Boundy"],
-    "publisher": "McGraw-Hill",
-    "pageOffsetNote": "Cite by chapter or topic."
-  },
   "moaveni-6e": {
     "title": "Engineering Fundamentals: An Introduction to Engineering",
     "authors": ["S. Moaveni"],
@@ -140,22 +127,6 @@
     "title": "Schaum’s Outline of Thermodynamics for Engineers",
     "authors": ["M. C. Potter", "C. W. Somerton"],
     "publisher": "McGraw-Hill"
-  },
-  "pmbok-7": {
-    "title": "A Guide to the Project Management Body of Knowledge (PMBOK Guide) and The Standard for Project Management",
-    "authors": ["Project Management Institute"],
-    "year": 2021,
-    "edition": "7th edition",
-    "publisher": "Project Management Institute"
-  },
-  "lombard-solidworks": {
-    "title": "Mastering SolidWorks",
-    "authors": ["M. Lombard"]
-  },
-  "as1100": {
-    "title": "Technical drawing: AS 1100.101 (General principles) and AS 1100.201 (Mechanical engineering drawing)",
-    "authors": ["Standards Australia"],
-    "pageOffsetNote": "Cite by clause topic."
   },
   "nz-esr": {
     "title": "Electricity (Safety) Regulations 2010 (NZ) and AS/NZS 3000 Wiring Rules",

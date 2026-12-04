@@ -7,7 +7,6 @@ import {
   Books,
   Card,
   Cards,
-  CaseFile,
   Cite,
   Constants,
   ExamBlueprint,
@@ -23,7 +22,6 @@ import {
   Programme,
   QuestionTemplate,
   Resources,
-  SelfAssessmentRubric,
   Step,
 } from './index.ts';
 
@@ -34,7 +32,6 @@ const schemas = {
   books: Books,
   card: Card,
   cards: Cards,
-  'case-file': CaseFile,
   cite: Cite,
   constants: Constants,
   'exam-blueprint': ExamBlueprint,
@@ -49,7 +46,6 @@ const schemas = {
   'param-spec': ParamSpec,
   programme: Programme,
   'question-template': QuestionTemplate,
-  'self-assessment-rubric': SelfAssessmentRubric,
   step: Step,
   resources: Resources,
 };

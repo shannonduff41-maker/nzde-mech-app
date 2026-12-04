@@ -361,17 +361,3 @@
   display: block;
   overflow-wrap: anywhere;
 }
-
-.writing {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.writingAction {
-  justify-self: start;
-  min-block-size: 44px;
-}
-
-.writingModel {
-  white-space: pre-wrap;
-}

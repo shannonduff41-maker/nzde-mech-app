@@ -8,7 +8,6 @@ import { GoldenCases } from '../../engine/generators/accuracy.ts';
 import {
   Books,
   Cards,
-  CaseFile,
   Constants,
   ExamBlueprint,
   Glossary,
@@ -77,7 +76,6 @@ export function readCatalogue(
   const modules = new Map<string, Located<Module>>();
   const templates = new Map<string, Located<QuestionTemplate>>();
   const blueprints = new Map<string, Located<ExamBlueprint>>();
-  const cases = new Map<string, Located<CaseFile>>();
   const cards = new Map<string, Located<Cards>>();
   const mocks = new Map<string, Located<z.infer<typeof Mock>>>();
   const golden = new Map<string, Located<z.infer<typeof GoldenCases>>>();
@@ -151,8 +149,6 @@ export function readCatalogue(
       );
     else if (/^exams\/mock-[^/]+\.json$/u.test(file))
       collect(source, Mock, mocks, () => path);
-    else if (/^studio\/cases\/[^/]+\.json$/u.test(file))
-      collect(source, CaseFile, cases, (data) => `${paper}/${data.id}`, ['id']);
     else if (/^fixtures\/(?:[^/]+\/)*[^/]+\.golden\.json$/u.test(file))
       collect(source, GoldenCases, golden, () => path);
     else if (/^generators\/[^/]+\.golden\.json$/u.test(file))
@@ -188,7 +184,6 @@ export function readCatalogue(
     modules,
     templates,
     blueprints,
-    cases,
     cards,
     mocks,
     golden,

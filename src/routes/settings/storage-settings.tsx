@@ -158,7 +158,7 @@ export function StorageSettings() {
             }}
           />
           <p id="backup-file-help">
-            Choose a Diploma Mech backup to preview its contents.
+            Choose a MechStudy backup to preview its contents.
           </p>
         </div>
 

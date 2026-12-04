@@ -5,37 +5,6 @@ import type { UnlockStatus } from '../../engine/mastery/access';
 
 const day = 86_400_000;
 
-/** Count the union of official and app credits while showing both individual totals. */
-export function creditTracker(
-  papers: readonly Paper[],
-  officialPasses: ReadonlySet<string>,
-  statusOf: (id: string) => UnlockStatus,
-) {
-  let total = 0;
-  let earned = 0;
-  let officialCredits = 0;
-  let masteredCredits = 0;
-  const tiles = papers.map((paper) => {
-    const status = statusOf(paper.code);
-    const official = officialPasses.has(paper.code);
-    const mastered = status === 'mastered' || status === 'needs-refresh';
-    const credits = official || mastered ? paper.credits : 0;
-    total += paper.credits;
-    earned += credits;
-    if (official) officialCredits += paper.credits;
-    if (mastered) masteredCredits += paper.credits;
-    return { ...paper, status, official, earned: credits };
-  });
-  return {
-    tiles,
-    total,
-    earned,
-    officialCredits,
-    masteredCredits,
-    fractionComplete: total > 0 ? earned / total : 0,
-  };
-}
-
 /** Count each misconception once per recent saved attempt and rank by frequency. */
 export function recentMistakes(
   attempts: readonly {
@@ -77,9 +46,34 @@ export function studyStreak(activity: readonly string[], now: Date) {
   return streak;
 }
 
-/** Convert the chosen date range to a weekly pace for the whole programme. */
-export function studyPace(totalCredits: number, start?: string, end?: string) {
-  if (!start || !end || totalCredits === 0) return null;
-  const days = (Date.parse(end) - Date.parse(start)) / day + 1;
-  return days > 0 ? (totalCredits * 10 * 7) / days : null;
+/** Sum distinct, published lesson completions across the subject catalogue. */
+export function subjectProgress(
+  papers: readonly Paper[],
+  modules: Readonly<Record<string, { lessons: readonly { id: string }[] }>>,
+  progress: readonly { lessonId: string; completed?: string | undefined }[],
+  statusOf: (id: string) => UnlockStatus,
+) {
+  const completedIds = new Set(
+    progress.flatMap(({ lessonId, completed }) =>
+      completed ? [lessonId] : [],
+    ),
+  );
+  const tiles = papers.map((paper) => {
+    const lessons = new Set(
+      paper.modules.flatMap(
+        (id) => modules[id]?.lessons.map(({ id }) => id) ?? [],
+      ),
+    );
+    return {
+      ...paper,
+      status: statusOf(paper.code),
+      total: lessons.size,
+      completed: [...lessons].filter((id) => completedIds.has(id)).length,
+    };
+  });
+  return {
+    tiles,
+    total: tiles.reduce((sum, tile) => sum + tile.total, 0),
+    completed: tiles.reduce((sum, tile) => sum + tile.completed, 0),
+  };
 }

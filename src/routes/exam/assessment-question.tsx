@@ -92,7 +92,7 @@ export function AssessmentQuestion({
       <p>
         <TemplateText html={presentation.stemHtml} />
       </p>
-      {presentation.diagram && !presentation.diagramInAnswer && (
+      {presentation.diagram && (
         <Suspense fallback={<p role="status">Loading diagram…</p>}>
           <Figure {...presentation.diagram} mode={theme} />
         </Suspense>

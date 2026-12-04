@@ -1,4 +1,4 @@
-# Diagram art style guide — NZDE mechanical textbooks
+# Diagram art style guide — mechanical engineering textbooks
 
 > **Repo note.** This guide was written from Shannon's licensed textbooks. The referenced
 > `style-samples/*.png` page images are copyrighted textbook pages, so they are **not** in this
