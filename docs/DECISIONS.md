@@ -21,7 +21,7 @@ must implement `independentCheck`.
 engine stays paper-agnostic.
 
 ## ADR-0003 — Copyright boundary — 21 November 2026 — Accepted
-**Context:** Shannon's textbooks, past exams and assessment briefs are licensed for her
+**Context:** The owner's textbooks, past exams and assessment briefs are licensed for
 personal study.
 **Decision:** None of them are committed. Content is original. Exams are analysed for
 structure in CURRICULUM.md only. Mocks are original. Diagram style is described in words and
@@ -199,7 +199,7 @@ memory. The print flow needs neither a PDF library nor a file upload.
 
 ## ADR-0023 — Mechanical engineering theory and lesson progress — 4 December 2026 — Accepted
 
-**Context** Shannon narrowed the product to ten theory subjects and requested general mechanical engineering wording.
+**Context** The product owner narrowed the product to ten theory subjects and requested general mechanical engineering wording.
 **Decision** Name the app MechStudy. Keep subject order, sources, original practice and mock structure. Remove the six retired subjects and their dedicated workflows. Supersede the progress calculation in ADR-0020 and retire the workflows in ADR-0021.
 **Decision** Count each published lesson marked complete once, per subject and overall. Prior study still satisfies prerequisites. Keep existing content IDs, route addresses, IndexedDB name, PWA manifest ID and start URL for compatibility.
 **Consequences** Database v5 removes retired records atomically. Backup v5 accepts v0–v4 after checksum verification and filters retired records before preview. Remaining records and identities survive. A build check and browser audit guard learner wording. Export/import is the device transfer mechanism.

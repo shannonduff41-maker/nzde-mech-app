@@ -22,27 +22,27 @@
   "outcomes": [
     {
       "id": "DE6302.LO1",
-      "text": "Identify dynamic loads in rotational equipment and explain the need for balance and how it is achieved.",
+      "text": "Identify the dynamic loads in rotating equipment, and explain why balancing is needed and how it is done.",
       "skills": []
     },
     {
       "id": "DE6302.LO2",
-      "text": "Analyse mechanical systems to determine natural frequencies and the effects of resonance.",
+      "text": "Find the natural frequencies of mechanical systems and describe the effects of resonance.",
       "skills": []
     },
     {
       "id": "DE6302.LO3",
-      "text": "Explain acoustic term and solve for noise level and noise attenuation in an engineering environment.",
+      "text": "Explain acoustic terms, and calculate noise levels and how much noise is reduced in an engineering setting.",
       "skills": []
     },
     {
       "id": "DE6302.LO4",
-      "text": "Explain gear terminology. Solve velocity ratios and forces in gear systems.",
+      "text": "Explain gear terms, and calculate velocity ratios and forces in gear systems.",
       "skills": []
     },
     {
       "id": "DE6302.LO5",
-      "text": "Analyse power transmission components for life, force and application.",
+      "text": "Assess power-transmission components for service life, the forces they carry and their suitability for a job.",
       "skills": []
     }
   ],

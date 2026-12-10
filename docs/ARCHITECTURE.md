@@ -142,7 +142,7 @@ export const Paper = z.object({
   code: PaperCode,
   title: z.string(),
   status: z.enum(['planned','in-development','complete']),
-  order: z.number().int(),                // Shannon's study order 1..16
+  order: z.number().int(),                // study order 1..16
   prerequisites: z.array(PaperCode),
   hasLab: z.boolean(),
   assessment: z.array(Assessment).refine(a => sum(a.map(x=>x.weightPercent)) === 100),

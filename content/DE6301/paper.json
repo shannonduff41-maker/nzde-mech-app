@@ -22,27 +22,27 @@
   "outcomes": [
     {
       "id": "DE6301.LO1",
-      "text": "Demonstrate an understanding of the basic principles of fluid mechanics.",
+      "text": "Explain the basic principles of fluid mechanics.",
       "skills": []
     },
     {
       "id": "DE6301.LO2",
-      "text": "Describe and assess hydrostatic fluid applications.",
+      "text": "Describe and assess applications of fluids at rest.",
       "skills": []
     },
     {
       "id": "DE6301.LO3",
-      "text": "Describe and assess hydrodynamic fluid applications.",
+      "text": "Describe and assess applications of fluids in motion.",
       "skills": []
     },
     {
       "id": "DE6301.LO4",
-      "text": "Demonstrate an understanding of the requirements for fluid machinery.",
+      "text": "Explain what fluid machinery needs in order to do its job.",
       "skills": []
     },
     {
       "id": "DE6301.LO5",
-      "text": "Produce fluid power systems (pneumatic and hydraulic) to meet operational requirements.",
+      "text": "Design pneumatic and hydraulic fluid-power systems that meet operating requirements.",
       "skills": []
     }
   ],

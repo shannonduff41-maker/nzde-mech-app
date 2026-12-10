@@ -28,22 +28,22 @@
   "outcomes": [
     {
       "id": "DE5305.LO1",
-      "text": "Analyse basic theory, principles and applications of forces and moments in mechanics and engineering.",
+      "text": "Apply the core theory of forces and moments to problems in mechanics and engineering.",
       "skills": []
     },
     {
       "id": "DE5305.LO2",
-      "text": "Calculate indirect stresses (bending and torsion) in mechanical components and select appropriate sections from standard tables.",
+      "text": "Calculate bending and torsional stresses in mechanical parts, and choose suitable sections from standard tables.",
       "skills": []
     },
     {
       "id": "DE5305.LO3",
-      "text": "Analyse the forces, moments, torques, work and energy, including conservation of energy, resulting from linear acceleration, rotational acceleration and centripetal acceleration.",
+      "text": "Analyse forces, moments, torque, work and energy, including conservation of energy, for linear, rotational and centripetal acceleration.",
       "skills": []
     },
     {
       "id": "DE5305.LO4",
-      "text": "Apply the basic principles of fluid analysis.",
+      "text": "Use the basic methods of fluid analysis.",
       "skills": []
     }
   ],

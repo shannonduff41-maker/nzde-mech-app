@@ -20,7 +20,7 @@
       "unit": "kN"
     }
   },
-  "stem": "A simplified sizing check models a lock link in an electro-mechanical points machine carrying {{F|kN}} of concentric tension. Use a safety factor of {{safety}} on the illustrative material ultimate strength of {{ultimate|MPa}}. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "stem": "A simplified sizing check models a lock link in an electro-mechanical points machine carrying {{F|kN}} of concentric tension. Use a safety factor of {{safety}} on the illustrative material ultimate strength of {{ultimate|MPa}}. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and the rail operator's procedures, not from this exercise.",
   "steps": [
     {
       "id": "allow",

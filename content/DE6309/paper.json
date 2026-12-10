@@ -22,32 +22,32 @@
   "outcomes": [
     {
       "id": "DE6309.LO1",
-      "text": "Demonstrate an understanding of the laws of thermodynamics.",
+      "text": "Explain the laws of thermodynamics.",
       "skills": []
     },
     {
       "id": "DE6309.LO2",
-      "text": "Analyse common Internal combustion engine cycles and explain their operation and their effects on the environment.",
+      "text": "Analyse common internal-combustion engine cycles, how they operate and how they affect the environment.",
       "skills": []
     },
     {
       "id": "DE6309.LO3",
-      "text": "Demonstrate an understanding of process heating/cooling systems.",
+      "text": "Explain process heating and cooling systems.",
       "skills": []
     },
     {
       "id": "DE6309.LO4",
-      "text": "Explain nozzle terminology, calculate velocities and pressures.",
+      "text": "Explain nozzle terms, and calculate velocities and pressures in nozzles.",
       "skills": []
     },
     {
       "id": "DE6309.LO5",
-      "text": "Outline HVAC system operation and equipment and determine heating, cooling and dehumidifying loads.",
+      "text": "Outline how HVAC systems and their equipment operate, and find heating, cooling and dehumidifying loads.",
       "skills": []
     },
     {
       "id": "DE6309.LO6",
-      "text": "Determine air/fuel ratios and exhaust analysis for common fuels and describe handling requirements.",
+      "text": "Calculate air–fuel ratios and analyse the exhaust of common fuels, and describe how those fuels should be handled.",
       "skills": []
     }
   ],

@@ -216,7 +216,7 @@ test('covers the authored LO1–LO6 skills, with worked examples, checkpoints an
     }
   }
   for (const { id, lessons } of modules) {
-    // Shannon (4 Dec 2026) works only on electro-mechanical points machines, so the
+    // Rail examples use electro-mechanical points machines only (decision of 4 Dec 2026), so the
     // fluids module keeps no hydraulic rail items. Its rail share may fall below 15%.
     // The P1-29.2 brief also exempts the NZ electricity system: there is no
     // natural points-machine mechanism in this module.

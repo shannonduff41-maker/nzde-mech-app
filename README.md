@@ -86,4 +86,5 @@ Pages serves the build's CSP meta policy. The Vercel HTTP headers, including
 
 ## Licence
 
-Private, all rights reserved (Shannon Duff), until decided otherwise.
+This repository is public, but all rights are reserved. No licence is granted to use,
+copy, modify or distribute its contents.

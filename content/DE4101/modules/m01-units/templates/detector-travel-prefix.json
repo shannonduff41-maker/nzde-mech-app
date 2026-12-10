@@ -15,7 +15,7 @@
       "unit": "mm"
     }
   },
-  "stem": "In a fictional bench model of an electro-mechanical points machine, a detector rod travels {{lengthIn|mm}}, assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise.",
+  "stem": "In a fictional bench model of an electro-mechanical points machine, a detector rod travels {{lengthIn|mm}}, assumed for this problem. Real settings come from the manufacturer’s data and the rail operator’s procedures, not from this exercise.",
   "steps": [
     {
       "id": "value",

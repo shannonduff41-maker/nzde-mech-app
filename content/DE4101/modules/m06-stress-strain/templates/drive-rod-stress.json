@@ -26,7 +26,7 @@
       "unit": "GPa"
     }
   },
-  "stem": "The drive rod of an electro-mechanical points machine pushes and pulls the switch rails through their throw. Model a round steel drive rod {{d|mm}} in diameter with a loaded length of {{L|mm}}, pulled axially by a throw force of {{F|kN}} from the motor and gearbox. Model the rod as linear elastic with $E$ = {{E|GPa}}. Take tension and extension as positive. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "stem": "The drive rod of an electro-mechanical points machine pushes and pulls the switch rails through their throw. Model a round steel drive rod {{d|mm}} in diameter with a loaded length of {{L|mm}}, pulled axially by a throw force of {{F|kN}} from the motor and gearbox. Model the rod as linear elastic with $E$ = {{E|GPa}}. Take tension and extension as positive. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and the rail operator's procedures, not from this exercise.",
   "steps": [
     {
       "id": "area",

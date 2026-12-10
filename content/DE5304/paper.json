@@ -22,17 +22,17 @@
   "outcomes": [
     {
       "id": "DE5304.LO1",
-      "text": "Demonstrate an understanding of the electrical principles commonly required by mechanical engineers relating to DC, AC, and Safety.",
+      "text": "Explain the DC, AC and electrical-safety principles that mechanical engineers commonly need.",
       "skills": []
     },
     {
       "id": "DE5304.LO2",
-      "text": "Demonstrate an understanding of electrical and electronic components relating to Amplifiers, rectifiers, transducers, DC motors, AC motors.",
+      "text": "Explain electrical and electronic components such as amplifiers, rectifiers, transducers, and DC and AC motors.",
       "skills": []
     },
     {
       "id": "DE5304.LO3",
-      "text": "Demonstrate an understanding of electrical and electronic control systems.",
+      "text": "Explain electrical and electronic control systems.",
       "skills": []
     }
   ],

@@ -22,22 +22,22 @@
   "outcomes": [
     {
       "id": "DE5301.LO1",
-      "text": "Demonstrate an understanding of thermodynamics principals for temperature, pressure, gas laws, thermal expansion, conservation of energy, change of phase, heating and thermal efficiency.",
+      "text": "Explain thermodynamic ideas covering temperature, pressure, the gas laws, thermal expansion, conservation of energy, phase change, heating and thermal efficiency.",
       "skills": []
     },
     {
       "id": "DE5301.LO2",
-      "text": "Apply thermodynamics principals to practical applications for air compressors, refrigeration, heat exchanger, and solar collectors.",
+      "text": "Apply those ideas to practical equipment such as air compressors, refrigeration, heat exchangers and solar collectors.",
       "skills": []
     },
     {
       "id": "DE5301.LO3",
-      "text": "Calculate rates of heat transfer through multiple layers and combined modes.",
+      "text": "Find heat-transfer rates through several layers and when more than one mode of transfer acts together.",
       "skills": []
     },
     {
       "id": "DE5301.LO4",
-      "text": "Evaluate and compare the sources on energy in NZ.",
+      "text": "Assess and compare the energy sources used in New Zealand.",
       "skills": []
     }
   ],
