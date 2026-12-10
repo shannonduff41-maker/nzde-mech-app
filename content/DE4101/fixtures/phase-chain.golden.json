@@ -1,0 +1,53 @@
+[
+  {
+    "params": {
+      "mass": 1,
+      "start": -10,
+      "target": 110,
+      "power": 1
+    },
+    "expected": {
+      "warmIce": 21.1,
+      "melt": 334,
+      "warmWater": 418.1,
+      "boil": 2257,
+      "warmSteam": 20.1,
+      "total": 3050.3,
+      "time": 3050.3
+    }
+  },
+  {
+    "params": {
+      "mass": 0.5,
+      "start": -8,
+      "target": 116,
+      "power": 2
+    },
+    "expected": {
+      "warmIce": 8.44,
+      "melt": 167,
+      "warmWater": 209.05,
+      "boil": 1128.5,
+      "warmSteam": 16.08,
+      "total": 1529.07,
+      "time": 764.535
+    }
+  },
+  {
+    "params": {
+      "mass": 1.4,
+      "start": -16,
+      "target": 120,
+      "power": 4
+    },
+    "expected": {
+      "warmIce": 47.264,
+      "melt": 467.6,
+      "warmWater": 585.34,
+      "boil": 3159.8,
+      "warmSteam": 56.28,
+      "total": 4316.284,
+      "time": 1079.071
+    }
+  }
+]

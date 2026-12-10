@@ -1,0 +1,59 @@
+{
+  "id": "DE4101.m10.t.mixtures-spot-the-error",
+  "title": "Spot the missing energy term",
+  "skills": ["DE4101.LO6.s04"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "An ice cube at 0 °C melts completely in a larger batch of warm water. A student writes m_w c(T_w − T) = m_i c(T − 0 °C).",
+        "In an insulated drink container, ice at 0 °C disappears. The calculation for heat gained includes only warming the melted water.",
+        "A learner models ice at 0 °C added to warm water in an insulated cup. Both end at the same temperature above 0 °C. The learner accounts only for the temperature changes."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "idea",
+      "prompt": "Which correction belongs in the energy balance?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "common-error",
+            "text": "Use the specific heat capacity of ice for the water produced by melting.",
+            "misconception": "ice-capacity-used-for-meltwater"
+          },
+          {
+            "id": "alternative",
+            "text": "Subtract the heat gained by the ice from the magnitude of the heat lost by the warm water before equating the two."
+          },
+          {
+            "id": "model",
+            "text": "Include the latent heat needed to melt the ice."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "Melting requires m_i L_f at 0 °C. After melting, the same mass of liquid requires additional energy to warm from 0 °C to the final temperature.",
+      "hint": [
+        "Trace the full path of the cold sample, including stages with zero temperature change.",
+        "Ask what has to happen to the solid before the liquid can become warmer."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/mixtures-spot-the-error.golden.json",
+  "calculator": false,
+  "quick": true
+}

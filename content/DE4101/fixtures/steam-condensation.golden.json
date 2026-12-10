@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "mass": 0.15,
+      "target": 38
+    },
+    "expected": {
+      "released": 377.4333
+    }
+  },
+  {
+    "params": {
+      "mass": 0.22,
+      "target": 54
+    },
+    "expected": {
+      "released": 538.85172
+    }
+  },
+  {
+    "params": {
+      "mass": 0.36,
+      "target": 72
+    },
+    "expected": {
+      "released": 854.66448
+    }
+  }
+]

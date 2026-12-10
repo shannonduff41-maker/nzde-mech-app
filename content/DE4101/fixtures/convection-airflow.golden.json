@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Air warmed by a heater rises past a cooler wall."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fan drives room air across a warm metal heat sink."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Cold air sinks next to a window and circulates back across the room."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  }
+]

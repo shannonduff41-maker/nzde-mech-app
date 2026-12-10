@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "material": "ammonia",
+      "mass": 0.24
+    },
+    "expected": {
+      "heat": 81.36
+    }
+  },
+  {
+    "params": {
+      "material": "ammonia",
+      "mass": 0.48
+    },
+    "expected": {
+      "heat": 162.72
+    }
+  },
+  {
+    "params": {
+      "material": "ammonia",
+      "mass": 0.72
+    },
+    "expected": {
+      "heat": 244.08
+    }
+  }
+]

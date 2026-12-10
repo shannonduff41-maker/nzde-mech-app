@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m10.t.temp-convert",
+  "title": "Celsius to kelvins",
+  "skills": ["DE4101.LO6.s01"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "celsius": {
+      "kind": "choice",
+      "values": [-18, 12, 47]
+    }
+  },
+  "stem": "A temperature probe reads {{celsius}} °C.",
+  "steps": [
+    {
+      "id": "kelvin",
+      "prompt": "Express the absolute temperature in K. Enter the number only.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "celsius_zero/(1 K)+celsius",
+        "check": "(unit(celsius,\"degC\") to K)/(1 K)",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Add the Celsius-to-kelvin offset. T = ({{celsius}} + 273.15) K = {{kelvin|K|3sf}}.",
+      "hint": [
+        "Zero on the absolute scale is 273.15 degrees below zero Celsius.",
+        "T = ({{celsius}} + 273.15) K."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{celsius}}+273.15",
+          "result": "{{kelvin|K|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "negative-of-celsius-reading-used",
+          "expr": "273.15-celsius",
+          "feedback": "Keep the sign of the Celsius reading when adding the offset."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/temp-convert.golden.json",
+  "calculator": true,
+  "derived": {
+    "kelvin": "celsius_zero+celsius*(1 K)"
+  },
+  "quick": true,
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 1
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A room warms from 20 °C to 25 °C at constant pressure. No water is added or removed."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An air sample warms from 25 °C to 30 °C at constant pressure and constant composition."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A stream of moist air passes through a dry heater at constant pressure. Its temperature rises with no change in water content."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "id": "DE4101.m10.t.convection-airflow",
+  "title": "Heat carried by moving air",
+  "skills": ["DE4101.LO6.s05"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Air warmed by a heater rises past a cooler wall.",
+        "A fan drives room air across a warm metal heat sink.",
+        "Cold air sinks next to a window and circulates back across the room."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "idea",
+      "prompt": "Which mode describes the bulk air motion carrying heat?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "common-error",
+            "text": "Conduction",
+            "misconception": "bulk-airflow-as-conduction"
+          },
+          {
+            "id": "alternative",
+            "text": "Radiation"
+          },
+          {
+            "id": "model",
+            "text": "Convection"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "When a moving fluid transports thermal energy, the mechanism is convection. The motion can arise from buoyancy or be driven by a fan.",
+      "hint": [
+        "Identify what is actually moving from one part of the room to another.",
+        "Distinguish moving air from microscopic transfer through a stationary material."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/convection-airflow.golden.json",
+  "calculator": false,
+  "quick": true
+}

@@ -1,0 +1,23 @@
+.control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+  text-align: start;
+}
+
+.control label {
+  grid-column: 1 / -1;
+}
+
+.control input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+}
+
+.control input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

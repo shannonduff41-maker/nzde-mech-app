@@ -1,0 +1,88 @@
+{
+  "id": "DE4101.m10.t.wet-dry-bulb-read",
+  "title": "Read a wet- and dry-bulb table",
+  "skills": ["DE4101.LO6.s08"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "depression": {
+      "kind": "table",
+      "table": "ventilatedPsychrometer",
+      "keyColumn": "depression"
+    }
+  },
+  "stem": "A ventilated psychrometer has a dry-bulb reading of 30 °C and a wet-bulb depression of {{depression}} K. Use the teaching table for 101.3 kPa air pressure.",
+  "steps": [
+    {
+      "id": "rh",
+      "prompt": "Read the relative humidity to the nearest whole per cent. Enter the number only.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "depression_rh",
+        "check": "round(100*(depression_pressure - 0.000662*p_atm*depression)/(4.247 kPa))",
+        "unit": "1",
+        "tolerance": {
+          "rel": 0,
+          "abs": 0.01
+        }
+      },
+      "workedSolution": "By hand: subtract the depression from the dry-bulb reading, 30 °C − {{depression}} K = {{depression_wetBulb|°C}}  . At this dry-bulb temperature and pressure the NIST/FAO teaching table gives {{depression_rh}}%.",
+      "hint": [
+        "The depression is the difference between the two thermometer readings.",
+        "Wet-bulb temperature = 30 °C − {{depression}} K. Use that row of the teaching table."
+      ],
+      "misconceptions": [
+        {
+          "id": "wet-bulb-depression-as-humidity",
+          "expr": "depression",
+          "feedback": "The temperature depression selects a row. Read the relative humidity from that row."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "cengel-thermo-9e",
+      "chapter": "14",
+      "section": "14-2"
+    },
+    {
+      "book": "nist-water-saturation",
+      "section": "Table 1"
+    },
+    {
+      "book": "fao-psychrometer",
+      "chapter": "3",
+      "section": "15–16"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/wet-dry-bulb-read.golden.json",
+  "calculator": false,
+  "table": {
+    "caption": "Ventilated psychrometer at 30 °C dry bulb and 101.3 kPa (NISTIR 5078 and FAO-56 Eq. 15–16, as at 10 December 2026)",
+    "columns": ["Relative humidity (%)"],
+    "rows": [
+      {
+        "label": "25 °C wet bulb",
+        "cells": ["67"]
+      },
+      {
+        "label": "20 °C wet bulb",
+        "cells": ["39"]
+      },
+      {
+        "label": "15 °C wet bulb",
+        "cells": ["16"]
+      },
+      {
+        "label": "Relative humidity (%)",
+        "cells": [
+          {
+            "step": "rh"
+          }
+        ]
+      }
+    ]
+  }
+}

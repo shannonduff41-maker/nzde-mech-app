@@ -1,0 +1,77 @@
+{
+  "id": "DE4101.m10.t.warm-and-cool-water",
+  "title": "Mixing two batches of water",
+  "skills": ["DE4101.LO6.s04"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "warm": {
+      "kind": "choice",
+      "values": [0.3, 0.6, 0.8],
+      "unit": "kg"
+    },
+    "cool": {
+      "kind": "choice",
+      "values": [0.2, 0.4, 0.5],
+      "unit": "kg"
+    },
+    "hot": {
+      "kind": "choice",
+      "values": [45, 56, 63]
+    },
+    "cold": {
+      "kind": "choice",
+      "values": [12, 17, 20]
+    }
+  },
+  "stem": "Mix {{warm|kg}} of water at {{hot}} °C with {{cool|kg}} of water at {{cold}} °C. Ignore heat transfer to the vessel and the room. Take lost and gained heat as positive magnitudes.",
+  "steps": [
+    {
+      "id": "final",
+      "prompt": "Calculate the equilibrium temperature.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "unit((warm*hot+cool*cold)/(warm+cool),\"degC\")",
+        "check": "unit(cold+(hot-cold)/(1+cool/warm),\"degC\")",
+        "unit": "°C",
+        "nonZero": true
+      },
+      "workedSolution": "Balance m_w c(T_w − T) against m_c c(T − T_c). Cancel the common specific heat capacity and rearrange. T = [( {{warm|kg}})({{hot}} °C) + ({{cool|kg}})({{cold}} °C)] / ({{warm|kg}} + {{cool|kg}}) = {{final|°C|3sf}}.",
+      "hint": [
+        "Both batches have the same specific heat capacity. Compare the mass on each side of the heat balance.",
+        "T = [( {{warm|kg}})({{hot}} °C) + ({{cool|kg}})({{cold}} °C)] / ({{warm|kg}} + {{cool|kg}})."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{warm|kg}}*{{hot}}+{{cool|kg}}*{{cold}})/({{warm|kg}}+{{cool|kg}})",
+          "result": "{{final|°C|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "ignores-unequal-water-masses",
+          "expr": "unit((hot+cold)/2,\"degC\")",
+          "feedback": "The simple average assumes equal masses. Weight each initial temperature by its mass."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/warm-and-cool-water.golden.json",
+  "calculator": true,
+  "constraints": ["warm != cool"],
+  "derived": {
+    "final": "unit((warm*hot+cool*cold)/(warm+cool),\"degC\")"
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "cold": -14,
+      "warm": 13
+    },
+    "expected": {
+      "rise": 27
+    }
+  },
+  {
+    "params": {
+      "cold": -6,
+      "warm": 24
+    },
+    "expected": {
+      "rise": 30
+    }
+  },
+  {
+    "params": {
+      "cold": 8,
+      "warm": 39
+    },
+    "expected": {
+      "rise": 31
+    }
+  }
+]

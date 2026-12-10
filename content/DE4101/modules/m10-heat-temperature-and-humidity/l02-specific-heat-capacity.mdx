@@ -1,0 +1,53 @@
+---
+id: DE4101.m10.l02
+title: 'Specific heat capacity'
+skills: [DE4101.LO6.s02]
+minutes: 6
+---
+
+import {
+  Check,
+  Cite,
+  FurtherReading,
+  Why,
+  WorkedExample,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+A water bath and a metal part can need very different amounts of energy for the same temperature rise. Heat capacity explains how to compare them.
+
+</Why>
+
+## Sensible heating and cooling
+
+The specific heat capacity $c$ gives the heat needed per kilogram for a one-kelvin rise. Use a representative $c$ over the interval while the material stays in one phase. Multiply it by the sample mass and the temperature change. A signed result is positive for energy entering the sample and negative for energy leaving it.
+
+To estimate heating time at constant net power, divide the energy in joules by the net power in watts. Energy that escapes to the surroundings is unavailable for heating the sample.
+
+<Formula
+  id="sensible-heat"
+  tex="q = m c ΔT"
+  symbols={{
+    q: { unit: 'J', meaning: 'signed heat transferred to the sample' },
+    m: { unit: 'kg', meaning: 'sample mass' },
+    c: { unit: 'J/(kg·K)', meaning: 'specific heat capacity' },
+    ΔT: { unit: 'K', meaning: 'final temperature minus initial temperature' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m10.t.q-mc-dt" seed={410102} />
+
+<Check template="DE4101.m10.t.sensible-cooling" count={1} />
+
+<Check template="DE4101.m10.t.sensible-heating-time" count={1} />
+
+<Check template="DE4101.m10.t.temperature-interval" count={1} />
+
+<Video id="thermal-specific-heat-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="30" pages="314–327" />
+</FurtherReading>

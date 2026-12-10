@@ -1,0 +1,71 @@
+{
+  "id": "DE4101.m10.t.steam-condensation",
+  "title": "Cooling steam to liquid water",
+  "skills": ["DE4101.LO6.s03"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [0.15, 0.22, 0.36],
+      "unit": "kg"
+    },
+    "target": {
+      "kind": "choice",
+      "values": [38, 54, 72]
+    }
+  },
+  "stem": "A heat exchanger cools {{mass|kg}} of saturated steam at 100 °C to water at {{target}} °C. Use 2257 kJ/kg for vaporisation and 4181 J/(kg·K) for liquid water. Report the positive magnitude of heat removed.",
+  "steps": [
+    {
+      "id": "released",
+      "prompt": "Calculate the total heat removed in kJ.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*((2257 kJ/kg)+(4181 J/(kg*deltaK))*(100-target)*1 deltaK)",
+        "check": "mass*((3009.1 kJ/kg)-(334 kJ/kg)-(4.181 kJ/kg)*target)",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Add the energy released by condensation and by cooling the resulting liquid. q = ({{mass|kg}})[2257 kJ/kg + (4.181 kJ/(kg·K))(100 − {{target}}) K] = {{released|kJ|3sf}}.",
+      "hint": [
+        "Start with a phase change at 100 °C, then find the liquid temperature drop.",
+        "q = ({{mass|kg}})[2257 kJ/kg + (4.181 kJ/(kg·K))(100 − {{target}}) K]."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*(2257+4.181*(100-{{target}}))",
+          "result": "{{released|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "condensation-heat-omitted",
+          "expr": "mass*(4181 J/(kg*deltaK))*(100-target)*1 deltaK",
+          "feedback": "The phase change releases heat even at constant temperature."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/steam-condensation.golden.json",
+  "calculator": true,
+  "derived": {
+    "released": "mass*((2257 kJ/kg)+(4181 J/(kg*deltaK))*(100-target)*1 deltaK)"
+  },
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 2
+  }
+}

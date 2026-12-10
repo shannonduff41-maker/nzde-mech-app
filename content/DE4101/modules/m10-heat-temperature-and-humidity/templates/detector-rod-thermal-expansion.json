@@ -1,0 +1,70 @@
+{
+  "id": "DE4101.m10.t.detector-rod-thermal-expansion",
+  "title": "Free expansion of a detector rod",
+  "skills": ["DE4101.LO6.s07"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "length": {
+      "kind": "choice",
+      "values": [0.8, 1.15, 1.6],
+      "unit": "m"
+    },
+    "difference": {
+      "kind": "choice",
+      "values": [20, 32, 46],
+      "unit": "K"
+    }
+  },
+  "stem": "Estimate the free thermal expansion of an electro-mechanical points machine’s steel detector rod. The values are assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise. The length is {{length|m}}, the uniform temperature rise is {{difference|K}} and α = 11.5 × 10⁻⁶ K⁻¹. Assume the rod can expand freely. Take extension as positive.",
+  "steps": [
+    {
+      "id": "extension",
+      "prompt": "Calculate the increase in length in mm.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "(11.5e-6 / deltaK)*length*(difference/(1 K)*1 deltaK)",
+        "check": "((1+11.5e-6*(difference/(1 K)))*length)-length",
+        "unit": "mm",
+        "nonZero": true
+      },
+      "workedSolution": "Multiply the thermal strain αΔT by the original length. ΔL = (11.5 × 10⁻⁶ K⁻¹)({{length|m}})({{difference|K}}) = {{extension|mm|3sf}}.",
+      "hint": [
+        "Calculate the fractional change in length before converting metres to millimetres.",
+        "ΔL = (11.5 × 10⁻⁶ K⁻¹)({{length|m}})({{difference|K}})."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "11.5*10^(-6)*{{length|m}}*{{difference|K}}*1000",
+          "result": "{{extension|mm|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "expands-by-only-one-kelvin",
+          "expr": "(11.5e-6 / deltaK)*length*1 deltaK",
+          "feedback": "Multiply the change per kelvin by the full temperature rise."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "31",
+      "pages": "328–336"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/detector-rod-thermal-expansion.golden.json",
+  "calculator": true,
+  "contexts": ["rail"],
+  "derived": {
+    "extension": "(11.5e-6 / deltaK)*length*(difference/(1 K)*1 deltaK)"
+  },
+  "quick": true
+}

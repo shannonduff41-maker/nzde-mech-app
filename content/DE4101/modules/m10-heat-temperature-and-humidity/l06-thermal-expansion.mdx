@@ -1,0 +1,57 @@
+---
+id: DE4101.m10.l06
+title: 'Thermal expansion'
+skills: [DE4101.LO6.s07]
+minutes: 7
+---
+
+import {
+  Check,
+  Cite,
+  FurtherReading,
+  Why,
+  WorkedExample,
+  Video,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+Many small length changes matter when parts must still fit or move freely after the temperature changes.
+
+</Why>
+
+## Start with strain
+
+A freely moving solid with a positive expansion coefficient grows on warming and shrinks on cooling. Multiply its original length by the thermal strain $\alpha\Delta T$. Use the final temperature minus the initial temperature, with growth positive. A restrained part may develop thermal stress, so the free expansion is only the movement it would have without restraint.
+
+For uniform temperature and isotropic material, every linear dimension scales by $1+\alpha\Delta T$. Area scales by its square and volume by its cube. If $|\alpha\Delta T|$ is small, the area and volume strains are approximately $2\alpha\Delta T$ and $3\alpha\Delta T$.
+
+<Formula
+  id="thermal-length-change"
+  tex="ΔL = \alpha L ΔT"
+  symbols={{
+    ΔL: { unit: 'm', meaning: 'signed length change, positive for growth' },
+    alpha: {
+      label: 'α',
+      unit: 'K⁻¹',
+      meaning: 'linear thermal expansion coefficient',
+    },
+    L: { unit: 'm', meaning: 'original length' },
+    ΔT: { unit: 'K', meaning: 'signed temperature change' },
+  }}
+/>
+
+<WorkedExample template="DE4101.m10.t.linear-expansion" seed={410106} />
+
+<Check template="DE4101.m10.t.area-expansion" count={1} />
+
+<Check template="DE4101.m10.t.volume-expansion" count={1} />
+
+<Check template="DE4101.m10.t.detector-rod-thermal-expansion" count={1} />
+
+<Video id="thermal-expansion-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="31" pages="328–336" />
+</FurtherReading>

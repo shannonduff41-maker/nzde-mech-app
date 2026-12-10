@@ -1,0 +1,69 @@
+{
+  "id": "DE4101.m10.t.q-mc-dt",
+  "title": "Heating a water sample",
+  "skills": ["DE4101.LO6.s02"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "intro",
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [0.4, 0.75, 1.2],
+      "unit": "kg"
+    },
+    "rise": {
+      "kind": "choice",
+      "values": [12, 18, 27],
+      "unit": "K"
+    }
+  },
+  "stem": "A liquid water sample has mass {{mass|kg}} and specific heat capacity 4181 J/(kg·K). Its temperature rises by {{rise|K}} without a change of phase. Take absorbed heat as positive.",
+  "steps": [
+    {
+      "id": "heat",
+      "prompt": "Calculate the heat absorbed in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*(4181 J/(kg*deltaK))*(rise/(1 K)*1 deltaK)",
+        "check": "mass*((4.181 kJ/kg)*(20+rise/(1 K))-(83.62 kJ/kg))",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Multiply mass, specific heat capacity and temperature rise, then convert joules to kilojoules. q = ({{mass|kg}})(4181 J/(kg·K))({{rise|K}}) = {{heat|kJ|3sf}}.",
+      "hint": [
+        "The heat capacity is given for each kilogram and each kelvin.",
+        "q = ({{mass|kg}})(4181 J/(kg·K))({{rise|K}})."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*4181*{{rise|K}}/1000",
+          "result": "{{heat|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "sensible-mass-omitted",
+          "expr": "1 kg*(4181 J/(kg*deltaK))*(rise/(1 K)*1 deltaK)",
+          "feedback": "Multiply the heat per kilogram by the full mass."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/q-mc-dt.golden.json",
+  "calculator": true,
+  "derived": {
+    "heat": "mass*(4181 J/(kg*deltaK))*(rise/(1 K)*1 deltaK)"
+  },
+  "quick": true
+}

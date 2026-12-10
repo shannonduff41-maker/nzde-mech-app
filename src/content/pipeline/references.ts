@@ -595,7 +595,7 @@ export function checkReferences(
     }
     for (const { book: id, line } of citations)
       book(source, ['Cite', 'book'], id, line);
-    for (const { kind, value, line, seed, count } of references) {
+    for (const { kind, value, line, seed, count, columns } of references) {
       switch (kind) {
         case 'video': {
           const entry = c.resources
@@ -654,6 +654,24 @@ export function checkReferences(
         case 'misconception':
           misconception(source, ['Mistake', 'id'], value, line);
           break;
+        case 'property-table': {
+          const tables = c.constants?.data.tables ?? {};
+          const table = Object.hasOwn(tables, value)
+            ? tables[value]
+            : undefined;
+          if (
+            !table ||
+            columns?.some((column) => !Object.hasOwn(table.units, column))
+          ) {
+            issue(
+              source,
+              ['PropertyTable'],
+              `Unknown table or column for "${value}".`,
+              line,
+            );
+          }
+          break;
+        }
         case 'glossary':
           ref(
             source,

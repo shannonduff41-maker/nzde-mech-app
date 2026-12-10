@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m10.t.temperature-interval",
+  "title": "Temperature rise in kelvins",
+  "skills": ["DE4101.LO6.s01", "DE4101.LO6.s02"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "cold": {
+      "kind": "choice",
+      "values": [-14, -6, 8]
+    },
+    "warm": {
+      "kind": "choice",
+      "values": [13, 24, 39]
+    }
+  },
+  "stem": "An outdoor enclosure warms from {{cold}} °C to {{warm}} °C. Take a rise as positive.",
+  "steps": [
+    {
+      "id": "rise",
+      "prompt": "Determine the temperature rise in K.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "(warm-cold)*1 K",
+        "check": "(unit(warm,\"degC\") to K)-(unit(cold,\"degC\") to K)",
+        "unit": "K",
+        "nonZero": true
+      },
+      "workedSolution": "Subtract the starting reading from the final reading. The two scales have the same sized interval. ΔT = [{{warm}} − ({{cold}})] K = {{rise|K|3sf}}.",
+      "hint": [
+        "Compare the two readings on the same scale before taking their difference.",
+        "ΔT = [{{warm}} − ({{cold}})] K."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{warm}}-({{cold}})",
+          "result": "{{rise|K|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "reading-instead-of-interval",
+          "expr": "warm*1 K",
+          "feedback": "The final reading alone is not a temperature change."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/temperature-interval.golden.json",
+  "calculator": true,
+  "derived": {
+    "rise": "(warm-cold)*1 K"
+  },
+  "quick": true
+}

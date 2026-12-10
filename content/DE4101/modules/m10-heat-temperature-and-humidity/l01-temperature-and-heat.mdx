@@ -1,0 +1,44 @@
+---
+id: DE4101.m10.l01
+title: 'Temperature and heat'
+skills: [DE4101.LO6.s01]
+minutes: 5
+---
+
+import {
+  Check,
+  Cite,
+  FurtherReading,
+  Why,
+  WorkedExample,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A temperature probe indicates which way heat would flow. To predict how much energy transfers, you also need to know what is being heated or cooled.
+
+</Why>
+
+## Readings and intervals
+
+**Heat** is energy transferred because of a temperature difference. On contact, net heat flows from warmer to cooler material until the temperatures match. Equal readings tell you that the bodies are in thermal equilibrium. Their masses and total internal energies can still differ.
+
+The kelvin and the degree Celsius have the same interval size. For an absolute reading, add the offset of 273.15 K to the Celsius number to express it in kelvins. Subtract that offset for the reverse conversion. For a change in temperature, subtract the initial reading from the final one on the same scale. The same numerical interval works in K and °C.
+
+A gas-law calculation uses absolute temperature in K.
+
+<WorkedExample template="DE4101.m10.t.temp-convert" seed={410101} />
+
+<Check template="DE4101.m10.t.kelvin-to-celsius" count={1} />
+
+<Check template="DE4101.m10.t.temperature-interval" count={1} />
+
+<Check template="DE4101.m10.t.heat-vs-temperature" count={1} />
+
+<Video id="thermal-energy-temperature-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="30" pages="314–327" />
+  <Cite book="bird-sme" chapter="33" pages="349–360" />
+</FurtherReading>

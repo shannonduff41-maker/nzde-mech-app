@@ -1,0 +1,59 @@
+{
+  "id": "DE4101.m10.t.heat-vs-temperature",
+  "title": "Temperature and energy transfer",
+  "skills": ["DE4101.LO6.s01"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A tall tank and a small jug both contain water at the same temperature.",
+        "Two containers of the same oil have equal thermometer readings. One holds three times as much oil.",
+        "Two copper blocks of unequal mass have reached the same temperature in an insulated box."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "idea",
+      "prompt": "What do the equal readings imply about the two bodies?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "common-error",
+            "text": "They contain equal total internal energy.",
+            "misconception": "equal-temperature-equal-internal-energy"
+          },
+          {
+            "id": "alternative",
+            "text": "The larger body must transfer heat to the smaller one."
+          },
+          {
+            "id": "model",
+            "text": "Neither would supply net heat to the other on contact."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "Heat flows on account of a temperature difference. Equal temperature means thermal equilibrium on contact, even when the bodies have different masses and internal energies.",
+      "hint": [
+        "Distinguish the direction of energy transfer from the size of each body.",
+        "Compare the thermometer readings before deciding whether there is a driving difference."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/heat-vs-temperature.golden.json",
+  "calculator": false,
+  "quick": true
+}

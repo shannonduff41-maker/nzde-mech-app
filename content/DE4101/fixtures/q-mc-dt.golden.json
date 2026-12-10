@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "mass": 0.4,
+      "rise": 12
+    },
+    "expected": {
+      "heat": 20.0688
+    }
+  },
+  {
+    "params": {
+      "mass": 0.75,
+      "rise": 18
+    },
+    "expected": {
+      "heat": 56.4435
+    }
+  },
+  {
+    "params": {
+      "mass": 1.2,
+      "rise": 27
+    },
+    "expected": {
+      "heat": 135.4644
+    }
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "id": "DE4101.m10",
+  "title": "Heat, temperature and humidity",
+  "summary": "Track energy through temperature and phase changes, model heat flow through glazing and insulation, and use measured air conditions to predict condensation.",
+  "outcomes": ["DE4101.LO6"],
+  "skills": [
+    "DE4101.LO6.s01",
+    "DE4101.LO6.s02",
+    "DE4101.LO6.s03",
+    "DE4101.LO6.s04",
+    "DE4101.LO6.s05",
+    "DE4101.LO6.s06",
+    "DE4101.LO6.s07",
+    "DE4101.LO6.s08"
+  ],
+  "prerequisites": ["DE4101.m09"],
+  "estimatedHours": 7,
+  "lessons": [
+    {
+      "id": "DE4101.m10.l01",
+      "file": "l01-temperature-and-heat.mdx",
+      "title": "Temperature and heat",
+      "minutes": 5,
+      "skills": ["DE4101.LO6.s01"],
+      "templates": [
+        "DE4101.m10.t.temp-convert",
+        "DE4101.m10.t.kelvin-to-celsius",
+        "DE4101.m10.t.temperature-interval",
+        "DE4101.m10.t.heat-vs-temperature"
+      ]
+    },
+    {
+      "id": "DE4101.m10.l02",
+      "file": "l02-specific-heat-capacity.mdx",
+      "title": "Specific heat capacity",
+      "minutes": 6,
+      "skills": ["DE4101.LO6.s02"],
+      "templates": [
+        "DE4101.m10.t.q-mc-dt",
+        "DE4101.m10.t.sensible-cooling",
+        "DE4101.m10.t.sensible-heating-time",
+        "DE4101.m10.t.temperature-interval"
+      ]
+    },
+    {
+      "id": "DE4101.m10.l03",
+      "file": "l03-latent-heat.mdx",
+      "title": "Latent heat and heating curves",
+      "minutes": 8,
+      "skills": ["DE4101.LO6.s03", "DE4101.LO6.s02"],
+      "templates": [
+        "DE4101.m10.t.phase-chain",
+        "DE4101.m10.t.ammonia-fusion",
+        "DE4101.m10.t.steam-condensation",
+        "DE4101.m10.t.specific-vs-latent"
+      ]
+    },
+    {
+      "id": "DE4101.m10.l04",
+      "file": "l04-method-of-mixtures.mdx",
+      "title": "Method of mixtures",
+      "minutes": 8,
+      "skills": ["DE4101.LO6.s04"],
+      "templates": [
+        "DE4101.m10.t.ice-in-water-equilibrium",
+        "DE4101.m10.t.warm-and-cool-water",
+        "DE4101.m10.t.mixtures-spot-the-error",
+        "DE4101.m10.t.ice-left-at-equilibrium"
+      ]
+    },
+    {
+      "id": "DE4101.m10.l05",
+      "file": "l05-heat-transfer.mdx",
+      "title": "Conduction, convection and radiation",
+      "minutes": 8,
+      "skills": ["DE4101.LO6.s05", "DE4101.LO6.s06"],
+      "templates": [
+        "DE4101.m10.t.series-wall",
+        "DE4101.m10.t.conduction-window",
+        "DE4101.m10.t.convection-airflow",
+        "DE4101.m10.t.radiation-vacuum",
+        "DE4101.m10.t.modes-describe",
+        "DE4101.m10.t.heater-critique"
+      ]
+    },
+    {
+      "id": "DE4101.m10.l06",
+      "file": "l06-thermal-expansion.mdx",
+      "title": "Thermal expansion",
+      "minutes": 7,
+      "skills": ["DE4101.LO6.s07"],
+      "templates": [
+        "DE4101.m10.t.linear-expansion",
+        "DE4101.m10.t.area-expansion",
+        "DE4101.m10.t.volume-expansion",
+        "DE4101.m10.t.detector-rod-thermal-expansion"
+      ]
+    },
+    {
+      "id": "DE4101.m10.l07",
+      "file": "l07-humidity-of-air.mdx",
+      "title": "Humidity of air",
+      "minutes": 8,
+      "skills": ["DE4101.LO6.s08"],
+      "templates": [
+        "DE4101.m10.t.relative-humidity",
+        "DE4101.m10.t.dew-point",
+        "DE4101.m10.t.wet-dry-bulb-read",
+        "DE4101.m10.t.condensation-explain",
+        "DE4101.m10.t.relative-humidity-heating"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 18,
+    "items": [
+      {
+        "template": "DE4101.m10.t.temp-convert",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m10.t.phase-chain",
+        "difficulty": "exam",
+        "marks": 8
+      },
+      {
+        "template": "DE4101.m10.t.ice-in-water-equilibrium",
+        "difficulty": "exam",
+        "marks": 5
+      },
+      {
+        "template": "DE4101.m10.t.conduction-window",
+        "difficulty": "exam",
+        "marks": 3
+      },
+      {
+        "template": "DE4101.m10.t.linear-expansion",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m10.t.relative-humidity",
+        "difficulty": "exam",
+        "marks": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "DE4101.m10.t.sensible-heating-time",
+  "title": "How long a heater takes",
+  "skills": ["DE4101.LO6.s02"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [2, 4, 6],
+      "unit": "kg"
+    },
+    "rise": {
+      "kind": "choice",
+      "values": [12, 24, 32],
+      "unit": "K"
+    },
+    "power": {
+      "kind": "choice",
+      "values": [200, 300, 600],
+      "unit": "W"
+    }
+  },
+  "stem": "A copper block has mass {{mass|kg}} and specific heat capacity 385 J/(kg·K). Its temperature rises by {{rise|K}} without a change of phase. Take absorbed heat as positive. All of the heater’s {{power|W}} goes into this body.",
+  "steps": [
+    {
+      "id": "heat",
+      "prompt": "Calculate the heat absorbed in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*(385 J/(kg*deltaK))*(rise/(1 K)*1 deltaK)",
+        "check": "mass*((0.385 kJ/kg)*(20+rise/(1 K))-(7.7 kJ/kg))",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Multiply mass, specific heat capacity and temperature rise, then convert joules to kilojoules. q = ({{mass|kg}})(385 J/(kg·K))({{rise|K}}) = {{heat|kJ|3sf}}.",
+      "hint": [
+        "The heat capacity is given for each kilogram and each kelvin.",
+        "q = ({{mass|kg}})(385 J/(kg·K))({{rise|K}})."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*385*{{rise|K}}/1000 STO A",
+          "result": "{{heat|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "sensible-mass-omitted",
+          "expr": "1 kg*(385 J/(kg*deltaK))*(rise/(1 K)*1 deltaK)",
+          "feedback": "Multiply the heat per kilogram by the full mass."
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "prompt": "Determine the heating time in seconds.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$heat/power",
+        "check": "(rise/(1 K)*1 deltaK)/(power/(mass*(385 J/(kg*deltaK))))",
+        "unit": "s",
+        "nonZero": true
+      },
+      "workedSolution": "Divide the required energy in joules by the power in joules per second. t = ({{mass|kg}} × 385 J/(kg·K) × {{rise|K}}) / {{power|W}} = {{time|s|3sf}}.",
+      "hint": [
+        "One watt supplies one joule each second.",
+        "t = ({{mass|kg}} × 385 J/(kg·K) × {{rise|K}}) / {{power|W}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*1000/{{power|W}}",
+          "result": "{{time|s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "net-sensible-heater-power-doubled",
+          "expr": "$heat/(2*power)",
+          "feedback": "Use the net power stated in the question."
+        }
+      ],
+      "followThrough": ["heat"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/sensible-heating-time.golden.json",
+  "calculator": true,
+  "derived": {
+    "heat": "mass*(385 J/(kg*deltaK))*(rise/(1 K)*1 deltaK)",
+    "time": "heat/power"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "DE4101.m10.t.volume-expansion",
+  "title": "Volume change of a block",
+  "skills": ["DE4101.LO6.s07"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "volume": {
+      "kind": "choice",
+      "values": [0.008, 0.017, 0.023],
+      "unit": "m³"
+    },
+    "difference": {
+      "kind": "choice",
+      "values": [16, 24, 35],
+      "unit": "K"
+    }
+  },
+  "stem": "An unrestrained cubic aluminium block has initial volume {{volume|m³}} and linear expansion coefficient 23 × 10⁻⁶ K⁻¹ (assumed for this problem). It warms uniformly by {{difference|K}}. Take expansion as positive and use the small-strain approximation.",
+  "steps": [
+    {
+      "id": "change",
+      "prompt": "Calculate the approximate volume increase in cm³.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "3*23e-6*(difference/(1 K))*volume",
+        "check": "(3 m^3)*nthRoot(volume/(1 m^3),3)^2*(nthRoot(volume/(1 m^3),3)*(23e-6*(difference/(1 K))))",
+        "unit": "cm³",
+        "nonZero": true
+      },
+      "workedSolution": "Expand (1 + αΔT)³ and retain the terms through first order in αΔT. ΔV ≈ 3(23 × 10⁻⁶ K⁻¹)({{difference|K}})({{volume|m³}}) = {{change|cm³|3sf}}.",
+      "hint": [
+        "Count the independent directions in which the volume grows.",
+        "ΔV = 3(23 × 10⁻⁶ K⁻¹)({{difference|K}})({{volume|m³}})."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "3*23*10^(-6)*{{difference|K}}*{{volume|m³}}*1000000",
+          "result": "{{change|cm³|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "volume-from-linear-strain",
+          "expr": "volume*23e-6*(difference/(1 K))",
+          "feedback": "One direction gives the linear strain. This change includes every expanding dimension."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "31",
+      "pages": "328–336"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/volume-expansion.golden.json",
+  "calculator": true,
+  "derived": {
+    "change": "3*23e-6*(difference/(1 K))*volume"
+  }
+}

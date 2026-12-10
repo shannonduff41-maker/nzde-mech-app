@@ -928,6 +928,11 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
 - Accessibility: `<svg role="img" aria-labelledby>` with `<title>` and `<desc>`. `desc` is
   generated from props ("Simply supported beam 8 m long, pin at A, roller at B, 5 kN point
   load 2 m from A…"). Interactive diagrams expose a data table toggle.
+- Thermal diagrams keep their static figures for the gallery and accept optional
+  lesson controls. `HeatingCurve` plots elapsed time at fixed net heater power and
+  lists cumulative energy and time from the same stage data. `WallConduction`
+  edits one layer's thickness and conductivity and recomputes the series profile
+  and heat flow through the supplied area.
 - Visual regression: route `/dev/diagrams` renders every fixture in the selected app theme.
   Both Playwright projects compare each fixture in light and high-contrast with a 0.1%
   pixel tolerance. The e-ink tests check that each SVG uses only black and white paint,
@@ -1169,6 +1174,10 @@ snapshot through the read-only adapter. Older databases still load the migration
 path. The lesson restores progress, notes and bookmarks after the first paint. A first visit uses a short-lived module worker
 to record progress through the same validated repository. The lesson body stays in place
 when progress arrives, and restoration preserves scrolling that has already happened.
+A lesson can render a shared reference table with `PropertyTable`. Its `name` selects
+a table in the shared constants, `props` maps its columns to visible headings, and
+`label` and `caption` identify the disclosure and data. The content validator checks
+the reference and columns. Cells preserve the authored precision.
 Lesson text uses normal document flow on narrow screens. The two-column grid is applied
 when there is room for a side-by-side figure. The lesson problem report opens on demand.
 Module outlines link to the timed checkpoint. A checkpoint offers the calculator when at

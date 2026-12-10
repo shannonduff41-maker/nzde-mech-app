@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m10.t.relative-humidity-heating",
+  "title": "Warm air and relative humidity",
+  "skills": ["DE4101.LO6.s08"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A room warms from 20 °C to 25 °C at constant pressure. No water is added or removed.",
+        "An air sample warms from 25 °C to 30 °C at constant pressure and constant composition.",
+        "A stream of moist air passes through a dry heater at constant pressure. Its temperature rises with no change in water content."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "idea",
+      "prompt": "How does the relative humidity change?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "model",
+            "text": "It falls."
+          },
+          {
+            "id": "common-error",
+            "text": "It rises.",
+            "misconception": "warmer-air-higher-relative-humidity"
+          },
+          {
+            "id": "alternative",
+            "text": "It stays the same."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "The vapour partial pressure stays fixed because pressure and composition stay fixed. Saturation pressure increases with temperature, so the ratio of vapour pressure to saturation pressure decreases.",
+      "hint": [
+        "Decide which of the numerator and denominator in the humidity ratio depends on temperature in this model.",
+        "Use the direction of change of saturation pressure in the table."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "cengel-thermo-9e",
+      "chapter": "14",
+      "section": "14-2"
+    },
+    {
+      "book": "nist-water-saturation",
+      "section": "Table 1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/relative-humidity-heating.golden.json",
+  "calculator": false,
+  "quick": true
+}

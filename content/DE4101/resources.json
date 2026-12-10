@@ -961,5 +961,117 @@
       "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
       "term": "Spring 2007"
     }
+  },
+  {
+    "id": "thermal-energy-temperature-video",
+    "type": "youtube",
+    "videoId": "-7Gl-yKF6Y4",
+    "title": "Thermal energy, temperature, and heat | Khan Academy",
+    "channel": "Khan Academy",
+    "topic": "DE4101.LO6.s01",
+    "paper": "DE4101",
+    "whyWatch": "See why energy transferred as heat and a thermometer reading describe different things.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Thermal energy, temperature, and heat | Khan Academy",
+    "verifiedChannel": "Khan Academy"
+  },
+  {
+    "id": "thermal-specific-heat-video",
+    "type": "youtube",
+    "videoId": "GNelfJ6IAJw",
+    "title": "Specific heat capacity | Khan Academy",
+    "channel": "Khan Academy",
+    "topic": "DE4101.LO6.s02",
+    "paper": "DE4101",
+    "whyWatch": "Follow the units in a worked sensible heat calculation.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Specific heat capacity | Khan Academy",
+    "verifiedChannel": "Khan Academy"
+  },
+  {
+    "id": "thermal-heating-curve-video",
+    "type": "youtube",
+    "videoId": "MqAVc_XaIXQ",
+    "title": "Heating curve for water | Thermodynamics | AP Chemistry | Khan Academy",
+    "channel": "Khan Academy",
+    "topic": "DE4101.LO6.s03",
+    "paper": "DE4101",
+    "whyWatch": "Distinguish the sloping segments from the constant-temperature plateaux on a water heating curve.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Heating curve for water | Thermodynamics | AP Chemistry | Khan Academy",
+    "verifiedChannel": "Khan Academy"
+  },
+  {
+    "id": "thermal-calorimetry-video",
+    "type": "youtube",
+    "videoId": "6uLKZSoHnrc",
+    "title": "Lec 7 | MIT 5.60 Thermodynamics & Kinetics, Spring 2008",
+    "channel": "MIT OpenCourseWare",
+    "topic": "DE4101.LO6.s04",
+    "paper": "DE4101",
+    "whyWatch": "Extension. See how an insulated calorimeter uses the energy balance to connect a reaction to a measured temperature change.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Lec 7 | MIT 5.60 Thermodynamics & Kinetics, Spring 2008",
+    "verifiedChannel": "MIT OpenCourseWare"
+  },
+  {
+    "id": "thermal-transfer-modes-video",
+    "type": "youtube",
+    "videoId": "_vM3HQPx3iE",
+    "title": "Thermal conduction, convection, and radiation | Grade 11 | Physics | NCERT | Khan Academy(IN accent)",
+    "channel": "Khan Academy India - English",
+    "topic": "DE4101.LO6.s05",
+    "paper": "DE4101",
+    "whyWatch": "Use everyday examples to distinguish the mechanisms that carry heat.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Thermal conduction, convection, and radiation | Grade 11 | Physics | NCERT | Khan Academy(IN accent)",
+    "verifiedChannel": "Khan Academy India - English"
+  },
+  {
+    "id": "thermal-expansion-video",
+    "type": "youtube",
+    "videoId": "wT2ylH3wskE",
+    "title": "Linear expansion | Class 11 (India) | Physics | Khan Academy",
+    "channel": "Khan Academy India - English",
+    "topic": "DE4101.LO6.s07",
+    "paper": "DE4101",
+    "whyWatch": "Connect the expansion coefficient to the temperature rise and original length.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Linear expansion | Class 11 (India) | Physics | Khan Academy",
+    "verifiedChannel": "Khan Academy India - English"
+  },
+  {
+    "id": "thermal-humidity-video",
+    "type": "youtube",
+    "videoId": "ON2c6KN11HI",
+    "title": "Dew point and Humidity | Heat | MH Grade 10 | Science | Khan Academy",
+    "channel": "Khan Academy India - English",
+    "topic": "DE4101.LO6.s08",
+    "paper": "DE4101",
+    "whyWatch": "Connect dew point and humidity to droplets forming on a cold surface.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Dew point and Humidity | Heat | MH Grade 10 | Science | Khan Academy",
+    "verifiedChannel": "Khan Academy India - English"
+  },
+  {
+    "id": "thermal-conduction-ocw",
+    "type": "ocw",
+    "url": "https://ocw.mit.edu/courses/2-051-introduction-to-heat-transfer-fall-2015/pages/readings/",
+    "courseNumber": "2.051",
+    "courseTitle": "Introduction to Heat Transfer",
+    "section": "Readings on steady-state conduction and thermal resistance",
+    "resourceKind": "notes",
+    "level": "extension",
+    "topic": "DE4101.LO6.s06",
+    "paper": "DE4101",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Readings | Introduction to Heat Transfer | Mechanical Engineering | MIT OpenCourseWare",
+    "attribution": {
+      "publisher": "MIT OpenCourseWare",
+      "source": "https://ocw.mit.edu",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "term": "Fall 2015"
+    }
   }
 ]

@@ -1,0 +1,115 @@
+{
+  "id": "DE4101.m10.t.conduction-window",
+  "title": "Steady heat loss through glazing",
+  "skills": ["DE4101.LO6.s06", "DE4101.LO6.s05"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "panes": {
+      "kind": "choice",
+      "values": [2, 3, 4]
+    },
+    "area": {
+      "kind": "choice",
+      "values": [0.8, 1.1, 1.4],
+      "unit": "m²"
+    },
+    "depth": {
+      "kind": "choice",
+      "values": [4, 5, 6],
+      "unit": "mm"
+    },
+    "difference": {
+      "kind": "choice",
+      "values": [8, 12, 16],
+      "unit": "K"
+    }
+  },
+  "stem": "A window has {{panes}} identical single-glazed panes side by side, each {{area|m²}} and {{depth|mm}} thick. The inner glass face is {{difference|K}} warmer than the outer face. Use k = 0.79 W/(m·K), neglect edge effects and take outward heat flow as positive.",
+  "steps": [
+    {
+      "id": "rate",
+      "prompt": "Calculate the total steady conductive heat loss in kW.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "panes*(0.79 W/(m*deltaK))*area*(difference/(1 K)*1 deltaK)/depth",
+        "check": "(difference/(1 K)*1 deltaK)/(depth/(panes*area*(0.79 W/(m*deltaK))))",
+        "unit": "kW",
+        "nonZero": true
+      },
+      "workedSolution": "Each pane is a parallel heat path. Use the total glass area, and take the temperature drop from hot to cold. Q̇ = (0.79 W/(m·K))({{panes}} × {{area|m²}})({{difference|K}}) / {{depth|m}} = {{rate|kW|3sf}}.",
+      "hint": [
+        "The panes are side by side. Decide which dimension adds when more panes are present.",
+        "Q̇ = (0.79 W/(m·K))({{panes}} × {{area|m²}})({{difference|K}}) / {{depth|m}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{panes}}*0.79*{{area|m²}}*{{difference|K}}/{{depth|mm}}",
+          "result": "{{rate|kW|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "omits-glazing-area",
+          "expr": "0.5*panes*(0.79 W/(m*deltaK))*area*(difference/(1 K)*1 deltaK)/depth",
+          "feedback": "Include the full area of every pane and use the glass thickness."
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "prompt": "Identify the heat transfer mode within the solid glass.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "model",
+            "text": "Conduction"
+          },
+          {
+            "id": "common-error",
+            "text": "Convection",
+            "misconception": "glass-treated-as-flowing-fluid"
+          },
+          {
+            "id": "alternative",
+            "text": "Radiation"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "Heat passes through the glass via microscopic transfer within the solid. The temperature difference in the model is across the two glass faces.",
+      "hint": [
+        "Focus on the path within the glass instead of the room air.",
+        "Consider whether any material moves bodily from one glass face to the other."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    },
+    {
+      "book": "moaveni-6e",
+      "chapter": "11",
+      "section": "11.2"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/conduction-window.golden.json",
+  "calculator": true,
+  "derived": {
+    "rate": "panes*(0.79 W/(m*deltaK))*area*(difference/(1 K)*1 deltaK)/depth"
+  },
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 3
+  }
+}

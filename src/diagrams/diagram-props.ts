@@ -340,20 +340,48 @@ export const diagramSchemas = {
       fusion: positive,
       vaporisation: positive,
     }),
-  }),
-  'thermal/WallConduction': z.strictObject({
-    layers: z
-      .array(
-        z.strictObject({
-          name: text,
-          thickness: positive,
-          conductivity: positive,
-        }),
+    interactive: sliderRange
+      .extend({ initial: positive })
+      .refine(
+        ({ initial, min, max }) => initial >= min && initial <= max,
+        'The power range must include the starting power.',
       )
-      .min(1),
-    left: number,
-    right: number,
+      .optional(),
   }),
+  'thermal/WallConduction': z
+    .strictObject({
+      layers: z
+        .array(
+          z.strictObject({
+            name: text,
+            thickness: positive,
+            conductivity: positive,
+          }),
+        )
+        .min(1),
+      left: number,
+      right: number,
+      interactive: z
+        .strictObject({
+          layer: z.int().nonnegative(),
+          thickness: sliderRange,
+          conductivity: sliderRange,
+          area: positive,
+        })
+        .optional(),
+    })
+    .refine(({ layers, interactive }) => {
+      if (!interactive) return true;
+      const layer = layers[interactive.layer];
+      if (!layer) return false;
+      const millimetres = layer.thickness * 1000;
+      return (
+        millimetres >= interactive.thickness.min &&
+        millimetres <= interactive.thickness.max &&
+        layer.conductivity >= interactive.conductivity.min &&
+        layer.conductivity <= interactive.conductivity.max
+      );
+    }, 'Select a wall layer whose starting thickness and conductivity are within the slider ranges.'),
   'drawing/IsoView': z.strictObject({
     voxels,
     millimetresPerUnit: positive.optional(),

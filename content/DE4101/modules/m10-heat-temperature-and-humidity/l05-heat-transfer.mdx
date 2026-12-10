@@ -1,0 +1,86 @@
+---
+id: DE4101.m10.l05
+title: 'Conduction, convection and radiation'
+skills: [DE4101.LO6.s05, DE4101.LO6.s06]
+minutes: 8
+---
+
+import {
+  Check,
+  Cite,
+  FurtherReading,
+  Why,
+  WorkedExample,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A warm room loses heat through its windows and walls. A steady wall model helps explain what extra insulation changes and what a heater calculation still needs.
+
+</Why>
+
+## Follow the path from warm to cool
+
+**Conduction** transfers energy within material. **Convection** involves moving fluid. **Radiation** transfers energy by electromagnetic waves.
+
+For steady one-dimensional conduction, use the temperature difference between the solid faces. Layers on the same path carry the same heat rate, so add their resistances $d/(kA)$ and divide the full face-to-face temperature drop by that sum. Side-by-side panes provide separate paths, so add their heat rates.
+
+A room-to-outdoors calculation also needs the air-to-surface resistances. For heater sizing, include the rest of the building and air exchange. Double glazing adds resistance between the panes.
+
+<Formula
+  id="conductive-heat-rate"
+  tex="\dot{Q} = \frac{k A ΔT}{d}"
+  symbols={{
+    Qdot: {
+      label: 'Q̇',
+      unit: 'W',
+      meaning: 'steady heat flow rate, positive from hot to cold',
+    },
+    k: { unit: 'W/(m·K)', meaning: 'thermal conductivity' },
+    A: { unit: 'm²', meaning: 'cross-sectional area normal to heat flow' },
+    ΔT: { unit: 'K', meaning: 'temperature drop between solid faces' },
+    d: { unit: 'm', meaning: 'layer thickness' },
+  }}
+/>
+
+<Figure
+  component="thermal/WallConduction"
+  props={{
+    layers: [
+      { name: 'Brick', thickness: 0.1, conductivity: 0.7 },
+      { name: 'Insulation', thickness: 0.05, conductivity: 0.05 },
+    ],
+    left: 24,
+    right: 8,
+    interactive: {
+      layer: 1,
+      thickness: { min: 25, max: 100, step: 5 },
+      conductivity: { min: 0.025, max: 0.1, step: 0.005 },
+      area: 2,
+    },
+  }}
+  caption="Change the thickness or conductivity of the insulation at fixed surface temperatures. More resistance lowers the total heat flow. The layer table gives each right-face temperature, so the first row shows the interface."
+  alt="Temperature falls through a brick layer and an insulation layer. The live table gives the dimensions, conductivities and face temperatures as each insulation slider changes."
+/>
+
+<WorkedExample template="DE4101.m10.t.series-wall" seed={410150} />
+
+<Check template="DE4101.m10.t.conduction-window" count={1} />
+
+<Check template="DE4101.m10.t.convection-airflow" count={1} />
+
+<Check template="DE4101.m10.t.radiation-vacuum" count={1} />
+
+<Check template="DE4101.m10.t.modes-describe" count={1} />
+
+<Check template="DE4101.m10.t.heater-critique" count={1} />
+
+<Video id="thermal-transfer-modes-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="30" pages="314–327" />
+  <Cite book="moaveni-6e" chapter="11" section="11.2" />
+</FurtherReading>

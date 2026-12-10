@@ -171,5 +171,23 @@
     "title": "Electrical Wiring Work in Domestic Installations (NZECP 51:2004)",
     "authors": ["WorkSafe New Zealand"],
     "year": 2004
+  },
+  "nist-water-saturation": {
+    "title": "Thermodynamic Properties of Water: Tabulation from the IAPWS Formulation 1995",
+    "authors": ["A. H. Harvey"],
+    "year": 1998,
+    "publisher": "National Institute of Standards and Technology"
+  },
+  "nbs-ammonia": {
+    "title": "The Equation of State for Ammonia",
+    "authors": ["L. Haar", "J. Gallagher"],
+    "year": 1977,
+    "publisher": "National Bureau of Standards"
+  },
+  "fao-psychrometer": {
+    "title": "Crop Evapotranspiration: Guidelines for Computing Crop Water Requirements",
+    "authors": ["R. G. Allen", "L. S. Pereira", "D. Raes", "M. Smith"],
+    "year": 1998,
+    "publisher": "Food and Agriculture Organization of the United Nations"
   }
 }

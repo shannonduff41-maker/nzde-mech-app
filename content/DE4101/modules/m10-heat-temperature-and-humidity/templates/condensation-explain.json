@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m10.t.condensation-explain",
+  "title": "Explain surface condensation",
+  "skills": ["DE4101.LO6.s08"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "On a winter morning, droplets form on the room-facing surface of a cool window.",
+        "A cold water line in a humid room becomes wet on the outside even though it has no leak.",
+        "A sealed metal container brought into a warmer humid room collects droplets on its exterior."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Explain how the surface temperature and the dew point of the air account for the droplets.",
+      "marks": 2,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "The surface cools the adjacent air below its dew point. At the lower temperature the local equilibrium vapour pressure is below the vapour pressure in the incoming air, so some water vapour condenses on the surface.",
+        "keyPoints": [
+          {
+            "text": "Compares the surface temperature with the air’s dew point.",
+            "marks": 1
+          },
+          {
+            "text": "Explains that cooling to saturation leads to condensation when cooling continues.",
+            "marks": 1
+          }
+        ],
+        "rubric": {
+          "kind": "descriptive",
+          "count": 2,
+          "marksPerPoint": 1
+        }
+      },
+      "workedSolution": "The surface cools the adjacent air below its dew point. At the lower temperature the local equilibrium vapour pressure is below the vapour pressure in the incoming air, so some water vapour condenses on the surface.",
+      "hint": [
+        "Consider the narrow layer of air touching the surface.",
+        "Compare the vapour in that air with the saturation pressure at the cooler temperature."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "cengel-thermo-9e",
+      "chapter": "14",
+      "section": "14-2"
+    },
+    {
+      "book": "nist-water-saturation",
+      "section": "Table 1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/condensation-explain.golden.json",
+  "calculator": false,
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 2
+  }
+}

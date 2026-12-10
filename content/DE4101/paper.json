@@ -333,7 +333,8 @@
     "DE4101.m06",
     "DE4101.m07",
     "DE4101.m08",
-    "DE4101.m09"
+    "DE4101.m09",
+    "DE4101.m10"
   ],
   "books": [
     "bird-sme",
@@ -354,6 +355,9 @@
     "ewrb-register",
     "worksafe-lockouts",
     "ewrb-men",
-    "worksafe-protection"
+    "worksafe-protection",
+    "nist-water-saturation",
+    "nbs-ammonia",
+    "fao-psychrometer"
   ]
 }

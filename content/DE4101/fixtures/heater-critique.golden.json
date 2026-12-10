@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A designer uses the difference between room and outdoor air temperatures directly across the glass when estimating a heater load."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "A first-pass heater estimate treats the indoor air temperature as the temperature of the inside face of a single pane."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "For a room above outdoor temperature, a calculation counts only a thin pane and uses the whole indoor-to-outdoor air temperature drop across it."
+    },
+    "expected": {
+      "explain": null
+    }
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "mass": 2,
+      "rise": 12,
+      "power": 200
+    },
+    "expected": {
+      "heat": 9.24,
+      "time": 46.2
+    }
+  },
+  {
+    "params": {
+      "mass": 4,
+      "rise": 24,
+      "power": 300
+    },
+    "expected": {
+      "heat": 36.96,
+      "time": 123.2
+    }
+  },
+  {
+    "params": {
+      "mass": 6,
+      "rise": 32,
+      "power": 600
+    },
+    "expected": {
+      "heat": 73.92,
+      "time": 123.2
+    }
+  }
+]

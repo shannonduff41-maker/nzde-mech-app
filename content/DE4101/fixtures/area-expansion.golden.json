@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "area": 0.45,
+      "difference": 18
+    },
+    "expected": {
+      "change": 3.726
+    }
+  },
+  {
+    "params": {
+      "area": 0.7,
+      "difference": 27
+    },
+    "expected": {
+      "change": 8.694
+    }
+  },
+  {
+    "params": {
+      "area": 1.1,
+      "difference": 40
+    },
+    "expected": {
+      "change": 20.24
+    }
+  }
+]

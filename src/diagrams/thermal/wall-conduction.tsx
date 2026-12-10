@@ -1,18 +1,24 @@
+import { useState } from 'react';
+
 import { Diagram } from '../diagram';
 import { Dot, Line, WorldLabel, valueText } from '../drawing';
 import { wallProfile } from './thermal-model';
+import { ThermalSlider } from './thermal-slider';
+import { DiagramData } from '../mechanics/diagram-data';
 import { Hatch } from '../primitives/hatch';
 import { WorldPath } from '../primitives/world-path';
 
+import type { ThermalRange } from './thermal-slider';
 import type { DiagramMode } from '../theme';
 import type { WallLayer } from './thermal-model';
 
 /** Draw the steady temperature profile through a planar wall on an equal distance scale. */
 export function WallConduction({
-  layers,
+  layers: initialLayers,
   left,
   right,
   mode,
+  interactive,
 }: {
   layers: readonly WallLayer[];
   /** Surface temperature in °C. */
@@ -20,7 +26,28 @@ export function WallConduction({
   /** Surface temperature in °C. */
   right: number;
   mode: DiagramMode;
+  interactive?: {
+    layer: number;
+    /** Slider range in mm. */
+    thickness: ThermalRange;
+    conductivity: ThermalRange;
+    /** Common area in m². */
+    area: number;
+  };
 }) {
+  const [thickness, setThickness] = useState<number>();
+  const [conductivity, setConductivity] = useState<number>();
+  const layers = initialLayers.map((layer, index) =>
+    index === interactive?.layer
+      ? {
+          ...layer,
+          thickness:
+            thickness === undefined ? layer.thickness : thickness / 1000,
+          conductivity: conductivity ?? layer.conductivity,
+        }
+      : layer,
+  );
+  const selected = interactive && layers[interactive.layer];
   const { points, heatFlux } = wallProfile(layers, left, right);
   const length = points.at(-1)?.x ?? 1;
   const difference = Math.abs(left - right);
@@ -30,7 +57,7 @@ export function WallConduction({
       ? 0.65 + ((temperature - Math.min(left, right)) * 2.7) / difference
       : 2;
   const profile = points.map((point) => ({ x: x(point.x), y: y(point.y) }));
-  return (
+  const drawing = (
     <Diagram
       title="Steady conduction through a layered wall"
       mode={mode}
@@ -71,5 +98,44 @@ export function WallConduction({
       <WorldLabel at={{ x: 7, y: 0 }} dy={13} text={valueText(length)} />
       <WorldLabel at={{ x: 3.5, y: 0 }} dy={26} text="Distance (m)" />
     </Diagram>
+  );
+  if (!interactive || !selected) return drawing;
+  return (
+    <>
+      {drawing}
+      <ThermalSlider
+        label={`${selected.name} thickness`}
+        unit="mm"
+        spokenUnit="millimetres"
+        range={interactive.thickness}
+        value={thickness ?? selected.thickness * 1000}
+        onChange={setThickness}
+      />
+      <ThermalSlider
+        label={`${selected.name} conductivity`}
+        unit="W/(m·K)"
+        spokenUnit="watts per metre kelvin"
+        range={interactive.conductivity}
+        value={selected.conductivity}
+        onChange={setConductivity}
+      />
+      <p>
+        Heat flow through {valueText(interactive.area)} m² is{' '}
+        <strong>{valueText(Math.abs(heatFlux * interactive.area))} W</strong>
+        {heatFlux === 0
+          ? '.'
+          : ` towards the ${heatFlux > 0 ? 'right' : 'left'}.`}
+      </p>
+      <DiagramData
+        title="Wall layers"
+        columns={['Layer', 'd (mm)', 'k (W/(m·K))', 'Right face (°C)']}
+        rows={layers.map((layer, index) => [
+          layer.name,
+          valueText(layer.thickness * 1000),
+          valueText(layer.conductivity),
+          valueText(points[index + 1]?.y ?? right),
+        ])}
+      />
+    </>
   );
 }

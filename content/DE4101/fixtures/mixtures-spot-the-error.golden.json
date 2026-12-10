@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "An ice cube at 0 °C melts completely in a larger batch of warm water. A student writes m_w c(T_w − T) = m_i c(T − 0 °C)."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "In an insulated drink container, ice at 0 °C disappears. The calculation for heat gained includes only warming the melted water."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A learner models ice at 0 °C added to warm water in an insulated cup. Both end at the same temperature above 0 °C. The learner accounts only for the temperature changes."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  }
+]

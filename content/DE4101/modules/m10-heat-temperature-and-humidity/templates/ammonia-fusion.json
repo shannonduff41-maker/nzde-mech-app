@@ -1,0 +1,76 @@
+{
+  "id": "DE4101.m10.t.ammonia-fusion",
+  "title": "Melting a sample of ammonia",
+  "skills": ["DE4101.LO6.s03"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "material": {
+      "kind": "table",
+      "table": "latentHeat",
+      "keyColumn": "material"
+    },
+    "mass": {
+      "kind": "choice",
+      "values": [0.24, 0.48, 0.72],
+      "unit": "kg"
+    }
+  },
+  "stem": "A theoretical sample of solid ammonia has mass {{mass|kg}}. Use the supplied data-sheet melting point of {{material_meltingPoint|°C}} and the specific latent heat of fusion of {{material_fusion|kJ/kg}}. The sample starts at the melting point and absorbs heat.",
+  "steps": [
+    {
+      "id": "heat",
+      "prompt": "Calculate the heat absorbed before the ammonia has just finished melting.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*material_fusion",
+        "check": "(mass/(1 kg))*((material_fusion/(1 kJ/kg))*1000)*1 J",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Use latent heat of fusion because only the phase changes. q = ({{mass|kg}})({{material_fusion|kJ/kg}}) = {{heat|kJ|3sf}}.",
+      "hint": [
+        "There is no sensible heating from the initial state to the melting point.",
+        "q = ({{mass|kg}})({{material_fusion|kJ/kg}})."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*{{material_fusion|kJ/kg}}",
+          "result": "{{heat|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "fusion-with-vaporisation",
+          "expr": "mass*material_vaporisation",
+          "feedback": "The material changes from solid to liquid. Use the fusion data."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    },
+    {
+      "book": "nbs-ammonia",
+      "section": "2"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/ammonia-fusion.golden.json",
+  "calculator": true,
+  "constraints": [
+    "material_meltingPoint > unit(-76,\"degC\") and material_meltingPoint < unit(-74,\"degC\")"
+  ],
+  "derived": {
+    "heat": "mass*material_fusion"
+  },
+  "quick": true
+}

@@ -173,7 +173,7 @@ beforeAll(async () => {
   coverage = measureCoverage(catalogue, issue);
 });
 
-test('covers the authored LO1–LO5 skills, with worked examples, checkpoints and Quick 5 banks', () => {
+test('covers the authored LO1–LO6 skills, with worked examples, checkpoints and Quick 5 banks', () => {
   const modules = [...catalogue.modules.values()]
     .map(({ data }) => data)
     .filter(({ id }) => id.startsWith('DE4101.'));
@@ -194,6 +194,7 @@ test('covers the authored LO1–LO5 skills, with worked examples, checkpoints an
     [6, 20, 5, 20],
     [6, 30, 7, 32],
     [5, 13, 6, 7],
+    [7, 18, 6, 19],
   ]);
   const paper = coverage.find(({ code }) => code === 'DE4101');
   for (const [outcome, count] of [
@@ -202,6 +203,7 @@ test('covers the authored LO1–LO5 skills, with worked examples, checkpoints an
     [3, 8],
     [4, 8],
     [5, 8],
+    [6, 8],
   ] as const) {
     const skills = paper?.outcomes.find(
       ({ id }) => id === `DE4101.LO${String(outcome)}`,
@@ -218,7 +220,11 @@ test('covers the authored LO1–LO5 skills, with worked examples, checkpoints an
     // fluids module keeps no hydraulic rail items. Its rail share may fall below 15%.
     // The P1-29.2 brief also exempts the NZ electricity system: there is no
     // natural points-machine mechanism in this module.
-    const railFloor = ['DE4101.m07', 'DE4101.m09'].includes(id) ? 0 : 0.15;
+    // The P1-29.3 brief permits M10 below the floor. Free rod expansion fits the
+    // module, while adding rail contexts to mixtures, glazing or humidity does not.
+    const railFloor = ['DE4101.m07', 'DE4101.m09', 'DE4101.m10'].includes(id)
+      ? 0
+      : 0.15;
     const templates = [...catalogue.templates.values()]
       .map(({ data }) => data)
       .filter((data) => data.id.startsWith(`${id}.t.`));
@@ -658,5 +664,90 @@ test('shows the measured hydrostatic heads and directions for five seeds', () =>
     const head = item.params.head;
     if (typeof head !== 'object') throw new Error('Expected a barometer head.');
     expect(atmosphere / (density * 9.81)).toBeCloseTo(head.toNumber('m'), 12);
+  }
+});
+
+test('verifies the ice-mixture equilibrium by bisecting the heat balance', () => {
+  const data = catalogue.templates.get(
+    'DE4101.m10.t.ice-in-water-equilibrium',
+  )?.data;
+  if (!data) throw new Error('Missing ice-mixture template.');
+  for (let seed = 0; seed < 500; seed++) {
+    const item = present(data, seed);
+    const { warm, ice, initialWater, initialIce } = item.params;
+    if (
+      typeof warm !== 'object' ||
+      typeof ice !== 'object' ||
+      typeof initialWater !== 'number' ||
+      typeof initialIce !== 'number'
+    )
+      throw new Error('Missing mixture data.');
+    const warmKg = warm.toNumber('kg');
+    const iceKg = ice.toNumber('kg');
+    const balance = (temperature: number) =>
+      warmKg * 4181 * (initialWater - temperature) -
+      iceKg * (2110 * (0 - initialIce) + 334_000 + 4181 * temperature);
+    let lower = 0;
+    let upper = initialWater;
+    expect(balance(lower)).toBeGreaterThan(0);
+    expect(balance(upper)).toBeLessThan(0);
+    for (let iteration = 0; iteration < 45; iteration++) {
+      const trial = (lower + upper) / 2;
+      if (balance(trial) > 0) lower = trial;
+      else upper = trial;
+    }
+    const model = item.steps[1]?.expected;
+    if (!model || typeof model !== 'object' || Array.isArray(model))
+      throw new Error('Missing modelled equilibrium.');
+    expect(model.toNumber('degC')).toBeCloseTo((lower + upper) / 2, 10);
+  }
+});
+
+test('matches humidity lookup values to the shared water data and psychrometer calculation', () => {
+  const tables = catalogue.constants?.data.tables;
+  if (!tables) throw new Error('Missing constants.');
+  for (const id of ['relative-humidity', 'dew-point']) {
+    const table = catalogue.templates.get(`DE4101.m10.t.${id}`)?.data.table;
+    expect(table?.rows).toHaveLength(6);
+    for (const { label, cells } of table?.rows ?? []) {
+      const value = cells[0];
+      if (typeof value !== 'string') continue;
+      const recorded = tables.waterSaturationPressure?.rows.find(
+        ({ temperature }) => `${String(temperature)} °C` === label,
+      );
+      expect(recorded?.pressure).toBe(Number(value));
+    }
+  }
+  const rows = tables.ventilatedPsychrometer?.rows ?? [];
+  expect(rows).toHaveLength(3);
+  for (const row of rows) {
+    const wetPressure = tables.waterSaturationPressure?.rows.find(
+      ({ temperature }) => temperature === row.wetBulb,
+    )?.pressure;
+    if (typeof wetPressure !== 'number' || typeof row.depression !== 'number')
+      throw new Error('Missing reference pressure or temperature change.');
+    const vapourPressure = wetPressure - 0.000662 * 101.3 * row.depression;
+    expect(row.pressure).toBe(wetPressure);
+    expect(row.rh).toBe(Math.round((100 * vapourPressure) / 4.247));
+  }
+});
+
+test('requires the converted reading in the requested scale', () => {
+  for (const [id, stepId, given, unit] of [
+    ['temp-convert', 'kelvin', 'celsius', '°C'],
+    ['kelvin-to-celsius', 'celsius', 'absolute', 'K'],
+  ] as const) {
+    const data = catalogue.templates.get(`DE4101.m10.t.${id}`)?.data;
+    if (!data) throw new Error('Missing conversion template.');
+    const item = present(data, 2026);
+    const quantity = item.params[given];
+    if (quantity === undefined || typeof quantity === 'string')
+      throw new Error('Missing given temperature.');
+    const reading =
+      typeof quantity === 'number' ? quantity : quantity.toNumber(unit);
+    expect(
+      markItem(item, [response(stepId, `${String(reading)} ${unit}`)]).awarded,
+    ).toBe(0);
+    expect(markItem(item, models(item)).awarded).toBe(1);
   }
 });

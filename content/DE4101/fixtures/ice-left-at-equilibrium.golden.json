@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "warm": 0.2,
+      "ice": 0.18,
+      "initialWater": 12
+    },
+    "expected": {
+      "left": 0.1499568862275449
+    }
+  },
+  {
+    "params": {
+      "warm": 0.25,
+      "ice": 0.21,
+      "initialWater": 15
+    },
+    "expected": {
+      "left": 0.16305763473053891
+    }
+  },
+  {
+    "params": {
+      "warm": 0.32,
+      "ice": 0.24,
+      "initialWater": 18
+    },
+    "expected": {
+      "left": 0.16789652694610777
+    }
+  }
+]
