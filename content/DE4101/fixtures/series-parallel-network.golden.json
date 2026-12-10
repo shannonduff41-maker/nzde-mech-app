@@ -1,0 +1,53 @@
+[
+  {
+    "params": {
+      "V": 24,
+      "R1": 27,
+      "R2": 10,
+      "R3": 12,
+      "R4": 22,
+      "layout": "R₁ is in series with a parallel group. One branch is R₂ and R₃ in series and the other branch is R₄."
+    },
+    "expected": {
+      "total": 38.0,
+      "current": 0.631578947368421,
+      "group": 6.947368421052631,
+      "branch": 0.3157894736842105,
+      "power": 10.770083102493073
+    }
+  },
+  {
+    "params": {
+      "V": 12,
+      "R1": 10,
+      "R2": 27,
+      "R3": 33,
+      "R4": 120,
+      "layout": "R₁ is in series with a parallel group. One branch is R₂ and R₃ in series and the other branch is R₄."
+    },
+    "expected": {
+      "total": 50.0,
+      "current": 0.24,
+      "group": 9.6,
+      "branch": 0.16,
+      "power": 0.576
+    }
+  },
+  {
+    "params": {
+      "V": 48,
+      "R1": 56,
+      "R2": 82,
+      "R3": 68,
+      "R4": 150,
+      "layout": "R₁ is in series with a parallel group. One branch is R₂ and R₃ in series and the other branch is R₄."
+    },
+    "expected": {
+      "total": 131.0,
+      "current": 0.366412213740458,
+      "group": 27.480916030534353,
+      "branch": 0.183206106870229,
+      "power": 7.518442981178252
+    }
+  }
+]

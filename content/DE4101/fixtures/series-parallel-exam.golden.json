@@ -1,0 +1,56 @@
+[
+  {
+    "params": {
+      "V": 48,
+      "R1": 12,
+      "R2": 33,
+      "R3": 33,
+      "R4": 33,
+      "R5": 15,
+      "layout": "R₁ and R₅ are in series with a parallel group of R₂, R₃ and R₄."
+    },
+    "expected": {
+      "total": 38.0,
+      "current": 1.263157894736842,
+      "group": 13.894736842105262,
+      "branch": 0.42105263157894735,
+      "power": 19.14681440443213
+    }
+  },
+  {
+    "params": {
+      "V": 24,
+      "R1": 10,
+      "R2": 47,
+      "R3": 68,
+      "R4": 100,
+      "R5": 22,
+      "layout": "R₁ and R₅ are in series with a parallel group of R₂, R₃ and R₄."
+    },
+    "expected": {
+      "total": 53.747414262384325,
+      "current": 0.4465331091619908,
+      "group": 9.710940506816293,
+      "branch": 0.20661575546417643,
+      "power": 1.9939181757787439
+    }
+  },
+  {
+    "params": {
+      "V": 12,
+      "R1": 18,
+      "R2": 120,
+      "R3": 180,
+      "R4": 220,
+      "R5": 27,
+      "layout": "R₁ and R₅ are in series with a parallel group of R₂, R₃ and R₄."
+    },
+    "expected": {
+      "total": 99.24657534246575,
+      "current": 0.12091097308488613,
+      "group": 6.559006211180124,
+      "branch": 0.0546583850931677,
+      "power": 0.26315034142201305
+    }
+  }
+]

@@ -1,0 +1,140 @@
+{
+  "id": "DE4101.m08.t.points-supply-ac",
+  "title": "AC supply to a points machine",
+  "skills": ["DE4101.LO4.s07"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "Vr": {
+      "kind": "choice",
+      "values": [110, 115, 120],
+      "unit": "V"
+    },
+    "f": {
+      "kind": "choice",
+      "values": [50],
+      "unit": "Hz"
+    }
+  },
+  "stem": "A trackside location cabinet takes a {{Vr|V}} RMS, {{f|Hz}} sinusoidal supply for the electro-mechanical points machine control equipment. All values are assumed for this problem.",
+  "steps": [
+    {
+      "id": "peak",
+      "prompt": "Calculate the peak voltage of the supply in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vr*sqrt(2)",
+        "check": "Vr/(sqrt(2)/2)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "For a sine wave $V_\\text{peak} = \\sqrt{2}\\,V_\\text{rms}$ = √2 × {{Vr|V}} = {{modelPeak|V|3sf}}.",
+      "hint": [
+        "The quoted supply voltage is an RMS value.",
+        "$V_\\text{peak} = \\sqrt{2} \\times {{Vr|V}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2)*{{Vr|V}} STO A",
+          "result": "{{modelPeak|V|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "rms-multiplies-root2",
+          "expr": "Vr/sqrt(2)",
+          "feedback": "Going from RMS to peak, multiply by √2."
+        }
+      ]
+    },
+    {
+      "id": "pp",
+      "prompt": "Calculate the peak-to-peak voltage in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "2*$peak",
+        "check": "2*sqrt(2)*Vr",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "Peak-to-peak is twice the peak: 2 × {{modelPeak|V|3sf}} = {{modelPp|V|3sf}}. Insulation and surge protection must cope with the peak, not just the RMS value.",
+      "hint": [
+        "The waveform swings equally above and below zero.",
+        "$V_\\text{pp} = 2 \\times V_\\text{peak}$, using your peak voltage."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "2*A",
+          "result": "{{modelPp|V|10sf}}"
+        }
+      ],
+      "followThrough": ["peak"],
+      "misconceptions": [
+        {
+          "id": "peak-to-peak-from-rms",
+          "expr": "2*Vr",
+          "feedback": "Double the peak voltage, not the RMS voltage."
+        }
+      ]
+    },
+    {
+      "id": "period",
+      "prompt": "Calculate the periodic time in ms.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "1/f",
+        "check": "(1/(2*f))*2",
+        "unit": "ms",
+        "nonZero": true
+      },
+      "workedSolution": "$T = 1/f$ = 1 ÷ {{f|Hz}} = {{modelPeriod|ms|3sf}}.",
+      "hint": [
+        "The period is the time for one complete cycle.",
+        "$T = 1 \\div {{f|Hz}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1/{{f|Hz}}*1000",
+          "result": "{{modelPeriod|ms|10sf}}"
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "41",
+      "pages": "450–460"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-supply-ac.golden.json",
+  "derived": {
+    "modelPeak": "Vr*sqrt(2)",
+    "modelPp": "2*modelPeak",
+    "modelPeriod": "1/f"
+  },
+  "contexts": ["rail"],
+  "diagram": {
+    "component": "electrical/Waveform",
+    "props": {
+      "peak": "Vr*sqrt(2)/(1 V)",
+      "frequency": "f/(1 Hz)",
+      "showResults": false
+    }
+  }
+}

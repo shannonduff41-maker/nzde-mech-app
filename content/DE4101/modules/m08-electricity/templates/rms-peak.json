@@ -1,0 +1,93 @@
+{
+  "id": "DE4101.m08.t.rms-peak",
+  "title": "Peak, peak-to-peak and RMS",
+  "skills": ["DE4101.LO4.s07"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "Vp": {
+      "kind": "choice",
+      "values": [17, 50, 100, 170, 325],
+      "unit": "V"
+    }
+  },
+  "stem": "A sinusoidal alternating voltage has a peak value of {{Vp|V}}.",
+  "steps": [
+    {
+      "id": "rms",
+      "prompt": "Calculate the RMS value in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vp/sqrt(2)",
+        "check": "Vp*sqrt(2)/2",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "For a sine wave $V_\\text{rms} = V_\\text{peak}/\\sqrt{2}$ = {{Vp|V}} ÷ √2 = {{modelRms|V|3sf}}.",
+      "hint": [
+        "The RMS value of a sine wave is about 0.707 of its peak.",
+        "$V_\\text{rms} = {{Vp|V}} \\div \\sqrt{2}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Vp|V}}/sqrt(2)",
+          "result": "{{modelRms|V|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "rms-multiplies-root2",
+          "expr": "Vp*sqrt(2)",
+          "feedback": "The RMS value is smaller than the peak. Divide by √2."
+        },
+        {
+          "id": "rms-halves-peak",
+          "expr": "Vp/2",
+          "feedback": "Half the peak is not the RMS value. Divide by √2 for a sine wave."
+        }
+      ]
+    },
+    {
+      "id": "pp",
+      "prompt": "Calculate the peak-to-peak value in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "2*Vp",
+        "check": "Vp+Vp",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "Peak-to-peak runs from the positive peak to the negative peak: 2 × {{Vp|V}} = {{modelPp|V|3sf}}.",
+      "hint": [
+        "Measure from the top of the wave to the bottom.",
+        "$V_\\text{pp} = 2 \\times {{Vp|V}}$."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "41",
+      "pages": "450–460"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/rms-peak.golden.json",
+  "derived": {
+    "modelRms": "Vp/sqrt(2)",
+    "modelPp": "2*Vp"
+  },
+  "diagram": {
+    "component": "electrical/Waveform",
+    "props": {
+      "peak": "Vp/(1 V)",
+      "frequency": "50",
+      "showResults": false
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "Ra": 10,
+      "Rb": 15
+    },
+    "expected": {
+      "equivalent": 6.0
+    }
+  },
+  {
+    "params": {
+      "Ra": 20,
+      "Rb": 20
+    },
+    "expected": {
+      "equivalent": 10.0
+    }
+  },
+  {
+    "params": {
+      "Ra": 30,
+      "Rb": 60
+    },
+    "expected": {
+      "equivalent": 20.0
+    }
+  }
+]

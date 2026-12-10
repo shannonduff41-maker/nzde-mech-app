@@ -1,0 +1,96 @@
+{
+  "id": "DE4101.m08.t.meter-placement",
+  "title": "Connecting an ammeter and a voltmeter",
+  "skills": ["DE4101.LO4.s04"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "load": {
+      "kind": "choice",
+      "values": ["a lamp", "a heater element", "a DC motor"]
+    }
+  },
+  "stem": "You need to measure the current through {{load}} and the voltage across it while it runs from a DC supply.",
+  "steps": [
+    {
+      "id": "ammeter",
+      "prompt": "How should the ammeter be connected?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "In series, so all of the load current passes through it."
+          },
+          {
+            "id": "parallel",
+            "text": "In parallel across the load terminals.",
+            "misconception": "ammeter-parallel"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "An ammeter measures the current flowing through it and has a very low resistance. It must be in series with the load. Placed across the load it would act as a near short circuit.",
+      "hint": [
+        "An ideal ammeter has almost no resistance. Think about what that would do across a supply."
+      ]
+    },
+    {
+      "id": "voltmeter",
+      "prompt": "How should the voltmeter be connected?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "In parallel across the load terminals."
+          },
+          {
+            "id": "series",
+            "text": "In series with the load, between it and the supply.",
+            "misconception": "voltmeter-in-series"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "A voltmeter compares the potential at two points and has a very high resistance. It must be connected across the load. In series it would block almost all of the current.",
+      "hint": [
+        "An ideal voltmeter draws almost no current. Think about what that would do in the main current path."
+      ]
+    },
+    {
+      "id": "ideal",
+      "prompt": "Why should a voltmeter have a very high resistance?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "So that it draws negligible current and does not change the circuit it measures."
+          },
+          {
+            "id": "protect",
+            "text": "So that it can safely carry the full load current.",
+            "misconception": "voltmeter-carries-load-current"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "A voltmeter sits in parallel with the load. A very high resistance means it draws a negligible share of current, so the voltage it reads is the voltage that was there before it was connected.",
+      "hint": [
+        "Consider how much current a parallel branch takes when its resistance is very large."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/meter-placement.golden.json"
+}

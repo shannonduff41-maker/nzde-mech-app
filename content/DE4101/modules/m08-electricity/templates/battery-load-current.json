@@ -1,0 +1,101 @@
+{
+  "id": "DE4101.m08.t.battery-load-current",
+  "title": "Load current from a battery with internal resistance",
+  "skills": ["DE4101.LO4.s08", "DE4101.LO4.s02"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "E": {
+      "kind": "choice",
+      "values": [6, 9, 12, 24],
+      "unit": "V"
+    },
+    "r": {
+      "kind": "choice",
+      "values": [0.5, 1, 1.5, 2],
+      "unit": "ohm"
+    },
+    "R": {
+      "kind": "choice",
+      "values": [4, 6, 10, 15],
+      "unit": "ohm"
+    }
+  },
+  "stem": "A battery with an emf of {{E|V}} and an internal resistance of {{r|Ω}} is connected to a {{R|Ω}} load resistor.",
+  "steps": [
+    {
+      "id": "current",
+      "prompt": "Calculate the current in the circuit in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "E/(R+r)",
+        "check": "E/R/(1+r/R)",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "The internal resistance is in series with the load, so $I = E/(R + r)$ = {{E|V}} ÷ ({{R|Ω}} + {{r|Ω}}) = {{modelI|A|3sf}}.",
+      "hint": [
+        "Treat the battery’s internal resistance as one more resistor in series with the load.",
+        "$I = {{E|V}} \\div ({{R|Ω}} + {{r|Ω}})$, emf over the whole circuit resistance."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{E|V}}/({{R|Ω}}+{{r|Ω}}) STO A",
+          "result": "{{modelI|A|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "internal-resistance-ignored",
+          "expr": "E/R",
+          "feedback": "Include the battery’s internal resistance in series with the load."
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "prompt": "Calculate the terminal voltage across the load in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$current*R",
+        "check": "E-E*r/(R+r)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "The terminal voltage is the voltage across the load: $V = IR$ = {{modelI|A|3sf}} × {{R|Ω}} = {{modelV|V|3sf}}. Check: {{E|V}} minus the lost volts in {{r|Ω}} gives the same value.",
+      "hint": [
+        "The load sees the terminal voltage, which is the emf less the volts lost inside.",
+        "$V = I \\times {{R|Ω}}$, using your current."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*{{R|Ω}}",
+          "result": "{{modelV|V|10sf}}"
+        }
+      ],
+      "followThrough": ["current"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "36",
+      "pages": "387–389"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/battery-load-current.golden.json",
+  "derived": {
+    "modelI": "E/(R+r)",
+    "modelV": "E*R/(R+r)"
+  }
+}

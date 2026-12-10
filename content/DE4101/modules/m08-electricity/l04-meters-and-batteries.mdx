@@ -1,0 +1,83 @@
+---
+id: DE4101.m08.l04
+title: 'Meters and battery internal resistance'
+skills: [DE4101.LO4.s04, DE4101.LO4.s08]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A meter only tells the truth if it is connected the right way and barely disturbs the circuit. Reading meters correctly also reveals what a battery cannot show on its label.
+
+</Why>
+
+## Ammeters in series, voltmeters in parallel
+
+An ammeter measures the current flowing through it, so it goes in series with the component. An ideal ammeter has almost no resistance, so it does not reduce the current. A voltmeter measures the potential difference between two points, so it goes in parallel across the component. An ideal voltmeter has a very high resistance, so it draws almost no current.
+
+## A real battery has internal resistance
+
+A battery behaves like an ideal source of emf in series with a small internal resistance. With nothing connected, a high-resistance voltmeter reads the emf. When a load draws current, some voltage is lost across the internal resistance and the terminal voltage falls. The lost voltage divided by the load current gives the internal resistance.
+
+<Formula
+  id="terminal-voltage"
+  tex="V = E - Ir"
+  symbols={{
+    V: { unit: 'V', meaning: 'terminal voltage' },
+    E: { unit: 'V', meaning: 'emf' },
+    I: { unit: 'A', meaning: 'load current' },
+    r: { unit: 'Ω', meaning: 'internal resistance' },
+  }}
+/>
+
+<Figure
+  component="electrical/Circuit"
+  props={{
+    title: 'Battery with internal resistance and a load',
+    netlist: {
+      terminals: ['a', 'b'],
+      elements: [
+        { id: 'E', kind: 'cell', from: 'a', to: 'b', label: 'emf' },
+        { id: 'r', kind: 'resistor', from: 'a', to: 'c', label: 'Internal r' },
+        { id: 'RL', kind: 'resistor', from: 'c', to: 'b', label: 'Load' },
+        { id: 'V', kind: 'voltmeter', from: 'c', to: 'b', label: 'V' },
+      ],
+    },
+    interactive: {
+      supply: 12,
+      resistances: { r: 0.5, RL: 10 },
+      vary: 'RL',
+      min: 1,
+      max: 40,
+      step: 1,
+    },
+  }}
+  caption="Drag the load resistance slider. A smaller load draws more current, so more voltage is lost inside the battery and the terminal reading falls. Open the data table for the live values."
+  alt="A cell with its internal resistance drawn as a resistor feeds a load, with a voltmeter across the load. A slider changes the load resistance and a table lists the current and the voltage across each resistor."
+/>
+
+<WorkedExample template="DE4101.m08.t.internal-resistance" seed={410804} />
+
+<Check template="DE4101.m08.t.meter-placement" count={1} />
+
+<Check template="DE4101.m08.t.meter-readings" count={1} />
+
+<Check template="DE4101.m08.t.internal-resistance" count={1} />
+
+<Video id="internal-resistance-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="34" pages="363–374" />
+  <Cite book="bird-sme" chapter="36" pages="387–389" />
+</FurtherReading>

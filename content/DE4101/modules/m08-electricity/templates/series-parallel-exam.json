@@ -1,0 +1,234 @@
+{
+  "id": "DE4101.m08.t.series-parallel-exam",
+  "title": "Five-resistor series–parallel circuit",
+  "skills": ["DE4101.LO4.s03"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "exam",
+  "examStyle": {
+    "section": "Electricity",
+    "typicalMarks": 6
+  },
+  "params": {
+    "V": {
+      "kind": "choice",
+      "values": [6, 9, 12, 24, 48],
+      "unit": "V"
+    },
+    "R1": {
+      "kind": "choice",
+      "values": [
+        10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, 100, 120, 150, 180, 220
+      ],
+      "unit": "ohm"
+    },
+    "R2": {
+      "kind": "choice",
+      "values": [
+        10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, 100, 120, 150, 180, 220
+      ],
+      "unit": "ohm"
+    },
+    "R3": {
+      "kind": "choice",
+      "values": [
+        10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, 100, 120, 150, 180, 220
+      ],
+      "unit": "ohm"
+    },
+    "R4": {
+      "kind": "choice",
+      "values": [
+        10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, 100, 120, 150, 180, 220
+      ],
+      "unit": "ohm"
+    },
+    "R5": {
+      "kind": "choice",
+      "values": [
+        10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, 100, 120, 150, 180, 220
+      ],
+      "unit": "ohm"
+    },
+    "layout": {
+      "kind": "choice",
+      "values": [
+        "R₁ and R₅ are in series with a parallel group of R₂, R₃ and R₄."
+      ]
+    }
+  },
+  "stem": "A {{V|V}} battery supplies the network in the diagram through an ammeter. {{layout}} The resistances are R₁ = {{R1|Ω}}, R₂ = {{R2|Ω}}, R₃ = {{R3|Ω}}, R₄ = {{R4|Ω}}, R₅ = {{R5|Ω}}. The voltmeter is connected across the parallel group. Treat the meters as ideal.",
+  "steps": [
+    {
+      "id": "total",
+      "prompt": "Calculate the total circuit resistance in Ω.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelTotal",
+        "check": "R1+R5+R2*R3*R4/(R2*R3+R3*R4+R2*R4)",
+        "unit": "ohm",
+        "nonZero": true
+      },
+      "workedSolution": "Reduce the parallel group first: $\\frac{1}{R_p} = \\frac{1}{{{R2|Ω}}} + \\frac{1}{{{R3|Ω}}} + \\frac{1}{{{R4|Ω}}}$ gives {{modelGroup|Ω|3sf}}. Add the series resistance {{R1|Ω}} + {{R5|Ω}}. Total {{modelTotal|Ω|3sf}}.",
+      "hint": [
+        "Find the equivalent resistance of the parallel group before adding anything in series.",
+        "For a parallel group the equivalent is smaller than its smallest branch.",
+        "$R_T = {{R1|Ω}} + {{R5|Ω}} + R_p$, where $\\frac{1}{R_p} = \\frac{1}{{{R2|Ω}}} + \\frac{1}{{{R3|Ω}}} + \\frac{1}{{{R4|Ω}}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "(1/(1/{{R2|Ω}}+1/{{R3|Ω}}+1/{{R4|Ω}}))+{{R1|Ω}}+{{R5|Ω}} STO A",
+          "result": "{{modelTotal|Ω|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "parallel-resistors-add-directly",
+          "expr": "R1+R5+R2+R3+R4",
+          "feedback": "Resistors in parallel do not add directly. Combine their reciprocals, or use product over sum for two branches."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "current",
+      "prompt": "Calculate the ammeter reading in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "V/$total",
+        "check": "V/(R1+R5+R2*R3*R4/(R2*R3+R3*R4+R2*R4))",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "Use $I = V \\div R_T$ with {{V|V}} and {{modelTotal|Ω|3sf}}. Current {{modelCurrent|A|3sf}}.",
+      "hint": [
+        "The ammeter carries the whole supply current.",
+        "$I = {{V|V}} \\div R_T$, where $R_T$ includes R₁, R₅ and the three-branch group."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{V|V}}/A STO B",
+          "result": "{{modelCurrent|A|10sf}}"
+        }
+      ],
+      "followThrough": ["total"]
+    },
+    {
+      "id": "group",
+      "prompt": "Determine the voltmeter reading in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "V-$current*(R1+R5)",
+        "check": "V*(R2*R3*R4/(R2*R3+R3*R4+R2*R4))/(R1+R5+R2*R3*R4/(R2*R3+R3*R4+R2*R4))",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "The series part drops $I(R_1 + R_5)$. Subtract it from {{V|V}}, or multiply the current by {{modelGroup|Ω|3sf}}. Voltmeter {{modelGroup_V|V|3sf}}.",
+      "hint": [
+        "The supply voltage is shared between the series resistance and the parallel group.",
+        "$V_p = {{V|V}} - I \\times ({{R1|Ω}} + {{R5|Ω}})$, using your ammeter reading."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{V|V}}-B*({{R1|Ω}}+{{R5|Ω}}) STO C",
+          "result": "{{modelGroup_V|V|10sf}}"
+        }
+      ],
+      "followThrough": ["current"]
+    },
+    {
+      "id": "branch",
+      "prompt": "Find the current through R₂ in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$group/R2",
+        "check": "V*R3*R4/((R1+R5)*(R2*R3+R3*R4+R2*R4)+R2*R3*R4)",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "Divide the group voltage by the branch resistance. Branch current {{modelBranch|A|3sf}}.",
+      "hint": [
+        "Each parallel branch has the full group voltage across it.",
+        "$I_2 = V_p \\div {{R2|Ω}}$, using your group voltage."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "C/{{R2|Ω}}",
+          "result": "{{modelBranch|A|10sf}}"
+        }
+      ],
+      "followThrough": ["group"]
+    },
+    {
+      "id": "power",
+      "prompt": "Calculate the power dissipated in R₁ in W.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$current^2*R1",
+        "check": "R1*(V/(R1+R5+R2*R3*R4/(R2*R3+R3*R4+R2*R4)))^2",
+        "unit": "W",
+        "nonZero": true
+      },
+      "workedSolution": "All of the supply current passes through R₁, so $P = I^2 R_1$ with {{modelCurrent|A|3sf}} and {{R1|Ω}}. Power {{modelPower|W|3sf}}.",
+      "hint": [
+        "R₁ is in series with the supply, so it carries the ammeter current.",
+        "$P = I^2 \\times {{R1|Ω}}$, using your ammeter reading."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "B^2*{{R1|Ω}}",
+          "result": "{{modelPower|W|10sf}}"
+        }
+      ],
+      "followThrough": ["current"],
+      "misconceptions": [
+        {
+          "id": "power-uses-supply-voltage",
+          "expr": "V*$current",
+          "feedback": "V × I with the supply voltage gives the total power, not the power in R₁."
+        }
+      ]
+    }
+  ],
+  "derived": {
+    "modelGroup": "1/(1/R2+1/R3+1/R4)",
+    "modelTotal": "R1+R5+modelGroup",
+    "modelCurrent": "V/modelTotal",
+    "modelGroup_V": "modelCurrent*modelGroup",
+    "modelBranch": "modelGroup_V/R2",
+    "modelPower": "modelCurrent^2*R1"
+  },
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "37",
+      "pages": "403–415"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/series-parallel-exam.golden.json",
+  "generator": "series-parallel-network"
+}

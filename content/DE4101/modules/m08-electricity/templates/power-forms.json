@@ -1,0 +1,126 @@
+{
+  "id": "DE4101.m08.t.power-forms",
+  "title": "Power in a resistor three ways",
+  "skills": ["DE4101.LO4.s05"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "V": {
+      "kind": "choice",
+      "values": [12, 24, 48, 230],
+      "unit": "V"
+    },
+    "R": {
+      "kind": "choice",
+      "values": [8, 16, 40, 96],
+      "unit": "ohm"
+    },
+    "I2": {
+      "kind": "choice",
+      "values": [0.5, 1.5, 2, 3],
+      "unit": "A"
+    }
+  },
+  "stem": "A {{R|Ω}} resistor is connected to a {{V|V}} supply.",
+  "steps": [
+    {
+      "id": "current",
+      "prompt": "Calculate the current in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "V/R",
+        "check": "V*V/(V*R)",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "Ohm’s law: $I = V/R$ with {{V|V}} and {{R|Ω}}. Result {{modelCurrent|A|3sf}}.",
+      "hint": ["Start with Ohm’s law.", "$I = {{V|V}} \\div {{R|Ω}}$."],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{V|V}}/{{R|Ω}} STO A",
+          "result": "{{modelCurrent|A|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "powerVI",
+      "prompt": "Calculate the power dissipated in W.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "V*$current",
+        "check": "V^2/R",
+        "unit": "W",
+        "nonZero": true
+      },
+      "workedSolution": "Use $P = VI$ with {{V|V}} and {{modelCurrent|A|3sf}}. The same value comes from $V^2/R$. Result {{modelPower|W|3sf}}.",
+      "hint": [
+        "Any of $VI$, $I^2R$ or $V^2/R$ works when the values belong to the same resistor.",
+        "$P = {{V|V}} \\times I$, using your current."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{V|V}}*A",
+          "result": "{{modelPower|W|10sf}}"
+        }
+      ],
+      "followThrough": ["current"]
+    },
+    {
+      "id": "powerI2R",
+      "prompt": "The supply is changed so that {{I2|A}} flows through the same resistor. Calculate the new power in W.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "I2^2*R",
+        "check": "I2*(I2*R)",
+        "unit": "W",
+        "nonZero": true
+      },
+      "workedSolution": "With the current known, $P = I^2R$ = {{I2|A}}² × {{R|Ω}} = {{modelPower2|W|3sf}}.",
+      "hint": [
+        "Pick the power form that uses the current and the resistance.",
+        "$P = {{I2|A}}^2 \\times {{R|Ω}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{I2|A}}^2*{{R|Ω}}",
+          "result": "{{modelPower2|W|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "power-current-not-squared",
+          "expr": "I2*R*(1 A)",
+          "feedback": "Square the current in $P = I^2R$."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/power-forms.golden.json",
+  "derived": {
+    "modelCurrent": "V/R",
+    "modelPower": "V*modelCurrent",
+    "modelPower2": "I2^2*R"
+  }
+}

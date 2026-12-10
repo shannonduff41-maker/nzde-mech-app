@@ -1,0 +1,101 @@
+{
+  "id": "DE4101.m08.t.charge-current-time",
+  "title": "Charge, current and time",
+  "skills": ["DE4101.LO4.s01"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "I": {
+      "kind": "choice",
+      "values": [0.2, 0.5, 1.5, 2.5],
+      "unit": "A"
+    },
+    "tmin": {
+      "kind": "choice",
+      "values": [2, 5, 8, 12],
+      "unit": "min"
+    },
+    "Q2": {
+      "kind": "choice",
+      "values": [30, 90, 180, 450],
+      "unit": "C"
+    }
+  },
+  "stem": "A steady current of {{I|A}} flows in a conductor for {{tmin|min}}.",
+  "steps": [
+    {
+      "id": "charge",
+      "prompt": "Calculate the charge that passes any point in the conductor, in C.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "I*tmin",
+        "check": "I*(60*tmin)/60",
+        "unit": "C",
+        "nonZero": true
+      },
+      "workedSolution": "Use $Q = It$ with the time in seconds: {{tmin|min}} is {{modelSeconds|s|3sf}}. Charge {{modelCharge|C|3sf}}.",
+      "hint": [
+        "One coulomb is one ampere flowing for one second.",
+        "$Q = {{I|A}} \\times ({{tmin|min}} \\times 60\\ \\text{s/min})$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{I|A}}*{{tmin|min}}*60",
+          "result": "{{modelCharge|C|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "time-left-in-minutes",
+          "expr": "I*tmin/60",
+          "feedback": "Convert minutes to seconds before multiplying by the current."
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "prompt": "At the same current, how long does it take for {{Q2|C}} to pass? Give the time in s.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Q2/I",
+        "check": "Q2*tmin/(I*tmin)",
+        "unit": "s",
+        "nonZero": true
+      },
+      "workedSolution": "Rearrange to $t = Q/I$ with {{Q2|C}} and {{I|A}}. Time {{modelTime|s|3sf}}.",
+      "hint": [
+        "Rearrange the charge equation for time.",
+        "$t = {{Q2|C}} \\div {{I|A}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Q2|C}}/{{I|A}}",
+          "result": "{{modelTime|s|10sf}}"
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/charge-current-time.golden.json",
+  "derived": {
+    "modelSeconds": "tmin",
+    "modelCharge": "I*tmin",
+    "modelTime": "Q2/I"
+  }
+}

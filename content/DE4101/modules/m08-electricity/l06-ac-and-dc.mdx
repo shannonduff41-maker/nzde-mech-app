@@ -1,0 +1,79 @@
+---
+id: DE4101.m08.l06
+title: 'AC and DC'
+skills: [DE4101.LO4.s07]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+The mains supply alternates, while batteries and electronics use direct current. Knowing how the two are described lets you compare them on equal terms.
+
+</Why>
+
+## Describing an alternating waveform
+
+Direct current flows in one direction at a steady value. Alternating current reverses direction over and over. For a sine wave, the peak is the largest value measured from zero, and peak-to-peak is twice the peak. The periodic time is the time for one complete cycle, and the frequency is the number of cycles per second, the reciprocal of the period.
+
+The RMS value is the steady DC value that would produce the same heating in a resistor. For a sine wave it is the peak divided by the square root of two. Mains voltages and most meter readings are RMS values, so resistive loads such as heaters can be treated with the usual DC formulas using RMS values.
+
+<Formula
+  id="rms-sine"
+  tex="V_rms = \frac{V_p}{\sqrt{2}}"
+  symbols={{
+    V_rms: { unit: 'V', meaning: 'RMS voltage' },
+    V_p: { unit: 'V', meaning: 'peak voltage' },
+  }}
+/>
+
+<Formula
+  id="period-frequency"
+  tex="T = \frac{1}{f}"
+  symbols={{
+    T: { unit: 's', meaning: 'periodic time' },
+    f: { unit: 'Hz', meaning: 'frequency' },
+  }}
+/>
+
+<Figure
+  component="electrical/Waveform"
+  props={{
+    peak: 325,
+    frequency: 50,
+    interactive: {
+      peak: { min: 5, max: 400, step: 5 },
+      frequency: { min: 10, max: 400, step: 10 },
+    },
+  }}
+  caption="Drag the peak and frequency sliders. The RMS level stays at the same fraction of the peak, and the period shortens as the frequency rises. Open the data table for the live values."
+  alt="A sinusoidal voltage plotted against time with the peak, the RMS level and one period marked. Sliders change the peak voltage and frequency, and a table lists the peak, peak-to-peak, RMS, frequency and period."
+/>
+
+<WorkedExample template="DE4101.m08.t.ac-period" seed={410806} />
+
+<Check template="DE4101.m08.t.rms-peak" count={1} />
+
+<Check template="DE4101.m08.t.ac-waveform-label" count={1} />
+
+<Check template="DE4101.m08.t.ac-vs-dc-explain" count={1} />
+
+<Check template="DE4101.m08.t.points-supply-ac" count={1} />
+
+<Video id="ac-dc-frequency-video" />
+
+<Video id="rms-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="41" pages="450–460" />
+</FurtherReading>

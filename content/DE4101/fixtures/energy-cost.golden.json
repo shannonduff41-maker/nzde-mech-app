@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "P": 150,
+      "hours": 2,
+      "days": 7,
+      "price": 0.28
+    },
+    "expected": {
+      "energy": 2.1,
+      "joules": 7.5600000000000005,
+      "cost": 0.5880000000000001
+    }
+  },
+  {
+    "params": {
+      "P": 1500,
+      "hours": 3,
+      "days": 30,
+      "price": 0.32
+    },
+    "expected": {
+      "energy": 135.0,
+      "joules": 486.0,
+      "cost": 43.2
+    }
+  },
+  {
+    "params": {
+      "P": 2400,
+      "hours": 8,
+      "days": 30,
+      "price": 0.35
+    },
+    "expected": {
+      "energy": 576.0,
+      "joules": 2073.6,
+      "cost": 201.6
+    }
+  }
+]

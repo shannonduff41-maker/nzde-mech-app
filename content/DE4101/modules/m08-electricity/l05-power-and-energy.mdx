@@ -1,0 +1,93 @@
+---
+id: DE4101.m08.l05
+title: 'Power, energy and cost'
+skills: [DE4101.LO4.s05]
+minutes: 8
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+Power ratings decide cable sizes and heating, and energy in kilowatt-hours decides the bill.
+
+</Why>
+
+## Three forms of electrical power
+
+Electrical power is the rate of energy transfer, the voltage times the current. Substituting Ohm’s law gives two more forms: current squared times resistance, and voltage squared divided by resistance. Choose the form that uses the quantities you already know for the same component.
+
+## Kilowatt-hours
+
+Energy is power multiplied by time. Electricity is sold by the kilowatt-hour, one kilowatt for one hour. Convert watts to kilowatts and time to hours before multiplying. One kilowatt-hour is a thousand watts for three thousand six hundred seconds, which is three point six megajoules. Multiply the energy in kilowatt-hours by the price per kilowatt-hour to find the cost.
+
+<Formula
+  id="electrical-power"
+  tex="P = VI = I^2 R = \frac{V^2}{R}"
+  symbols={{
+    P: { unit: 'W', meaning: 'power' },
+    V: { unit: 'V', meaning: 'voltage across the component' },
+    I: { unit: 'A', meaning: 'current through the component' },
+    R: { unit: 'Ω', meaning: 'resistance' },
+  }}
+/>
+
+<Formula
+  id="electrical-energy"
+  tex="E = Pt"
+  symbols={{
+    E: { unit: 'kWh', meaning: 'energy' },
+    P: { unit: 'kW', meaning: 'power' },
+    t: { unit: 'h', meaning: 'time' },
+  }}
+/>
+
+<Figure
+  component="electrical/Circuit"
+  props={{
+    title: 'Heater element on a fixed supply',
+    netlist: {
+      terminals: ['a', 'b'],
+      elements: [
+        { id: 'E', kind: 'battery', from: 'a', to: 'b', label: 'Supply' },
+        { id: 'A', kind: 'ammeter', from: 'a', to: 'c', label: 'A' },
+        { id: 'RH', kind: 'resistor', from: 'c', to: 'b', label: 'Heater' },
+      ],
+    },
+    interactive: {
+      supply: 48,
+      resistances: { RH: 16 },
+      vary: 'RH',
+      min: 4,
+      max: 48,
+      step: 2,
+    },
+  }}
+  caption="Drag the heater resistance slider. On a fixed supply, a lower resistance draws more current and dissipates more power. Open the data table for the live values."
+  alt="A supply feeds a heater element through an ammeter. A slider changes the element resistance and a table lists the current and power."
+/>
+
+<WorkedExample template="DE4101.m08.t.energy-cost" seed={410805} />
+
+<Check template="DE4101.m08.t.power-forms" count={1} />
+
+<Check template="DE4101.m08.t.energy-cost" count={1} />
+
+<Check template="DE4101.m08.t.spot-the-error-kwh" count={1} />
+
+<Check template="DE4101.m08.t.points-motor-supply" count={1} />
+
+<Video id="electric-power-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="34" pages="363–374" />
+</FurtherReading>

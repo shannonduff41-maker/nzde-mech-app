@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m08.t.quick-period",
+  "title": "Quick: period from frequency",
+  "skills": ["DE4101.LO4.s07"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "f": {
+      "kind": "choice",
+      "values": [25, 50, 200, 500],
+      "unit": "Hz"
+    }
+  },
+  "stem": "An alternating supply has a frequency of {{f|Hz}}.",
+  "steps": [
+    {
+      "id": "period",
+      "prompt": "Calculate its periodic time in ms.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "1/f",
+        "check": "2/(2*f)",
+        "unit": "ms",
+        "nonZero": true
+      },
+      "workedSolution": "$T = 1/f$ = 1 ÷ {{f|Hz}} = {{modelT|ms|3sf}}.",
+      "hint": [
+        "The period and the frequency are reciprocals of each other.",
+        "$T = 1 \\div {{f|Hz}}$, then express the result in ms."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1/{{f|Hz}}*1000",
+          "result": "{{modelT|ms|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "period-equals-frequency",
+          "expr": "f*(1 s^2)",
+          "feedback": "Take the reciprocal of the frequency."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "41",
+      "pages": "450–460"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/quick-period.golden.json",
+  "derived": {
+    "modelT": "1/f"
+  },
+  "quick": true
+}

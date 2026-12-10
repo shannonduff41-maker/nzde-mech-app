@@ -1,0 +1,68 @@
+{
+  "id": "DE4101.m08.t.quick-parallel-pair",
+  "title": "Quick: two resistors in parallel",
+  "skills": ["DE4101.LO4.s03"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "Ra": {
+      "kind": "choice",
+      "values": [10, 12, 20, 30],
+      "unit": "ohm"
+    },
+    "Rb": {
+      "kind": "choice",
+      "values": [15, 20, 60],
+      "unit": "ohm"
+    }
+  },
+  "stem": "Resistors of {{Ra|Ω}} and {{Rb|Ω}} are connected in parallel.",
+  "steps": [
+    {
+      "id": "equivalent",
+      "prompt": "Calculate their equivalent resistance in Ω.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Ra*Rb/(Ra+Rb)",
+        "check": "1/(1/Ra+1/Rb)",
+        "unit": "ohm",
+        "nonZero": true
+      },
+      "workedSolution": "Product over sum: ({{Ra|Ω}} × {{Rb|Ω}}) ÷ ({{Ra|Ω}} + {{Rb|Ω}}) = {{modelRp|Ω|3sf}}.",
+      "hint": [
+        "The answer must be smaller than the smaller resistor.",
+        "$R_p = ({{Ra|Ω}} \\times {{Rb|Ω}}) \\div ({{Ra|Ω}} + {{Rb|Ω}})$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Ra|Ω}}*{{Rb|Ω}}/({{Ra|Ω}}+{{Rb|Ω}})",
+          "result": "{{modelRp|Ω|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "parallel-resistors-add-directly",
+          "expr": "Ra+Rb",
+          "feedback": "Adding gives the series total. Parallel paths lower the resistance."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "37",
+      "pages": "403–415"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/quick-parallel-pair.golden.json",
+  "derived": {
+    "modelRp": "Ra*Rb/(Ra+Rb)"
+  },
+  "quick": true
+}

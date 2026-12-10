@@ -1,0 +1,69 @@
+{
+  "id": "DE4101.m08.t.quick-kwh",
+  "title": "Quick: energy in kWh",
+  "skills": ["DE4101.LO4.s05"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "P": {
+      "kind": "choice",
+      "values": [60, 500, 1200, 2000],
+      "unit": "W"
+    },
+    "hours": {
+      "kind": "choice",
+      "values": [3, 4, 10],
+      "unit": "h"
+    }
+  },
+  "stem": "A {{P|W}} appliance runs for {{hours|h}}.",
+  "steps": [
+    {
+      "id": "energy",
+      "prompt": "Calculate the energy it uses in kWh.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "P*hours",
+        "check": "(P/(1000 W))*(hours/(1 h))*(1 kWh)",
+        "unit": "kWh",
+        "nonZero": true
+      },
+      "workedSolution": "Convert to kilowatts and multiply by hours: {{P|W}} is {{modelKw|kW|3sf}}, so the energy is {{modelE|kWh|3sf}}.",
+      "hint": [
+        "Change the watts to kilowatts before multiplying by the hours.",
+        "$E = ({{P|W}} \\div 1000) \\times {{hours|h}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{P|W}}/1000*{{hours|h}}",
+          "result": "{{modelE|kWh|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "kwh-watts-not-converted",
+          "expr": "P*hours*1000",
+          "feedback": "Divide watts by 1000 first to get kilowatts."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/quick-kwh.golden.json",
+  "derived": {
+    "modelKw": "P",
+    "modelE": "P*hours"
+  },
+  "quick": true
+}

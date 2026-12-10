@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "P": 1200,
+      "hours": 1.5,
+      "price": 0.29
+    },
+    "expected": {
+      "error": ["correct"],
+      "cost": 0.5219999999999999
+    }
+  },
+  {
+    "params": {
+      "P": 2000,
+      "hours": 4,
+      "price": 0.31
+    },
+    "expected": {
+      "error": ["correct"],
+      "cost": 2.48
+    }
+  },
+  {
+    "params": {
+      "P": 3000,
+      "hours": 6,
+      "price": 0.34
+    },
+    "expected": {
+      "error": ["correct"],
+      "cost": 6.12
+    }
+  }
+]

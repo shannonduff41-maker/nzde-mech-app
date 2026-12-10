@@ -10,6 +10,7 @@ import { readSources } from './source';
 import { generator as centroid } from '../../../content/DE4101/generators/composite-centroid';
 import { generator as fbd } from '../../../content/DE4101/generators/fbd-build';
 import fbdGolden from '../../../content/DE4101/generators/fbd-build.golden.json';
+import { generator as network } from '../../../content/DE4101/generators/series-parallel-network';
 import { generator as sketch } from '../../../content/DE4101/generators/vt-sketch';
 import golden from '../../../content/DE4101/generators/vt-sketch.golden.json';
 import { compileExpression } from '../../engine/expr';
@@ -30,7 +31,7 @@ import type { Quantity } from '../../units';
 let catalogue: ReturnType<typeof readCatalogue>;
 let coverage: ReturnType<typeof measureCoverage>;
 let contentVersion: string;
-const gridRegistry = createGeneratorRegistry([sketch, centroid, fbd]);
+const gridRegistry = createGeneratorRegistry([sketch, centroid, fbd, network]);
 const gridResponse = z.record(z.string(), z.json());
 
 function response(stepId: string, raw: Response['raw']): Response {
@@ -149,6 +150,14 @@ function diagnose(item: ItemInstance) {
       return;
     }
   }
+  // Key-point explanations have no modelled wrong answer; ticking no points must score zero.
+  if (item.steps.every(({ answerSpec }) => answerSpec.type === 'self-marked')) {
+    const blank = item.steps.map(({ id }) => response(id, []));
+    expect(markItem(item, blank, gridRegistry).awarded, item.templateId).toBe(
+      0,
+    );
+    return;
+  }
   expect(item.steps[0]?.answerSpec.type, item.templateId).toBe('grid-sketch');
 }
 
@@ -181,6 +190,7 @@ test('covers the authored LO1–LO3 skills, with worked examples, checkpoints an
     [4, 20, 4, 14],
     [5, 20, 5, 19],
     [6, 20, 5, 20],
+    [6, 30, 7, 32],
   ]);
   const paper = coverage.find(({ code }) => code === 'DE4101');
   for (const [outcome, count] of [
@@ -199,6 +209,9 @@ test('covers the authored LO1–LO3 skills, with worked examples, checkpoints an
     }
   }
   for (const { id, lessons } of modules) {
+    // Shannon (4 Dec 2026) works only on electro-mechanical points machines, so the
+    // fluids module keeps no hydraulic rail items. Its rail share may fall below 15%.
+    const railFloor = id === 'DE4101.m07' ? 0 : 0.15;
     const templates = [...catalogue.templates.values()]
       .map(({ data }) => data)
       .filter((data) => data.id.startsWith(`${id}.t.`));
@@ -206,7 +219,7 @@ test('covers the authored LO1–LO3 skills, with worked examples, checkpoints an
       templates.filter(({ quick }) => quick).length,
     ).toBeGreaterThanOrEqual(5);
     const rail = templates.filter(({ contexts }) => contexts?.includes('rail'));
-    expect(rail.length / templates.length).toBeGreaterThanOrEqual(0.15);
+    expect(rail.length / templates.length).toBeGreaterThanOrEqual(railFloor);
     expect(rail.length / templates.length).toBeLessThanOrEqual(0.2);
     const cards = [...catalogue.cards.values()]
       .flatMap(({ data }) => data)
@@ -216,10 +229,10 @@ test('covers the authored LO1–LO3 skills, with worked examples, checkpoints an
       rail.some((template) => template.id === card.template),
     );
     expect(railCards.length / practiceCards.length).toBeGreaterThanOrEqual(
-      0.15,
+      railFloor,
     );
     expect(railCards.length / practiceCards.length).toBeLessThanOrEqual(0.2);
-    expect(railCards.length / cards.length).toBeGreaterThanOrEqual(0.15);
+    expect(railCards.length / cards.length).toBeGreaterThanOrEqual(railFloor);
     expect(
       rail.every(
         ({ stem }) =>
@@ -556,7 +569,6 @@ test('shows the measured hydrostatic heads and directions for five seeds', () =>
       ['bulb-thermometer-apparatus', 1],
       ['u-tube-two-fluid', 1],
       ['differential-manometer', 1],
-      ['detector-fixture-thrust', 1],
     ] as const) {
       const template = catalogue.templates.get('DE4101.m07.t.' + slug)?.data;
       if (!template) throw new Error('Missing measurement template: ' + slug);

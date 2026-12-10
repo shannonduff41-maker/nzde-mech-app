@@ -1,0 +1,50 @@
+[
+  {
+    "params": {
+      "Vb": 6,
+      "Rf": 2,
+      "Rr": 0.2,
+      "Rc": 4,
+      "Rb": 12
+    },
+    "expected": {
+      "parallel": 3.0,
+      "current": 1.1538461538461537,
+      "relayV": 3.4615384615384612,
+      "relayI": 0.8653846153846153,
+      "shunt": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "Vb": 8,
+      "Rf": 3,
+      "Rr": 0.5,
+      "Rc": 6,
+      "Rb": 18
+    },
+    "expected": {
+      "parallel": 4.5,
+      "current": 1.0,
+      "relayV": 4.5,
+      "relayI": 0.75,
+      "shunt": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "Vb": 10,
+      "Rf": 4,
+      "Rr": 0.5,
+      "Rc": 9,
+      "Rb": 24
+    },
+    "expected": {
+      "parallel": 6.545454545454546,
+      "current": 0.905349794238683,
+      "relayV": 5.925925925925926,
+      "relayI": 0.6584362139917695,
+      "shunt": ["correct"]
+    }
+  }
+]

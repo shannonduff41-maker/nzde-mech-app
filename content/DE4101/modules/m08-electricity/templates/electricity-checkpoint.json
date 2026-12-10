@@ -1,0 +1,314 @@
+{
+  "id": "DE4101.m08.t.electricity-checkpoint",
+  "title": "Electricity practice: a two-element heater",
+  "skills": [
+    "DE4101.LO4.s02",
+    "DE4101.LO4.s03",
+    "DE4101.LO4.s04",
+    "DE4101.LO4.s05",
+    "DE4101.LO4.s07"
+  ],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "exam",
+  "params": {
+    "V": {
+      "kind": "choice",
+      "values": [24, 48, 120],
+      "unit": "V"
+    },
+    "R1": {
+      "kind": "choice",
+      "values": [4, 6, 8],
+      "unit": "ohm"
+    },
+    "R2": {
+      "kind": "choice",
+      "values": [10, 12, 16],
+      "unit": "ohm"
+    },
+    "hours": {
+      "kind": "choice",
+      "values": [2, 5, 8],
+      "unit": "h"
+    },
+    "Vr": {
+      "kind": "choice",
+      "values": [110, 230],
+      "unit": "V"
+    }
+  },
+  "stem": "A heater has two elements, {{R1|Ω}} and {{R2|Ω}}, connected in series across a {{V|V}} DC supply. An ideal ammeter measures the supply current and an ideal voltmeter measures the voltage across the {{R2|Ω}} element. The heater runs for {{hours|h}}.",
+  "steps": [
+    {
+      "id": "connect",
+      "prompt": "Identify how the voltmeter must be connected.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "Across the terminals of the {{R2|Ω}} element."
+          },
+          {
+            "id": "series",
+            "text": "In series between the two elements.",
+            "misconception": "voltmeter-in-series"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "A voltmeter measures the potential difference between two points, so it is connected in parallel with the element it measures.",
+      "hint": [
+        "Think about which two points have the potential difference you want."
+      ]
+    },
+    {
+      "id": "total",
+      "prompt": "Calculate the total resistance in Ω.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "R1+R2",
+        "check": "V/(V/(R1+R2))",
+        "unit": "ohm",
+        "nonZero": true
+      },
+      "workedSolution": "In series the resistances add: {{R1|Ω}} + {{R2|Ω}} = {{modelTotal|Ω|3sf}}.",
+      "hint": [
+        "Series resistances share one current path.",
+        "$R_T = {{R1|Ω}} + {{R2|Ω}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{R1|Ω}}+{{R2|Ω}} STO A",
+          "result": "{{modelTotal|Ω|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "parallel-formula-used-for-series",
+          "expr": "R1*R2/(R1+R2)",
+          "feedback": "That is the parallel formula. Series resistances simply add."
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "prompt": "Calculate the ammeter reading in A.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "V/$total",
+        "check": "(V/R1)*(R1/(R1+R2))",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "$I = V/R_T$ = {{V|V}} ÷ {{modelTotal|Ω|3sf}} = {{modelCurrent|A|3sf}}.",
+      "hint": [
+        "Use the supply voltage with the total resistance.",
+        "$I = {{V|V}} \\div R_T$, using the total resistance from the first part."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{V|V}}/A STO B",
+          "result": "{{modelCurrent|A|10sf}}"
+        }
+      ],
+      "followThrough": ["total"],
+      "examRole": "method"
+    },
+    {
+      "id": "v2",
+      "prompt": "Calculate the voltmeter reading in V.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$current*R2",
+        "check": "V*R2/(R1+R2)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "$V_2 = IR_2$ = {{modelCurrent|A|3sf}} × {{R2|Ω}} = {{modelV2|V|3sf}}.",
+      "hint": [
+        "The voltmeter reads the voltage across one element only.",
+        "$V_2 = I \\times {{R2|Ω}}$, using your current."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "B*{{R2|Ω}}",
+          "result": "{{modelV2|V|10sf}}"
+        }
+      ],
+      "followThrough": ["current"],
+      "misconceptions": [
+        {
+          "id": "supply-equals-one-voltmeter",
+          "expr": "V",
+          "feedback": "The supply voltage is shared between the elements. The voltmeter reads only the share across one."
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "prompt": "Calculate the power dissipated in the {{R1|Ω}} element in W.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$current^2*R1",
+        "check": "V^2*R1/(R1+R2)^2",
+        "unit": "W",
+        "nonZero": true
+      },
+      "workedSolution": "$P_1 = I^2R_1$ = ({{modelCurrent|A|3sf}})² × {{R1|Ω}} = {{modelP1|W|3sf}}.",
+      "hint": [
+        "Use the current and the resistance of this element.",
+        "$P_1 = I^2 \\times {{R1|Ω}}$, using your current."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "B^2*{{R1|Ω}}",
+          "result": "{{modelP1|W|10sf}}"
+        }
+      ],
+      "followThrough": ["current"],
+      "misconceptions": [
+        {
+          "id": "power-uses-supply-voltage",
+          "expr": "V^2/R1",
+          "feedback": "The {{R1|Ω}} element does not have the full supply voltage across it."
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "prompt": "Calculate the total energy supplied in kWh.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "V*$current*hours",
+        "check": "V^2*hours/(R1+R2)",
+        "unit": "kWh",
+        "nonZero": true
+      },
+      "workedSolution": "Total power is $VI$ = {{V|V}} × {{modelCurrent|A|3sf}} = {{modelPower|W|3sf}}. Over {{hours|h}} the energy is {{modelEnergy|kWh|3sf}}.",
+      "hint": [
+        "Find the total power first, then multiply by the running time in hours.",
+        "$E = {{V|V}} \\times I \\times {{hours|h}} \\div 1000$, using your current."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{V|V}}*B*{{hours|h}}/1000",
+          "result": "{{modelEnergy|kWh|10sf}}"
+        }
+      ],
+      "followThrough": ["current"],
+      "misconceptions": [
+        {
+          "id": "kwh-watts-not-converted",
+          "expr": "V^2*hours/(R1+R2)*1000",
+          "feedback": "Divide watt-hours by 1000 to get kilowatt-hours."
+        }
+      ]
+    },
+    {
+      "id": "peak",
+      "prompt": "The heater is moved to a sinusoidal AC supply of {{Vr|V}} RMS. Calculate the peak voltage of that supply in V.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vr*sqrt(2)",
+        "check": "Vr/(sqrt(2)/2)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "$V_\\text{peak} = \\sqrt{2}\\,V_\\text{rms}$ = √2 × {{Vr|V}} = {{modelPeak|V|3sf}}.",
+      "hint": [
+        "Mains voltages are quoted as RMS values.",
+        "$V_\\text{peak} = \\sqrt{2} \\times {{Vr|V}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2)*{{Vr|V}}",
+          "result": "{{modelPeak|V|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "rms-multiplies-root2",
+          "expr": "Vr/sqrt(2)",
+          "feedback": "Going from RMS to peak, multiply by √2."
+        }
+      ]
+    },
+    {
+      "id": "rmsload",
+      "prompt": "Why is the RMS value used for the heater’s power on AC?",
+      "marks": 2,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "A resistive load dissipates the same power on an RMS voltage as on an equal DC voltage."
+          },
+          {
+            "id": "peak",
+            "text": "The heater only conducts at the peaks of the waveform.",
+            "misconception": "ac-power-at-peaks-only"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "RMS is defined as the DC value that would give the same heating effect in a resistor. So $P = V_\\text{rms}^2/R$ for a resistive heater.",
+      "hint": [
+        "Think about what the RMS value of a waveform is defined to represent."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "37",
+      "pages": "403–415"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/electricity-checkpoint.golden.json",
+  "derived": {
+    "modelTotal": "R1+R2",
+    "modelCurrent": "V/modelTotal",
+    "modelV2": "modelCurrent*R2",
+    "modelP1": "modelCurrent^2*R1",
+    "modelPower": "V*modelCurrent",
+    "modelEnergy": "modelPower*hours",
+    "modelPeak": "Vr*sqrt(2)"
+  },
+  "examStyle": {
+    "section": "Electricity",
+    "typicalMarks": 15
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "DE4101.m08.t.ac-waveform-label",
+  "title": "Reading a waveform",
+  "skills": ["DE4101.LO4.s07"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "Vp": {
+      "kind": "choice",
+      "values": [10, 20, 50],
+      "unit": "V"
+    },
+    "f": {
+      "kind": "choice",
+      "values": [50, 100],
+      "unit": "Hz"
+    }
+  },
+  "stem": "The waveform shows a sinusoidal voltage that reaches {{Vp|V}} at its highest point and repeats {{f}} times each second.",
+  "steps": [
+    {
+      "id": "reading",
+      "prompt": "Which statement about this waveform is correct?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "Its RMS value is less than {{Vp|V}}."
+          },
+          {
+            "id": "pp",
+            "text": "Its peak-to-peak value is {{Vp|V}}.",
+            "misconception": "peak-to-peak-equals-peak"
+          },
+          {
+            "id": "rms",
+            "text": "Its RMS value is greater than {{Vp|V}}.",
+            "misconception": "rms-multiplies-root2"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "{{Vp|V}} is the peak value. The peak-to-peak value is {{modelPp|V|3sf}}, and the RMS value is the peak divided by √2, {{modelRms|V|3sf}}, which is less than the peak.",
+      "hint": [
+        "The highest point on the waveform is measured from zero, not from the lowest point.",
+        "Compare the RMS value of a sine wave with its peak."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "41",
+      "pages": "450–460"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/ac-waveform-label.golden.json",
+  "derived": {
+    "modelPp": "2*Vp",
+    "modelRms": "Vp/sqrt(2)"
+  },
+  "quick": true,
+  "diagram": {
+    "component": "electrical/Waveform",
+    "props": {
+      "peak": "Vp/(1 V)",
+      "frequency": "f/(1 Hz)",
+      "showResults": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "DE4101.m08.t.ohm-basic",
+  "title": "Ohm’s law for a single resistor",
+  "skills": ["DE4101.LO4.s02", "DE4101.LO4.s01"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "R": {
+      "kind": "choice",
+      "values": [12, 18, 27, 47, 68],
+      "unit": "ohm"
+    },
+    "I": {
+      "kind": "choice",
+      "values": [0.25, 0.4, 0.5, 0.75],
+      "unit": "A"
+    },
+    "V2": {
+      "kind": "choice",
+      "values": [6, 9, 12, 24],
+      "unit": "V"
+    }
+  },
+  "stem": "A fixed resistor of {{R|Ω}} is held at constant temperature. A current of {{I|A}} flows through it.",
+  "steps": [
+    {
+      "id": "pd",
+      "prompt": "Calculate the potential difference across the resistor in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "I*R",
+        "check": "R/(1/I)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "Ohm’s law gives $V = IR$ with {{I|A}} and {{R|Ω}}. Result {{modelPd|V|3sf}}.",
+      "hint": [
+        "The resistance stays the same because the temperature is constant.",
+        "$V = {{I|A}} \\times {{R|Ω}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{I|A}}*{{R|Ω}}",
+          "result": "{{modelPd|V|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "ohm-divides-current",
+          "expr": "R/I*(1 A^2)",
+          "feedback": "Multiply current by resistance to get the potential difference."
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "prompt": "The same resistor is then connected to {{V2|V}}. Calculate the new current in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "V2/R",
+        "check": "V2*I/(I*R)",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "Rearrange to $I = V/R$ with {{V2|V}} and {{R|Ω}}. Result {{modelCurrent|A|3sf}}.",
+      "hint": [
+        "At constant temperature the resistance does not change with the voltage.",
+        "$I = {{V2|V}} \\div {{R|Ω}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{V2|V}}/{{R|Ω}}",
+          "result": "{{modelCurrent|A|10sf}}"
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/ohm-basic.golden.json",
+  "derived": {
+    "modelPd": "I*R",
+    "modelCurrent": "V2/R"
+  }
+}

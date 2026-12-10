@@ -1,6 +1,6 @@
 {
   "id": "DE4101.m06.t.detector-rod-extension",
-  "title": "Elastic extension of a detector rod",
+  "title": "Elastic extension of a steel tie bar",
   "skills": ["DE4101.LO2.s01", "DE4101.LO2.s02", "DE4101.LO2.s03"],
   "outcomes": ["DE4101.LO2"],
   "difficulty": "core",
@@ -26,7 +26,7 @@
       "unit": "GPa"
     }
   },
-  "stem": "A round detector rod of an electro-mechanical points machine has a loaded length of {{L|mm}} and diameter {{d|mm}}. A test load pulls axially with {{F|kN}}. Model the rod as linear elastic with $E$ = {{E|GPa}}. Take tension and extension as positive. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "stem": "A round steel tie bar linking two parts of a machine frame has a loaded length of {{L|mm}} and diameter {{d|mm}}. A test load pulls axially with {{F|kN}}. Model the bar as linear elastic with $E$ = {{E|GPa}}. Take tension and extension as positive.",
   "steps": [
     {
       "id": "area",
@@ -168,6 +168,5 @@
       "diameter": "d",
       "force": "F"
     }
-  },
-  "contexts": ["rail"]
+  }
 }

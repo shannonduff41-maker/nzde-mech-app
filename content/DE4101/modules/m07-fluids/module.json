@@ -68,8 +68,7 @@
         "DE4101.m07.t.manometer-under-pressure",
         "DE4101.m07.t.bulb-thermometer-apparatus",
         "DE4101.m07.t.u-tube-two-fluid",
-        "DE4101.m07.t.differential-manometer",
-        "DE4101.m07.t.detector-fixture-thrust"
+        "DE4101.m07.t.differential-manometer"
       ]
     },
     {
@@ -80,11 +79,7 @@
       "skills": ["DE4101.LO3.s07"],
       "templates": [
         "DE4101.m07.t.hydraulic-press",
-        "DE4101.m07.t.press-piston-travel",
-        "DE4101.m07.t.points-lock-bench-press",
-        "DE4101.m07.t.points-detector-bench-travel",
-        "DE4101.m07.t.points-link-fixture-pressure",
-        "DE4101.m07.t.points-crank-bench-pressure"
+        "DE4101.m07.t.press-piston-travel"
       ]
     },
     {

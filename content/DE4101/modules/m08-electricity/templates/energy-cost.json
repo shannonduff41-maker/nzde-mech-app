@@ -1,0 +1,136 @@
+{
+  "id": "DE4101.m08.t.energy-cost",
+  "title": "Energy use in kWh and its cost",
+  "skills": ["DE4101.LO4.s05"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "P": {
+      "kind": "choice",
+      "values": [150, 800, 1500, 2400],
+      "unit": "W"
+    },
+    "hours": {
+      "kind": "choice",
+      "values": [2, 3, 5, 8],
+      "unit": "h"
+    },
+    "days": {
+      "kind": "choice",
+      "values": [7, 30],
+      "unit": "1"
+    },
+    "price": {
+      "kind": "choice",
+      "values": [0.28, 0.32, 0.35],
+      "unit": "1"
+    }
+  },
+  "stem": "An appliance rated at {{P|W}} runs for {{hours|h}} a day for {{days}} days. Electricity costs \\${{price}} per kWh.",
+  "steps": [
+    {
+      "id": "energy",
+      "prompt": "Calculate the energy used in kWh.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "P*hours*days",
+        "check": "(P/(1000 W))*(hours/(1 h))*days*(1 kWh)",
+        "unit": "kWh",
+        "nonZero": true
+      },
+      "workedSolution": "Convert the power to kilowatts and multiply by the total running time: {{P|W}} is {{modelKw|kW|3sf}}, run for {{hours|h}} × {{days}} days. Energy {{modelEnergy|kWh|3sf}}.",
+      "hint": [
+        "A kilowatt-hour is one kilowatt for one hour.",
+        "$E = ({{P|W}} \\div 1000) \\times {{hours|h}} \\times {{days}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{P|W}}/1000*{{hours|h}}*{{days}} STO A",
+          "result": "{{modelEnergy|kWh|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "kwh-watts-not-converted",
+          "expr": "P*hours*days*1000",
+          "feedback": "Divide watts by 1000 to get kilowatts before multiplying by hours."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "joules",
+      "prompt": "Express this energy in MJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$energy",
+        "check": "P*(hours*3600 s/(1 h))*days",
+        "unit": "MJ",
+        "nonZero": true
+      },
+      "workedSolution": "One kilowatt-hour is 1000 W × 3600 s = 3.6 MJ, so multiply {{modelEnergy|kWh|3sf}} by 3.6. Energy {{modelEnergy|MJ|3sf}}.",
+      "hint": [
+        "Find how many joules are in one kilowatt-hour.",
+        "$E = {{P|W}} \\times {{hours|h}} \\times {{days}} \\times 3600\\ \\text{s/h}$, then divide by $10^{6}$ for MJ."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*3.6",
+          "result": "{{modelEnergy|MJ|10sf}}"
+        }
+      ],
+      "followThrough": ["energy"]
+    },
+    {
+      "id": "cost",
+      "prompt": "Calculate the cost of running the appliance over this period, in dollars.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$energy/(1 kWh)*price",
+        "check": "P*hours*days*price/(1000 W*1 h)",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Multiply the energy {{modelEnergy|kWh|3sf}} by \\${{price}} per kWh. Cost \\${{modelCost|1|3sf}}.",
+      "hint": [
+        "The price is charged per kilowatt-hour.",
+        "$\\text{cost} = E \\times {{price}}$ dollars per kWh, using your energy."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*{{price}}",
+          "result": "{{modelCost|1|10sf}}"
+        }
+      ],
+      "followThrough": ["energy"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/energy-cost.golden.json",
+  "derived": {
+    "modelKw": "P",
+    "modelEnergy": "P*hours*days",
+    "modelCost": "modelEnergy/(1 kWh)*price"
+  }
+}

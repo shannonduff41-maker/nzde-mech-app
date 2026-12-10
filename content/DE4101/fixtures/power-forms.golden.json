@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "V": 12,
+      "R": 8,
+      "I2": 0.5
+    },
+    "expected": {
+      "current": 1.5,
+      "powerVI": 18.0,
+      "powerI2R": 2.0
+    }
+  },
+  {
+    "params": {
+      "V": 48,
+      "R": 16,
+      "I2": 2
+    },
+    "expected": {
+      "current": 3.0,
+      "powerVI": 144.0,
+      "powerI2R": 64
+    }
+  },
+  {
+    "params": {
+      "V": 230,
+      "R": 96,
+      "I2": 3
+    },
+    "expected": {
+      "current": 2.3958333333333335,
+      "powerVI": 551.0416666666666,
+      "powerI2R": 864
+    }
+  }
+]

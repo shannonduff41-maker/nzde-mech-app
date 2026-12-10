@@ -1,0 +1,87 @@
+---
+id: DE4101.m08.l01
+title: 'Charge, current and Ohm’s law'
+skills: [DE4101.LO4.s01, DE4101.LO4.s02]
+minutes: 6
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+Every circuit calculation starts from three quantities: how much charge moves, how hard it is pushed and how much the path resists it.
+
+</Why>
+
+## Current is charge per second
+
+Electric current is the rate at which charge passes a point. One ampere is one coulomb each second, so the charge that passes is the current multiplied by the time in seconds. Potential difference, in volts, is the energy given to or taken from each coulomb. Resistance, in ohms, is the ratio of the voltage across a component to the current through it.
+
+For a metal conductor held at a constant temperature, that ratio stays the same as the voltage changes. This is Ohm’s law. Heating a conductor changes its resistance, so the law only holds while the physical conditions are steady.
+
+<Formula
+  id="charge-current"
+  tex="Q = It"
+  symbols={{
+    Q: { unit: 'C', meaning: 'charge' },
+    I: { unit: 'A', meaning: 'current' },
+    t: { unit: 's', meaning: 'time' },
+  }}
+/>
+
+<Formula
+  id="ohms-law"
+  tex="V = IR"
+  symbols={{
+    V: { unit: 'V', meaning: 'potential difference' },
+    I: { unit: 'A', meaning: 'current' },
+    R: { unit: 'Ω', meaning: 'resistance' },
+  }}
+/>
+
+<Figure
+  component="electrical/Circuit"
+  props={{
+    title: 'Single resistor with meters',
+    netlist: {
+      terminals: ['a', 'b'],
+      elements: [
+        { id: 'E', kind: 'battery', from: 'a', to: 'b', label: 'Supply' },
+        { id: 'A', kind: 'ammeter', from: 'a', to: 'c', label: 'A' },
+        { id: 'R1', kind: 'resistor', from: 'c', to: 'b', label: 'R₁' },
+        { id: 'V', kind: 'voltmeter', from: 'c', to: 'b', label: 'V' },
+      ],
+    },
+    interactive: {
+      supply: 12,
+      resistances: { R1: 24 },
+      vary: 'R1',
+      min: 4,
+      max: 60,
+      step: 2,
+    },
+  }}
+  caption="Drag the resistance slider. The current falls as the resistance rises, while the voltage across the resistor stays at the supply voltage. Open the data table for the live values."
+  alt="A battery feeds one resistor through an ammeter, with a voltmeter across the resistor. A slider changes the resistance and a table lists the current, voltage and power."
+/>
+
+<WorkedExample template="DE4101.m08.t.ohm-basic" seed={410801} />
+
+<Check template="DE4101.m08.t.ohm-basic" count={1} />
+
+<Check template="DE4101.m08.t.charge-current-time" count={1} />
+
+<Video id="ohm-law-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="34" pages="363–374" />
+</FurtherReading>

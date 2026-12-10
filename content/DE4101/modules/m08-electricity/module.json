@@ -1,0 +1,145 @@
+{
+  "id": "DE4101.m08",
+  "title": "Electricity",
+  "summary": "Apply Ohm’s law, reduce series–parallel networks, read meters, calculate power, energy and cost, and compare AC with DC.",
+  "outcomes": ["DE4101.LO4"],
+  "skills": [
+    "DE4101.LO4.s01",
+    "DE4101.LO4.s02",
+    "DE4101.LO4.s03",
+    "DE4101.LO4.s04",
+    "DE4101.LO4.s05",
+    "DE4101.LO4.s06",
+    "DE4101.LO4.s07",
+    "DE4101.LO4.s08"
+  ],
+  "prerequisites": ["DE4101.m01"],
+  "estimatedHours": 7,
+  "lessons": [
+    {
+      "id": "DE4101.m08.l01",
+      "file": "l01-charge-current-ohm.mdx",
+      "title": "Charge, current and Ohm’s law",
+      "minutes": 6,
+      "skills": ["DE4101.LO4.s01", "DE4101.LO4.s02"],
+      "templates": [
+        "DE4101.m08.t.ohm-basic",
+        "DE4101.m08.t.charge-current-time",
+        "DE4101.m08.t.quick-ohm-current"
+      ]
+    },
+    {
+      "id": "DE4101.m08.l02",
+      "file": "l02-resistance-and-cables.mdx",
+      "title": "Resistivity and cable volt drop",
+      "minutes": 8,
+      "skills": ["DE4101.LO4.s06", "DE4101.LO4.s05"],
+      "templates": [
+        "DE4101.m08.t.resistivity",
+        "DE4101.m08.t.cable-volt-drop-pump",
+        "DE4101.m08.t.cable-volt-drop"
+      ]
+    },
+    {
+      "id": "DE4101.m08.l03",
+      "file": "l03-series-parallel.mdx",
+      "title": "Series–parallel networks",
+      "minutes": 8,
+      "skills": ["DE4101.LO4.s03", "DE4101.LO4.s02"],
+      "templates": [
+        "DE4101.m08.t.series-parallel-intro",
+        "DE4101.m08.t.series-parallel-network",
+        "DE4101.m08.t.series-parallel-exam",
+        "DE4101.m08.t.track-circuit",
+        "DE4101.m08.t.track-circuit-shunt",
+        "DE4101.m08.t.quick-parallel-pair"
+      ]
+    },
+    {
+      "id": "DE4101.m08.l04",
+      "file": "l04-meters-and-batteries.mdx",
+      "title": "Meters and battery internal resistance",
+      "minutes": 7,
+      "skills": ["DE4101.LO4.s04", "DE4101.LO4.s08"],
+      "templates": [
+        "DE4101.m08.t.meter-placement",
+        "DE4101.m08.t.meter-readings",
+        "DE4101.m08.t.internal-resistance",
+        "DE4101.m08.t.quick-terminal-voltage",
+        "DE4101.m08.t.battery-load-current"
+      ]
+    },
+    {
+      "id": "DE4101.m08.l05",
+      "file": "l05-power-and-energy.mdx",
+      "title": "Power, energy and cost",
+      "minutes": 8,
+      "skills": ["DE4101.LO4.s05"],
+      "templates": [
+        "DE4101.m08.t.power-forms",
+        "DE4101.m08.t.energy-cost",
+        "DE4101.m08.t.spot-the-error-kwh",
+        "DE4101.m08.t.winch-motor-supply",
+        "DE4101.m08.t.points-motor-supply",
+        "DE4101.m08.t.quick-kwh"
+      ]
+    },
+    {
+      "id": "DE4101.m08.l06",
+      "file": "l06-ac-and-dc.mdx",
+      "title": "AC and DC",
+      "minutes": 7,
+      "skills": ["DE4101.LO4.s07"],
+      "templates": [
+        "DE4101.m08.t.rms-peak",
+        "DE4101.m08.t.ac-period",
+        "DE4101.m08.t.ac-waveform-label",
+        "DE4101.m08.t.ac-vs-dc-explain",
+        "DE4101.m08.t.points-supply-ac",
+        "DE4101.m08.t.electricity-checkpoint",
+        "DE4101.m08.t.quick-rms",
+        "DE4101.m08.t.quick-period"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 30,
+    "items": [
+      {
+        "template": "DE4101.m08.t.electricity-checkpoint",
+        "difficulty": "exam",
+        "marks": 15
+      },
+      {
+        "template": "DE4101.m08.t.series-parallel-exam",
+        "difficulty": "exam",
+        "marks": 5
+      },
+      {
+        "template": "DE4101.m08.t.internal-resistance",
+        "difficulty": "exam",
+        "marks": 4
+      },
+      {
+        "template": "DE4101.m08.t.spot-the-error-kwh",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m08.t.rms-peak",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m08.t.charge-current-time",
+        "difficulty": "exam",
+        "marks": 2
+      },
+      {
+        "template": "DE4101.m08.t.resistivity",
+        "difficulty": "exam",
+        "marks": 2
+      }
+    ]
+  }
+}

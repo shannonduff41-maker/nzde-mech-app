@@ -1,0 +1,42 @@
+[
+  {
+    "params": {
+      "E": 9,
+      "r": 0.25,
+      "I": 1
+    },
+    "expected": {
+      "terminal": 8.75
+    }
+  },
+  {
+    "params": {
+      "E": 12,
+      "r": 0.5,
+      "I": 2
+    },
+    "expected": {
+      "terminal": 11.0
+    }
+  },
+  {
+    "params": {
+      "E": 24,
+      "r": 1,
+      "I": 3
+    },
+    "expected": {
+      "terminal": 21.0
+    }
+  },
+  {
+    "params": {
+      "E": 9,
+      "r": 1.5,
+      "I": 4
+    },
+    "expected": {
+      "terminal": 3.0
+    }
+  }
+]
