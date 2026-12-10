@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A tall tank and a small jug both contain water at the same temperature."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Two containers of the same oil have equal thermometer readings. One holds three times as much oil."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Two copper blocks of unequal mass have reached the same temperature in an insulated box."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  }
+]

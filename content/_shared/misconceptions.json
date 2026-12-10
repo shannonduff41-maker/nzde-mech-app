@@ -902,5 +902,137 @@
   "registration-alone": {
     "description": "Check the current practising licence and that its class covers the proposed work.",
     "fixLesson": "DE4101.m09.l05"
+  },
+  "fusion-with-vaporisation": {
+    "description": "Fusion concerns melting. Vaporisation concerns boiling.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "area-from-linear-strain": {
+    "description": "One direction gives the linear strain. This change includes every expanding dimension.",
+    "fixLesson": "DE4101.m10.l06"
+  },
+  "omits-glazing-area": {
+    "description": "Include the full area of every pane and use the glass thickness.",
+    "fixLesson": "DE4101.m10.l05"
+  },
+  "glass-treated-as-flowing-fluid": {
+    "description": "Heat passes through the glass via microscopic transfer within the solid. The temperature difference in the model is across the two glass faces.",
+    "fixLesson": "DE4101.m10.l05"
+  },
+  "bulk-airflow-as-conduction": {
+    "description": "When a moving fluid transports thermal energy, the mechanism is convection. The motion can arise from buoyancy or be driven by a fan.",
+    "fixLesson": "DE4101.m10.l05"
+  },
+  "expands-by-only-one-kelvin": {
+    "description": "Multiply the change per kelvin by the full temperature rise.",
+    "fixLesson": "DE4101.m10.l06"
+  },
+  "dew-uses-pressure-instead-of-span": {
+    "description": "Divide by the pressure difference between the bracketing rows.",
+    "fixLesson": "DE4101.m10.l07"
+  },
+  "equal-temperature-equal-internal-energy": {
+    "description": "Heat flows on account of a temperature difference. Equal temperature means thermal equilibrium on contact, even when the bodies have different masses and internal energies.",
+    "fixLesson": "DE4101.m10.l01"
+  },
+  "ice-heating-omitted": {
+    "description": "Include the heat needed to raise the ice temperature before it melts.",
+    "fixLesson": "DE4101.m10.l04"
+  },
+  "meltwater-mass-omitted": {
+    "description": "Heat left over after melting warms the whole liquid mass, including the melted ice.",
+    "fixLesson": "DE4101.m10.l04"
+  },
+  "melted-ice-confused-with-remaining": {
+    "description": "That is the melted mass. Subtract it from the initial mass of ice.",
+    "fixLesson": "DE4101.m10.l04"
+  },
+  "kelvin-offset-reversed": {
+    "description": "Subtract the offset from the Kelvin reading.",
+    "fixLesson": "DE4101.m10.l01"
+  },
+  "ice-capacity-used-for-meltwater": {
+    "description": "Melting requires m_i L_f at 0 °C. After melting, the same mass of liquid requires additional energy to warm from 0 °C to the final temperature.",
+    "fixLesson": "DE4101.m10.l04"
+  },
+  "ice-uses-liquid-heat-capacity": {
+    "description": "The sample is still solid throughout this stage.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "liquid-uses-ice-heat-capacity": {
+    "description": "Use the heat capacity of liquid water between melting and boiling.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "boiling-uses-fusion": {
+    "description": "Use vaporisation rather than fusion for the liquid-to-vapour change.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "steam-uses-liquid-heat-capacity": {
+    "description": "After boiling, use the heat capacity of steam.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "phase-plateaux-omitted": {
+    "description": "The horizontal stages still require energy.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "net-heater-power-halved": {
+    "description": "Use the whole net power delivered to the sample.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "sensible-mass-omitted": {
+    "description": "Multiply the heat per kilogram by the full mass.",
+    "fixLesson": "DE4101.m10.l02"
+  },
+  "convection-across-vacuum": {
+    "description": "Thermal radiation can travel as electromagnetic waves through a vacuum. Across the gap there is no material for conduction and no fluid to circulate.",
+    "fixLesson": "DE4101.m10.l05"
+  },
+  "relative-humidity-ratio-inverted": {
+    "description": "Put the actual vapour pressure in the numerator.",
+    "fixLesson": "DE4101.m10.l07"
+  },
+  "warmer-air-higher-relative-humidity": {
+    "description": "The vapour partial pressure stays fixed because pressure and composition stay fixed. Saturation pressure increases with temperature, so the ratio of vapour pressure to saturation pressure decreases.",
+    "fixLesson": "DE4101.m10.l07"
+  },
+  "cooling-heat-sign-reversed": {
+    "description": "A loss of energy has a negative sign under this convention.",
+    "fixLesson": "DE4101.m10.l02"
+  },
+  "net-sensible-heater-power-doubled": {
+    "description": "Use the net power stated in the question.",
+    "fixLesson": "DE4101.m10.l02"
+  },
+  "wall-treated-as-parallel": {
+    "description": "The wall layers are in series along the heat path.",
+    "fixLesson": "DE4101.m10.l05"
+  },
+  "insulation-resistance-omitted": {
+    "description": "The insulation is a substantial part of the thermal resistance.",
+    "fixLesson": "DE4101.m10.l05"
+  },
+  "condensation-heat-omitted": {
+    "description": "The phase change releases heat even at constant temperature.",
+    "fixLesson": "DE4101.m10.l03"
+  },
+  "negative-of-celsius-reading-used": {
+    "description": "Keep the sign of the Celsius reading when adding the offset.",
+    "fixLesson": "DE4101.m10.l01"
+  },
+  "reading-instead-of-interval": {
+    "description": "The final reading alone is not a temperature change.",
+    "fixLesson": "DE4101.m10.l01"
+  },
+  "volume-from-linear-strain": {
+    "description": "One direction gives the linear strain. This change includes every expanding dimension.",
+    "fixLesson": "DE4101.m10.l06"
+  },
+  "ignores-unequal-water-masses": {
+    "description": "The simple average assumes equal masses. Weight each initial temperature by its mass.",
+    "fixLesson": "DE4101.m10.l04"
+  },
+  "wet-bulb-depression-as-humidity": {
+    "description": "The temperature depression selects a row. Read the relative humidity from that row.",
+    "fixLesson": "DE4101.m10.l07"
   }
 }

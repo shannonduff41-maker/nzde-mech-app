@@ -1,0 +1,121 @@
+{
+  "id": "DE4101.m10.t.ice-in-water-equilibrium",
+  "title": "Warm water and sub-zero ice",
+  "skills": ["DE4101.LO6.s04"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "warm": {
+      "kind": "choice",
+      "values": [0.7, 0.9, 1.1],
+      "unit": "kg"
+    },
+    "ice": {
+      "kind": "choice",
+      "values": [0.08, 0.12, 0.16],
+      "unit": "kg"
+    },
+    "initialWater": {
+      "kind": "choice",
+      "values": [38, 43, 48]
+    },
+    "initialIce": {
+      "kind": "choice",
+      "values": [-6, -11, -14]
+    }
+  },
+  "stem": "An insulated vessel holds {{warm|kg}} of water at {{initialWater}} °C. Add {{ice|kg}} of ice at {{initialIce}} °C. Ignore the vessel’s heat capacity and evaporation. Use 4181 J/(kg·K) for water, 2110 J/(kg·K) for ice and 334 kJ/kg for fusion. Treat heat lost by the warm water and heat gained by the ice as positive amounts.",
+  "steps": [
+    {
+      "id": "needed",
+      "prompt": "Calculate the energy in kJ to bring the ice to 0 °C and melt it.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "ice*((334 kJ/kg)+(2110 J/(kg*deltaK))*(-initialIce)*1 deltaK)",
+        "check": "ice*((334 kJ/kg)-(2.11 kJ/kg)*initialIce)",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Use sensible heating up to melting, then add the latent heat of fusion. q = ({{ice|kg}})[(2.110 kJ/(kg·K))[0 − ({{initialIce}})] K + 334 kJ/kg] = {{needed|kJ|3sf}}.",
+      "hint": [
+        "The cold solid must first reach melting temperature.",
+        "q = ({{ice|kg}})[(2.110 kJ/(kg·K))[0 − ({{initialIce}})] K + 334 kJ/kg]."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{ice|kg}}*(334+2.11*(0-({{initialIce}}))) STO A",
+          "result": "{{needed|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "ice-heating-omitted",
+          "expr": "ice*(334 kJ/kg)",
+          "feedback": "Include the heat needed to raise the ice temperature before it melts."
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "prompt": "Check that all the ice will melt, then determine the final temperature to the nearest 0.1 °C.",
+      "marks": 3,
+      "answer": {
+        "type": "numeric",
+        "expr": "unit(((warm*(4181 J/(kg*deltaK))*initialWater*1 deltaK)-$needed)/(((warm+ice)*(4181 J/(kg*deltaK))))/(1 deltaK),\"degC\")",
+        "check": "unit(((initialWater*warm+initialIce*(2.110/4.181)*ice)-(334/4.181)*ice)/(warm+ice),\"degC\")",
+        "unit": "°C",
+        "nonZero": true,
+        "tolerance": {
+          "abs": 0.05,
+          "rel": 0
+        }
+      },
+      "workedSolution": "First compare the heat available down to 0 °C, {{available|kJ|3sf}}, with the warming and melting demand, {{needed|kJ|3sf}}. The available heat exceeds that demand, so T is above 0 °C. Equate m_w c_w(T_w − T) with the warming and melting demand plus m_i c_w(T − 0 °C). The resulting temperature rise above 0 °C is [({{warm|kg}})(4.181 kJ/(kg·K))({{initialWater}} K) − ({{ice|kg}})(334 kJ/kg + (2.110 kJ/(kg·K))[0 − ({{initialIce}})] K)] / [({{warm|kg}} + {{ice|kg}})(4.181 kJ/(kg·K))] = {{final|°C|3sf}}.",
+      "hint": [
+        "Use the warming and melting demand from part one. The melted ice and the original water reach one common final temperature.",
+        "T = [({{warm|kg}})(4.181 kJ/(kg·K))({{initialWater}} K) − ({{ice|kg}})(334 kJ/kg + (2.110 kJ/(kg·K))[0 − ({{initialIce}})] K)] / [({{warm|kg}} + {{ice|kg}})(4.181 kJ/(kg·K))] above 0 °C."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{warm|kg}}*4.181*{{initialWater}}-A)/(({{warm|kg}}+{{ice|kg}})*4.181)",
+          "result": "{{final|°C|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "meltwater-mass-omitted",
+          "expr": "unit(((warm*(4181 J/(kg*deltaK))*initialWater*1 deltaK-needed)/(warm*(4181 J/(kg*deltaK))))/(1 deltaK),\"degC\")",
+          "feedback": "Heat left over after melting warms the whole liquid mass, including the melted ice."
+        }
+      ],
+      "followThrough": ["needed"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/ice-in-water-equilibrium.golden.json",
+  "calculator": true,
+  "derived": {
+    "needed": "ice*((334 kJ/kg)+(2110 J/(kg*deltaK))*(-initialIce)*1 deltaK)",
+    "available": "warm*(4181 J/(kg*deltaK))*initialWater*1 deltaK",
+    "final": "unit(((warm*(4181 J/(kg*deltaK))*initialWater*1 deltaK)-needed)/(((warm+ice)*(4181 J/(kg*deltaK))))/(1 deltaK),\"degC\")"
+  },
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 5
+  }
+}

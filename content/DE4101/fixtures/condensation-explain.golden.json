@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "On a winter morning, droplets form on the room-facing surface of a cool window."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "A cold water line in a humid room becomes wet on the outside even though it has no leak."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "A sealed metal container brought into a warmer humid room collects droplets on its exterior."
+    },
+    "expected": {
+      "explain": null
+    }
+  }
+]

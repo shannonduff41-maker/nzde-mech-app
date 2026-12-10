@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Study heat, temperature and humidity in Engineering Science. Adjust heater power on the water heating curve, compare insulation layers in the wall model and use the saturation-pressure table to estimate dew point. Practise all eight skills and check them in a timed checkpoint.
+
 - Study New Zealand electricity generation, transmission and safety in Engineering Science. Compare line losses with a voltage slider, trace a fault in the MEN diagram, and practise protection and safe isolation before the timed checkpoint.
 
 - Engineering Science gains an Electricity module: Ohm’s law, resistivity and cable volt drop, series–parallel networks with a live circuit you can adjust, meters, power, energy and cost, and AC waveforms. Rail examples use DC points-motor and track-circuit problems.

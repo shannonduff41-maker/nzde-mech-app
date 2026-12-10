@@ -1,0 +1,93 @@
+---
+id: DE4101.m10.l07
+title: 'Humidity of air'
+skills: [DE4101.LO6.s08]
+minutes: 8
+---
+
+import {
+  Check,
+  Cite,
+  FurtherReading,
+  Why,
+  WorkedExample,
+  Video,
+  PropertyTable,
+  Formula,
+} from '@lesson';
+
+<Why>
+
+When a window is colder than the room, the air beside it can reach saturation. The dew point tells you where condensation starts.
+
+</Why>
+
+## Read humidity and dew point
+
+**Absolute humidity** is the mass of water vapour per cubic metre of moist air, often in g/m³. **Relative humidity** compares the actual vapour pressure $p_v$ with the saturation pressure $p_{\mathrm{sat}}$ at the same temperature. Express their ratio as a percentage.
+
+Cooling moist air at constant pressure and unchanged composition lowers $p_{\mathrm{sat}}$. The **dew point** is where it equals $p_v$. Find the two pressures bracketing $p_v$ and interpolate between their temperatures.
+
+A dry bulb measures air temperature. Evaporation cools a wet bulb. A larger bulb difference at the same dry-bulb temperature and pressure generally indicates drier air. High humidity slows sweat evaporation, which can affect comfort.
+
+<Formula
+  id="relative-humidity-ratio"
+  tex="\phi = \frac{p_v}{p_{\mathrm{sat}}}"
+  symbols={{
+    phi: { label: 'φ', unit: '1', meaning: 'relative humidity as a ratio' },
+    p_v: { unit: 'kPa', meaning: 'actual water vapour partial pressure' },
+    p_sat: {
+      label: 'pₛₐₜ',
+      unit: 'kPa',
+      meaning: 'water saturation pressure at the air temperature',
+    },
+  }}
+/>
+
+<PropertyTable
+  name="waterSaturationPressure"
+  label="Water saturation-pressure table"
+  caption="Water vapour over liquid water (NISTIR 5078, table 1, as at 10 December 2026)"
+  props={{ temperature: 'Temperature (°C)', pressure: 'Pressure (kPa)' }}
+/>
+
+The first row is the triple point. [The NIST water saturation tables](https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf) give pressures in MPa. This table uses kPa. Interpolate between adjacent rows without extrapolating.
+
+For a ventilated psychrometer, use a table for the local air pressure and dry-bulb reading. The dry-bulb reading minus the depression gives the wet-bulb temperature for the lookup.
+
+<PropertyTable
+  name="ventilatedPsychrometer"
+  label="Wet- and dry-bulb table"
+  caption="Relative humidity at 30 °C dry bulb and 101.3 kPa (NIST and FAO, as at 10 December 2026)"
+  props={{ wetBulb: 'Wet bulb (°C)', rh: 'Relative humidity (%)' }}
+/>
+
+<WorkedExample template="DE4101.m10.t.relative-humidity" seed={410107} />
+
+<Check template="DE4101.m10.t.dew-point" count={1} />
+
+<Check template="DE4101.m10.t.wet-dry-bulb-read" count={1} />
+
+<Check template="DE4101.m10.t.condensation-explain" count={1} />
+
+<Check template="DE4101.m10.t.relative-humidity-heating" count={1} />
+
+<Video id="thermal-humidity-video" />
+
+<FurtherReading>
+  <Cite
+    book="bird-sme"
+    chapter="30"
+    pages="314–327"
+    note="Heat and changes of state."
+  />
+  <Cite book="cengel-thermo-9e" chapter="14" section="14-2" />
+  <Cite book="moaveni-6e" chapter="11" section="11.3" />
+  <Cite book="nist-water-saturation" section="Table 1" />
+  <Cite
+    book="fao-psychrometer"
+    chapter="3"
+    section="Equations 15–16"
+    note="Ventilated psychrometer relation."
+  />
+</FurtherReading>

@@ -1,0 +1,62 @@
+{
+  "id": "DE4101.m10.t.heater-critique",
+  "title": "From glass heat loss to heater sizing",
+  "skills": ["DE4101.LO6.s06"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A designer uses the difference between room and outdoor air temperatures directly across the glass when estimating a heater load.",
+        "A first-pass heater estimate treats the indoor air temperature as the temperature of the inside face of a single pane.",
+        "For a room above outdoor temperature, a calculation counts only a thin pane and uses the whole indoor-to-outdoor air temperature drop across it."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Explain how the glazing model can overestimate heat loss through the centre of the pane and suggest an improvement to the glazing.",
+      "marks": 2,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "The full air-to-air drop is shared by the surface films and the pane. Assigning it all to the thin glass omits the film resistances and can overestimate glass heat flow. A sealed double-glazed unit adds resistance. Total space-heating load also needs losses through the rest of the building and from air exchange.",
+        "keyPoints": [
+          {
+            "text": "Identifies the omitted surface-film resistances and the exaggerated temperature drop through the glass.",
+            "marks": 1
+          },
+          {
+            "text": "Suggests double glazing or another improvement that increases the window thermal resistance.",
+            "marks": 1
+          }
+        ],
+        "rubric": {
+          "kind": "descriptive",
+          "count": 2,
+          "marksPerPoint": 1
+        }
+      },
+      "workedSolution": "The full air-to-air drop is shared by the surface films and the pane. Assigning it all to the thin glass omits the film resistances and can overestimate glass heat flow. A sealed double-glazed unit adds resistance. Total space-heating load also needs losses through the rest of the building and from air exchange.",
+      "hint": [
+        "Trace the path from the room air to the outdoor air, including both sides of the glass.",
+        "Consider which changes create more resistance along that path."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/heater-critique.golden.json",
+  "calculator": false,
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 2
+  }
+}

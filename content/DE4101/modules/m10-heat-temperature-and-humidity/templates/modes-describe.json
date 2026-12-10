@@ -1,0 +1,66 @@
+{
+  "id": "DE4101.m10.t.modes-describe",
+  "title": "Describe the heat transfer modes",
+  "skills": ["DE4101.LO6.s05"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A solid oven tray has a hot centre, warm air circulates inside the oven and exposed surfaces exchange infrared energy.",
+        "Outside a hot test enclosure, a metal bracket carries heat, an air plume rises and a distant receiver warms by infrared.",
+        "Heat passes through a pot wall, water circulates inside the pot and an adjacent surface absorbs infrared from the hot stove."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Describe the physical mechanism behind each of the three transfers.",
+      "marks": 3,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "Conduction transfers energy through material by microscopic interactions. Convection involves fluid motion carrying energy to or from a region. Thermal radiation travels as electromagnetic waves and can cross a vacuum.",
+        "keyPoints": [
+          {
+            "text": "Identifies conduction and describes energy transfer through the material.",
+            "marks": 1
+          },
+          {
+            "text": "Identifies convection and links it to fluid motion.",
+            "marks": 1
+          },
+          {
+            "text": "Identifies radiation and describes electromagnetic energy transfer.",
+            "marks": 1
+          }
+        ],
+        "rubric": {
+          "kind": "descriptive",
+          "count": 3,
+          "marksPerPoint": 1
+        }
+      },
+      "workedSolution": "Conduction transfers energy through material by microscopic interactions. Convection involves fluid motion carrying energy to or from a region. Thermal radiation travels as electromagnetic waves and can cross a vacuum.",
+      "hint": [
+        "Separate the transfer within the solid, the transfer involving fluid motion and the transfer over a distance.",
+        "For each example explain what carries the energy."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/modes-describe.golden.json",
+  "calculator": false,
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 3
+  }
+}

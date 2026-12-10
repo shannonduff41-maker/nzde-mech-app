@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "panes": 2,
+      "area": 0.8,
+      "depth": 4,
+      "difference": 8
+    },
+    "expected": {
+      "rate": 2.5280000000000005,
+      "mode": ["model"]
+    }
+  },
+  {
+    "params": {
+      "panes": 3,
+      "area": 1.1,
+      "depth": 5,
+      "difference": 12
+    },
+    "expected": {
+      "rate": 6.2568,
+      "mode": ["model"]
+    }
+  },
+  {
+    "params": {
+      "panes": 4,
+      "area": 1.4,
+      "depth": 6,
+      "difference": 16
+    },
+    "expected": {
+      "rate": 11.797333333333333,
+      "mode": ["model"]
+    }
+  }
+]

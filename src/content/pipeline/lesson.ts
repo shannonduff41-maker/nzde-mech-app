@@ -51,6 +51,7 @@ const lessonProps = new Map<string, readonly string[]>([
   ['Video', ['id']],
   ['Cite', ['book', 'chapter', 'section', 'pages', 'note']],
   ['Glossary', ['term']],
+  ['PropertyTable', ['name', 'caption', 'label', 'props']],
 ]);
 const htmlProps = new Map<string, readonly string[]>([
   ['details', []],
@@ -86,11 +87,19 @@ const formulaSymbols = z
   );
 
 type LessonReference = {
-  kind: 'template' | 'misconception' | 'glossary' | 'video' | 'link' | 'prose';
+  kind:
+    | 'template'
+    | 'misconception'
+    | 'glossary'
+    | 'video'
+    | 'link'
+    | 'prose'
+    | 'property-table';
   value: string;
   line: number;
   seed?: number;
   count?: number;
+  columns?: string[];
 };
 
 export function headingText(node: Heading['children'][number]): string {
@@ -412,7 +421,29 @@ export function readMdx(source: Source, issue: Issue, isLesson: boolean) {
       return result.data;
     }
 
-    if (node.name === 'WorkedExample' || node.name === 'Check') {
+    if (node.name === 'PropertyTable') {
+      const name = literal('name');
+      literal('caption');
+      literal('label');
+      const columns = z
+        .record(z.string().min(1), z.string().min(1))
+        .safeParse(expression('props'));
+      if (!columns.success || Object.keys(columns.data).length < 2) {
+        issue(
+          source,
+          ['PropertyTable', 'props'],
+          'Name at least two table columns and their headings.',
+          line,
+        );
+      } else if (name) {
+        references.push({
+          kind: 'property-table',
+          value: name,
+          line,
+          columns: Object.keys(columns.data),
+        });
+      }
+    } else if (node.name === 'WorkedExample' || node.name === 'Check') {
       const template = literal('template');
       const seed = integer(
         'seed',

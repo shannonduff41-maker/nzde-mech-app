@@ -1,0 +1,105 @@
+{
+  "id": "DE4101.m10.t.dew-point",
+  "title": "Dew point between table entries",
+  "skills": ["DE4101.LO6.s08"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "vapour": {
+      "kind": "choice",
+      "values": [1.82, 2.04, 2.21],
+      "unit": "kPa"
+    }
+  },
+  "stem": "An air sample at 25 °C has water vapour partial pressure {{vapour|kPa}}. It cools at constant pressure without changing its water content up to the onset of condensation. Use the saturation pressures over liquid water from NISTIR 5078, table 1.",
+  "steps": [
+    {
+      "id": "dew",
+      "prompt": "Estimate the dew point in °C by linear interpolation.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "unit(15+5*(vapour-(1.7058 kPa))/((2.3393 kPa)-(1.7058 kPa)),\"degC\")",
+        "check": "unit(20-5*((2.3393 kPa)-vapour)/((2.3393 kPa)-(1.7058 kPa)),\"degC\")",
+        "unit": "°C",
+        "nonZero": true
+      },
+      "workedSolution": "Find where the saturation pressure equals the actual vapour pressure. The NIST rows at 15 °C and 20 °C bracket the answer at 1.7058 kPa and 2.3393 kPa. T_d = 15 °C + (5 K)({{vapour|kPa}} − 1.7058 kPa)/(2.3393 kPa − 1.7058 kPa) = {{dew|°C|3sf}}.",
+      "hint": [
+        "Locate the two saturation pressures on either side of the actual partial pressure.",
+        "T_d = 15 °C + (5 K)({{vapour|kPa}} − 1.7058 kPa)/(2.3393 kPa − 1.7058 kPa)."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "15+5*({{vapour|kPa}}-1.7058)/(2.3393-1.7058)",
+          "result": "{{dew|°C|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "dew-uses-pressure-instead-of-span",
+          "expr": "unit(15+5*(vapour-(1.7058 kPa))/(2.3393 kPa),\"degC\")",
+          "feedback": "Divide by the pressure difference between the bracketing rows."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "cengel-thermo-9e",
+      "chapter": "14",
+      "section": "14-2"
+    },
+    {
+      "book": "nist-water-saturation",
+      "section": "Table 1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/dew-point.golden.json",
+  "calculator": true,
+  "table": {
+    "caption": "Water saturation pressure over liquid water (NISTIR 5078, table 1, as at 10 December 2026)",
+    "columns": ["Pressure (kPa)"],
+    "rows": [
+      {
+        "label": "10 °C",
+        "cells": ["1.2282"]
+      },
+      {
+        "label": "15 °C",
+        "cells": ["1.7058"]
+      },
+      {
+        "label": "20 °C",
+        "cells": ["2.3393"]
+      },
+      {
+        "label": "25 °C",
+        "cells": ["3.1699"]
+      },
+      {
+        "label": "30 °C",
+        "cells": ["4.247"]
+      },
+      {
+        "label": "Dew point (°C)",
+        "cells": [
+          {
+            "step": "dew"
+          }
+        ]
+      }
+    ]
+  },
+  "derived": {
+    "dew": "unit(15+5*(vapour-(1.7058 kPa))/((2.3393 kPa)-(1.7058 kPa)),\"degC\")"
+  },
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 2
+  }
+}

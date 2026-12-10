@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "absolute": 259.15
+    },
+    "expected": {
+      "celsius": -14
+    }
+  },
+  {
+    "params": {
+      "absolute": 291.15
+    },
+    "expected": {
+      "celsius": 18
+    }
+  },
+  {
+    "params": {
+      "absolute": 314.15
+    },
+    "expected": {
+      "celsius": 41
+    }
+  }
+]

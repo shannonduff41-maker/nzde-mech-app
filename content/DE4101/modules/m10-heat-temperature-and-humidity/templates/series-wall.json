@@ -1,0 +1,113 @@
+{
+  "id": "DE4101.m10.t.series-wall",
+  "title": "A brick wall with insulation",
+  "skills": ["DE4101.LO6.s06"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "area": {
+      "kind": "choice",
+      "values": [2, 3, 4],
+      "unit": "m²"
+    },
+    "thickness": {
+      "kind": "choice",
+      "values": [40, 50, 75],
+      "unit": "mm"
+    },
+    "difference": {
+      "kind": "choice",
+      "values": [12, 16, 20],
+      "unit": "K"
+    }
+  },
+  "stem": "A plane wall of area {{area|m²}} has 100 mm of brick (k = 0.70 W/(m·K)) and {{thickness|mm}} of insulation (k = 0.050 W/(m·K)) in series. The outer faces differ by {{difference|K}}. Use steady one-dimensional conduction and neglect contact and surface-film resistances. Report the positive rate from hot to cold.",
+  "steps": [
+    {
+      "id": "resistance",
+      "prompt": "Determine the thermal resistance of the layered wall.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "(100 mm)/(area*(0.70 W/(m*deltaK)))+thickness/(area*(0.050 W/(m*deltaK)))",
+        "check": "((1 W/area)*((100 mm)/(0.70 W/(m*deltaK))+thickness/(0.050 W/(m*deltaK))))/(1 W)",
+        "unit": "K/W",
+        "nonZero": true
+      },
+      "workedSolution": "Add the resistances of the two layers because the same steady heat rate passes through both. R = (0.100 m) / [(0.70 W/(m·K))({{area|m²}})] + {{thickness|m}} / [(0.050 W/(m·K))({{area|m²}})] = {{resistance|K/W|3sf}}.",
+      "hint": [
+        "Each layer shares the same cross-sectional area.",
+        "R = (0.100 m) / [(0.70 W/(m·K))({{area|m²}})] + {{thickness|m}} / [(0.050 W/(m·K))({{area|m²}})]."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "(0.100/0.70+{{thickness|m}}/0.050)/{{area|m²}} STO A",
+          "result": "{{resistance|K/W|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "wall-treated-as-parallel",
+          "expr": "1/((1/((100 mm)/(area*(0.70 W/(m*deltaK)))))+(1/(thickness/(area*(0.050 W/(m*deltaK))))))",
+          "feedback": "The wall layers are in series along the heat path."
+        }
+      ]
+    },
+    {
+      "id": "rate",
+      "prompt": "Calculate the heat flow in W.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "(difference/(1 K)*1 deltaK)/$resistance",
+        "check": "area*(difference/(1 K)*1 deltaK)*(0.70 W/(m*deltaK))/(100 mm + thickness*14)",
+        "unit": "W",
+        "nonZero": true
+      },
+      "workedSolution": "Divide the surface temperature difference by the series resistance. Q̇ = {{difference|K}} / [ (0.100 m)/(0.70 W/(m·K) × {{area|m²}}) + {{thickness|m}}/(0.050 W/(m·K) × {{area|m²}})] = {{rate|W|3sf}}.",
+      "hint": [
+        "Use the same heat rate through both layers and the total temperature drop.",
+        "Q̇ = {{difference|K}} / [ (0.100 m)/(0.70 W/(m·K) × {{area|m²}}) + {{thickness|m}}/(0.050 W/(m·K) × {{area|m²}})]."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{difference|K}}/A",
+          "result": "{{rate|W|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "insulation-resistance-omitted",
+          "expr": "(difference/(1 K)*1 deltaK)/((100 mm)/(area*(0.70 W/(m*deltaK))))",
+          "feedback": "The insulation is a substantial part of the thermal resistance."
+        }
+      ],
+      "followThrough": ["resistance"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/series-wall.golden.json",
+  "calculator": true,
+  "derived": {
+    "resistance": "(100 mm)/(area*(0.70 W/(m*deltaK)))+thickness/(area*(0.050 W/(m*deltaK)))",
+    "rate": "(difference/(1 K)*1 deltaK)/resistance"
+  },
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 3
+  }
+}

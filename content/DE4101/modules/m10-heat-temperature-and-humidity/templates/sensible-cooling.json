@@ -1,0 +1,69 @@
+{
+  "id": "DE4101.m10.t.sensible-cooling",
+  "title": "Cooling an aluminium part",
+  "skills": ["DE4101.LO6.s02"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [1.6, 2.1, 3.4],
+      "unit": "kg"
+    },
+    "fall": {
+      "kind": "choice",
+      "values": [15, 20, 35],
+      "unit": "K"
+    }
+  },
+  "stem": "An aluminium part of mass {{mass|kg}} cools by {{fall|K}} without a phase change. Use a specific heat capacity of 897 J/(kg·K). Heat entering the part is positive.",
+  "steps": [
+    {
+      "id": "heat",
+      "prompt": "Determine the signed heat transfer to the part in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "-mass*(897 J/(kg*deltaK))*(fall/(1 K)*1 deltaK)",
+        "check": "mass*((0.897 kJ/kg)*(40-fall/(1 K))-(35.88 kJ/kg))",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "The temperature change is negative. Multiply it by the thermal capacity of the part. q = ({{mass|kg}})(897 J/(kg·K))(−{{fall|K}}) = {{heat|kJ|3sf}}.",
+      "hint": [
+        "Work out whether energy is entering or leaving the part.",
+        "q = ({{mass|kg}})(897 J/(kg·K))(−{{fall|K}})."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "-{{mass|kg}}*897*{{fall|K}}/1000",
+          "result": "{{heat|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "cooling-heat-sign-reversed",
+          "expr": "mass*(897 J/(kg*deltaK))*(fall/(1 K)*1 deltaK)",
+          "feedback": "A loss of energy has a negative sign under this convention."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/sensible-cooling.golden.json",
+  "calculator": true,
+  "derived": {
+    "heat": "-mass*(897 J/(kg*deltaK))*(fall/(1 K)*1 deltaK)"
+  },
+  "quick": true
+}

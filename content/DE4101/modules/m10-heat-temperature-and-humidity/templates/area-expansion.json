@@ -1,0 +1,68 @@
+{
+  "id": "DE4101.m10.t.area-expansion",
+  "title": "Area change of a plate",
+  "skills": ["DE4101.LO6.s07"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "core",
+  "params": {
+    "area": {
+      "kind": "choice",
+      "values": [0.45, 0.7, 1.1],
+      "unit": "m²"
+    },
+    "difference": {
+      "kind": "choice",
+      "values": [18, 27, 40],
+      "unit": "K"
+    }
+  },
+  "stem": "An unrestrained square aluminium plate has initial area {{area|m²}} and linear expansion coefficient 23 × 10⁻⁶ K⁻¹ (assumed for this problem). It warms uniformly by {{difference|K}}. Take expansion as positive and use the small-strain approximation.",
+  "steps": [
+    {
+      "id": "change",
+      "prompt": "Calculate the approximate area increase in cm².",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "2*23e-6*(difference/(1 K))*area",
+        "check": "(2 m^2)*nthRoot(area/(1 m^2),2)^1*(nthRoot(area/(1 m^2),2)*(23e-6*(difference/(1 K))))",
+        "unit": "cm²",
+        "nonZero": true
+      },
+      "workedSolution": "Expand (1 + αΔT)² and retain the terms through first order in αΔT. ΔA ≈ 2(23 × 10⁻⁶ K⁻¹)({{difference|K}})({{area|m²}}) = {{change|cm²|3sf}}.",
+      "hint": [
+        "Count the independent directions in which the area grows.",
+        "ΔA = 2(23 × 10⁻⁶ K⁻¹)({{difference|K}})({{area|m²}})."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "2*23*10^(-6)*{{difference|K}}*{{area|m²}}*10000",
+          "result": "{{change|cm²|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "area-from-linear-strain",
+          "expr": "area*23e-6*(difference/(1 K))",
+          "feedback": "One direction gives the linear strain. This change includes every expanding dimension."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "31",
+      "pages": "328–336"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/area-expansion.golden.json",
+  "calculator": true,
+  "derived": {
+    "change": "2*23e-6*(difference/(1 K))*area"
+  }
+}

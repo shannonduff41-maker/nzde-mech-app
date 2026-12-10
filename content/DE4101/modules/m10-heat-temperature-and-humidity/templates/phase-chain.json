@@ -1,0 +1,292 @@
+{
+  "id": "DE4101.m10.t.phase-chain",
+  "title": "From ice to superheated steam",
+  "skills": ["DE4101.LO6.s03", "DE4101.LO6.s02"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "mass": {
+      "kind": "choice",
+      "values": [1, 0.5, 1.4],
+      "unit": "kg"
+    },
+    "start": {
+      "kind": "choice",
+      "values": [-10, -8, -16]
+    },
+    "target": {
+      "kind": "choice",
+      "values": [110, 116, 120]
+    },
+    "power": {
+      "kind": "choice",
+      "values": [1, 2, 4],
+      "unit": "kW"
+    }
+  },
+  "stem": "A heater supplies {{power|kW}} net to {{mass|kg}} of ice at {{start}} °C and takes it to steam at {{target}} °C. Assume near-standard atmospheric pressure, melting at 0 °C and boiling at 100 °C. Take absorbed heat as positive. Use 2110, 4181 and 2010 J/(kg·K) for ice, liquid water and steam, and 334 and 2257 kJ/kg for fusion and vaporisation.",
+  "steps": [
+    {
+      "id": "warmIce",
+      "prompt": "Calculate the heat needed to warm the ice to its melting point in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*(2110 J/(kg*deltaK))*((0-start)*1 deltaK)",
+        "check": "mass*(0 J/kg-(2.110 kJ/kg)*start)",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Use q = mcΔT with the specific heat capacity of ice. q₁ = ({{mass|kg}})(2110 J/(kg·K))[0 − ({{start}})] K = {{warmIce|kJ|3sf}}.",
+      "hint": [
+        "Use the heat capacity for solid water across the first sloping segment.",
+        "q₁ = ({{mass|kg}})(2110 J/(kg·K))[0 − ({{start}})] K."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*2110*(0-({{start}}))/1000 STO A",
+          "result": "{{warmIce|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "ice-uses-liquid-heat-capacity",
+          "expr": "mass*(4181 J/(kg*deltaK))*((0-start)*1 deltaK)",
+          "feedback": "The sample is still solid throughout this stage."
+        }
+      ]
+    },
+    {
+      "id": "melt",
+      "prompt": "Calculate the heat needed to melt the ice at 0 °C in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*(334 kJ/kg)",
+        "check": "mass*((752.1 kJ/kg)-(418.1 kJ/kg))",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Use q = mL_f at 0 °C for fusion. q₂ = ({{mass|kg}})(334 kJ/kg) = {{melt|kJ|3sf}}.",
+      "hint": [
+        "Use the appropriate latent heat for changing solid into liquid.",
+        "q₂ = ({{mass|kg}})(334 kJ/kg)."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*334 STO B",
+          "result": "{{melt|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "fusion-with-vaporisation",
+          "expr": "mass*(2257 kJ/kg)",
+          "feedback": "Fusion concerns melting. Vaporisation concerns boiling."
+        }
+      ]
+    },
+    {
+      "id": "warmWater",
+      "prompt": "Calculate the heat needed to warm the liquid water to 100 °C in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*(4181 J/(kg*deltaK))*100 deltaK",
+        "check": "mass*((752.1 kJ/kg)-(334 kJ/kg))",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Use q = mcΔT with the specific heat capacity of liquid water. q₃ = ({{mass|kg}})(4181 J/(kg·K))(100 − 0) K = {{warmWater|kJ|3sf}}.",
+      "hint": [
+        "The sample is entirely liquid here. Identify the temperature span between the two plateaux.",
+        "q₃ = ({{mass|kg}})(4181 J/(kg·K))(100 − 0) K."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*4181*(100-0)/1000 STO C",
+          "result": "{{warmWater|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "liquid-uses-ice-heat-capacity",
+          "expr": "mass*(2110 J/(kg*deltaK))*100 deltaK",
+          "feedback": "Use the heat capacity of liquid water between melting and boiling."
+        }
+      ]
+    },
+    {
+      "id": "boil",
+      "prompt": "Calculate the heat needed to vaporise the water at 100 °C in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*(2257 kJ/kg)",
+        "check": "mass*((3009.1 kJ/kg)-(752.1 kJ/kg))",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Use q = mL_v at 100 °C for vaporisation. q₄ = ({{mass|kg}})(2257 kJ/kg) = {{boil|kJ|3sf}}.",
+      "hint": [
+        "The second plateau represents a change from liquid to vapour.",
+        "q₄ = ({{mass|kg}})(2257 kJ/kg)."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*2257 STO D",
+          "result": "{{boil|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "boiling-uses-fusion",
+          "expr": "mass*(334 kJ/kg)",
+          "feedback": "Use vaporisation rather than fusion for the liquid-to-vapour change."
+        }
+      ]
+    },
+    {
+      "id": "warmSteam",
+      "prompt": "Calculate the heat needed to warm the steam to the final temperature in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "mass*(2010 J/(kg*deltaK))*((target-100)*1 deltaK)",
+        "check": "mass*(((3009.1 kJ/kg)+(2.010 kJ/kg)*(target-100))-(3009.1 kJ/kg))",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Use q = mcΔT with the specific heat capacity of steam. q₅ = ({{mass|kg}})(2010 J/(kg·K))({{target}} − 100) K = {{warmSteam|kJ|3sf}}.",
+      "hint": [
+        "The vapour warms from the boiling temperature to the final reading.",
+        "q₅ = ({{mass|kg}})(2010 J/(kg·K))({{target}} − 100) K."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{mass|kg}}*2010*({{target}}-100)/1000 STO E",
+          "result": "{{warmSteam|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "steam-uses-liquid-heat-capacity",
+          "expr": "mass*(4181 J/(kg*deltaK))*((target-100)*1 deltaK)",
+          "feedback": "After boiling, use the heat capacity of steam."
+        }
+      ]
+    },
+    {
+      "id": "total",
+      "prompt": "Determine the total heat input in kJ.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$warmIce + $melt + $warmWater + $boil + $warmSteam",
+        "check": "mass*(((3009.1 kJ/kg)+(2.010 kJ/kg)*(target-100))-(2.110 kJ/kg)*start)",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Add the heat from all five stages, carrying each value at full precision. q = ({{mass|kg}})(2110 J/(kg·K))[0 − ({{start}})] K + ({{mass|kg}})(334 kJ/kg) + ({{mass|kg}})(4181 J/(kg·K))(100 − 0) K + ({{mass|kg}})(2257 kJ/kg) + ({{mass|kg}})(2010 J/(kg·K))({{target}} − 100) K = {{total|kJ|3sf}}.",
+      "hint": [
+        "Include a heat input for each sloping and flat segment.",
+        "q = ({{mass|kg}})(2110 J/(kg·K))[0 − ({{start}})] K + ({{mass|kg}})(334 kJ/kg) + ({{mass|kg}})(4181 J/(kg·K))(100 − 0) K + ({{mass|kg}})(2257 kJ/kg) + ({{mass|kg}})(2010 J/(kg·K))({{target}} − 100) K."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A+B+C+D+E STO F",
+          "result": "{{total|kJ|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "phase-plateaux-omitted",
+          "expr": "warmIce+warmWater+warmSteam",
+          "feedback": "The horizontal stages still require energy."
+        }
+      ],
+      "followThrough": ["warmIce", "melt", "warmWater", "boil", "warmSteam"]
+    },
+    {
+      "id": "time",
+      "prompt": "Determine the time in seconds at the stated net heater power.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$total/power",
+        "check": "((2.110 kJ/kg)*(0-start)+(334 kJ/kg)+(418.1 kJ/kg)+(2257 kJ/kg)+(2.010 kJ/kg)*(target-100))/(power/mass)",
+        "unit": "s",
+        "nonZero": true
+      },
+      "workedSolution": "At constant power, divide the total energy by the rate of delivery. t = q / {{power|kW}} using the sum of the five heat inputs = {{time|s|3sf}}.",
+      "hint": [
+        "Convert power and energy to consistent units before dividing.",
+        "t = q / {{power|kW}} using the sum of the five heat inputs."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "F/{{power|kW}}",
+          "result": "{{time|s|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "net-heater-power-halved",
+          "expr": "2*total/power",
+          "feedback": "Use the whole net power delivered to the sample."
+        }
+      ],
+      "followThrough": ["total"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/phase-chain.golden.json",
+  "calculator": true,
+  "derived": {
+    "warmIce": "mass*(2110 J/(kg*deltaK))*((0-start)*1 deltaK)",
+    "melt": "mass*(334 kJ/kg)",
+    "warmWater": "mass*(4181 J/(kg*deltaK))*100 deltaK",
+    "boil": "mass*(2257 kJ/kg)",
+    "warmSteam": "mass*(2010 J/(kg*deltaK))*((target-100)*1 deltaK)",
+    "total": "warmIce+melt+warmWater+boil+warmSteam",
+    "time": "total/power"
+  },
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 8
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "DE4101.m10.t.kelvin-to-celsius",
+  "title": "Kelvins to Celsius",
+  "skills": ["DE4101.LO6.s01"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "intro",
+  "params": {
+    "absolute": {
+      "kind": "choice",
+      "values": [259.15, 291.15, 314.15],
+      "unit": "K"
+    }
+  },
+  "stem": "A calibrated sensor reports {{absolute|K|5sf}}.",
+  "steps": [
+    {
+      "id": "celsius",
+      "prompt": "Express this temperature in °C. Enter the number only.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "absolute/(1 K)-273.15",
+        "check": "(absolute-(unit(0,\"degC\") to K))/(1 K)",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Subtract the offset between the two zeros. T = ({{absolute|K|5sf}} − 273.15) °C = {{celsius|°C|3sf}}.",
+      "hint": [
+        "Think about what a reading of 273.15 K would be on the Celsius scale.",
+        "T = ({{absolute|K|5sf}} − 273.15) °C."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{absolute|K|5sf}}-273.15",
+          "result": "{{celsius|°C|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "kelvin-offset-reversed",
+          "expr": "273.15-absolute/(1 K)",
+          "feedback": "Subtract the offset from the Kelvin reading."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/kelvin-to-celsius.golden.json",
+  "calculator": true,
+  "derived": {
+    "celsius": "absolute to degC"
+  },
+  "quick": true
+}

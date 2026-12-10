@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A solid oven tray has a hot centre, warm air circulates inside the oven and exposed surfaces exchange infrared energy."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "Outside a hot test enclosure, a metal bracket carries heat, an air plume rises and a distant receiver warms by infrared."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "Heat passes through a pot wall, water circulates inside the pot and an adjacent surface absorbs infrared from the hot stove."
+    },
+    "expected": {
+      "explain": null
+    }
+  }
+]

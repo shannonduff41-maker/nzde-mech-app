@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Ice and liquid water coexist at 0 °C as an insulated sample is gently heated near standard atmospheric pressure."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "Liquid water and steam coexist at 100 °C while a steady heater supplies energy near standard atmospheric pressure."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "Steam condenses to liquid at 100 °C as heat is removed near standard atmospheric pressure."
+    },
+    "expected": {
+      "explain": null
+    }
+  }
+]

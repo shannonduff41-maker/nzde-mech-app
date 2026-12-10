@@ -1,0 +1,38 @@
+[
+  {
+    "params": {
+      "warm": 0.7,
+      "ice": 0.08,
+      "initialWater": 38,
+      "initialIce": -6
+    },
+    "expected": {
+      "needed": 27.7328,
+      "final": 25.59864834201117
+    }
+  },
+  {
+    "params": {
+      "warm": 0.9,
+      "ice": 0.12,
+      "initialWater": 43,
+      "initialIce": -11
+    },
+    "expected": {
+      "needed": 42.865199999999994,
+      "final": 27.889823712312005
+    }
+  },
+  {
+    "params": {
+      "warm": 1.1,
+      "ice": 0.16,
+      "initialWater": 48,
+      "initialIce": -14
+    },
+    "expected": {
+      "needed": 58.1664,
+      "final": 30.8634298014829
+    }
+  }
+]

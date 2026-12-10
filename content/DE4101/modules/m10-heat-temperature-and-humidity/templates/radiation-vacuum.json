@@ -1,0 +1,59 @@
+{
+  "id": "DE4101.m10.t.radiation-vacuum",
+  "title": "Heat across a vacuum",
+  "skills": ["DE4101.LO6.s05"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Two surfaces face each other across a vacuum with no solid bridge.",
+        "A satellite faces the Sun across nearly empty space.",
+        "A black plate faces a hotter plate inside an evacuated chamber. The plates do not touch."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "idea",
+      "prompt": "Which mode can carry energy across the gap?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "alternative",
+            "text": "Conduction"
+          },
+          {
+            "id": "model",
+            "text": "Radiation"
+          },
+          {
+            "id": "common-error",
+            "text": "Convection",
+            "misconception": "convection-across-vacuum"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "Thermal radiation can travel as electromagnetic waves through a vacuum. Across the gap there is no material for conduction and no fluid to circulate.",
+      "hint": [
+        "Ask whether the path provides a continuous material or a fluid.",
+        "Consider which transfer mechanism can also carry sunlight through space."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/radiation-vacuum.golden.json",
+  "calculator": false,
+  "quick": true
+}

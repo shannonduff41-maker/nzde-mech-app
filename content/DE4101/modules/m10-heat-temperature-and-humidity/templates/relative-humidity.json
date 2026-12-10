@@ -1,0 +1,111 @@
+{
+  "id": "DE4101.m10.t.relative-humidity",
+  "title": "Relative humidity from vapour pressure",
+  "skills": ["DE4101.LO6.s08"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "air": {
+      "kind": "table",
+      "table": "waterSaturationPressure",
+      "keyColumn": "temperature"
+    },
+    "vapour": {
+      "kind": "choice",
+      "values": [1.2, 1.45, 1.73],
+      "unit": "kPa"
+    }
+  },
+  "stem": "The dry-bulb temperature is {{air}} °C and the water vapour partial pressure is {{vapour|kPa}}. Use the saturation pressures over liquid water from NISTIR 5078, table 1.",
+  "steps": [
+    {
+      "id": "rh",
+      "prompt": "Determine relative humidity as a percentage. Enter the number only.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "100*vapour/air_pressure",
+        "check": "100-100*(air_pressure-vapour)/air_pressure",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "At {{air}} °C the saturation pressure is {{air_pressure|kPa|5sf}} from the provided NIST table. Express the vapour pressure as a percentage of that reference value. RH = 100 × {{vapour|kPa}} / {{air_pressure|kPa|5sf}} = {{rh|1|3sf}}%.",
+      "hint": [
+        "Use actual pressure divided by saturation pressure from the row for the dry-bulb temperature.",
+        "RH = 100 × {{vapour|kPa}} / {{air_pressure|kPa|5sf}}."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "100*{{vapour|kPa}}/{{air_pressure|kPa|5sf}}",
+          "result": "{{rh|1|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "relative-humidity-ratio-inverted",
+          "expr": "100*air_pressure/vapour",
+          "feedback": "Put the actual vapour pressure in the numerator."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "cengel-thermo-9e",
+      "chapter": "14",
+      "section": "14-2"
+    },
+    {
+      "book": "nist-water-saturation",
+      "section": "Table 1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/relative-humidity.golden.json",
+  "calculator": true,
+  "constraints": ["air >= 20 and air <= 30"],
+  "table": {
+    "caption": "Water saturation pressure over liquid water (NISTIR 5078, table 1, as at 10 December 2026)",
+    "columns": ["Pressure (kPa)"],
+    "rows": [
+      {
+        "label": "15 °C",
+        "cells": ["1.7058"]
+      },
+      {
+        "label": "20 °C",
+        "cells": ["2.3393"]
+      },
+      {
+        "label": "25 °C",
+        "cells": ["3.1699"]
+      },
+      {
+        "label": "30 °C",
+        "cells": ["4.247"]
+      },
+      {
+        "label": "35 °C",
+        "cells": ["5.629"]
+      },
+      {
+        "label": "Relative humidity (%)",
+        "cells": [
+          {
+            "step": "rh"
+          }
+        ]
+      }
+    ]
+  },
+  "derived": {
+    "rh": "100*vapour/air_pressure"
+  },
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 1
+  }
+}

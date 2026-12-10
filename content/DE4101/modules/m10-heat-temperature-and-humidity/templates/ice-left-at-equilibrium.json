@@ -1,0 +1,74 @@
+{
+  "id": "DE4101.m10.t.ice-left-at-equilibrium",
+  "title": "Ice remaining at equilibrium",
+  "skills": ["DE4101.LO6.s04"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "stretch",
+  "params": {
+    "warm": {
+      "kind": "choice",
+      "values": [0.2, 0.25, 0.32],
+      "unit": "kg"
+    },
+    "ice": {
+      "kind": "choice",
+      "values": [0.18, 0.21, 0.24],
+      "unit": "kg"
+    },
+    "initialWater": {
+      "kind": "choice",
+      "values": [12, 15, 18]
+    }
+  },
+  "stem": "In an insulated container mix {{warm|kg}} of water at {{initialWater}} °C and {{ice|kg}} of ice at 0 °C. Ignore the container heat capacity. Use 4181 J/(kg·K) for liquid water and 334 kJ/kg for fusion. Take lost and gained heat as positive magnitudes.",
+  "steps": [
+    {
+      "id": "left",
+      "prompt": "Calculate the mass of ice remaining once equilibrium is reached.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "ice-warm*(4181 J/(kg*deltaK))*initialWater*1 deltaK/(334 kJ/kg)",
+        "check": "(ice*(334 kJ/kg)-warm*(4.181 kJ/(kg*deltaK))*initialWater*1 deltaK)/(334 kJ/kg)",
+        "unit": "kg",
+        "nonZero": true
+      },
+      "workedSolution": "The liquid can supply {{available|kJ|3sf}} by cooling to 0 °C. Melting all the ice would require {{allIce|kJ|3sf}}. Since the heat supply is smaller, the mixture finishes at 0 °C with some ice left. m_left = {{ice|kg}} − [( {{warm|kg}})(4181 J/(kg·K))({{initialWater}} K)] / (334 000 J/kg) = {{left|kg|3sf}}.",
+      "hint": [
+        "Compare the heat available at 0 °C with the energy needed to melt the entire ice mass.",
+        "m_left = {{ice|kg}} − [( {{warm|kg}})(4181 J/(kg·K))({{initialWater}} K)] / (334 000 J/kg)."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{ice|kg}}-{{warm|kg}}*4181*{{initialWater}}/334000",
+          "result": "{{left|kg|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "melted-ice-confused-with-remaining",
+          "expr": "warm*(4181 J/(kg*deltaK))*initialWater*1 deltaK/(334 kJ/kg)",
+          "feedback": "That is the melted mass. Subtract it from the initial mass of ice."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/ice-left-at-equilibrium.golden.json",
+  "calculator": true,
+  "derived": {
+    "available": "warm*(4181 J/(kg*deltaK))*initialWater*1 deltaK",
+    "allIce": "ice*(334 kJ/kg)",
+    "left": "ice-available/(334 kJ/kg)"
+  }
+}

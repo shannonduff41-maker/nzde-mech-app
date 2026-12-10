@@ -69,6 +69,11 @@
       "value": 50,
       "unit": "Hz",
       "source": "Nominal mains frequency. Electricity (Safety) Regulations 2010, regulations 4 and 28–29 (https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2010/36/en/2026-09-23.pdf). Checked as at 10 December 2026."
+    },
+    "celsius_zero": {
+      "value": 273.15,
+      "unit": "K",
+      "source": "BIPM SI Brochure, 9th edition, section 2.2, Celsius temperature and the kelvin (https://www.bipm.org/en/si-brochure-9)."
     }
   },
   "tables": {
@@ -260,7 +265,7 @@
       ]
     },
     "waterSaturationPressure": {
-      "source": "A. H. Harvey, NISTIR 5078, Table 1, IAPWS-95 water saturation data (https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf). Equilibrium water vapour pressure over liquid water, converted from MPa to kPa. The first row is the triple point.",
+      "source": "A. H. Harvey, NISTIR 5078, Table 1, IAPWS-95 water saturation data (https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf). Equilibrium water vapour pressure over liquid water, converted from MPa to kPa. The first row is the triple point. Checked as at 10 December 2026.",
       "units": {
         "temperature": "°C",
         "pressure": "kPa"
@@ -317,6 +322,35 @@
         {
           "temperature": 60.0,
           "pressure": 19.946
+        }
+      ]
+    },
+    "ventilatedPsychrometer": {
+      "source": "Teaching table for 30 °C dry bulb, 101.3 kPa and a ventilated wet bulb. Calculated from FAO Irrigation and Drainage Paper 56, chapter 3, equations 15–16 (https://www.fao.org/4/X0490E/x0490e07.htm), with saturation pressures from NISTIR 5078, table 1. Checked as at 10 December 2026.",
+      "units": {
+        "depression": "K",
+        "wetBulb": "°C",
+        "pressure": "kPa",
+        "rh": "1"
+      },
+      "rows": [
+        {
+          "depression": 5,
+          "wetBulb": 25,
+          "pressure": 3.1699,
+          "rh": 67
+        },
+        {
+          "depression": 10,
+          "wetBulb": 20,
+          "pressure": 2.3393,
+          "rh": 39
+        },
+        {
+          "depression": 15,
+          "wetBulb": 15,
+          "pressure": 1.7058,
+          "rh": 16
         }
       ]
     }

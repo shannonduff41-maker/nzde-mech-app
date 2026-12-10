@@ -9,3 +9,4 @@ export { Mistake } from './mistake';
 export { Why } from './why';
 export { WorkedExample } from './worked-example';
 export { Video } from './video';
+export { PropertyTable } from './property-table';

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Two surfaces face each other across a vacuum with no solid bridge."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A satellite faces the Sun across nearly empty space."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A black plate faces a hotter plate inside an evacuated chamber. The plates do not touch."
+    },
+    "expected": {
+      "idea": ["model"]
+    }
+  }
+]

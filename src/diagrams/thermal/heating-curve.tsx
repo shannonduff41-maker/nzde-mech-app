@@ -1,8 +1,13 @@
+import { useState } from 'react';
+
 import { Diagram } from '../diagram';
 import { Line, WorldLabel, valueText } from '../drawing';
 import { heatingStages } from './thermal-model';
+import { ThermalSlider } from './thermal-slider';
+import { DiagramData } from '../mechanics/diagram-data';
 import { WorldPath } from '../primitives/world-path';
 
+import type { ThermalRange } from './thermal-slider';
 import type { DiagramMode } from '../theme';
 import type { WaterProperties } from './thermal-model';
 
@@ -15,21 +20,29 @@ export function HeatingCurve({
   end,
   properties,
   mode,
+  interactive,
 }: {
   mass: number;
   start: number;
   end: number;
   properties: WaterProperties;
   mode: DiagramMode;
+  /** Constant net heater power in kW. */
+  interactive?: ThermalRange & { initial: number };
 }) {
+  const [chosenPower, setPower] = useState<number>();
+  const power = chosenPower ?? interactive?.initial ?? 1;
   const points = heatingStages(mass, start, end, properties);
   const total = points.at(-1)?.x ?? 1;
   const spread = end - start;
-  const x = (energy: number) => (7 * energy) / total;
+  const minutes = (energy: number) => energy / (power * 60);
+  const extent = interactive ? total / (interactive.min * 60) : total;
+  const x = (energy: number) =>
+    (7 * (interactive ? minutes(energy) : energy)) / extent;
   const y = (temperature: number) => (4 * (temperature - start)) / spread;
   const path = points.map((point) => ({ x: x(point.x), y: y(point.y) }));
   const temperatures = [...new Set([start, 0, 100, end])];
-  return (
+  const drawing = (
     <Diagram
       title="Heating curve of water"
       mode={mode}
@@ -41,7 +54,7 @@ export function HeatingCurve({
         .slice(1)
         .map(
           (point, index) =>
-            `${stages[index] ?? 'Stage'} ends at ${valueText(point.y)} °C after ${valueText(point.x)} kJ of cumulative heat input.`,
+            `${stages[index] ?? 'Stage'} ends at ${valueText(point.y)} °C after ${valueText(point.x)} kJ of cumulative heat input${interactive ? ` and ${valueText(minutes(point.x))} minutes of heating` : ''}.`,
         )
         .join(
           ' ',
@@ -75,19 +88,23 @@ export function HeatingCurve({
         dy={-15}
         text="Temperature (°C)"
       />
-      <WorldLabel at={{ x: 3.5, y: 0 }} dy={29} text="Heat added (kJ)" />
-      {[0, 0.5, 1].map((fraction) => (
+      <WorldLabel
+        at={{ x: 3.5, y: 0 }}
+        dy={29}
+        text={interactive ? 'Time (min)' : 'Heat added (kJ)'}
+      />
+      {(interactive ? [0, 0.25, 0.5, 0.75, 1] : [0, 0.5, 1]).map((fraction) => (
         <WorldLabel
           key={fraction}
           at={{ x: 7 * fraction, y: 0 }}
           dy={12}
-          text={valueText(total * fraction)}
+          text={valueText(extent * fraction)}
         />
       ))}
       <WorldPath points={path} />
       <WorldLabel
         at={{ x: (x(points[1]?.x ?? 0) + x(points[2]?.x ?? 0)) / 2, y: y(0) }}
-        dx={12}
+        dx={interactive ? 34 : 12}
         dy={-14}
         text="Melting"
       />
@@ -97,5 +114,31 @@ export function HeatingCurve({
         text="Boiling"
       />
     </Diagram>
+  );
+  if (!interactive) return drawing;
+  return (
+    <>
+      {drawing}
+      <ThermalSlider
+        label="Heater power"
+        unit="kW"
+        spokenUnit={power === 1 ? 'kilowatt' : 'kilowatts'}
+        range={interactive}
+        value={power}
+        onChange={setPower}
+      />
+      <DiagramData
+        title="Heating stages"
+        columns={['Stage', 'End (°C)', 'Total (kJ)', 'Time (min)']}
+        rows={points
+          .slice(1)
+          .map(({ x: energy, y: temperature }, index) => [
+            stages[index] ?? 'Stage',
+            valueText(temperature),
+            valueText(energy),
+            valueText(minutes(energy)),
+          ])}
+      />
+    </>
   );
 }

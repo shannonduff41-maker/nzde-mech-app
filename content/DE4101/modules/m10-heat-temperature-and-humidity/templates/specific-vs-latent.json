@@ -1,0 +1,62 @@
+{
+  "id": "DE4101.m10.t.specific-vs-latent",
+  "title": "Specific and latent heat",
+  "skills": ["DE4101.LO6.s03"],
+  "outcomes": ["DE4101.LO6"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Ice and liquid water coexist at 0 °C as an insulated sample is gently heated near standard atmospheric pressure.",
+        "Liquid water and steam coexist at 100 °C while a steady heater supplies energy near standard atmospheric pressure.",
+        "Steam condenses to liquid at 100 °C as heat is removed near standard atmospheric pressure."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Explain what specific latent heat measures and why the thermometer can stay steady during the phase change.",
+      "marks": 2,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "Specific latent heat is the energy transferred per kilogram during a phase change at its transition temperature. The energy transfer changes the fraction of each phase, so the temperature can stay constant while both phases are present at fixed pressure.",
+        "keyPoints": [
+          {
+            "text": "Identifies energy transferred per unit mass during the change of phase.",
+            "marks": 1
+          },
+          {
+            "text": "Relates constant temperature at fixed pressure to the changing proportions of the phases.",
+            "marks": 1
+          }
+        ],
+        "rubric": {
+          "kind": "descriptive",
+          "count": 2,
+          "marksPerPoint": 1
+        }
+      },
+      "workedSolution": "Specific latent heat is the energy transferred per kilogram during a phase change at its transition temperature. The energy transfer changes the fraction of each phase, so the temperature can stay constant while both phases are present at fixed pressure.",
+      "hint": [
+        "Think about what the supplied or removed energy changes while both phases are present.",
+        "State what mass the tabulated energy refers to."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "30",
+      "pages": "314–327"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/specific-vs-latent.golden.json",
+  "calculator": false,
+  "examStyle": {
+    "section": "Heat transfer",
+    "typicalMarks": 2
+  }
+}

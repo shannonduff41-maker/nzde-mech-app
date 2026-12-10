@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "warm": 0.3,
+      "cool": 0.2,
+      "hot": 45,
+      "cold": 12
+    },
+    "expected": {
+      "final": 31.8
+    }
+  },
+  {
+    "params": {
+      "warm": 0.6,
+      "cool": 0.4,
+      "hot": 56,
+      "cold": 17
+    },
+    "expected": {
+      "final": 40.400000000000006
+    }
+  },
+  {
+    "params": {
+      "warm": 0.8,
+      "cool": 0.5,
+      "hot": 63,
+      "cold": 20
+    },
+    "expected": {
+      "final": 46.46153846153847
+    }
+  }
+]

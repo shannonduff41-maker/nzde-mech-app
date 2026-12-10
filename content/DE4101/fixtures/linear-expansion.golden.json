@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "length": 0.8,
+      "difference": 20
+    },
+    "expected": {
+      "extension": 0.184
+    }
+  },
+  {
+    "params": {
+      "length": 1.15,
+      "difference": 32
+    },
+    "expected": {
+      "extension": 0.4232
+    }
+  },
+  {
+    "params": {
+      "length": 1.6,
+      "difference": 46
+    },
+    "expected": {
+      "extension": 0.8464
+    }
+  }
+]

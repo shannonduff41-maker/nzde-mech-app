@@ -1,0 +1,77 @@
+---
+id: DE4101.m10.l03
+title: 'Latent heat and heating curves'
+skills: [DE4101.LO6.s03, DE4101.LO6.s02]
+minutes: 8
+---
+
+import {
+  Check,
+  Cite,
+  FurtherReading,
+  Why,
+  WorkedExample,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+An iced sample can take much longer to boil than its thermometer suggests. Melting and boiling require energy even while the thermometer stays steady.
+
+</Why>
+
+## Follow one stage at a time
+
+At nearly standard atmospheric pressure, a water sample can follow five stages. Warm the ice to its melting point, melt it, warm the liquid to its boiling point, boil it, then warm the steam. On each slope, use the sensible heat formula and the capacity of the current phase. Flat segments use the latent heat for the phase change at fixed pressure. Add all stages. Heat into the sample is positive. Reverse the signs for the reverse path.
+
+For ammonia practice, use the supplied data-sheet melting point. [Haar and Gallagher’s report](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir77-1409.pdf) gives the more precise normal melting point.
+
+<Formula
+  id="latent-heat"
+  tex="q = m L"
+  symbols={{
+    q: { unit: 'J', meaning: 'heat absorbed during melting or vaporisation' },
+    m: { unit: 'kg', meaning: 'mass changing phase' },
+    L: { unit: 'J/kg', meaning: 'specific latent heat of the phase change' },
+  }}
+/>
+
+<Figure
+  component="thermal/HeatingCurve"
+  props={{
+    mass: 1,
+    start: -10,
+    end: 110,
+    properties: {
+      solidCapacity: 2110,
+      liquidCapacity: 4181,
+      vapourCapacity: 2010,
+      fusion: 334000,
+      vaporisation: 2257000,
+    },
+    interactive: { min: 0.5, max: 2, step: 0.5, initial: 1 },
+  }}
+  caption="Change the net heater power and compare the overall time and the boiling plateau. The temperature at each stage and the total heat input stay fixed. The table lists both energy and elapsed time."
+  alt="Temperature rises, stays level at 0 °C during melting, rises again, stays level at 100 °C during boiling, then rises as steam heats. The power slider changes the time spent in all five stages."
+/>
+
+<WorkedExample template="DE4101.m10.t.phase-chain" seed={410126} />
+
+<Check template="DE4101.m10.t.ammonia-fusion" count={1} />
+
+<Check template="DE4101.m10.t.steam-condensation" count={1} />
+
+<Check template="DE4101.m10.t.specific-vs-latent" count={1} />
+
+<Video id="thermal-heating-curve-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="30" pages="314–327" />
+  <Cite
+    book="nbs-ammonia"
+    section="2, equation 13"
+    note="The data sheet uses −75 °C for melting. The normal melting point is approximately −77.7 °C."
+  />
+</FurtherReading>

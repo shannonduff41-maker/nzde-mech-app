@@ -1,0 +1,112 @@
+[
+  {
+    "id": "DE4101.m10.c.temperature-interval",
+    "lesson": "DE4101.m10.l01",
+    "kind": "concept",
+    "front": "What is the difference between converting a Celsius reading and expressing a Celsius interval in kelvins?",
+    "back": "Add 273.15 to convert an absolute Celsius reading to kelvins. For an interval, keep the numerical difference because a change of 1 °C is a change of 1 K."
+  },
+  {
+    "id": "DE4101.m10.c.temperature-interval-practice",
+    "lesson": "DE4101.m10.l01",
+    "kind": "template",
+    "template": "DE4101.m10.t.temp-convert"
+  },
+  {
+    "id": "DE4101.m10.c.specific-heat",
+    "lesson": "DE4101.m10.l02",
+    "kind": "concept",
+    "front": "What determines the sensible heat absorbed as a single-phase sample warms?",
+    "back": "Multiply its mass, specific heat capacity and temperature rise. A larger specific heat capacity means more energy per kilogram for the same temperature rise."
+  },
+  {
+    "id": "DE4101.m10.c.specific-heat-practice",
+    "lesson": "DE4101.m10.l02",
+    "kind": "template",
+    "template": "DE4101.m10.t.q-mc-dt"
+  },
+  {
+    "id": "DE4101.m10.c.phase-plateaux",
+    "lesson": "DE4101.m10.l03",
+    "kind": "concept",
+    "front": "Why can water keep gaining energy without becoming warmer?",
+    "back": "At fixed pressure, melting and boiling can proceed at constant temperature. The extra energy changes the proportions of the phases."
+  },
+  {
+    "id": "DE4101.m10.c.phase-plateaux-practice",
+    "lesson": "DE4101.m10.l03",
+    "kind": "template",
+    "template": "DE4101.m10.t.steam-condensation"
+  },
+  {
+    "id": "DE4101.m10.c.equilibrium",
+    "lesson": "DE4101.m10.l04",
+    "kind": "concept",
+    "front": "How do you decide if ice remains in an insulated mixture of ice and water?",
+    "back": "Compare the energy the warm water releases down to 0 °C with the heat needed to warm the ice to 0 °C and melt it. If the warm water supplies enough to warm the ice but too little to melt it, ice and water remain at 0 °C."
+  },
+  {
+    "id": "DE4101.m10.c.equilibrium-practice",
+    "lesson": "DE4101.m10.l04",
+    "kind": "template",
+    "template": "DE4101.m10.t.ice-in-water-equilibrium"
+  },
+  {
+    "id": "DE4101.m10.c.wall-resistances",
+    "lesson": "DE4101.m10.l05",
+    "kind": "concept",
+    "front": "How do you combine the thermal resistances of layers along one steady heat path?",
+    "back": "Add the individual d/(kA) values. Divide the whole surface temperature difference by that total resistance."
+  },
+  {
+    "id": "DE4101.m10.c.wall-resistances-practice",
+    "lesson": "DE4101.m10.l05",
+    "kind": "template",
+    "template": "DE4101.m10.t.series-wall"
+  },
+  {
+    "id": "DE4101.m10.c.three-modes",
+    "lesson": "DE4101.m10.l05",
+    "kind": "concept",
+    "front": "What carries energy by conduction, convection and radiation?",
+    "back": "Microscopic interactions within material, moving fluid, and electromagnetic waves, respectively."
+  },
+  {
+    "id": "DE4101.m10.c.three-modes-practice",
+    "lesson": "DE4101.m10.l05",
+    "kind": "template",
+    "template": "DE4101.m10.t.radiation-vacuum"
+  },
+  {
+    "id": "DE4101.m10.c.free-expansion",
+    "lesson": "DE4101.m10.l06",
+    "kind": "concept",
+    "front": "For a freely expanding isotropic solid, what are the first-order length, area and volume strains?",
+    "back": "They are αΔT, 2αΔT and 3αΔT. The factors count the independently expanding dimensions."
+  },
+  {
+    "id": "DE4101.m10.c.free-expansion-practice",
+    "lesson": "DE4101.m10.l06",
+    "kind": "template",
+    "template": "DE4101.m10.t.linear-expansion"
+  },
+  {
+    "id": "DE4101.m10.c.detector-rod-practice",
+    "lesson": "DE4101.m10.l06",
+    "kind": "template",
+    "template": "DE4101.m10.t.detector-rod-thermal-expansion"
+  },
+  {
+    "id": "DE4101.m10.c.dew-point",
+    "lesson": "DE4101.m10.l07",
+    "kind": "concept",
+    "front": "What condition identifies the dew point as moist air cools at constant pressure before condensation?",
+    "back": "The saturation pressure at the dew-point temperature equals the actual water-vapour partial pressure."
+  },
+  {
+    "id": "DE4101.m10.c.dew-point-practice",
+    "lesson": "DE4101.m10.l07",
+    "kind": "template",
+    "template": "DE4101.m10.t.dew-point"
+  }
+]

@@ -3,16 +3,18 @@ import styles from './mechanics.module.css';
 /** Offer the diagram’s ordered numeric data using native disclosure and table semantics. */
 export function DiagramData({
   title,
+  summary = 'Show data table',
   columns,
   rows,
 }: {
   title: string;
+  summary?: string;
   columns: readonly string[];
   rows: readonly (readonly string[])[];
 }) {
   return (
     <details className={styles.data}>
-      <summary>Show data table</summary>
+      <summary>{summary}</summary>
       <table>
         <caption>{title}</caption>
         <thead>

@@ -1,0 +1,35 @@
+[
+  {
+    "params": {
+      "area": 2,
+      "thickness": 40,
+      "difference": 12
+    },
+    "expected": {
+      "resistance": 0.4714285714285714,
+      "rate": 25.454545454545457
+    }
+  },
+  {
+    "params": {
+      "area": 3,
+      "thickness": 50,
+      "difference": 16
+    },
+    "expected": {
+      "resistance": 0.38095238095238093,
+      "rate": 42.0
+    }
+  },
+  {
+    "params": {
+      "area": 4,
+      "thickness": 75,
+      "difference": 20
+    },
+    "expected": {
+      "resistance": 0.4107142857142857,
+      "rate": 48.69565217391305
+    }
+  }
+]

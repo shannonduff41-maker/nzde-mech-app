@@ -344,7 +344,7 @@ Deps: P1-28, P1-32. Complete before P1-29. Addresses findings 1, 2 and 7 of the 
 - [ ] Vercel Git previews remain enabled. Exactly one production deployment follows each merge to main. P1-33b made the Vercel Git integration that deployer because the Deploy workflow has no secrets (ADR-0025).
 - [ ] CI=1 pnpm verify, both Playwright projects and at least 85% per-file line coverage for new and touched source files pass with recorded evidence.
 
-### P1-29 DE4101 content: M8 Electricity, M9 NZ system, M10 Heat and humidity
+### P1-29 DE4101 content: M8 Electricity, M9 NZ system, M10 Heat and humidity (done)
 Deps: P1-26, P1-22, P1-33
 - `series-parallel-network` TS generator (independent nodal analysis), AC templates, energy
   cost (3.6 MJ/kWh, plus a spot-the-error item), NZ system and safety items (key-point
@@ -353,13 +353,13 @@ Deps: P1-26, P1-22, P1-33
 **AC:** as P1-26 · nodal-vs-reduction agreement on 1000 random networks · NZ-specific facts
 carry citations and an "as at" date · LO4, LO5 and LO6 fully covered.
 Delivered in three pull requests (5 December 2026 split):
-- [ ] P1-29.1 M8 Electricity, DC and AC: the generator, Ohm's law, resistivity and cable volt
+- [x] P1-29.1 M8 Electricity, DC and AC: the generator, Ohm's law, resistivity and cable volt
   drop, meters and internal resistance, power, energy and cost, AC waveforms, rail DC items
   (cable volt drop, points motor supply, DC track circuit and train shunt), an interactive
   circuit and waveform with live data tables, and the M7 hydraulic rail clean-up (fluids
   keeps no rail items, so its rail share is exempt from the 15% floor). LO4 fully covered.
 - [x] P1-29.2 M9 NZ electricity system and safety (LO5).
-- [ ] P1-29.3 M10 Heat, temperature and humidity (LO6).
+- [x] P1-29.3 M10 Heat, temperature and humidity (LO6).
 
 ### P1-30 DE4101 exams and lab companion
 Deps: P1-17, P1-27, P1-28, P1-29

@@ -18,7 +18,9 @@ export function checkFormulaDimensions(
   const dimensions = sides.map((side) => {
     let expression = side
       .replace(/\\(?:left|right)\b|\\[,;! ]/gu, '')
-      .replace(/\\(?:cdot|times)\b/gu, '*');
+      .replace(/\\(?:cdot|times)\b/gu, '*')
+      .replace(/\\dot\s*\{(\p{L})\}/gu, '$1dot')
+      .replace(/_\{\\mathrm\{(\p{L}+)\}\}/gu, '_$1');
     // Convert the innermost fractions and roots first, including nested ones.
     for (;;) {
       const next = expression

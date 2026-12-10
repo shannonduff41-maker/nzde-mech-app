@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "celsius": -18
+    },
+    "expected": {
+      "kelvin": 255.15
+    }
+  },
+  {
+    "params": {
+      "celsius": 12
+    },
+    "expected": {
+      "kelvin": 285.15
+    }
+  },
+  {
+    "params": {
+      "celsius": 47
+    },
+    "expected": {
+      "kelvin": 320.15
+    }
+  }
+]
