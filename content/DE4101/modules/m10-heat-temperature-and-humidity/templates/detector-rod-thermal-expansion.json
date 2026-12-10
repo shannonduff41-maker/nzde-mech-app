@@ -16,7 +16,7 @@
       "unit": "K"
     }
   },
-  "stem": "Estimate the free thermal expansion of an electro-mechanical points machine’s steel detector rod. The values are assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise. The length is {{length|m}}, the uniform temperature rise is {{difference|K}} and α = 11.5 × 10⁻⁶ K⁻¹. Assume the rod can expand freely. Take extension as positive.",
+  "stem": "Estimate the free thermal expansion of an electro-mechanical points machine’s steel detector rod. The values are assumed for this problem. Real settings come from the manufacturer’s data and the rail operator’s procedures, not from this exercise. The length is {{length|m}}, the uniform temperature rise is {{difference|K}} and α = 11.5 × 10⁻⁶ K⁻¹. Assume the rod can expand freely. Take extension as positive.",
   "steps": [
     {
       "id": "extension",

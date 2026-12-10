@@ -64,7 +64,7 @@ listed in the curriculum. Use generic mechanical engineering subject names in le
 - Mark invented values “assumed for this problem”. Explain hazards and controls at a high
   level and omit operating, isolation and adjustment procedures. If an exercise refers
   to a safety-critical adjustment, include this reminder. “Real settings come from the
-  manufacturer's data and KiwiRail procedures, not from this exercise.”
+  manufacturer's data and the rail operator's procedures, not from this exercise.”
 
 ## Exam-style banks
 

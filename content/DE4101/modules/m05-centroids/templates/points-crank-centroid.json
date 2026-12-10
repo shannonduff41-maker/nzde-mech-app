@@ -26,7 +26,7 @@
       "unit": "mm"
     }
   },
-  "stem": "An idealised counterweighted crank of an electro-mechanical points machine has a uniform T-shaped plate. The section dimensions are assumed for this problem. The centre of mass locates the weight’s line of action for the torque about the pivot. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise. The top flange is {{flange|mm}} wide and {{thick|mm}} thick. The centred web is {{web|mm}} wide and {{clear|mm}} high from the base to the underside of the flange. Measure height upwards from the bottom of the section.",
+  "stem": "An idealised counterweighted crank of an electro-mechanical points machine has a uniform T-shaped plate. The section dimensions are assumed for this problem. The centre of mass locates the weight’s line of action for the torque about the pivot. Real settings come from the manufacturer's data and the rail operator's procedures, not from this exercise. The top flange is {{flange|mm}} wide and {{thick|mm}} thick. The centred web is {{web|mm}} wide and {{clear|mm}} high from the base to the underside of the flange. Measure height upwards from the bottom of the section.",
   "steps": [
     {
       "id": "ordinate",

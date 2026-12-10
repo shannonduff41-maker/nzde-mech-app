@@ -6,8 +6,8 @@ MechStudy is an offline-first mechanical engineering theory study app. Learners 
 concepts, calculations and timed practice one outcome at a time. Every completed subject has
 mapped lessons, independently verified practice, checkpoints and original mock exams.
 
-Shannon Duff is the primary learner. She studies around shifts as a KiwiRail signals technician,
-often on an Android phone with patchy data, and uses a desktop or e-ink tablet for longer sessions.
+The primary learner studies around shift work, often on an Android phone with patchy data,
+and uses a desktop or e-ink tablet for longer sessions.
 The app uses the learner’s locally saved profile and works with an empty profile.
 
 ## 2. Subjects and sessions

@@ -25,7 +25,7 @@
       "unit": "s"
     }
   },
-  "stem": "Use a fictional model of the lock rod in an electro-mechanical points machine. The following velocities and time are assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise. It changes uniformly from {{entry|mm/s}} to {{exit|mm/s}} in {{duration|s}}. Take outward as positive.",
+  "stem": "Use a fictional model of the lock rod in an electro-mechanical points machine. The following velocities and time are assumed for this problem. Real settings come from the manufacturer’s data and the rail operator’s procedures, not from this exercise. It changes uniformly from {{entry|mm/s}} to {{exit|mm/s}} in {{duration|s}}. Take outward as positive.",
   "steps": [
     {
       "id": "acc",

@@ -36,7 +36,7 @@ and formula sheet. Optional simulations teach measurement and data analysis with
 ### A.3 Bibliography (`content/_shared/books.json` ids)
 
 Cite only these. Page numbers are **printed** page numbers. The offset notes help authors
-find pages in Shannon's PDFs, but the app shows printed pages.
+find pages in the source PDFs, but the app shows printed pages.
 
 | id | Reference | Use | Offset note (PDF page → printed) |
 |---|---|---|---|
@@ -68,72 +68,74 @@ Skills (sub-outcomes, our wording) are given in full for the first subject in Pa
 Phase 2+ papers get skill breakdowns when they're scheduled (see the ROADMAP Phase 2 template
 task).
 
+*The outcomes below are paraphrased in our own words for this project.*
+
 **DE4102 Engineering Mathematics 1**
-- LO1 Solve, manipulate and apply mathematical functions, including application of graphs where appropriate.
-- LO2 Apply the rules and principles of trigonometry using both degree and radian measure.
-- LO3 Demonstrate knowledge of differentiation and integration techniques and apply them to problems in an engineering context.
-- LO4 Demonstrate a knowledge of complex numbers.
-- LO5 Use spreadsheets to analyse data in an engineering context to perform calculations and present data in an appropriate format.
+- LO1 Work with mathematical functions: rearrange them, solve them and apply them, using graphs where that helps.
+- LO2 Use the rules of trigonometry with angles in both degrees and radians.
+- LO3 Use differentiation and integration methods to solve engineering problems.
+- LO4 Work with complex numbers.
+- LO5 Use a spreadsheet to calculate with engineering data and present the results in a suitable form.
 
 **DE4101 Engineering Science**
-- LO1 Demonstrate an understanding of, and apply, the fundamentals of statics, dynamics and mechanic energy concepts.
-- LO2 Evaluate direct stress and strain, and derive elastic properties from tensile test results.
-- LO3 Demonstrate an understanding of the engineering properties of fluids and apply the fundamentals of hydrostatics.
-- LO4 Demonstrate an understanding of electrical voltage, current and resistance and explain the difference between AC and DC.
-- LO5 Demonstrate awareness of the New Zealand Electricity system and describe some of its safety features.
-- LO6 Demonstrate an understanding of heat energy and transfer, temperature and humidity of air.
+- LO1 Explain and apply the basic ideas of statics, dynamics and mechanical energy.
+- LO2 Calculate direct stress and strain, and find elastic properties from tensile test data.
+- LO3 Explain the engineering properties of fluids and use the basics of hydrostatics.
+- LO4 Explain voltage, current and resistance, and how alternating current differs from direct current.
+- LO5 Outline how the New Zealand electricity system is organised and some of the safety features it includes.
+- LO6 Explain heat energy and how it is transferred, temperature, and the humidity of air.
 
 **DE5305 Statics and Dynamics**
-- LO1 Analyse basic theory, principles and applications of forces and moments in mechanics and engineering.
-- LO2 Calculate indirect stresses (bending and torsion) in mechanical components and select appropriate sections from standard tables.
-- LO3 Analyse the forces, moments, torques, work and energy, including conservation of energy, resulting from linear acceleration, rotational acceleration and centripetal acceleration.
-- LO4 Apply the basic principles of fluid analysis.
+- LO1 Apply the core theory of forces and moments to problems in mechanics and engineering.
+- LO2 Calculate bending and torsional stresses in mechanical parts, and choose suitable sections from standard tables.
+- LO3 Analyse forces, moments, torque, work and energy, including conservation of energy, for linear, rotational and centripetal acceleration.
+- LO4 Use the basic methods of fluid analysis.
 
 **DE5301 Thermodynamics and Heat Transfer**
-- LO1 Demonstrate an understanding of thermodynamics principals for temperature, pressure, gas laws, thermal expansion, conservation of energy, change of phase, heating and thermal efficiency.
-- LO2 Apply thermodynamics principals to practical applications for air compressors, refrigeration, heat exchanger, and solar collectors.
-- LO3 Calculate rates of heat transfer through multiple layers and combined modes.
-- LO4 Evaluate and compare the sources on energy in NZ.
+- LO1 Explain thermodynamic ideas covering temperature, pressure, the gas laws, thermal expansion, conservation of energy, phase change, heating and thermal efficiency.
+- LO2 Apply those ideas to practical equipment such as air compressors, refrigeration, heat exchangers and solar collectors.
+- LO3 Find heat-transfer rates through several layers and when more than one mode of transfer acts together.
+- LO4 Assess and compare the energy sources used in New Zealand.
 
 **DE5306 Engineering Materials**
-- LO1 Demonstrate an understanding of basic materials science chemistry.
-- LO2 Describe and test properties of materials used in mechanical engineering.
-- LO3 Describe and specify methods to change engineering material properties.
-- LO4 Determine and apply selection criteria for engineering materials.
-- LO5 Identify and explain likely causes of material failure.
+- LO1 Explain the basic chemistry behind materials science.
+- LO2 Describe the properties of materials used in mechanical engineering and how they are tested.
+- LO3 Describe and choose methods for changing the properties of engineering materials.
+- LO4 Set and apply criteria for selecting engineering materials.
+- LO5 Identify and explain likely reasons why a material fails.
 
 **DE6301 Fluid Mechanics**
-- LO1 Demonstrate an understanding of the basic principles of fluid mechanics.
-- LO2 Describe and assess hydrostatic fluid applications.
-- LO3 Describe and assess hydrodynamic fluid applications.
-- LO4 Demonstrate an understanding of the requirements for fluid machinery.
-- LO5 Produce fluid power systems (pneumatic and hydraulic) to meet operational requirements.
+- LO1 Explain the basic principles of fluid mechanics.
+- LO2 Describe and assess applications of fluids at rest.
+- LO3 Describe and assess applications of fluids in motion.
+- LO4 Explain what fluid machinery needs in order to do its job.
+- LO5 Design pneumatic and hydraulic fluid-power systems that meet operating requirements.
 
 **DE5302 Strength of Materials**
-- LO1 Demonstrate an understanding of complex states of stress and the effects of dynamic loadings on a mechanical system.
-- LO2 Design jointing systems.
-- LO3 Demonstrate an understanding of beam failure modes and calculate deflections and shear stresses.
-- LO4 Calculate failure loads for concentrically loaded columns.
+- LO1 Explain combined states of stress and how dynamic loads affect a mechanical system.
+- LO2 Design systems of joints.
+- LO3 Explain how beams fail, and calculate beam deflections and shear stresses.
+- LO4 Calculate the load at which a centrally loaded column fails.
 
 **DE5304 Electrical Principles**
-- LO1 Demonstrate an understanding of the electrical principles commonly required by mechanical engineers relating to DC, AC, and Safety.
-- LO2 Demonstrate an understanding of electrical and electronic components relating to Amplifiers, rectifiers, transducers, DC motors, AC motors.
-- LO3 Demonstrate an understanding of electrical and electronic control systems.
+- LO1 Explain the DC, AC and electrical-safety principles that mechanical engineers commonly need.
+- LO2 Explain electrical and electronic components such as amplifiers, rectifiers, transducers, and DC and AC motors.
+- LO3 Explain electrical and electronic control systems.
 
 **DE6302 Mechanics of Machines**
-- LO1 Identify dynamic loads in rotational equipment and explain the need for balance and how it is achieved.
-- LO2 Analyse mechanical systems to determine natural frequencies and the effects of resonance.
-- LO3 Explain acoustic term and solve for noise level and noise attenuation in an engineering environment.
-- LO4 Explain gear terminology. Solve velocity ratios and forces in gear systems.
-- LO5 Analyse power transmission components for life, force and application.
+- LO1 Identify the dynamic loads in rotating equipment, and explain why balancing is needed and how it is done.
+- LO2 Find the natural frequencies of mechanical systems and describe the effects of resonance.
+- LO3 Explain acoustic terms, and calculate noise levels and how much noise is reduced in an engineering setting.
+- LO4 Explain gear terms, and calculate velocity ratios and forces in gear systems.
+- LO5 Assess power-transmission components for service life, the forces they carry and their suitability for a job.
 
 **DE6309 Applied Thermodynamics**
-- LO1 Demonstrate an understanding of the laws of thermodynamics.
-- LO2 Analyse common Internal combustion engine cycles and explain their operation and their effects on the environment.
-- LO3 Demonstrate an understanding of process heating/cooling systems.
-- LO4 Explain nozzle terminology, calculate velocities and pressures.
-- LO5 Outline HVAC system operation and equipment and determine heating, cooling and dehumidifying loads.
-- LO6 Determine air/fuel ratios and exhaust analysis for common fuels and describe handling requirements.
+- LO1 Explain the laws of thermodynamics.
+- LO2 Analyse common internal-combustion engine cycles, how they operate and how they affect the environment.
+- LO3 Explain process heating and cooling systems.
+- LO4 Explain nozzle terms, and calculate velocities and pressures in nozzles.
+- LO5 Outline how HVAC systems and their equipment operate, and find heating, cooling and dehumidifying loads.
+- LO6 Calculate air–fuel ratios and analyse the exhaust of common fuels, and describe how those fuels should be handled.
 
 ---
 
@@ -355,17 +357,20 @@ no section < 40% + lab companion pre-labs completed.
 
 ## Part E — Future subject mock blueprints
 
-| Paper | Past exams | Structure (summary) | Notes for authors |
-|---|---|---|---|
-| DE4102 | Jun 2025, Oct 2025, Feb 2026 | 6 questions, 100 marks: Section A Basic numeracy and algebra 4 × 15; Section B Calculus techniques 1 × 20; Section C Trigonometry and complex numbers 1 × 20 | Shannon's own practice bank (31 PDFs) exists in Drive; revision paper |
-| DE5305 | Jun 2025, Oct 2025A | All questions, 7–8 questions, 100 marks, uneven (e.g. 10/6/20/10/20/10/14/10). Topics: resultant of a force system; equilibrium/aircraft loads; simply supported beam with section → bending stress; friction on an incline with stacked blocks; trusses (method of joints/sections); energy on inclines; relative velocity (boat across a river); section-properties table supplied | Meriam style; statics + dynamics + bending/torsion |
-| DE5301 | 2023, May 2024 (MG5030), Jun 2025 | 2023/2024: Section 1 compulsory (70 marks, 12 Qs) + any 2 of 3 × 15. 2025: all questions, 14 Qs in sections (40/28/20/12) | Çengel 9e; gas laws, phase change, compressors, refrigeration, heat exchangers, multi-layer conduction, NZ energy sources |
-| DE5302 | 2023, May 2024 (MG5029), Jun 2025 | **70 marks: answer any 7 of 8 × 10.** Fixed topics: Complex stress; Impact; Joints; Bending shear; Beam deflection; Column; Fatigue; Stress calculation. Section-property tables (RHS etc.) supplied | Very regular. Blueprint pools per topic |
-| DE5304 | Sept 2024, Oct 2025A | 6 sections, 100 marks: Electrical basics (19), Electronics basics (15–18), DC and AC circuit analysis (24), Measuring and testing (10–12), Transducers and control (13–15), DC/AC machines (14–17) | Bishop is light on machines/control: flag the gap |
-| DE5306 | Jun 2025, Oct 2025A | Section A 10 × 1-mark MCQs; Section B 7 questions totalling 90 marks | Darbyshire only; needs a materials-science source |
-| DE6301 | 2023, Sept 2024, Oct 2025 | 5 × 20 marks, all compulsory: buoyancy/stability; pumps and similarity laws; hydraulic/pneumatic circuits (accumulators etc.); hydrostatic gates; pipe flow with losses (fittings, valves) and momentum force on reducers; section-properties table | Schaum + Çengel style |
-| DE6302 | Sept 2024, Oct 2025A | Section A compulsory short questions (20) + any 5 of 6 × 10 in Section B. Total 70 (2025) / scaled to 100 (2024). Belt drives (V-belts), balancing, vibration, noise, gears | Hannah & Stephens |
-| DE6309 | Sept 2024, Oct 2025A | All questions, 8 questions, 100 marks: Fuels and combustion; Air compressors (multi-stage); Ideal cycles (Otto/Diesel); Gas turbine; Steam (Rankine with reheat/regeneration); Refrigeration; HVAC (psychrometric mixing); nozzles | Çengel 9e + Rajput; steam tables and psychrometric chart needed (licence-clean data) |
+Detailed mock blueprints for these subjects are written when each subject is scheduled.
+Past papers are used only to judge overall style and difficulty, never copied.
+
+| Paper | Exam style (generic) | Notes for authors |
+|---|---|---|
+| DE4102 | Timed written exam; mix of short-answer and calculation questions | Revision paper; cover numeracy and algebra, calculus, trigonometry and complex numbers |
+| DE5305 | Timed written exam; mix of short-answer and calculation questions | Meriam style; statics, dynamics, and bending and torsion |
+| DE5301 | Timed written exam; mix of short-answer and calculation questions | Çengel 9e; gas laws, phase change, compressors, refrigeration, heat exchangers, multi-layer conduction, NZ energy sources |
+| DE5302 | Timed written exam; mix of short-answer and calculation questions | Blueprint pools per topic: complex stress, impact, joints, bending shear, beam deflection, columns, fatigue |
+| DE5304 | Timed written exam; mix of short-answer and calculation questions | Bishop is light on machines and control: flag the gap |
+| DE5306 | Timed written exam; mix of multiple-choice, short-answer and calculation questions | Darbyshire only; needs a materials-science source |
+| DE6301 | Timed written exam; mix of short-answer and calculation questions | Schaum + Çengel style; buoyancy, pumps, fluid-power circuits, hydrostatic gates, pipe flow |
+| DE6302 | Timed written exam; mix of short-answer and calculation questions | Hannah & Stephens; belt drives, balancing, vibration, noise, gears |
+| DE6309 | Timed written exam; mix of short-answer and calculation questions | Çengel 9e + Rajput; steam tables and psychrometric chart needed (licence-clean data) |
 
 Known source gaps: Çengel’s *Fluid Mechanics* is available in Drive, the Ivanoff
 reference is unavailable locally, and DE5306 needs a materials-science book. Phase 2+ planning tasks must list sources before authoring.

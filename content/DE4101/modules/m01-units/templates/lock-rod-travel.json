@@ -15,7 +15,7 @@
       "unit": "m"
     }
   },
-  "stem": "A model lock rod on a fictional electro-mechanical points machine travels {{lengthIn|m}}, assumed for this problem. Real settings come from the manufacturer’s data and KiwiRail procedures, not from this exercise.",
+  "stem": "A model lock rod on a fictional electro-mechanical points machine travels {{lengthIn|m}}, assumed for this problem. Real settings come from the manufacturer’s data and the rail operator’s procedures, not from this exercise.",
   "steps": [
     {
       "id": "value",

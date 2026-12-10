@@ -15,7 +15,7 @@
       "values": [24, 38, 56]
     }
   },
-  "stem": "An electro-mechanical points machine is represented by a drive link at {{angle}}° to its lock rod. The link carries a {{force|N}} tensile force. All forces and geometry are assumed for this problem. The link pulls rightwards and upwards, and the lock rod points rightwards. Take rightwards and upwards as positive. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "stem": "An electro-mechanical points machine is represented by a drive link at {{angle}}° to its lock rod. The link carries a {{force|N}} tensile force. All forces and geometry are assumed for this problem. The link pulls rightwards and upwards, and the lock rod points rightwards. Take rightwards and upwards as positive. Real settings come from the manufacturer's data and the rail operator's procedures, not from this exercise.",
   "steps": [
     {
       "id": "component",

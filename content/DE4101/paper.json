@@ -29,7 +29,7 @@
   "outcomes": [
     {
       "id": "DE4101.LO1",
-      "text": "Demonstrate an understanding of, and apply, the fundamentals of statics, dynamics and mechanic energy concepts.",
+      "text": "Explain and apply the basic ideas of statics, dynamics and mechanical energy.",
       "skills": [
         {
           "id": "DE4101.LO1.s01",
@@ -95,7 +95,7 @@
     },
     {
       "id": "DE4101.LO2",
-      "text": "Evaluate direct stress and strain, and derive elastic properties from tensile test results.",
+      "text": "Calculate direct stress and strain, and find elastic properties from tensile test data.",
       "skills": [
         {
           "id": "DE4101.LO2.s01",
@@ -141,7 +141,7 @@
     },
     {
       "id": "DE4101.LO3",
-      "text": "Demonstrate an understanding of the engineering properties of fluids and apply the fundamentals of hydrostatics.",
+      "text": "Explain the engineering properties of fluids and use the basics of hydrostatics.",
       "skills": [
         {
           "id": "DE4101.LO3.s01",
@@ -187,7 +187,7 @@
     },
     {
       "id": "DE4101.LO4",
-      "text": "Demonstrate an understanding of electrical voltage, current and resistance and explain the difference between AC and DC.",
+      "text": "Explain voltage, current and resistance, and how alternating current differs from direct current.",
       "skills": [
         {
           "id": "DE4101.LO4.s01",
@@ -233,7 +233,7 @@
     },
     {
       "id": "DE4101.LO5",
-      "text": "Demonstrate awareness of the New Zealand Electricity system and describe some of its safety features.",
+      "text": "Outline how the New Zealand electricity system is organised and some of the safety features it includes.",
       "skills": [
         {
           "id": "DE4101.LO5.s01",
@@ -279,7 +279,7 @@
     },
     {
       "id": "DE4101.LO6",
-      "text": "Demonstrate an understanding of heat energy and transfer, temperature and humidity of air.",
+      "text": "Explain heat energy and how it is transferred, temperature, and the humidity of air.",
       "skills": [
         {
           "id": "DE4101.LO6.s01",

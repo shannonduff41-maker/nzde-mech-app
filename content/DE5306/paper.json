@@ -28,27 +28,27 @@
   "outcomes": [
     {
       "id": "DE5306.LO1",
-      "text": "Demonstrate an understanding of basic materials science chemistry.",
+      "text": "Explain the basic chemistry behind materials science.",
       "skills": []
     },
     {
       "id": "DE5306.LO2",
-      "text": "Describe and test properties of materials used in mechanical engineering.",
+      "text": "Describe the properties of materials used in mechanical engineering and how they are tested.",
       "skills": []
     },
     {
       "id": "DE5306.LO3",
-      "text": "Describe and specify methods to change engineering material properties.",
+      "text": "Describe and choose methods for changing the properties of engineering materials.",
       "skills": []
     },
     {
       "id": "DE5306.LO4",
-      "text": "Determine and apply selection criteria for engineering materials.",
+      "text": "Set and apply criteria for selecting engineering materials.",
       "skills": []
     },
     {
       "id": "DE5306.LO5",
-      "text": "Identify and explain likely causes of material failure.",
+      "text": "Identify and explain likely reasons why a material fails.",
       "skills": []
     }
   ],

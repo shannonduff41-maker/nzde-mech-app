@@ -21,7 +21,7 @@
       "unit": "m"
     }
   },
-  "stem": "A fictional manual lever drives the lock rod of an electro-mechanical points machine. All geometry and forces are assumed for this problem. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise. The lever is held stationary and horizontal and both applied forces are vertical. Neglect lever weight and pivot friction. The hand force is {{input|N}}, with perpendicular arm {{handle|m}}, and turns the lever clockwise. The rod acts with perpendicular arm {{arm|m}} and opposes that rotation. Take anticlockwise moments as positive.",
+  "stem": "A fictional manual lever drives the lock rod of an electro-mechanical points machine. All geometry and forces are assumed for this problem. Real settings come from the manufacturer's data and the rail operator's procedures, not from this exercise. The lever is held stationary and horizontal and both applied forces are vertical. Neglect lever weight and pivot friction. The hand force is {{input|N}}, with perpendicular arm {{handle|m}}, and turns the lever clockwise. The rod acts with perpendicular arm {{arm|m}} and opposes that rotation. Take anticlockwise moments as positive.",
   "steps": [
     {
       "id": "rod",

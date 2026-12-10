@@ -22,27 +22,27 @@
   "outcomes": [
     {
       "id": "DE4102.LO1",
-      "text": "Solve, manipulate and apply mathematical functions, including application of graphs where appropriate.",
+      "text": "Work with mathematical functions: rearrange them, solve them and apply them, using graphs where that helps.",
       "skills": []
     },
     {
       "id": "DE4102.LO2",
-      "text": "Apply the rules and principles of trigonometry using both degree and radian measure.",
+      "text": "Use the rules of trigonometry with angles in both degrees and radians.",
       "skills": []
     },
     {
       "id": "DE4102.LO3",
-      "text": "Demonstrate knowledge of differentiation and integration techniques and apply them to problems in an engineering context.",
+      "text": "Use differentiation and integration methods to solve engineering problems.",
       "skills": []
     },
     {
       "id": "DE4102.LO4",
-      "text": "Demonstrate a knowledge of complex numbers.",
+      "text": "Work with complex numbers.",
       "skills": []
     },
     {
       "id": "DE4102.LO5",
-      "text": "Use spreadsheets to analyse data in an engineering context to perform calculations and present data in an appropriate format.",
+      "text": "Use a spreadsheet to calculate with engineering data and present the results in a suitable form.",
       "skills": []
     }
   ],

@@ -28,22 +28,22 @@
   "outcomes": [
     {
       "id": "DE5302.LO1",
-      "text": "Demonstrate an understanding of complex states of stress and the effects of dynamic loadings on a mechanical system.",
+      "text": "Explain combined states of stress and how dynamic loads affect a mechanical system.",
       "skills": []
     },
     {
       "id": "DE5302.LO2",
-      "text": "Design jointing systems.",
+      "text": "Design systems of joints.",
       "skills": []
     },
     {
       "id": "DE5302.LO3",
-      "text": "Demonstrate an understanding of beam failure modes and calculate deflections and shear stresses.",
+      "text": "Explain how beams fail, and calculate beam deflections and shear stresses.",
       "skills": []
     },
     {
       "id": "DE5302.LO4",
-      "text": "Calculate failure loads for concentrically loaded columns.",
+      "text": "Calculate the load at which a centrally loaded column fails.",
       "skills": []
     }
   ],

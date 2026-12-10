@@ -16,7 +16,7 @@
       "unit": "kN"
     }
   },
-  "stem": "An idealised round link in an electro-mechanical points machine transmits {{F|kN}} of axial tensile force to its lock rod. The link diameter is {{d|mm}}. Use uniform stress and take tension as positive. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and KiwiRail procedures, not from this exercise.",
+  "stem": "An idealised round link in an electro-mechanical points machine transmits {{F|kN}} of axial tensile force to its lock rod. The link diameter is {{d|mm}}. Use uniform stress and take tension as positive. All geometry, loads and material values are assumed for this problem. Real settings come from the manufacturer's data and the rail operator's procedures, not from this exercise.",
   "steps": [
     {
       "id": "stress",

@@ -1,7 +1,7 @@
 # AGENTS.md — standing instructions for every coding agent (Codex) on this repo
 
 You are building **MechStudy**, an offline-first mechanical engineering theory study app.
-Shannon Duff, a KiwiRail signals technician studying part-time, is the primary learner.
+It is designed for learners who study in short sessions on a phone.
 The app teaches ten subjects through original lessons, diagrams, problem sets and timed
 mock exams. Learner-facing copy uses generic subject names. Subject IDs are internal
 and remain stable for links and saved data. Lesson completion is the progress measure.

@@ -1,12 +1,12 @@
 # Diagram art style guide — mechanical engineering textbooks
 
-> **Repo note.** This guide was written from Shannon's licensed textbooks. The referenced
+> **Repo note.** This guide was written from the owner's licensed textbooks. The referenced
 > `style-samples/*.png` page images are copyrighted textbook pages, so they are **not** in this
 > repository. Work from the written rules below. They are complete enough to reproduce the look.
 > In code, the tokens in §15 are the single source of truth (`src/diagrams/theme.ts`).
 
 
-Use this when asking a diagram-making agent (or when drawing in matplotlib / SVG) to match Shannon's textbooks. The **dominant style** is the modern US/Wiley–Pearson–CRC engineering-mechanics look, led by **Meriam, Kraige & Bolton, *Statics* and *Dynamics*, 9th edition**, with close cousins in **Hibbeler *Statics* 12e** and **Mott *Applied Strength of Materials* 7e**. Çengel uses a warmer, more pictorial style for thermo and fluids. Older UK texts (Hearn, Hannah & Stephens, Hannah & Hillier, Bird in places) are thinner, monochrome, and more "inked textbook".
+Use this when asking a diagram-making agent (or when drawing in matplotlib / SVG) to match the owner's textbooks. The **dominant style** is the modern US/Wiley–Pearson–CRC engineering-mechanics look, led by **Meriam, Kraige & Bolton, *Statics* and *Dynamics*, 9th edition**, with close cousins in **Hibbeler *Statics* 12e** and **Mott *Applied Strength of Materials* 7e**. Çengel uses a warmer, more pictorial style for thermo and fluids. Older UK texts (Hearn, Hannah & Stephens, Hannah & Hillier, Bird in places) are thinner, monochrome, and more "inked textbook".
 
 **Reproduce the Meriam-led dominant style** for daily theory lessons unless the lesson is explicitly following a Çengel process diagram, a Hearn/Hannah monochrome beam sketch, or a Bird scale vector diagram.
 

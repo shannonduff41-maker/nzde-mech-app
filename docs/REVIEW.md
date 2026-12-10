@@ -114,4 +114,4 @@ Merge only when all three verdicts are APPROVE on the latest commit.
       NVDA on Windows) through one lesson, one practice item and one exam; 200% zoom; e-ink
       theme.
 - [ ] Offline install on Android Chrome verified.
-- [ ] CHANGELOG and release notes written in plain NZ English for Shannon.
+- [ ] CHANGELOG and release notes written in plain NZ English for the product owner.
