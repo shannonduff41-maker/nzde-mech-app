@@ -1,0 +1,124 @@
+{
+  "id": "DE4101.m09",
+  "title": "New Zealand electricity system and safety",
+  "summary": "Follow electricity through the New Zealand grid, compare transmission losses, and explain earthing, protective devices and safe isolation.",
+  "outcomes": ["DE4101.LO5"],
+  "skills": [
+    "DE4101.LO5.s01",
+    "DE4101.LO5.s02",
+    "DE4101.LO5.s03",
+    "DE4101.LO5.s04",
+    "DE4101.LO5.s05",
+    "DE4101.LO5.s06",
+    "DE4101.LO5.s07",
+    "DE4101.LO5.s08"
+  ],
+  "prerequisites": ["DE4101.m08"],
+  "estimatedHours": 4,
+  "lessons": [
+    {
+      "id": "DE4101.m09.l01",
+      "file": "l01-from-power-station-to-plug.mdx",
+      "title": "From power station to plug",
+      "minutes": 7,
+      "skills": ["DE4101.LO5.s01", "DE4101.LO5.s04"],
+      "templates": [
+        "DE4101.m09.t.grid-order",
+        "DE4101.m09.t.nz-generation-mix",
+        "DE4101.m09.t.grid-handoff",
+        "DE4101.m09.t.nominal-supply",
+        "DE4101.m09.t.phase-labels"
+      ]
+    },
+    {
+      "id": "DE4101.m09.l02",
+      "file": "l02-high-voltage-and-ac.mdx",
+      "title": "Why high voltage and AC?",
+      "minutes": 8,
+      "skills": ["DE4101.LO5.s02", "DE4101.LO5.s03"],
+      "templates": [
+        "DE4101.m09.t.transmission-loss",
+        "DE4101.m09.t.line-loss-change",
+        "DE4101.m09.t.why-ac-explain",
+        "DE4101.m09.t.hvdc-link",
+        "DE4101.m09.t.hvdc-cable-choice",
+        "DE4101.m09.t.hvdc-conversion"
+      ]
+    },
+    {
+      "id": "DE4101.m09.l03",
+      "file": "l03-earthing-and-men.mdx",
+      "title": "Earthing and the MEN system",
+      "minutes": 7,
+      "skills": ["DE4101.LO5.s05"],
+      "templates": [
+        "DE4101.m09.t.men-explain",
+        "DE4101.m09.t.earth-examples",
+        "DE4101.m09.t.fault-path",
+        "DE4101.m09.t.interrupted-earth"
+      ]
+    },
+    {
+      "id": "DE4101.m09.l04",
+      "file": "l04-protective-devices.mdx",
+      "title": "Fuses, MCBs and RCDs",
+      "minutes": 6,
+      "skills": ["DE4101.LO5.s06"],
+      "templates": [
+        "DE4101.m09.t.protective-device-match",
+        "DE4101.m09.t.rcd-explain",
+        "DE4101.m09.t.balanced-overload",
+        "DE4101.m09.t.rcd-limit"
+      ]
+    },
+    {
+      "id": "DE4101.m09.l05",
+      "file": "l05-safe-isolation.mdx",
+      "title": "Safe isolation and common faults",
+      "minutes": 7,
+      "skills": ["DE4101.LO5.s07", "DE4101.LO5.s08"],
+      "templates": [
+        "DE4101.m09.t.diy-shock-scenario",
+        "DE4101.m09.t.live-work-risk",
+        "DE4101.m09.t.isolation-evidence",
+        "DE4101.m09.t.rules-scope",
+        "DE4101.m09.t.licensed-worker"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "minutes": 13,
+    "items": [
+      {
+        "template": "DE4101.m09.t.grid-handoff",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m09.t.line-loss-change",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m09.t.hvdc-cable-choice",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m09.t.fault-path",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m09.t.rcd-explain",
+        "difficulty": "exam",
+        "marks": 1
+      },
+      {
+        "template": "DE4101.m09.t.diy-shock-scenario",
+        "difficulty": "exam",
+        "marks": 2
+      }
+    ]
+  }
+}

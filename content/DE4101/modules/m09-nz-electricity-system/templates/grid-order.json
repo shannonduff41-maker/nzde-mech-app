@@ -1,0 +1,81 @@
+{
+  "id": "DE4101.m09.t.grid-order",
+  "title": "From generator to consumer",
+  "skills": ["DE4101.LO5.s01"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Follow electricity from a hydro station connected to the National Grid to a public library.",
+        "Follow electricity from a distant grid-connected wind farm to a suburban workshop.",
+        "Follow electricity from a grid-connected geothermal station to a coastal clinic."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "route",
+      "prompt": "Put the main stages of the supply chain in order.",
+      "marks": 1,
+      "answer": {
+        "type": "order",
+        "items": ["Generation", "Transmission", "Distribution", "Consumer"],
+        "scoring": "exact"
+      },
+      "workedSolution": "Generation puts power into the network. A step-up transformer feeds high-voltage transmission. Substations lower the voltage for distribution, which brings the supply to the consumer.",
+      "hint": [
+        "Start where energy is converted into electrical energy.",
+        "Separate the bulk journey from the local delivery."
+      ]
+    },
+    {
+      "id": "substation",
+      "prompt": "At the handover to the local network, what does a step-down transformer do?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "substation-generates",
+            "text": "It generates fresh electricity.",
+            "misconception": "substation-generates"
+          },
+          {
+            "id": "other",
+            "text": "It converts the supply to DC."
+          },
+          {
+            "id": "model",
+            "text": "It lowers the AC voltage."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "A step-down transformer lowers the voltage so the local network can deliver power at its distribution voltage.",
+      "hint": [
+        "Consider which side of the handover carries power at transmission voltage."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "ea-grid",
+      "section": "Transmission and distribution"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "36",
+      "pages": "384–402"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "44",
+      "pages": "494–510"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/grid-order.golden.json",
+  "calculator": false
+}

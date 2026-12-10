@@ -358,7 +358,7 @@ Delivered in three pull requests (5 December 2026 split):
   (cable volt drop, points motor supply, DC track circuit and train shunt), an interactive
   circuit and waveform with live data tables, and the M7 hydraulic rail clean-up (fluids
   keeps no rail items, so its rail share is exempt from the 15% floor). LO4 fully covered.
-- [ ] P1-29.2 M9 NZ electricity system and safety (LO5).
+- [x] P1-29.2 M9 NZ electricity system and safety (LO5).
 - [ ] P1-29.3 M10 Heat, temperature and humidity (LO6).
 
 ### P1-30 DE4101 exams and lab companion

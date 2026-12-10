@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A museum wants a sentence to accompany a display on New Zealand’s energy sources."
+    },
+    "expected": {
+      "mix": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A class compares a national annual energy total with what one wind farm produced on a still day."
+    },
+    "expected": {
+      "mix": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A café owner is reading a report about the different sources on the electricity system."
+    },
+    "expected": {
+      "mix": ["model"]
+    }
+  }
+]

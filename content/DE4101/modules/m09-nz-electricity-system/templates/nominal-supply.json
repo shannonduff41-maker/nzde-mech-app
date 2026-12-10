@@ -1,0 +1,57 @@
+{
+  "id": "DE4101.m09.t.nominal-supply",
+  "title": "Nominal single-phase supply",
+  "skills": ["DE4101.LO5.s04"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A supplier is checking the nameplate for a single-phase display refrigerator intended for the New Zealand market.",
+        "A library is replacing a mains-powered single-phase dehumidifier.",
+        "A supplier is describing the nominal mains input for a single-phase desk fan sold in New Zealand."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "nameplate",
+      "prompt": "Which nominal AC voltage and frequency describe a standard New Zealand single-phase supply?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "single-phase-400",
+            "text": "400 V at 50 Hz",
+            "misconception": "single-phase-400"
+          },
+          {
+            "id": "other",
+            "text": "230 V at 60 Hz"
+          },
+          {
+            "id": "model",
+            "text": "230 V at 50 Hz"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, standard single-phase supply is nominally 230 V between active and neutral and the nominal frequency is 50 Hz.",
+      "hint": [
+        "Use the phase-to-neutral rating and the number of cycles each second."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "Regulations 4, 28–29, 59 and 100"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/nominal-supply.golden.json",
+  "quick": true,
+  "calculator": false
+}

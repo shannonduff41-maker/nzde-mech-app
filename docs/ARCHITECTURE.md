@@ -879,6 +879,10 @@ Evidence events: `{ skillId, loId, templateId, difficulty, scoreFraction, master
 - Interactivity: optional `interactive` prop with sliders and draggable handles (keyboard
   operable: arrow keys move handles; each has an `aria-valuetext`), and live recomputation
   through the *same engine functions* used for marking.
+- `GridTransmission` can vary receiving-end RMS voltage at fixed delivered power
+  and loop resistance in a single-phase unity-power-factor model. Its table compares
+  current and resistive loss with the minimum slider setting. `MENDiagram` can switch
+  between normal operation and an active-to-case fault, with a table for each condition.
 - `BeamLoads` and `VTGraph` use native HTML sliders whose thumbs are positioned on
   the SVG viewport. Keeping the controls outside `role="img"` lets assistive
   technology reach each handle independently. Edits return the same engineering

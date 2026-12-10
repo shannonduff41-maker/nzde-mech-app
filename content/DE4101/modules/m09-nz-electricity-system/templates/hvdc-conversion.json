@@ -1,0 +1,90 @@
+{
+  "id": "DE4101.m09.t.hvdc-conversion",
+  "title": "Changing voltage and changing current type",
+  "skills": ["DE4101.LO5.s02", "DE4101.LO5.s03"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A study diagram compares an AC overhead route and the Inter-Island link.",
+        "A network diagram shows a conventional step-up transformer and an Inter-Island converter station.",
+        "A training display compares the equipment on each side of a long DC cable with equipment on an all-AC route."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "induction",
+      "prompt": "Why can a conventional transformer change AC voltage in normal operation?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "steady-dc-transformer",
+            "text": "A steady magnetic field induces a continuous secondary voltage.",
+            "misconception": "steady-dc-transformer"
+          },
+          {
+            "id": "model",
+            "text": "The changing magnetic flux induces a voltage in the secondary winding."
+          },
+          {
+            "id": "other",
+            "text": "The two windings share current through a direct metallic connection."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "The alternating primary current creates changing flux in the common core, inducing a voltage in the secondary. With steady DC the flux would stop changing after the switching transient.",
+      "hint": [
+        "Think about what must happen to the flux for induction to continue."
+      ]
+    },
+    {
+      "id": "conversion",
+      "prompt": "What connects the DC link to the AC grid at either end?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "transformer-converts-dc",
+            "text": "A conventional transformer alone converts AC to DC.",
+            "misconception": "transformer-converts-dc"
+          },
+          {
+            "id": "other",
+            "text": "Local distribution substations connect the DC cable directly to the AC lines."
+          },
+          {
+            "id": "model",
+            "text": "Converter stations change between AC and DC."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, converter stations at Benmore and Haywards let the Inter-Island link exchange power with the AC networks.",
+      "hint": [
+        "Distinguish equipment that changes voltage from equipment that changes how current varies with time."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "transpower-hvdc",
+      "section": "3.1"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "40",
+      "section": "40.5",
+      "pages": "438–449"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/hvdc-conversion.golden.json",
+  "calculator": false
+}

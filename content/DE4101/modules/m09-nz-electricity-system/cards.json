@@ -1,0 +1,93 @@
+[
+  {
+    "id": "DE4101.m09.c.grid-stages",
+    "lesson": "DE4101.m09.l01",
+    "kind": "concept",
+    "front": "What are the four main stages on a typical route from a grid-connected power station to a local user?",
+    "back": "Generation, transmission, distribution and consumer. A step-up transformer comes before transmission, and substations lower voltage for local delivery."
+  },
+  {
+    "id": "DE4101.m09.c.grid-stages-practice",
+    "lesson": "DE4101.m09.l01",
+    "kind": "template",
+    "template": "DE4101.m09.t.grid-order"
+  },
+  {
+    "id": "DE4101.m09.c.nominal-supply",
+    "lesson": "DE4101.m09.l01",
+    "kind": "concept",
+    "front": "What are the nominal voltage and frequency of a standard New Zealand single-phase supply?",
+    "back": "230 V AC from active to neutral at 50 Hz. A standard three-phase supply is 400 V AC between phases. As at 10 December 2026, Electricity (Safety) Regulations 2010, regulations 4 and 28–29."
+  },
+  {
+    "id": "DE4101.m09.c.nominal-supply-practice",
+    "lesson": "DE4101.m09.l01",
+    "kind": "template",
+    "template": "DE4101.m09.t.nominal-supply"
+  },
+  {
+    "id": "DE4101.m09.c.transmission-heating",
+    "lesson": "DE4101.m09.l02",
+    "kind": "concept",
+    "front": "What happens to conductor heating if the receiving-end voltage doubles at the same power, power factor and line resistance?",
+    "back": "The current halves and the loss falls to one quarter. The power dissipated in the line is I²R."
+  },
+  {
+    "id": "DE4101.m09.c.transmission-heating-practice",
+    "lesson": "DE4101.m09.l02",
+    "kind": "template",
+    "template": "DE4101.m09.t.transmission-loss"
+  },
+  {
+    "id": "DE4101.m09.c.inter-island",
+    "lesson": "DE4101.m09.l02",
+    "kind": "concept",
+    "front": "Why is DC useful for a long submarine cable?",
+    "back": "Steady DC avoids the continuous capacitive charging current of AC. The New Zealand Inter-Island link uses converters between the DC link and the AC networks. As at 10 December 2026, Transpower’s Cook Strait cable report."
+  },
+  {
+    "id": "DE4101.m09.c.inter-island-practice",
+    "lesson": "DE4101.m09.l02",
+    "kind": "template",
+    "template": "DE4101.m09.t.hvdc-cable-choice"
+  },
+  {
+    "id": "DE4101.m09.c.men-return",
+    "lesson": "DE4101.m09.l03",
+    "kind": "concept",
+    "front": "What is the main path back to the source when active contacts an earthed case in the simplified MEN system?",
+    "back": "Case → protective earthing conductor → earth bar → MEN link → supply neutral → transformer. The low-impedance loop helps the protection disconnect quickly."
+  },
+  {
+    "id": "DE4101.m09.c.men-return-practice",
+    "lesson": "DE4101.m09.l03",
+    "kind": "template",
+    "template": "DE4101.m09.t.fault-path"
+  },
+  {
+    "id": "DE4101.m09.c.rcd-imbalance",
+    "lesson": "DE4101.m09.l04",
+    "kind": "concept",
+    "front": "What condition causes a plain RCD to trip?",
+    "back": "An imbalance between currents in the monitored conductors reaches its trip threshold. A balanced overload calls for overcurrent protection."
+  },
+  {
+    "id": "DE4101.m09.c.rcd-imbalance-practice",
+    "lesson": "DE4101.m09.l04",
+    "kind": "template",
+    "template": "DE4101.m09.t.rcd-explain"
+  },
+  {
+    "id": "DE4101.m09.c.secure-and-prove",
+    "lesson": "DE4101.m09.l05",
+    "kind": "concept",
+    "front": "What are the separate purposes of a lock, a tag and a voltage test in electrical isolation?",
+    "back": "A lock secures the isolation, a tag warns others, and a voltage check with a proved tester verifies absence of voltage where the work will happen."
+  },
+  {
+    "id": "DE4101.m09.c.secure-and-prove-practice",
+    "lesson": "DE4101.m09.l05",
+    "kind": "template",
+    "template": "DE4101.m09.t.isolation-evidence"
+  }
+]

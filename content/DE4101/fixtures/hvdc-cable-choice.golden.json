@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "The Cook Strait crossing uses long insulated submarine power cables."
+    },
+    "expected": {
+      "cable": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Transpower’s Inter-Island route includes a substantial submarine section between the two island networks."
+    },
+    "expected": {
+      "cable": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A learner is comparing AC and DC for the cable section of the Inter-Island link."
+    },
+    "expected": {
+      "cable": ["model"]
+    }
+  }
+]

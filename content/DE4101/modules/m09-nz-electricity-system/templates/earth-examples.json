@@ -1,0 +1,61 @@
+{
+  "id": "DE4101.m09.t.earth-examples",
+  "title": "Electrodes and protective bonding",
+  "skills": ["DE4101.LO5.s05"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A schematic labels a driven rod in the soil and a connection to a metal service pipe that can introduce earth potential.",
+        "A diagram distinguishes an installation earth stake from the bond to a conductive service entering a building.",
+        "A survey drawing shows the earth electrode outside a building and a bonding connection to incoming metal pipework."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "earth",
+      "prompt": "Which label belongs on the component that intentionally connects the earthing system to the ground?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "pipe-is-earth-electrode",
+            "text": "The bonded service pipe is the installation earth electrode.",
+            "misconception": "pipe-is-earth-electrode"
+          },
+          {
+            "id": "other",
+            "text": "Protective earthing conductor to the load case"
+          },
+          {
+            "id": "model",
+            "text": "Earth electrode (the driven earth stake)"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, in the typical MEN arrangement shown, the earth stake is the installation electrode. Bonding conductive service pipework limits touch voltage between the pipework and other bonded parts.",
+      "hint": [
+        "Distinguish a designed connection to the soil from a connection between metal parts."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "AS/NZS 3000, protection and earthing"
+    },
+    {
+      "book": "ewrb-men",
+      "section": "Earthing and fault protection"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/earth-examples.golden.json",
+  "quick": true,
+  "calculator": false
+}

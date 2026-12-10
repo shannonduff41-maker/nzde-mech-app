@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "Several heaters place a sustained overload on a fictional single-phase circuit, with negligible current leaking to earth."
+    },
+    "expected": {
+      "device": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional circuit serving several warming cabinets carries sustained current above its design rating. Its active and neutral currents balance."
+    },
+    "expected": {
+      "device": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional lighting circuit carries more current than its conductors are rated for. All the current returns through neutral."
+    },
+    "expected": {
+      "device": ["model"]
+    }
+  }
+]

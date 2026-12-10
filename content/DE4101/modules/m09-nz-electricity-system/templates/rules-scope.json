@@ -1,0 +1,57 @@
+{
+  "id": "DE4101.m09.t.rules-scope",
+  "title": "What the Wiring Rules cover",
+  "skills": ["DE4101.LO5.s08"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fictional building’s fixed low-voltage wiring is being designed.",
+        "A facilities manager is reading a compliance summary for a fictional low-voltage installation.",
+        "A fictional workshop renovation includes new fixed electrical circuits."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "rules",
+      "prompt": "Which statement describes AS/NZS 3000 in the New Zealand regulatory framework?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "wiring-rules-are-network-tariffs",
+            "text": "AS/NZS 3000 sets the retail tariff and rules for bulk transmission charges.",
+            "misconception": "wiring-rules-are-network-tariffs"
+          },
+          {
+            "id": "model",
+            "text": "The Electricity (Safety) Regulations cite AS/NZS 3000 for low-voltage installation requirements."
+          },
+          {
+            "id": "other",
+            "text": "AS/NZS 3000 governs appliance electricity prices."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, regulation 59 connects low- and extra-low-voltage installation work with AS/NZS 3000 (the Wiring Rules). These are installation safety requirements.",
+      "hint": [
+        "Distinguish rules for installation work from rules about billing and supply contracts."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "Regulations 4, 28–29, 59 and 100"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/rules-scope.golden.json",
+  "quick": true,
+  "calculator": false
+}

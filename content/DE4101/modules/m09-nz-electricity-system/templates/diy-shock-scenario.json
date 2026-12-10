@@ -1,0 +1,93 @@
+{
+  "id": "DE4101.m09.t.diy-shock-scenario",
+  "title": "A switched neutral can leave a load live",
+  "skills": ["DE4101.LO5.s07", "DE4101.LO5.s08"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fictional hardwired extract fan has stopped with its local wall switch off. An electrician later finds the switch was wired in the neutral alone.",
+        "A fictional fixed display cabinet goes dark when its control switch is turned off. A fault report says the switch opened only the neutral.",
+        "A fictional wall-mounted air curtain stops running. Its service report identifies a single-pole control switch that breaks neutral alone."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "risk",
+      "prompt": "Explain why someone reaching a terminal could receive a shock with the local switch off.",
+      "marks": 1.0,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "Opening neutral stops normal load current, but active stays connected and internal parts can still be live. Contact with a live part while in contact with an earthed surface can complete a shock path through the body.",
+        "keyPoints": [
+          {
+            "text": "Explains that the open neutral stops normal operation but leaves active connected.",
+            "marks": 0.5
+          },
+          {
+            "text": "Identifies a credible shock path through the body to earth.",
+            "marks": 0.5
+          }
+        ],
+        "rubric": {
+          "kind": "descriptive",
+          "count": 2,
+          "marksPerPoint": 0.5
+        }
+      },
+      "workedSolution": "Opening neutral stops normal load current, but active stays connected and internal parts can still be live. Contact with a live part while in contact with an earthed surface can complete a shock path through the body.",
+      "hint": [
+        "Separate stopping normal load current from removing the active supply.",
+        "Think about where current could return if a person touched a live part."
+      ]
+    },
+    {
+      "id": "control",
+      "prompt": "Which response combines appropriate isolation and responsibility for this fault?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "switch-off-is-isolation",
+            "text": "Treat the silent equipment as isolated because the local switch is off.",
+            "misconception": "switch-off-is-isolation"
+          },
+          {
+            "id": "model",
+            "text": "Keep clear and arrange for an appropriately licensed electrical worker to isolate, secure and verify the circuit before work."
+          },
+          {
+            "id": "other",
+            "text": "Use the RCD test as proof that the equipment is dead and leave the local switch off."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, arrange for an appropriately licensed worker to identify and isolate all sources, secure the isolation with lock and tag, and prove the circuit dead before work. Local controls and status lights do not confirm isolation.",
+      "hint": [
+        "Consider what would confirm absence of voltage at the work location and who is authorised to check and repair the fault."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "Regulations 4, 28–29, 59 and 100"
+    },
+    {
+      "book": "ewrb-isolation",
+      "section": "Electrical safety and isolation"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/diy-shock-scenario.golden.json",
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 2.0
+  },
+  "calculator": false
+}

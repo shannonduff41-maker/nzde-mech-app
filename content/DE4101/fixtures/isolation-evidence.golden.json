@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional electrician is reviewing an isolation record for a fixed pump with an alternative supply."
+    },
+    "expected": {
+      "proof": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A contractor is checking paperwork for isolation of a fixed workshop compressor."
+    },
+    "expected": {
+      "proof": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional maintenance report records multiple possible supplies to a ventilation unit."
+    },
+    "expected": {
+      "proof": ["model"]
+    }
+  }
+]

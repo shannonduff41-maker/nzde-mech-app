@@ -1,0 +1,68 @@
+{
+  "id": "DE4101.m09.t.hvdc-cable-choice",
+  "title": "Why the submarine section uses DC",
+  "skills": ["DE4101.LO5.s03"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "The Cook Strait crossing uses long insulated submarine power cables.",
+        "Transpower’s Inter-Island route includes a substantial submarine section between the two island networks.",
+        "A learner is comparing AC and DC for the cable section of the Inter-Island link."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "cable",
+      "prompt": "Which electrical property makes DC practical for a long submarine cable?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "dc-zero-resistance",
+            "text": "A submarine cable has no conductor resistance when it carries DC.",
+            "misconception": "dc-zero-resistance"
+          },
+          {
+            "id": "model",
+            "text": "After energisation, steady DC has no continuous capacitive charging current."
+          },
+          {
+            "id": "other",
+            "text": "DC means AC–DC conversion equipment can be removed from both ends."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, the Cook Strait power link uses HVDC. An AC cable draws current as its capacitance charges and discharges on every cycle. Steady DC avoids that continuous charging current, leaving more current capacity for power transfer. Conversion at each end adds equipment and losses.",
+      "hint": [
+        "Think about how a long insulated cable behaves like a capacitor.",
+        "Compare steady voltage with voltage that reverses repeatedly."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "transpower-hvdc",
+      "section": "3.1"
+    },
+    {
+      "book": "bird-sme",
+      "chapter": "40",
+      "section": "40.5",
+      "pages": "438–449"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/hvdc-cable-choice.golden.json",
+  "quick": true,
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 1
+  },
+  "calculator": false
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A generating station needs to feed a long overhead line from alternators whose output voltage is much lower than the line voltage."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "An inland wind farm feeds a fictional AC transmission line that connects to a town network."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "A town substation receives electricity at a higher voltage than its local distribution network uses."
+    },
+    "expected": {
+      "explain": null
+    }
+  }
+]

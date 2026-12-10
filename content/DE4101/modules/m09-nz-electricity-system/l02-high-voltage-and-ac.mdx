@@ -1,0 +1,83 @@
+---
+id: DE4101.m09.l02
+title: Why high voltage and AC?
+skills: [DE4101.LO5.s02, DE4101.LO5.s03]
+minutes: 8
+---
+
+import {
+  Why,
+  Figure,
+  Formula,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A long conductor has resistance. Some of the power travelling along it heats the line, so the grid needs a way to move large amounts of power with less current.
+
+</Why>
+
+## Hold power constant and raise the voltage
+
+For this single-phase model, use RMS values and assume unity power factor, fixed conductor resistance and negligible reactance and transformer losses. For the same power at the receiving end, doubling its voltage halves the current. The same current passes through both conductors, so use their **total** resistance. Halving current leaves a quarter of the original line heating.
+
+<Formula
+  id="received-power"
+  tex="P = VI"
+  symbols={{
+    P: { unit: 'W', meaning: 'power delivered to the load' },
+    V: { unit: 'V', meaning: 'receiving-end RMS voltage' },
+    I: { unit: 'A', meaning: 'RMS line current' },
+  }}
+/>
+
+<Formula
+  id="transmission-heat-loss"
+  tex="L = I^2 R"
+  symbols={{
+    L: { unit: 'W', meaning: 'power dissipated in the line' },
+    I: { unit: 'A', meaning: 'RMS line current' },
+    R: { unit: 'Ω', meaning: 'total resistance of both conductors' },
+  }}
+/>
+
+<Figure
+  component="electrical/GridTransmission"
+  props={{
+    interactive: {
+      power: 22,
+      resistance: 4,
+      voltage: { min: 55, max: 220, step: 55, initial: 110 },
+    },
+  }}
+  caption="Open the data table and move the voltage slider. The reference stays at 55 kV. With 22 MW delivered and 4 Ω total line resistance, compare current and loss at 55 kV and 110 kV before trying 220 kV."
+  alt="Generation, step-up transformer, high-voltage transmission, step-down transformer, local distribution and consumer form a chain. The slider changes receiving-end voltage, and the data table gives the reference and selected current and heat loss."
+/>
+
+<WorkedExample template="DE4101.m09.t.transmission-loss" seed={410959} />
+
+## Why AC, and why DC across Cook Strait?
+
+A transformer uses the changing magnetic flux made by AC to induce a voltage in a second winding. The turns ratio lets it raise voltage for bulk transfer and lower it near consumers.
+
+The Inter-Island link connects Benmore and Haywards, carrying high-voltage direct current (HVDC) under Cook Strait. A long AC cable draws charging current because its insulation and conductors form a capacitance. Steady DC avoids that continuous current after energisation. Converters at both ends connect the DC link to the island AC networks. [Transpower’s Cook Strait cable report](https://static.transpower.co.nz/public/2024-08/HVDC%20Submarine%20Cable%20Replacement%20and%20Enhancement%20Paper_Aug%202024.pdf).
+
+<Check template="DE4101.m09.t.line-loss-change" count={1} />
+
+<Check template="DE4101.m09.t.hvdc-cable-choice" count={1} />
+
+<Check template="DE4101.m09.t.why-ac-explain" count={1} />
+
+<Check template="DE4101.m09.t.hvdc-conversion" count={1} />
+
+<Video id="grid-transmission-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="40" section="40.5" pages="438–449" />
+  <Cite book="transpower-hvdc" section="3.1" note="As at 10 December 2026." />
+</FurtherReading>

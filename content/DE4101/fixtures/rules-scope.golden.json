@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional building’s fixed low-voltage wiring is being designed."
+    },
+    "expected": {
+      "rules": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A facilities manager is reading a compliance summary for a fictional low-voltage installation."
+    },
+    "expected": {
+      "rules": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional workshop renovation includes new fixed electrical circuits."
+    },
+    "expected": {
+      "rules": ["model"]
+    }
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "id": "DE4101.m09.t.protective-device-match",
+  "title": "Matching protections to their jobs",
+  "skills": ["DE4101.LO5.s06"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fictional switchboard has three protection labels to match to operating principles.",
+        "An electrician’s training display shows three devices. Identify the principle of each.",
+        "A maintenance handbook compares three separate devices fitted to different circuits."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "devices",
+      "prompt": "Match each device to its operating principle.",
+      "marks": 3,
+      "answer": {
+        "type": "match",
+        "pairs": [
+          ["Fuse", "An element melts when sufficient overcurrent heats it."],
+          [
+            "Miniature circuit breaker",
+            "A mechanism trips on overload or short-circuit current."
+          ],
+          [
+            "Residual current device",
+            "An imbalance between outgoing and returning current causes a trip."
+          ]
+        ],
+        "mistake": {
+          "id": "rcd-as-overcurrent",
+          "left": "Residual current device",
+          "right": "A mechanism trips on overload or short-circuit current."
+        }
+      },
+      "workedSolution": "A fuse element melts on sufficient overcurrent. An MCB opens on overload or short-circuit current and can be reset once the fault is resolved. Both protect circuit conductors. A plain RCD detects current imbalance and can reduce the risk of electric shock from current taking a path outside the monitored conductors.",
+      "hint": [
+        "Identify the device that compares two currents and the two that respond to excessive current.",
+        "Only one uses an element that opens by melting."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "AS/NZS 3000, protection and earthing"
+    },
+    {
+      "book": "worksafe-protection",
+      "section": "Protective devices"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/protective-device-match.golden.json",
+  "calculator": false
+}

@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m09.t.rcd-explain",
+  "title": "Explaining a residual current trip",
+  "skills": ["DE4101.LO5.s06"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fault in a fictional single-phase outdoor pump lets some active current return to the source through earth.",
+        "Current leaks from a fictional single-phase immersion heater to a bonded metal housing.",
+        "In a fictional fan circuit, a fault diverts part of the single-phase load current into protective earth."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Explain what a plain RCD detects and how its response reduces shock risk.",
+      "marks": 1.0,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "A single-phase RCD compares current leaving on active with current returning on neutral. Leakage provides another return path, so those currents differ. If the residual current reaches the trip threshold, the device disconnects rapidly, reducing the duration of a possible shock.",
+        "keyPoints": [
+          {
+            "text": "Describes the active–neutral current difference caused by leakage.",
+            "marks": 0.5
+          },
+          {
+            "text": "Explains rapid disconnection and reduced shock duration.",
+            "marks": 0.5
+          }
+        ],
+        "rubric": {
+          "kind": "descriptive",
+          "count": 2,
+          "marksPerPoint": 0.5
+        }
+      },
+      "workedSolution": "A single-phase RCD compares current leaving on active with current returning on neutral. Leakage provides another return path, so those currents differ. If the residual current reaches the trip threshold, the device disconnects rapidly, reducing the duration of a possible shock.",
+      "hint": [
+        "Trace where some current goes after it leaves active.",
+        "Consider what fast disconnection changes about a shock."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "AS/NZS 3000, protection and earthing"
+    },
+    {
+      "book": "worksafe-protection",
+      "section": "Protective devices"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/rcd-explain.golden.json",
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 1.0
+  },
+  "calculator": false
+}

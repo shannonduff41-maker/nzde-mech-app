@@ -1,0 +1,55 @@
+{
+  "id": "DE4101.m09.t.nz-generation-mix",
+  "title": "Reading the New Zealand generation mix",
+  "skills": ["DE4101.LO5.s01"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A museum wants a sentence to accompany a display on New Zealand’s energy sources.",
+        "A class compares a national annual energy total with what one wind farm produced on a still day.",
+        "A café owner is reading a report about the different sources on the electricity system."
+      ]
+    }
+  },
+  "stem": "{{scenario}} In MBIE’s calendar 2025 electricity generation snapshot (as at 20 August 2026), renewables provided 88.5%. The source shares were hydro 54.6%, geothermal 21.8%, wind 8.63%, gas 8.02%, coal 3.45%, solar 2.17% and other sources 1.36%. Shares are rounded separately.",
+  "steps": [
+    {
+      "id": "mix",
+      "prompt": "Which conclusion follows from the reported share?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "generation-mix-all-hours",
+            "text": "Every hour of the year had the same renewable share.",
+            "misconception": "generation-mix-all-hours"
+          },
+          {
+            "id": "model",
+            "text": "Renewables provided most of the electricity generated over that year."
+          },
+          {
+            "id": "other",
+            "text": "Renewables provided 88.5% of all energy used in transport and industry."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "88.5% is an annual share of electrical energy generated. It is a majority and the source mix can change throughout the year.",
+      "hint": ["Look at the time period the percentage summarises."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "mbie-energy-2026",
+      "section": "Electricity, Table B.1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/nz-generation-mix.golden.json",
+  "quick": true,
+  "calculator": false
+}

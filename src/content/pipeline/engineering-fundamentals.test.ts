@@ -48,6 +48,8 @@ function models(item: ItemInstance) {
         return response(id, displayAnswer(expected, answer));
       case 'choice':
         return response(id, answer.correct[0] ?? null);
+      case 'order':
+        return response(id, answer.items);
       case 'hotspot':
         return response(
           id,
@@ -171,7 +173,7 @@ beforeAll(async () => {
   coverage = measureCoverage(catalogue, issue);
 });
 
-test('covers the authored LO1–LO3 skills, with worked examples, checkpoints and Quick 5 banks', () => {
+test('covers the authored LO1–LO5 skills, with worked examples, checkpoints and Quick 5 banks', () => {
   const modules = [...catalogue.modules.values()]
     .map(({ data }) => data)
     .filter(({ id }) => id.startsWith('DE4101.'));
@@ -191,12 +193,15 @@ test('covers the authored LO1–LO3 skills, with worked examples, checkpoints an
     [5, 20, 5, 19],
     [6, 20, 5, 20],
     [6, 30, 7, 32],
+    [5, 13, 6, 7],
   ]);
   const paper = coverage.find(({ code }) => code === 'DE4101');
   for (const [outcome, count] of [
     [1, 12],
     [2, 8],
     [3, 8],
+    [4, 8],
+    [5, 8],
   ] as const) {
     const skills = paper?.outcomes.find(
       ({ id }) => id === `DE4101.LO${String(outcome)}`,
@@ -211,7 +216,9 @@ test('covers the authored LO1–LO3 skills, with worked examples, checkpoints an
   for (const { id, lessons } of modules) {
     // Shannon (4 Dec 2026) works only on electro-mechanical points machines, so the
     // fluids module keeps no hydraulic rail items. Its rail share may fall below 15%.
-    const railFloor = id === 'DE4101.m07' ? 0 : 0.15;
+    // The P1-29.2 brief also exempts the NZ electricity system: there is no
+    // natural points-machine mechanism in this module.
+    const railFloor = ['DE4101.m07', 'DE4101.m09'].includes(id) ? 0 : 0.15;
     const templates = [...catalogue.templates.values()]
       .map(({ data }) => data)
       .filter((data) => data.id.startsWith(`${id}.t.`));
@@ -307,6 +314,61 @@ test('carries a signed momentum error while losing the momentum mark', () => {
     'follow-through',
   ]);
   expect(grade.awarded).toBe(2);
+});
+
+test('checks transmission heating by sending-end minus receiving-end power', () => {
+  const data = catalogue.templates.get('DE4101.m09.t.transmission-loss')?.data;
+  if (!data) throw new Error('Missing transmission template.');
+  for (const seed of [1, 17, 98, 236, 500]) {
+    const item = present(data, seed);
+    const { power, low, resistance, factor } = item.params;
+    if (
+      typeof power !== 'object' ||
+      typeof low !== 'object' ||
+      typeof resistance !== 'object' ||
+      typeof factor !== 'number'
+    )
+      throw new Error('Missing line model.');
+    const delivered = power.toNumber('W');
+    const lowerVoltage = low.toNumber('V');
+    const heatLoss = (voltage: number) => {
+      const current = delivered / voltage;
+      return (
+        (voltage + resistance.toNumber('ohm') * current) * current - delivered
+      );
+    };
+    const lower = heatLoss(lowerVoltage);
+    const upper = heatLoss(lowerVoltage * factor);
+    expect(
+      markItem(item, [
+        response('lower', `${String(lower / 1000)} kW`),
+        response('upper', `${String(upper / 1000)} kW`),
+        response('fraction', String(upper / lower)),
+      ]),
+    ).toMatchObject({ awarded: 3, max: 3 });
+  }
+});
+
+test('scores grid order and MEN explanations against their intended criteria', () => {
+  const order = catalogue.templates.get('DE4101.m09.t.grid-order')?.data;
+  const men = catalogue.templates.get('DE4101.m09.t.men-explain')?.data;
+  if (!order || !men) throw new Error('Missing grid or MEN template.');
+  const sequence = present(order, 5);
+  expect(
+    markItem(sequence, [
+      response('route', [
+        'Generation',
+        'Distribution',
+        'Transmission',
+        'Consumer',
+      ]),
+    ]).steps[0],
+  ).toMatchObject({ awarded: 0, outcome: 'wrong' });
+
+  const explanation = present(men, 5);
+  expect(
+    markItem(explanation, [response('explain', ['0', '1'])]),
+  ).toMatchObject({ awarded: 1, max: 2 });
 });
 
 test('awards consequential credit at each authored numeric dependency', () => {

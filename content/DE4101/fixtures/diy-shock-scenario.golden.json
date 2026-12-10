@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional hardwired extract fan has stopped with its local wall switch off. An electrician later finds the switch was wired in the neutral alone."
+    },
+    "expected": {
+      "risk": null,
+      "control": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional fixed display cabinet goes dark when its control switch is turned off. A fault report says the switch opened only the neutral."
+    },
+    "expected": {
+      "risk": null,
+      "control": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional wall-mounted air curtain stops running. Its service report identifies a single-pole control switch that breaks neutral alone."
+    },
+    "expected": {
+      "risk": null,
+      "control": ["model"]
+    }
+  }
+]

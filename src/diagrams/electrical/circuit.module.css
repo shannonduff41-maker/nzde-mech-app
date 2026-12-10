@@ -29,3 +29,16 @@
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
+.toggle input {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}

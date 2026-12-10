@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m09.t.balanced-overload",
+  "title": "A balanced overload",
+  "skills": ["DE4101.LO5.s06"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "Several heaters place a sustained overload on a fictional single-phase circuit, with negligible current leaking to earth.",
+        "A fictional circuit serving several warming cabinets carries sustained current above its design rating. Its active and neutral currents balance.",
+        "A fictional lighting circuit carries more current than its conductors are rated for. All the current returns through neutral."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "device",
+      "prompt": "Which protection responds to this fault?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "rcd-as-overcurrent",
+            "text": "A plain RCD by itself.",
+            "misconception": "rcd-as-overcurrent"
+          },
+          {
+            "id": "model",
+            "text": "A fuse or MCB rated for the circuit conductors."
+          },
+          {
+            "id": "other",
+            "text": "The earth electrode by itself."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "A fuse or MCB responds to the excessive circuit current and helps protect conductors from overheating. A plain RCD sees no imbalance if the entire current returns through neutral.",
+      "hint": [
+        "Compare the size of each current with the difference between them."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "AS/NZS 3000, protection and earthing"
+    },
+    {
+      "book": "worksafe-protection",
+      "section": "Protective devices"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/balanced-overload.golden.json",
+  "quick": true,
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 1
+  },
+  "calculator": false
+}

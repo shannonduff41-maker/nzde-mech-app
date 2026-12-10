@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "In a fictional fixed heater, an insulation fault connects active to the bonded metal case."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "In a fictional commercial mixer, a damaged active conductor contacts an earthed metal enclosure."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "In a fictional building ventilation unit, a wiring fault connects active to its bonded metal housing."
+    },
+    "expected": {
+      "explain": null
+    }
+  }
+]

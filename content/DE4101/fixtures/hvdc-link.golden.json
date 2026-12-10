@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A National Grid map marks a bulk power connection that passes under Cook Strait."
+    },
+    "expected": {
+      "route": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A museum display shows an electricity route from Benmore to Haywards."
+    },
+    "expected": {
+      "route": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A system map shows one link joining the AC networks on either side of Cook Strait."
+    },
+    "expected": {
+      "route": ["model"]
+    }
+  }
+]

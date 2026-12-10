@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A supplier is checking the nameplate for a single-phase display refrigerator intended for the New Zealand market."
+    },
+    "expected": {
+      "nameplate": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A library is replacing a mains-powered single-phase dehumidifier."
+    },
+    "expected": {
+      "nameplate": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A supplier is describing the nominal mains input for a single-phase desk fan sold in New Zealand."
+    },
+    "expected": {
+      "nameplate": ["model"]
+    }
+  }
+]

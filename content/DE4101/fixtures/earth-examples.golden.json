@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A schematic labels a driven rod in the soil and a connection to a metal service pipe that can introduce earth potential."
+    },
+    "expected": {
+      "earth": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A diagram distinguishes an installation earth stake from the bond to a conductive service entering a building."
+    },
+    "expected": {
+      "earth": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A survey drawing shows the earth electrode outside a building and a bonding connection to incoming metal pipework."
+    },
+    "expected": {
+      "earth": ["model"]
+    }
+  }
+]

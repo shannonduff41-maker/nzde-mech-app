@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m09.t.fault-path",
+  "title": "Tracing the metallic fault return",
+  "skills": ["DE4101.LO5.s05"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "An earthed fixed appliance develops an active-to-case fault. Assume an intact protective conductor and supply neutral.",
+        "A bonded pump housing has an active-to-case fault. Assume an intact protective conductor and supply neutral.",
+        "A damaged conductor touches the bonded enclosure of a fan. Assume an intact protective conductor and supply neutral."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "path",
+      "prompt": "Which route carries most of the fault current back from the case in this simplified MEN system?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "fault-returns-through-soil",
+            "text": "Earth stake and soil alone, with no metallic return.",
+            "misconception": "fault-returns-through-soil"
+          },
+          {
+            "id": "model",
+            "text": "Protective earth, MEN link and supply neutral to the transformer."
+          },
+          {
+            "id": "other",
+            "text": "The appliance neutral after passing through the appliance’s normal load."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, a typical intact MEN connection provides a metallic loop through the protective earthing conductor, MEN link and supply neutral. That low impedance helps the overcurrent device disconnect the active.",
+      "hint": [
+        "A fault current needs a loop back to the source. Find the intact conductors in that loop."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "AS/NZS 3000, protection and earthing"
+    },
+    {
+      "book": "ewrb-men",
+      "section": "Earthing and fault protection"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/fault-path.golden.json",
+  "quick": true,
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 1
+  },
+  "calculator": false
+}

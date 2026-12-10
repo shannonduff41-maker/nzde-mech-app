@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fault in a fictional single-phase outdoor pump lets some active current return to the source through earth."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "Current leaks from a fictional single-phase immersion heater to a bonded metal housing."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "In a fictional fan circuit, a fault diverts part of the single-phase load current into protective earth."
+    },
+    "expected": {
+      "explain": null
+    }
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "id": "DE4101.m09.t.phase-labels",
+  "title": "Reading a three-phase supply label",
+  "skills": ["DE4101.LO5.s04"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A training drawing labels a standard New Zealand three-phase supply “230/400 V”.",
+        "A technician is reading a 230/400 V supply label on a fictional workshop plan.",
+        "A drawing for a three-phase distribution board identifies the supply as 230/400 V AC."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "labels",
+      "prompt": "Which two voltages does the label describe?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "model",
+            "text": "230 V from phase to neutral and 400 V between phases."
+          },
+          {
+            "id": "phase-labels-reversed",
+            "text": "400 V from phase to neutral and 230 V between phases.",
+            "misconception": "phase-labels-reversed"
+          },
+          {
+            "id": "other",
+            "text": "230 V RMS and 400 V peak on the same conductor pair."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, on this standard New Zealand supply, 230 V is phase to neutral and 400 V is phase to phase. Both are nominal RMS values.",
+      "hint": [
+        "Decide whether each measurement uses a neutral as one of its endpoints."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "Regulations 4, 28–29, 59 and 100"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/phase-labels.golden.json",
+  "quick": true,
+  "calculator": false
+}

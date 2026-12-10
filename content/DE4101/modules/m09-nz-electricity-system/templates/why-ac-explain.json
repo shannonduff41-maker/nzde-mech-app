@@ -1,0 +1,67 @@
+{
+  "id": "DE4101.m09.t.why-ac-explain",
+  "title": "Why transformers suit AC networks",
+  "skills": ["DE4101.LO5.s02"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A generating station needs to feed a long overhead line from alternators whose output voltage is much lower than the line voltage.",
+        "An inland wind farm feeds a fictional AC transmission line that connects to a town network.",
+        "A town substation receives electricity at a higher voltage than its local distribution network uses."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Explain how transformers make it practical to use different voltages along an AC supply route.",
+      "marks": 3,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "AC in the primary sets up a changing magnetic flux, which induces a voltage in the secondary. A step-up transformer raises voltage for bulk transfer and a step-down transformer lowers it near consumers. For the same power and power factor, raising voltage reduces current and therefore resistive heating.",
+        "keyPoints": [
+          {
+            "text": "Connects a changing magnetic flux to induction in the secondary.",
+            "marks": 1
+          },
+          {
+            "text": "Identifies the step up for transmission and the step down nearer demand.",
+            "marks": 1
+          },
+          {
+            "text": "Explains that higher voltage means lower current and lower resistive heating for the same power and power factor.",
+            "marks": 1
+          }
+        ],
+        "rubric": {
+          "kind": "descriptive",
+          "count": 3,
+          "marksPerPoint": 1
+        }
+      },
+      "workedSolution": "AC in the primary sets up a changing magnetic flux, which induces a voltage in the secondary. A step-up transformer raises voltage for bulk transfer and a step-down transformer lowers it near consumers. For the same power and power factor, raising voltage reduces current and therefore resistive heating.",
+      "hint": [
+        "Think about what passes from primary to secondary through the transformer core.",
+        "Link the two points where the voltage changes to the needs of each part of the route."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "40",
+      "section": "40.5",
+      "pages": "438–449"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/why-ac-explain.golden.json",
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 3
+  },
+  "calculator": false
+}
