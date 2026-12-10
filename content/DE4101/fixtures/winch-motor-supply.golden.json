@@ -1,0 +1,41 @@
+[
+  {
+    "params": {
+      "Vs": 12,
+      "I": 15,
+      "Rl": 0.02,
+      "t": 8
+    },
+    "expected": {
+      "terminal": 11.7,
+      "power": 175.5,
+      "energy": 1.404
+    }
+  },
+  {
+    "params": {
+      "Vs": 24,
+      "I": 20,
+      "Rl": 0.03,
+      "t": 12
+    },
+    "expected": {
+      "terminal": 23.4,
+      "power": 468.0,
+      "energy": 5.616
+    }
+  },
+  {
+    "params": {
+      "Vs": 12,
+      "I": 30,
+      "Rl": 0.05,
+      "t": 20
+    },
+    "expected": {
+      "terminal": 10.5,
+      "power": 315.0,
+      "energy": 6.3
+    }
+  }
+]

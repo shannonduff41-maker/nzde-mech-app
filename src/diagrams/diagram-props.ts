@@ -3,6 +3,12 @@ import { z } from '../content/schema/zod-browser.ts';
 const number = z.number();
 const positive = number.positive();
 const text = z.string().min(1);
+const sliderRange = z
+  .strictObject({ min: positive, max: positive, step: positive })
+  .refine(
+    ({ min, max }) => min < max,
+    'The slider maximum must exceed its minimum.',
+  );
 const bool = z.boolean().optional();
 const point = z.strictObject({ x: number, y: number });
 const velocity = z.strictObject({
@@ -260,11 +266,51 @@ export const diagramSchemas = {
       terminals: z.tuple([text, text]).optional(),
     }),
     title: text.optional(),
+    interactive: z
+      .strictObject({
+        supply: positive,
+        resistances: z.record(text, positive),
+        vary: text,
+        min: positive,
+        max: positive,
+        step: positive,
+      })
+      .refine(
+        ({ resistances, vary, min, max }) => {
+          const start = resistances[vary];
+          return (
+            start !== undefined && min < max && start >= min && start <= max
+          );
+        },
+        {
+          path: ['vary'],
+          message:
+            'The varied resistor needs a starting value inside the slider range.',
+        },
+      )
+      .optional(),
   }),
-  'electrical/Waveform': z.strictObject({
-    peak: positive,
-    frequency: positive,
-  }),
+  'electrical/Waveform': z
+    .strictObject({
+      peak: positive,
+      frequency: positive,
+      showResults: bool,
+      interactive: z
+        .strictObject({ peak: sliderRange, frequency: sliderRange })
+        .optional(),
+    })
+    .refine(
+      ({ peak, frequency, interactive }) =>
+        !interactive ||
+        (peak >= interactive.peak.min &&
+          peak <= interactive.peak.max &&
+          frequency >= interactive.frequency.min &&
+          frequency <= interactive.frequency.max),
+      {
+        path: ['interactive'],
+        message: 'The slider ranges must include the starting values.',
+      },
+    ),
   'electrical/MENDiagram': z.strictObject({ showFault: bool }),
   'electrical/GridTransmission': z.strictObject({}),
   'thermal/HeatingCurve': z.strictObject({

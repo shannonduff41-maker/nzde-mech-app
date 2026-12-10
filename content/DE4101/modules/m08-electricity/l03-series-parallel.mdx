@@ -1,0 +1,90 @@
+---
+id: DE4101.m08.l03
+title: 'Series–parallel networks'
+skills: [DE4101.LO4.s03, DE4101.LO4.s02]
+minutes: 8
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+Real circuits mix series and parallel paths. Reducing them step by step finds every current and voltage with nothing more than Ohm’s law.
+
+</Why>
+
+## Reduce the network one group at a time
+
+Components in series carry the same current, and their voltages add up to the total. Their resistances simply add. Components in parallel share the same voltage, and their currents add up to the total. Their combined resistance is always smaller than the smallest branch.
+
+To solve a mixed network, replace the innermost parallel group with its equivalent resistance, then add any series resistance. Find the supply current from the supply voltage and the total resistance. Then work back out: the voltage across a parallel group is the supply current times the group’s equivalent resistance, and each branch current is that voltage divided by the branch resistance.
+
+A DC track circuit is a practical example. A battery feeds the rails through a feed resistor, and a relay coil at the far end sits in parallel with the leakage through the ballast. When a train’s wheels short the rails, the relay loses its current and drops away.
+
+<Formula
+  id="parallel-pair"
+  tex="R_p = \frac{R_1 R_2}{R_1 + R_2}"
+  symbols={{
+    R_p: {
+      unit: 'Ω',
+      meaning: 'equivalent resistance of two parallel branches',
+    },
+    R_1: { unit: 'Ω', meaning: 'first branch resistance' },
+    R_2: { unit: 'Ω', meaning: 'second branch resistance' },
+  }}
+/>
+
+<Figure
+  component="electrical/Circuit"
+  props={{
+    title: 'Series resistor feeding a parallel pair',
+    netlist: {
+      terminals: ['a', 'b'],
+      elements: [
+        { id: 'E', kind: 'battery', from: 'a', to: 'b', label: 'Supply' },
+        { id: 'A', kind: 'ammeter', from: 'a', to: 's', label: 'A' },
+        { id: 'R1', kind: 'resistor', from: 's', to: 'c', label: 'R₁' },
+        { id: 'R2', kind: 'resistor', from: 'c', to: 'b', label: 'R₂' },
+        { id: 'R3', kind: 'resistor', from: 'c', to: 'b', label: 'R₃' },
+        { id: 'V', kind: 'voltmeter', from: 'c', to: 'b', label: 'V' },
+      ],
+    },
+    interactive: {
+      supply: 12,
+      resistances: { R1: 10, R2: 15, R3: 10 },
+      vary: 'R3',
+      min: 2,
+      max: 60,
+      step: 1,
+    },
+  }}
+  caption="Drag the slider for R₃. As one branch resistance rises, the group’s equivalent resistance rises, the supply current falls and the voltage across the parallel pair grows. Open the data table for the live values."
+  alt="A battery feeds R₁ through an ammeter. R₁ is in series with R₂ and R₃ in parallel, with a voltmeter across the parallel pair. A slider changes R₃ and a table lists each resistor’s voltage, current and power."
+/>
+
+<WorkedExample template="DE4101.m08.t.series-parallel-intro" seed={410803} />
+
+<Check template="DE4101.m08.t.series-parallel-intro" count={1} />
+
+<Check template="DE4101.m08.t.series-parallel-network" count={1} />
+
+<Check template="DE4101.m08.t.series-parallel-exam" count={1} />
+
+<Check template="DE4101.m08.t.track-circuit" count={1} />
+
+<Video id="series-parallel-video" />
+
+<Video id="network-reduction-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="37" pages="403–415" />
+</FurtherReading>

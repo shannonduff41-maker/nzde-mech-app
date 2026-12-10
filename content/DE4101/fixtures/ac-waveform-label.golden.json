@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "Vp": 10,
+      "f": 50
+    },
+    "expected": {
+      "reading": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "Vp": 20,
+      "f": 100
+    },
+    "expected": {
+      "reading": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "Vp": 50,
+      "f": 50
+    },
+    "expected": {
+      "reading": ["correct"]
+    }
+  }
+]

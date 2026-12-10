@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A phone charger plugs into a wall socket but charges a battery inside the phone."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "A workshop has both a 24 V DC battery bank and the mains supply."
+    },
+    "expected": {
+      "explain": null
+    }
+  },
+  {
+    "params": {
+      "scenario": "A multimeter has separate V DC and V AC ranges."
+    },
+    "expected": {
+      "explain": null
+    }
+  }
+]

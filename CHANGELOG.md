@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Engineering Science gains an Electricity module: Ohm’s law, resistivity and cable volt drop, series–parallel networks with a live circuit you can adjust, meters, power, energy and cost, and AC waveforms. Rail examples use DC points-motor and track-circuit problems.
+- The fluids module no longer uses rail examples. Rail work there was hydraulic, and only electro-mechanical points machines are covered.
 - Practice hints no longer print the answer on fill-in-the-blank or multiple-choice questions, as well as numeric ones.
 - Practice hints now stop at the substituted equation. Revealed answers earn zero mastery credit for the step and schedule the card for relearning.
 - Calculator instructions show fx-991ES PLUS Math mode keys, and calculations follow Casio’s priority for omitted multiplication.

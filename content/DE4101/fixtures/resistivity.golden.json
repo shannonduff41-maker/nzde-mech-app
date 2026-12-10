@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "l": 25,
+      "A": 1.5
+    },
+    "expected": {
+      "resistance": 0.2866666666666666
+    }
+  },
+  {
+    "params": {
+      "l": 75,
+      "A": 4
+    },
+    "expected": {
+      "resistance": 0.3225
+    }
+  },
+  {
+    "params": {
+      "l": 120,
+      "A": 6
+    },
+    "expected": {
+      "resistance": 0.3439999999999999
+    }
+  }
+]

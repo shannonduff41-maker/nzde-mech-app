@@ -1,0 +1,82 @@
+---
+id: DE4101.m08.l02
+title: 'Resistivity and cable volt drop'
+skills: [DE4101.LO4.s06, DE4101.LO4.s05]
+minutes: 8
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+  Formula,
+  Figure,
+} from '@lesson';
+
+<Why>
+
+A long supply cable behaves like a resistor in series with the load. Too thin a cable wastes energy as heat and leaves the equipment short of voltage.
+
+</Why>
+
+## Resistance depends on length, area and material
+
+A conductor’s resistance is proportional to its length and inversely proportional to its cross-sectional area. The material sets the constant of proportionality, its resistivity, in ohm metres. Copper is used for cables because its resistivity is low. Keep every quantity in SI: convert square millimetres to square metres before dividing.
+
+Resistance also changes with temperature. For metals such as copper it rises as the conductor warms, so a cable carrying a large current for a long time has a slightly higher resistance than when cold.
+
+A two-wire DC cable carries the current out along one core and back along the other. The conductor length is therefore twice the route length. The cable’s volt drop is the load current times the loop resistance, and the power lost in the cable is the current squared times the loop resistance.
+
+<Formula
+  id="resistivity"
+  tex="R = \frac{\rho l}{A}"
+  symbols={{
+    R: { unit: 'Ω', meaning: 'resistance' },
+    rho: { unit: 'Ω m', meaning: 'resistivity' },
+    l: { unit: 'm', meaning: 'conductor length' },
+    A: { unit: 'm²', meaning: 'cross-sectional area' },
+  }}
+/>
+
+<Figure
+  component="electrical/Circuit"
+  props={{
+    title: 'Supply cable feeding a load',
+    netlist: {
+      terminals: ['a', 'b'],
+      elements: [
+        { id: 'E', kind: 'battery', from: 'a', to: 'b', label: 'Supply' },
+        { id: 'Rc', kind: 'resistor', from: 'a', to: 'c', label: 'Cable loop' },
+        { id: 'RL', kind: 'resistor', from: 'c', to: 'b', label: 'Load' },
+        { id: 'V', kind: 'voltmeter', from: 'c', to: 'b', label: 'V' },
+      ],
+    },
+    interactive: {
+      supply: 24,
+      resistances: { Rc: 0.4, RL: 4 },
+      vary: 'Rc',
+      min: 0.1,
+      max: 2,
+      step: 0.1,
+    },
+  }}
+  caption="Drag the cable loop resistance slider. A thinner or longer cable raises the loop resistance, so more of the supply voltage is lost before it reaches the load. Open the data table for the live values."
+  alt="A supply feeds a load through a resistor representing the cable loop. A slider changes the cable resistance and a table lists the current, the voltage at the load and the power lost in the cable."
+/>
+
+<WorkedExample template="DE4101.m08.t.resistivity" seed={410802} />
+
+<Check template="DE4101.m08.t.resistivity" count={1} />
+
+<Check template="DE4101.m08.t.cable-volt-drop-pump" count={1} />
+
+<Check template="DE4101.m08.t.cable-volt-drop" count={1} />
+
+<Video id="resistivity-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="35" pages="375–383" />
+</FurtherReading>

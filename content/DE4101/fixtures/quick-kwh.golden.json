@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "P": 60,
+      "hours": 10
+    },
+    "expected": {
+      "energy": 0.6
+    }
+  },
+  {
+    "params": {
+      "P": 1200,
+      "hours": 3
+    },
+    "expected": {
+      "energy": 3.6
+    }
+  },
+  {
+    "params": {
+      "P": 2000,
+      "hours": 4
+    },
+    "expected": {
+      "energy": 8.0
+    }
+  }
+]

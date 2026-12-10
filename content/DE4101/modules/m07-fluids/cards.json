@@ -126,34 +126,10 @@
     "template": "DE4101.m07.t.u-tube-two-fluid"
   },
   {
-    "id": "DE4101.m07.c.detector-fixture-thrust-card",
-    "lesson": "DE4101.m07.l04",
-    "kind": "template",
-    "template": "DE4101.m07.t.detector-fixture-thrust"
-  },
-  {
     "id": "DE4101.m07.c.press-piston-travel-card",
     "lesson": "DE4101.m07.l05",
     "kind": "template",
     "template": "DE4101.m07.t.press-piston-travel"
-  },
-  {
-    "id": "DE4101.m07.c.points-lock-bench-press-card",
-    "lesson": "DE4101.m07.l05",
-    "kind": "template",
-    "template": "DE4101.m07.t.points-lock-bench-press"
-  },
-  {
-    "id": "DE4101.m07.c.points-detector-bench-travel-card",
-    "lesson": "DE4101.m07.l05",
-    "kind": "template",
-    "template": "DE4101.m07.t.points-detector-bench-travel"
-  },
-  {
-    "id": "DE4101.m07.c.points-crank-bench-pressure-card",
-    "lesson": "DE4101.m07.l05",
-    "kind": "template",
-    "template": "DE4101.m07.t.points-crank-bench-pressure"
   },
   {
     "id": "DE4101.m07.c.float-displacement-card",

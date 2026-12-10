@@ -1,0 +1,131 @@
+{
+  "id": "DE4101.m08.t.internal-resistance",
+  "title": "Internal resistance from meter readings",
+  "skills": ["DE4101.LO4.s08", "DE4101.LO4.s04"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "E": {
+      "kind": "choice",
+      "values": [6, 9, 12],
+      "unit": "V"
+    },
+    "R": {
+      "kind": "choice",
+      "values": [4, 5, 10, 20],
+      "unit": "ohm"
+    },
+    "Vt": {
+      "kind": "choice",
+      "values": [5.2, 5.6, 8.4, 10.8, 11.5],
+      "unit": "V"
+    }
+  },
+  "stem": "A high-resistance voltmeter connected across a battery with nothing else connected reads {{E|V}}. A {{R|Ω}} load resistor is then connected across the battery terminals, and the voltmeter reading falls to {{Vt|V}}.",
+  "steps": [
+    {
+      "id": "current",
+      "prompt": "Calculate the current through the load in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vt/R",
+        "check": "Vt*E/(R*E)",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "The voltmeter now reads the voltage across the load, so $I = V/R$ with {{Vt|V}} and {{R|Ω}}. Result {{modelCurrent|A|3sf}}.",
+      "hint": [
+        "The second reading is the terminal voltage, which is also the voltage across the load.",
+        "$I = {{Vt|V}} \\div {{R|Ω}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Vt|V}}/{{R|Ω}} STO A",
+          "result": "{{modelCurrent|A|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "internal-resistance-uses-emf",
+          "expr": "E/R",
+          "feedback": "With the load connected, the voltage across it is the terminal voltage, not the open-circuit reading."
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "prompt": "Calculate the voltage lost inside the battery in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "E-Vt",
+        "check": "(E*R-Vt*R)/R",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "The open-circuit reading is the emf. The lost voltage is the emf minus the terminal voltage, {{E|V}} − {{Vt|V}} = {{modelLost|V|3sf}}.",
+      "hint": [
+        "The no-load reading is the emf because almost no current flows.",
+        "$V_\\text{lost} = {{E|V}} - {{Vt|V}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{E|V}}-{{Vt|V}}",
+          "result": "{{modelLost|V|10sf}}"
+        }
+      ]
+    },
+    {
+      "id": "internal",
+      "prompt": "Calculate the internal resistance of the battery in Ω.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "$lost/$current",
+        "check": "R*(E-Vt)/Vt",
+        "unit": "ohm",
+        "nonZero": true
+      },
+      "workedSolution": "The lost voltage is dropped across the internal resistance by the load current: $r = V_\\text{lost}/I$ = {{modelLost|V|3sf}} ÷ {{modelCurrent|A|3sf}} = {{modelInternal|Ω|3sf}}.",
+      "hint": [
+        "The same current flows through the load and the internal resistance.",
+        "$r = V_\\text{lost} \\div I$, using your lost voltage and current."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{E|V}}-{{Vt|V}})/A",
+          "result": "{{modelInternal|Ω|10sf}}"
+        }
+      ],
+      "followThrough": ["lost", "current"],
+      "examRole": "method"
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "36",
+      "pages": "387–389"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/internal-resistance.golden.json",
+  "derived": {
+    "modelCurrent": "Vt/R",
+    "modelLost": "E-Vt",
+    "modelInternal": "modelLost/modelCurrent"
+  },
+  "constraints": ["Vt<E", "Vt>0.8*E"]
+}

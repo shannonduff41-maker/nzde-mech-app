@@ -1,0 +1,106 @@
+{
+  "id": "DE4101.m08.t.spot-the-error-kwh",
+  "title": "Spot the error: kWh and cost",
+  "skills": ["DE4101.LO4.s05"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "P": {
+      "kind": "choice",
+      "values": [1200, 2000, 2400, 3000],
+      "unit": "W"
+    },
+    "hours": {
+      "kind": "choice",
+      "values": [1.5, 4, 6],
+      "unit": "h"
+    },
+    "price": {
+      "kind": "choice",
+      "values": [0.29, 0.31, 0.34],
+      "unit": "1"
+    }
+  },
+  "stem": "A heater rated at {{P|W}} runs for {{hours|h}}. Electricity costs \\${{price}} per kWh. A learner writes: “Energy = {{P|W}} × {{hours|h}} = {{wrongEnergy|1|4sf}} kWh, so the cost is {{wrongEnergy|1|4sf}} × \\${{price}} = \\${{wrongCost|1|4sf}}.”",
+  "steps": [
+    {
+      "id": "error",
+      "prompt": "Identify the error in the learner’s working.",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "Watts were multiplied by hours without first converting to kilowatts, so the energy is 1000 times too large."
+          },
+          {
+            "id": "seconds",
+            "text": "The time should have been converted to seconds before multiplying.",
+            "misconception": "kwh-needs-seconds"
+          },
+          {
+            "id": "price",
+            "text": "The price should be divided by the energy, not multiplied by it.",
+            "misconception": "cost-divides-by-energy"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "A kilowatt-hour is one kilowatt for one hour. {{P|W}} is {{modelKw|kW|3sf}}, so the energy is {{modelEnergy|kWh|3sf}}, not {{wrongEnergy|1|4sf}} kWh. The cost step method was right; it used the wrong energy.",
+      "hint": [
+        "Check the units on each side of the learner’s first equals sign.",
+        "Watts multiplied by hours gives watt-hours. Compare that unit with the one the price uses."
+      ]
+    },
+    {
+      "id": "cost",
+      "prompt": "Calculate the correct cost in dollars.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "modelEnergy/(1 kWh)*price",
+        "check": "P*hours*price/(1000 W*1 h)",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Energy is {{P|W}} ÷ 1000 × {{hours|h}} = {{modelEnergy|kWh|3sf}}. Cost is {{modelEnergy|kWh|3sf}} × \\${{price}} = \\${{modelCost|1|3sf}}.",
+      "hint": [
+        "Convert the power to kilowatts first.",
+        "$\\text{cost} = ({{P|W}} \\div 1000) \\times {{hours|h}} \\times {{price}}$ dollars per kWh."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{P|W}}/1000*{{hours|h}}*{{price}}",
+          "result": "{{modelCost|1|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "kwh-watts-not-converted",
+          "expr": "P*hours*price/(1 W*1 h)",
+          "feedback": "Divide watts by 1000 to get kilowatts before multiplying by hours."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/spot-the-error-kwh.golden.json",
+  "derived": {
+    "wrongEnergy": "P*hours/(1 W*1 h)",
+    "wrongCost": "wrongEnergy*price",
+    "modelKw": "P",
+    "modelEnergy": "P*hours",
+    "modelCost": "modelEnergy/(1 kWh)*price"
+  }
+}

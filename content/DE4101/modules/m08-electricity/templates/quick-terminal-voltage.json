@@ -1,0 +1,73 @@
+{
+  "id": "DE4101.m08.t.quick-terminal-voltage",
+  "title": "Quick: battery terminal voltage on load",
+  "skills": ["DE4101.LO4.s08", "DE4101.LO4.s01"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "E": {
+      "kind": "choice",
+      "values": [9, 12, 24],
+      "unit": "V"
+    },
+    "r": {
+      "kind": "choice",
+      "values": [0.25, 0.5, 1, 1.5],
+      "unit": "ohm"
+    },
+    "I": {
+      "kind": "choice",
+      "values": [1, 2, 3, 4],
+      "unit": "A"
+    }
+  },
+  "stem": "A battery has an emf of {{E|V}} and an internal resistance of {{r|Ω}}. It delivers {{I|A}} to a load.",
+  "steps": [
+    {
+      "id": "terminal",
+      "prompt": "Calculate the terminal voltage in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "E-I*r",
+        "check": "E*(1-I*r/E)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "Some of the emf is used driving the current through the battery itself: $V = E - Ir$ = {{E|V}} − {{I|A}} × {{r|Ω}} = {{modelV|V|3sf}}.",
+      "hint": [
+        "The current also flows through the battery’s own resistance, which uses up some of the emf.",
+        "$V = {{E|V}} - {{I|A}} \\times {{r|Ω}}$, emf minus the lost volts."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{E|V}}-{{I|A}}*{{r|Ω}}",
+          "result": "{{modelV|V|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "lost-volts-added",
+          "expr": "E+I*r",
+          "feedback": "The internal resistance lowers the terminal voltage on load. Subtract the lost volts from the emf."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "36",
+      "pages": "387–389"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/quick-terminal-voltage.golden.json",
+  "derived": {
+    "modelV": "E-I*r"
+  },
+  "quick": true
+}

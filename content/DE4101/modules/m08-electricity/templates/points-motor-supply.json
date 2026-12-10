@@ -1,0 +1,143 @@
+{
+  "id": "DE4101.m08.t.points-motor-supply",
+  "title": "Points machine motor supply",
+  "skills": ["DE4101.LO4.s05", "DE4101.LO4.s02"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "Vs": {
+      "kind": "choice",
+      "values": [110],
+      "unit": "V"
+    },
+    "I": {
+      "kind": "choice",
+      "values": [6, 8, 10, 12],
+      "unit": "A"
+    },
+    "Rl": {
+      "kind": "choice",
+      "values": [0.25, 0.344, 0.5, 0.75],
+      "unit": "ohm"
+    },
+    "t": {
+      "kind": "choice",
+      "values": [3, 4, 5, 6],
+      "unit": "s"
+    }
+  },
+  "stem": "The motor of an electro-mechanical points machine is fed from a {{Vs|V}} DC supply. The supply cable loop has a resistance of {{Rl|Ω}}. While the motor drives the points, it draws a steady {{I|A}}. All values are assumed for this problem.",
+  "steps": [
+    {
+      "id": "terminal",
+      "prompt": "Calculate the voltage at the motor terminals while it runs, in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vs-I*Rl",
+        "check": "(Vs*Rl-I*Rl^2)/Rl",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "The cable loop drops $IR$ = {{I|A}} × {{Rl|Ω}}, so the terminal voltage is {{Vs|V}} minus that drop, {{modelTerminal|V|3sf}}.",
+      "hint": [
+        "Some of the supply voltage is lost along the cable.",
+        "$V_m = {{Vs|V}} - {{I|A}} \\times {{Rl|Ω}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Vs|V}}-{{I|A}}*{{Rl|Ω}} STO A",
+          "result": "{{modelTerminal|V|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "terminal-voltage-ignores-cable",
+          "expr": "Vs",
+          "feedback": "The motor receives the supply voltage minus the cable volt drop."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "prompt": "Calculate the electrical power delivered to the motor in W.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$terminal*I",
+        "check": "Vs*I-I^2*Rl",
+        "unit": "W",
+        "nonZero": true
+      },
+      "workedSolution": "Use $P = VI$ with the terminal voltage {{modelTerminal|V|3sf}} and {{I|A}}. Power {{modelPower|W|3sf}}.",
+      "hint": [
+        "Use the voltage at the motor, not at the supply.",
+        "$P = V_m \\times {{I|A}}$, using your terminal voltage."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*{{I|A}}",
+          "result": "{{modelPower|W|10sf}}"
+        }
+      ],
+      "followThrough": ["terminal"]
+    },
+    {
+      "id": "energy",
+      "prompt": "The points movement takes {{t|s}}. Calculate the electrical energy delivered to the motor in kJ.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$power*t",
+        "check": "Vs*I*t-I^2*Rl*t",
+        "unit": "kJ",
+        "nonZero": true
+      },
+      "workedSolution": "Energy is power multiplied by time: {{modelPower|W|3sf}} × {{t|s}} = {{modelEnergy|kJ|3sf}}.",
+      "hint": [
+        "One watt is one joule per second.",
+        "$E = P \\times {{t|s}}$, using your power."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A*{{I|A}}*{{t|s}}/1000",
+          "result": "{{modelEnergy|kJ|10sf}}"
+        }
+      ],
+      "followThrough": ["power"],
+      "misconceptions": [
+        {
+          "id": "energy-left-in-joules",
+          "expr": "(Vs-I*Rl)*I*t*1000",
+          "feedback": "Divide joules by 1000 to express the energy in kJ."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/points-motor-supply.golden.json",
+  "derived": {
+    "modelTerminal": "Vs-I*Rl",
+    "modelPower": "modelTerminal*I",
+    "modelEnergy": "modelPower*t"
+  },
+  "contexts": ["rail"]
+}

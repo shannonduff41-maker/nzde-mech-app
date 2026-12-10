@@ -1,0 +1,68 @@
+{
+  "id": "DE4101.m08.t.quick-ohm-current",
+  "title": "Quick: current from Ohm’s law",
+  "skills": ["DE4101.LO4.s02", "DE4101.LO4.s01"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "V": {
+      "kind": "choice",
+      "values": [6, 9, 12, 24],
+      "unit": "V"
+    },
+    "R": {
+      "kind": "choice",
+      "values": [4, 8, 15, 30],
+      "unit": "ohm"
+    }
+  },
+  "stem": "A {{V|V}} supply is connected across a {{R|Ω}} resistor.",
+  "steps": [
+    {
+      "id": "current",
+      "prompt": "Calculate the current in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "V/R",
+        "check": "V*R/R^2",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "$I = V/R$ = {{V|V}} ÷ {{R|Ω}} = {{modelI|A|3sf}}.",
+      "hint": [
+        "Divide the voltage across the resistor by its resistance.",
+        "$I = {{V|V}} \\div {{R|Ω}}$, the only step."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{V|V}}/{{R|Ω}}",
+          "result": "{{modelI|A|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "ohm-divides-current",
+          "expr": "V*R/(1 ohm^2)",
+          "feedback": "Divide voltage by resistance to get current; do not multiply."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "34",
+      "pages": "363–374"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/quick-ohm-current.golden.json",
+  "derived": {
+    "modelI": "V/R"
+  },
+  "quick": true
+}

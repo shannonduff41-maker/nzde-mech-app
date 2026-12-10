@@ -40,7 +40,8 @@
         "DE4101.m06.t.strain-quick",
         "DE4101.m06.t.elastic-recovery",
         "DE4101.m06.t.wire-test-e",
-        "DE4101.m06.t.detector-rod-extension"
+        "DE4101.m06.t.detector-rod-extension",
+        "DE4101.m06.t.drive-rod-stress"
       ]
     },
     {

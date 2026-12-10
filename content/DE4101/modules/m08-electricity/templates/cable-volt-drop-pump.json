@@ -1,0 +1,176 @@
+{
+  "id": "DE4101.m08.t.cable-volt-drop-pump",
+  "title": "Supply cable volt drop to a DC pump",
+  "skills": ["DE4101.LO4.s06", "DE4101.LO4.s05"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "I": {
+      "kind": "choice",
+      "values": [6, 9, 15, 20],
+      "unit": "A"
+    },
+    "L": {
+      "kind": "choice",
+      "values": [20, 35, 50, 70],
+      "unit": "m"
+    },
+    "A": {
+      "kind": "choice",
+      "values": [2.5, 4, 6],
+      "unit": "mm^2"
+    },
+    "Vs": {
+      "kind": "choice",
+      "values": [24, 48],
+      "unit": "V"
+    }
+  },
+  "stem": "A bilge pump on a {{Vs|V}} DC supply is wired with a two-core copper cable. The cable route is {{L|m}} long and each core has a cross-sectional area of {{A|mm²}}. The pump draws {{I|A}}. Take the resistivity of copper as {{rho_cu|Ω m}}.",
+  "steps": [
+    {
+      "id": "loop",
+      "prompt": "Calculate the resistance of the cable loop (both conductors) in Ω.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "rho_cu*2*L/A",
+        "check": "(2*L)*rho_cu/A",
+        "unit": "ohm",
+        "nonZero": true
+      },
+      "workedSolution": "Current flows out and back, so the conductor length is $2L$ = 2 × {{L|m}}. With $R = \\rho (2L)/A$, {{rho_cu|Ω m}} and {{A|mm²}}, the loop resistance is {{modelLoop|Ω|3sf}}.",
+      "hint": [
+        "The current travels out along one conductor and returns along the other.",
+        "$R = {{rho_cu|Ω m}} \\times 2 \\times {{L|m}} \\div ({{A|mm²}} \\times 10^{-6}\\ \\text{m}^2/\\text{mm}^2)$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{rho_cu|Ω m}}*2*{{L|m}}/({{A|mm²}}*10^-6) STO A",
+          "result": "{{modelLoop|Ω|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "cable-one-way-length",
+          "expr": "rho_cu*L/A",
+          "feedback": "Use the out-and-back length, twice the route length, for a two-wire DC circuit."
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "drop",
+      "prompt": "Calculate the volt drop along the cable in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "I*$loop",
+        "check": "I*rho_cu*(2*L)/A",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "Use $V = IR$ with {{I|A}} and the loop resistance {{modelLoop|Ω|3sf}}. Volt drop {{modelDrop|V|3sf}}.",
+      "hint": [
+        "The full load current flows through the cable loop.",
+        "$V_d = {{I|A}} \\times R_\\text{loop}$, using your loop resistance."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{I|A}}*A STO B",
+          "result": "{{modelDrop|V|10sf}}"
+        }
+      ],
+      "followThrough": ["loop"]
+    },
+    {
+      "id": "percent",
+      "prompt": "Express the volt drop as a percentage of the supply voltage.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$drop/Vs*100",
+        "check": "I*rho_cu*2*L*100/(A*Vs)",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "Divide {{modelDrop|V|3sf}} by {{Vs|V}} and multiply by 100. Percentage {{modelPercent|1|3sf}} %.",
+      "hint": [
+        "Compare the volt drop with the supply voltage.",
+        "$\\% = V_d \\div {{Vs|V}} \\times 100$, using your volt drop."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "B/{{Vs|V}}*100",
+          "result": "{{modelPercent|1|10sf}}"
+        }
+      ],
+      "followThrough": ["drop"]
+    },
+    {
+      "id": "loss",
+      "prompt": "Calculate the power lost as heat in the cable in W.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "I^2*$loop",
+        "check": "I*(I*rho_cu*2*L/A)",
+        "unit": "W",
+        "nonZero": true
+      },
+      "workedSolution": "Use $P = I^2R$ with {{I|A}} and {{modelLoop|Ω|3sf}}. Power lost {{modelLoss|W|3sf}}.",
+      "hint": [
+        "Only the cable resistance carries this loss.",
+        "$P = {{I|A}}^2 \\times R_\\text{loop}$, using your loop resistance."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{I|A}}^2*A",
+          "result": "{{modelLoss|W|10sf}}"
+        }
+      ],
+      "followThrough": ["loop"],
+      "misconceptions": [
+        {
+          "id": "cable-loss-uses-supply",
+          "expr": "Vs*I",
+          "feedback": "Vs × I is the power drawn from the supply. The cable loss uses the cable resistance only."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "35",
+      "pages": "375–383"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/cable-volt-drop-pump.golden.json",
+  "derived": {
+    "modelLoop": "rho_cu*2*L/A",
+    "modelDrop": "I*modelLoop",
+    "modelPercent": "modelDrop/Vs*100",
+    "modelLoss": "I^2*modelLoop"
+  },
+  "examStyle": {
+    "section": "Electricity",
+    "typicalMarks": 5
+  }
+}

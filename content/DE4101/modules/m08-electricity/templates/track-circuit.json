@@ -1,0 +1,212 @@
+{
+  "id": "DE4101.m08.t.track-circuit",
+  "title": "DC track circuit relay feed",
+  "skills": ["DE4101.LO4.s03", "DE4101.LO4.s02"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "stretch",
+  "params": {
+    "Vb": {
+      "kind": "choice",
+      "values": [6, 8, 10],
+      "unit": "V"
+    },
+    "Rf": {
+      "kind": "choice",
+      "values": [2, 3, 4],
+      "unit": "ohm"
+    },
+    "Rr": {
+      "kind": "choice",
+      "values": [0.2, 0.5],
+      "unit": "ohm"
+    },
+    "Rc": {
+      "kind": "choice",
+      "values": [4, 6, 9],
+      "unit": "ohm"
+    },
+    "Rb": {
+      "kind": "choice",
+      "values": [12, 18, 24],
+      "unit": "ohm"
+    }
+  },
+  "stem": "A DC track circuit detects whether a section of track is clear, and while it shows occupied it locks the electro-mechanical points machine in that section so the points cannot move under a train. A {{Vb|V}} battery feeds the rails through a {{Rf|Ω}} feed resistor. The two rails have a combined resistance of {{Rr|Ω}}. At the far end the relay coil, {{Rc|Ω}}, is connected across the rails. Leakage through the ballast between the rails acts as a {{Rb|Ω}} resistance in parallel with the relay coil. All values are assumed for this problem.",
+  "steps": [
+    {
+      "id": "parallel",
+      "prompt": "Calculate the combined resistance of the relay coil and the ballast leakage in Ω.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Rc*Rb/(Rc+Rb)",
+        "check": "1/(1/Rc+1/Rb)",
+        "unit": "ohm",
+        "nonZero": true
+      },
+      "workedSolution": "The coil and the ballast share the same two rails, so they are in parallel: $R_p = R_cR_b/(R_c+R_b)$ with {{Rc|Ω}} and {{Rb|Ω}}. Result {{modelParallel|Ω|3sf}}.",
+      "hint": [
+        "The coil and the ballast leakage are both connected directly across the rails.",
+        "$R_p = ({{Rc|Ω}} \\times {{Rb|Ω}}) \\div ({{Rc|Ω}} + {{Rb|Ω}})$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Rc|Ω}}*{{Rb|Ω}}/({{Rc|Ω}}+{{Rb|Ω}}) STO A",
+          "result": "{{modelParallel|Ω|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "parallel-resistors-add-directly",
+          "expr": "Rc+Rb",
+          "feedback": "Adding gives a series total. Parallel paths give a combined resistance smaller than either path."
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "prompt": "Calculate the current supplied by the battery in A.",
+      "marks": 2,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vb/(Rf+Rr+$parallel)",
+        "check": "Vb*(Rc+Rb)/((Rf+Rr)*(Rc+Rb)+Rc*Rb)",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "The feed resistor, the rails and the parallel group are in series. Total resistance is {{Rf|Ω}} + {{Rr|Ω}} + {{modelParallel|Ω|3sf}}, so $I = V/R$ gives {{modelCurrent|A|3sf}}.",
+      "hint": [
+        "All of the battery current passes through the feed resistor and the rails.",
+        "$I = {{Vb|V}} \\div ({{Rf|Ω}} + {{Rr|Ω}} + R_p)$, using your parallel resistance."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Vb|V}}/({{Rf|Ω}}+{{Rr|Ω}}+A) STO B",
+          "result": "{{modelCurrent|A|10sf}}"
+        }
+      ],
+      "followThrough": ["parallel"],
+      "examRole": "method"
+    },
+    {
+      "id": "relayV",
+      "prompt": "Calculate the voltage across the relay coil in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$current*$parallel",
+        "check": "Vb*Rc*Rb/((Rf+Rr)*(Rc+Rb)+Rc*Rb)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "The battery current flows through the parallel group, so $V = IR_p$ = {{modelCurrent|A|3sf}} × {{modelParallel|Ω|3sf}} = {{modelRelayV|V|3sf}}.",
+      "hint": [
+        "The relay coil has the same voltage as the whole parallel group.",
+        "$V = I \\times R_p$, using your current and parallel resistance."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "B*A STO C",
+          "result": "{{modelRelayV|V|10sf}}"
+        }
+      ],
+      "followThrough": ["current", "parallel"]
+    },
+    {
+      "id": "relayI",
+      "prompt": "Calculate the current through the relay coil in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$relayV/Rc",
+        "check": "Vb*Rb/((Rf+Rr)*(Rc+Rb)+Rc*Rb)",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "Divide the relay voltage {{modelRelayV|V|3sf}} by the coil resistance {{Rc|Ω}}. Result {{modelRelayI|A|3sf}}.",
+      "hint": [
+        "Only part of the battery current passes through the coil; the rest leaks through the ballast.",
+        "$I_c = V \\div {{Rc|Ω}}$, using your relay voltage."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "C/{{Rc|Ω}}",
+          "result": "{{modelRelayI|A|10sf}}"
+        }
+      ],
+      "followThrough": ["relayV"],
+      "misconceptions": [
+        {
+          "id": "branch-current-equals-total",
+          "expr": "Vb*(Rc+Rb)/((Rf+Rr)*(Rc+Rb)+Rc*Rb)",
+          "feedback": "That is the total battery current. Divide the coil voltage by the coil resistance for the branch current."
+        }
+      ]
+    },
+    {
+      "id": "shunt",
+      "prompt": "A train enters the section and its wheels and axles connect the two rails with a very low resistance. What happens to the relay?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "correct",
+            "text": "Its current falls almost to zero, so it drops away and the section shows occupied."
+          },
+          {
+            "id": "rises",
+            "text": "Its current rises because the total resistance falls, so it holds in more firmly.",
+            "misconception": "track-circuit-shunt-raises-relay"
+          },
+          {
+            "id": "same",
+            "text": "Its current is unchanged because the battery voltage is unchanged.",
+            "misconception": "track-circuit-shunt-no-effect"
+          }
+        ],
+        "correct": ["correct"]
+      },
+      "workedSolution": "The axle is a very low resistance in parallel with the relay coil. The parallel group's resistance collapses, so nearly all of the battery voltage is dropped across the feed resistor. The coil voltage and current fall almost to zero, the relay drops away, and the section is shown as occupied. This is fail-safe: a broken rail or a flat battery also drops the relay.",
+      "hint": [
+        "Think about the voltage left across the parallel group when a near-zero resistance is added to it.",
+        "Most of the battery voltage now appears across the feed resistor."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "37",
+      "pages": "403–415"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/track-circuit.golden.json",
+  "derived": {
+    "modelParallel": "Rc*Rb/(Rc+Rb)",
+    "modelCurrent": "Vb/(Rf+Rr+modelParallel)",
+    "modelRelayV": "modelCurrent*modelParallel",
+    "modelRelayI": "modelRelayV/Rc"
+  },
+  "contexts": ["rail"],
+  "examStyle": {
+    "section": "Electricity",
+    "typicalMarks": 6
+  }
+}

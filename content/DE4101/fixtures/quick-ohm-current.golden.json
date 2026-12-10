@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "V": 6,
+      "R": 4
+    },
+    "expected": {
+      "current": 1.5
+    }
+  },
+  {
+    "params": {
+      "V": 12,
+      "R": 15
+    },
+    "expected": {
+      "current": 0.8
+    }
+  },
+  {
+    "params": {
+      "V": 24,
+      "R": 30
+    },
+    "expected": {
+      "current": 0.8
+    }
+  }
+]

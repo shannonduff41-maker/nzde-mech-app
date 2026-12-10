@@ -49,6 +49,11 @@
       "value": 3.6,
       "unit": "MJ",
       "source": "Energy of one kilowatt hour. NIST SP 811 Appendix B, kilowatt hour to joule (https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors)."
+    },
+    "rho_cu": {
+      "value": 1.72e-8,
+      "unit": "Ω m",
+      "source": "Resistivity of annealed copper at 20 °C, 1/58 Ω·mm²/m (0.017241 Ω·mm²/m), IEC 60028:1925 International standard of resistance for copper, as tabulated by the Copper Development Association (https://www.copper.org/resources/properties/144_8/). Rounded to three significant figures; Bird, Science and Mathematics for Engineering, Ch 35, uses 1.7 × 10⁻⁸ Ω m."
     }
   },
   "tables": {

@@ -1,0 +1,32 @@
+[
+  {
+    "params": {
+      "load": "a lamp"
+    },
+    "expected": {
+      "ammeter": ["correct"],
+      "voltmeter": ["correct"],
+      "ideal": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "load": "a heater element"
+    },
+    "expected": {
+      "ammeter": ["correct"],
+      "voltmeter": ["correct"],
+      "ideal": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "load": "a DC motor"
+    },
+    "expected": {
+      "ammeter": ["correct"],
+      "voltmeter": ["correct"],
+      "ideal": ["correct"]
+    }
+  }
+]

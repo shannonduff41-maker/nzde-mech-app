@@ -1,0 +1,63 @@
+{
+  "id": "DE4101.m08.t.quick-rms",
+  "title": "Quick: RMS from peak",
+  "skills": ["DE4101.LO4.s07"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "intro",
+  "params": {
+    "Vp": {
+      "kind": "choice",
+      "values": [10, 40, 155, 340],
+      "unit": "V"
+    }
+  },
+  "stem": "A sinusoidal voltage peaks at {{Vp|V}}.",
+  "steps": [
+    {
+      "id": "rms",
+      "prompt": "Calculate its RMS value in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vp/sqrt(2)",
+        "check": "Vp*sqrt(2)/2",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "$V_\\text{rms} = V_\\text{peak}/\\sqrt{2}$ = {{Vp|V}} ÷ √2 = {{modelRms|V|3sf}}.",
+      "hint": [
+        "For a sine wave the RMS value is below the peak by a factor of root two.",
+        "$V_\\text{rms} = {{Vp|V}} \\div \\sqrt{2}$, a single division."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Vp|V}}/sqrt(2)",
+          "result": "{{modelRms|V|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "rms-multiplies-root2",
+          "expr": "Vp*sqrt(2)",
+          "feedback": "The RMS value is smaller than the peak. Divide by √2."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "41",
+      "pages": "450–460"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/quick-rms.golden.json",
+  "derived": {
+    "modelRms": "Vp/sqrt(2)"
+  },
+  "quick": true
+}

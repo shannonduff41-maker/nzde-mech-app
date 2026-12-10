@@ -686,5 +686,129 @@
   "piston-sizes-output-with-inlet-area": {
     "description": "The given force is at the output. Use the output piston area.",
     "fixLesson": "DE4101.m07.l05"
+  },
+  "ac-power-at-peaks-only": {
+    "description": "Thinking a resistive heater on AC only dissipates power at the peaks of the waveform, so RMS values do not apply.",
+    "fixLesson": "DE4101.m08.l06"
+  },
+  "area-mm2-not-converted": {
+    "description": "Leaving a cross-sectional area in mm² when using resistivity in Ω m.",
+    "fixLesson": "DE4101.m08.l02"
+  },
+  "branch-current-equals-total": {
+    "description": "Using the total supply current as the current in one parallel branch.",
+    "fixLesson": "DE4101.m08.l03"
+  },
+  "cable-loss-uses-supply": {
+    "description": "Calculating cable power loss from the supply voltage and load current instead of the cable resistance.",
+    "fixLesson": "DE4101.m08.l02"
+  },
+  "cable-one-way-length": {
+    "description": "Using the route length instead of the out-and-back conductor length for a two-wire supply cable.",
+    "fixLesson": "DE4101.m08.l02"
+  },
+  "cost-divides-by-energy": {
+    "description": "Dividing the tariff by the energy used instead of multiplying to find the cost.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "energy-left-in-joules": {
+    "description": "Reporting an energy in joules when kilojoules are asked for.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "internal-resistance-ignored": {
+    "description": "Leaving a battery’s internal resistance out of the circuit when finding the current.",
+    "fixLesson": "DE4101.m08.l04"
+  },
+  "lost-volts-added": {
+    "description": "Adding the volts lost inside a battery to its emf instead of subtracting them.",
+    "fixLesson": "DE4101.m08.l04"
+  },
+  "internal-resistance-uses-emf": {
+    "description": "Using the open-circuit emf instead of the on-load terminal voltage to find the load current.",
+    "fixLesson": "DE4101.m08.l04"
+  },
+  "kwh-needs-seconds": {
+    "description": "Converting hours to seconds when calculating energy in kilowatt-hours.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "kwh-watts-not-converted": {
+    "description": "Multiplying watts by hours without converting to kilowatts when finding kilowatt-hours.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "ohm-divides-current": {
+    "description": "Dividing resistance by current instead of multiplying to find the potential difference.",
+    "fixLesson": "DE4101.m08.l01"
+  },
+  "parallel-formula-used-for-series": {
+    "description": "Applying the product-over-sum parallel formula to resistors in series.",
+    "fixLesson": "DE4101.m08.l03"
+  },
+  "peak-to-peak-equals-peak": {
+    "description": "Reading the peak value of a waveform as its peak-to-peak value.",
+    "fixLesson": "DE4101.m08.l06"
+  },
+  "peak-to-peak-from-rms": {
+    "description": "Doubling the RMS voltage instead of the peak voltage to find the peak-to-peak value.",
+    "fixLesson": "DE4101.m08.l06"
+  },
+  "period-equals-frequency": {
+    "description": "Treating the periodic time as equal to the frequency instead of its reciprocal.",
+    "fixLesson": "DE4101.m08.l06"
+  },
+  "power-current-not-squared": {
+    "description": "Forgetting to square the current in P = I²R.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "power-uses-supply-voltage": {
+    "description": "Using the full supply voltage for one resistor in a series circuit when finding its power.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "power-v-over-r-not-squared": {
+    "description": "Forgetting to square the voltage in P = V²/R.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "rms-halves-peak": {
+    "description": "Halving the peak voltage of a sine wave to find its RMS value.",
+    "fixLesson": "DE4101.m08.l06"
+  },
+  "rms-multiplies-root2": {
+    "description": "Multiplying by √2 instead of dividing when converting a peak value to RMS, or the reverse.",
+    "fixLesson": "DE4101.m08.l06"
+  },
+  "series-current-uses-wrong-resistor": {
+    "description": "Dividing a voltmeter reading by a resistor the voltmeter is not connected across.",
+    "fixLesson": "DE4101.m08.l04"
+  },
+  "supply-equals-one-voltmeter": {
+    "description": "Treating the voltage across one series component as the full supply voltage.",
+    "fixLesson": "DE4101.m08.l04"
+  },
+  "terminal-voltage-ignores-cable": {
+    "description": "Assuming a load receives the full supply voltage when the supply cable has resistance.",
+    "fixLesson": "DE4101.m08.l05"
+  },
+  "time-left-in-minutes": {
+    "description": "Leaving the time in minutes when using Q = It with the current in amperes.",
+    "fixLesson": "DE4101.m08.l01"
+  },
+  "shunt-ignored-relay-voltage": {
+    "description": "Working out a track-circuit relay voltage as if the section were clear, leaving out the train shunt across the coil.",
+    "fixLesson": "DE4101.m08.l03"
+  },
+  "track-circuit-shunt-no-effect": {
+    "description": "Thinking a train shunting a track circuit leaves the relay current unchanged because the battery voltage is unchanged.",
+    "fixLesson": "DE4101.m08.l03"
+  },
+  "track-circuit-shunt-raises-relay": {
+    "description": "Thinking a low-resistance shunt across the rails increases the relay current.",
+    "fixLesson": "DE4101.m08.l03"
+  },
+  "voltmeter-carries-load-current": {
+    "description": "Thinking a voltmeter needs a high resistance to carry the full load current safely.",
+    "fixLesson": "DE4101.m08.l04"
+  },
+  "voltmeter-in-series": {
+    "description": "Placing a voltmeter in series with a component to measure the voltage across it.",
+    "fixLesson": "DE4101.m08.l04"
   }
 }

@@ -1,0 +1,110 @@
+{
+  "id": "DE4101.m08.t.ac-period",
+  "title": "Frequency, period and peak from RMS",
+  "skills": ["DE4101.LO4.s07"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "f": {
+      "kind": "choice",
+      "values": [50, 60, 400, 1000],
+      "unit": "Hz"
+    },
+    "Vr": {
+      "kind": "choice",
+      "values": [12, 24, 110, 230],
+      "unit": "V"
+    }
+  },
+  "stem": "A sinusoidal supply has a frequency of {{f|Hz}} and an RMS voltage of {{Vr|V}}.",
+  "steps": [
+    {
+      "id": "period",
+      "prompt": "Calculate the periodic time in ms.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "1/f",
+        "check": "(1/(2*f))*2",
+        "unit": "ms",
+        "nonZero": true
+      },
+      "workedSolution": "The periodic time is the reciprocal of frequency, $T = 1/f$ = 1 ÷ {{f|Hz}} = {{modelPeriod|ms|3sf}}.",
+      "hint": [
+        "Frequency counts cycles per second; the period is the time for one cycle.",
+        "$T = 1 \\div {{f|Hz}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "1/{{f|Hz}}*1000",
+          "result": "{{modelPeriod|ms|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "period-equals-frequency",
+          "expr": "f*(1 s^2)",
+          "feedback": "The period is the reciprocal of the frequency."
+        }
+      ]
+    },
+    {
+      "id": "peak",
+      "prompt": "Calculate the peak voltage in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vr*sqrt(2)",
+        "check": "Vr/(sqrt(2)/2)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "For a sine wave $V_\\text{peak} = \\sqrt{2}\\,V_\\text{rms}$ = √2 × {{Vr|V}} = {{modelPeak|V|3sf}}.",
+      "hint": [
+        "The peak is larger than the RMS value.",
+        "$V_\\text{peak} = \\sqrt{2} \\times {{Vr|V}}$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "sqrt(2)*{{Vr|V}}",
+          "result": "{{modelPeak|V|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "rms-multiplies-root2",
+          "expr": "Vr/sqrt(2)",
+          "feedback": "Going from RMS to peak, multiply by √2."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "41",
+      "pages": "450–460"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/ac-period.golden.json",
+  "derived": {
+    "modelPeriod": "1/f",
+    "modelPeak": "Vr*sqrt(2)"
+  },
+  "diagram": {
+    "component": "electrical/Waveform",
+    "props": {
+      "peak": "Vr*sqrt(2)/(1 V)",
+      "frequency": "f/(1 Hz)",
+      "showResults": false
+    }
+  }
+}

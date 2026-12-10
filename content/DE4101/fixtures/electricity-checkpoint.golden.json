@@ -1,0 +1,59 @@
+[
+  {
+    "params": {
+      "V": 24,
+      "R1": 4,
+      "R2": 10,
+      "hours": 2,
+      "Vr": 230
+    },
+    "expected": {
+      "connect": ["correct"],
+      "total": 14,
+      "current": 1.7142857142857142,
+      "v2": 17.142857142857142,
+      "p1": 11.755102040816325,
+      "energy": 0.08228571428571428,
+      "peak": 325.2691193458119,
+      "rmsload": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "V": 48,
+      "R1": 6,
+      "R2": 12,
+      "hours": 5,
+      "Vr": 110
+    },
+    "expected": {
+      "connect": ["correct"],
+      "total": 18,
+      "current": 2.6666666666666665,
+      "v2": 32.0,
+      "p1": 42.666666666666664,
+      "energy": 0.64,
+      "peak": 155.56349186104046,
+      "rmsload": ["correct"]
+    }
+  },
+  {
+    "params": {
+      "V": 120,
+      "R1": 8,
+      "R2": 16,
+      "hours": 8,
+      "Vr": 230
+    },
+    "expected": {
+      "connect": ["correct"],
+      "total": 24,
+      "current": 5.0,
+      "v2": 80.0,
+      "p1": 200.0,
+      "energy": 4.8,
+      "peak": 325.2691193458119,
+      "rmsload": ["correct"]
+    }
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "DE4101.m08.c.charge-current-ohm",
+    "lesson": "DE4101.m08.l01",
+    "kind": "concept",
+    "front": "What does Ohm’s law say, and when does it hold?",
+    "back": "The current through a conductor is proportional to the voltage across it, V = IR, provided the temperature and other physical conditions stay constant."
+  },
+  {
+    "id": "DE4101.m08.c.charge-current-ohm-practice",
+    "lesson": "DE4101.m08.l01",
+    "kind": "template",
+    "template": "DE4101.m08.t.ohm-basic"
+  },
+  {
+    "id": "DE4101.m08.c.resistance-and-cables",
+    "lesson": "DE4101.m08.l02",
+    "kind": "concept",
+    "front": "Why must you double the route length for a two-wire cable volt drop?",
+    "back": "The current flows out along one core and back along the other, so the conductor length carrying it is twice the route length."
+  },
+  {
+    "id": "DE4101.m08.c.resistance-and-cables-practice",
+    "lesson": "DE4101.m08.l02",
+    "kind": "template",
+    "template": "DE4101.m08.t.resistivity"
+  },
+  {
+    "id": "DE4101.m08.c.series-parallel",
+    "lesson": "DE4101.m08.l03",
+    "kind": "concept",
+    "front": "How do you reduce a series–parallel network?",
+    "back": "Replace each parallel group with its equivalent resistance, then add the series resistances. Work outwards from the innermost group."
+  },
+  {
+    "id": "DE4101.m08.c.series-parallel-practice",
+    "lesson": "DE4101.m08.l03",
+    "kind": "template",
+    "template": "DE4101.m08.t.series-parallel-intro"
+  },
+  {
+    "id": "DE4101.m08.c.meters-and-batteries",
+    "lesson": "DE4101.m08.l04",
+    "kind": "concept",
+    "front": "Where do an ammeter and a voltmeter go?",
+    "back": "An ammeter goes in series and has a very low resistance. A voltmeter goes in parallel across the component and has a very high resistance."
+  },
+  {
+    "id": "DE4101.m08.c.meters-and-batteries-practice",
+    "lesson": "DE4101.m08.l04",
+    "kind": "template",
+    "template": "DE4101.m08.t.meter-placement"
+  },
+  {
+    "id": "DE4101.m08.c.power-and-energy",
+    "lesson": "DE4101.m08.l05",
+    "kind": "concept",
+    "front": "How do you find the cost of running an appliance?",
+    "back": "Convert the power to kilowatts, multiply by the running time in hours to get kWh, then multiply by the price per kWh."
+  },
+  {
+    "id": "DE4101.m08.c.power-and-energy-practice",
+    "lesson": "DE4101.m08.l05",
+    "kind": "template",
+    "template": "DE4101.m08.t.power-forms"
+  },
+  {
+    "id": "DE4101.m08.c.ac-and-dc",
+    "lesson": "DE4101.m08.l06",
+    "kind": "concept",
+    "front": "What is the RMS value of a sine wave?",
+    "back": "The DC value with the same heating effect in a resistor. For a sine wave it is the peak value divided by √2."
+  },
+  {
+    "id": "DE4101.m08.c.ac-and-dc-practice",
+    "lesson": "DE4101.m08.l06",
+    "kind": "template",
+    "template": "DE4101.m08.t.rms-peak"
+  },
+  {
+    "id": "DE4101.m08.c.cable-volt-drop-card",
+    "lesson": "DE4101.m08.l02",
+    "kind": "template",
+    "template": "DE4101.m08.t.cable-volt-drop"
+  },
+  {
+    "id": "DE4101.m08.c.points-motor-supply-card",
+    "lesson": "DE4101.m08.l05",
+    "kind": "template",
+    "template": "DE4101.m08.t.points-motor-supply"
+  },
+  {
+    "id": "DE4101.m08.c.track-circuit-card",
+    "lesson": "DE4101.m08.l03",
+    "kind": "template",
+    "template": "DE4101.m08.t.track-circuit"
+  },
+  {
+    "id": "DE4101.m08.c.track-circuit-shunt-card",
+    "lesson": "DE4101.m08.l03",
+    "kind": "template",
+    "template": "DE4101.m08.t.track-circuit-shunt"
+  },
+  {
+    "id": "DE4101.m08.c.charge-current-time-card",
+    "lesson": "DE4101.m08.l01",
+    "kind": "template",
+    "template": "DE4101.m08.t.charge-current-time"
+  },
+  {
+    "id": "DE4101.m08.c.quick-ohm-current-card",
+    "lesson": "DE4101.m08.l01",
+    "kind": "template",
+    "template": "DE4101.m08.t.quick-ohm-current"
+  },
+  {
+    "id": "DE4101.m08.c.cable-volt-drop-pump-card",
+    "lesson": "DE4101.m08.l02",
+    "kind": "template",
+    "template": "DE4101.m08.t.cable-volt-drop-pump"
+  },
+  {
+    "id": "DE4101.m08.c.series-parallel-network-card",
+    "lesson": "DE4101.m08.l03",
+    "kind": "template",
+    "template": "DE4101.m08.t.series-parallel-network"
+  },
+  {
+    "id": "DE4101.m08.c.series-parallel-exam-card",
+    "lesson": "DE4101.m08.l03",
+    "kind": "template",
+    "template": "DE4101.m08.t.series-parallel-exam"
+  },
+  {
+    "id": "DE4101.m08.c.quick-parallel-pair-card",
+    "lesson": "DE4101.m08.l03",
+    "kind": "template",
+    "template": "DE4101.m08.t.quick-parallel-pair"
+  },
+  {
+    "id": "DE4101.m08.c.meter-readings-card",
+    "lesson": "DE4101.m08.l04",
+    "kind": "template",
+    "template": "DE4101.m08.t.meter-readings"
+  },
+  {
+    "id": "DE4101.m08.c.internal-resistance-card",
+    "lesson": "DE4101.m08.l04",
+    "kind": "template",
+    "template": "DE4101.m08.t.internal-resistance"
+  },
+  {
+    "id": "DE4101.m08.c.energy-cost-card",
+    "lesson": "DE4101.m08.l05",
+    "kind": "template",
+    "template": "DE4101.m08.t.energy-cost"
+  },
+  {
+    "id": "DE4101.m08.c.spot-the-error-kwh-card",
+    "lesson": "DE4101.m08.l05",
+    "kind": "template",
+    "template": "DE4101.m08.t.spot-the-error-kwh"
+  }
+]

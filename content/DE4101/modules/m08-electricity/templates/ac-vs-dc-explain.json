@@ -1,0 +1,56 @@
+{
+  "id": "DE4101.m08.t.ac-vs-dc-explain",
+  "title": "Explaining AC and DC",
+  "skills": ["DE4101.LO4.s07"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A phone charger plugs into a wall socket but charges a battery inside the phone.",
+        "A workshop has both a 24 V DC battery bank and the mains supply.",
+        "A multimeter has separate V DC and V AC ranges."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Explain the difference between alternating current and direct current, and state one reason the mains supply uses AC.",
+      "marks": 3,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "Direct current flows in one direction only, at a constant or slowly varying value, as from a battery. Alternating current reverses direction periodically; the NZ mains completes 50 cycles per second, so its value follows a sine wave. AC is used for distribution because transformers can step its voltage up for efficient transmission and down again for safe use. Devices such as batteries and electronics need DC, so a charger or power supply rectifies AC to DC.",
+        "keyPoints": [
+          {
+            "text": "States that DC flows in one direction at a steady value.",
+            "marks": 1
+          },
+          {
+            "text": "States that AC reverses direction periodically, with a frequency (50 Hz in NZ).",
+            "marks": 1
+          },
+          {
+            "text": "Gives a valid reason for AC, such as transformers changing voltage for transmission.",
+            "marks": 1
+          }
+        ]
+      },
+      "hint": [
+        "Describe what the current does over time in each case.",
+        "Think about which kind of supply a transformer can work with."
+      ],
+      "workedSolution": "Direct current flows in one direction only, at a constant or slowly varying value, as from a battery. Alternating current reverses direction periodically; the NZ mains completes 50 cycles per second, so its value follows a sine wave. AC is used for distribution because transformers can step its voltage up for efficient transmission and down again for safe use. Devices such as batteries and electronics need DC, so a charger or power supply rectifies AC to DC."
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "41",
+      "pages": "450–460"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/ac-vs-dc-explain.golden.json"
+}

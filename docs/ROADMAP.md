@@ -352,6 +352,14 @@ Deps: P1-26, P1-22, P1-33
   humidity with an app saturation table.
 **AC:** as P1-26 · nodal-vs-reduction agreement on 1000 random networks · NZ-specific facts
 carry citations and an "as at" date · LO4, LO5 and LO6 fully covered.
+Delivered in three pull requests (5 December 2026 split):
+- [ ] P1-29.1 M8 Electricity, DC and AC: the generator, Ohm's law, resistivity and cable volt
+  drop, meters and internal resistance, power, energy and cost, AC waveforms, rail DC items
+  (cable volt drop, points motor supply, DC track circuit and train shunt), an interactive
+  circuit and waveform with live data tables, and the M7 hydraulic rail clean-up (fluids
+  keeps no rail items, so its rail share is exempt from the 15% floor). LO4 fully covered.
+- [ ] P1-29.2 M9 NZ electricity system and safety (LO5).
+- [ ] P1-29.3 M10 Heat, temperature and humidity (LO6).
 
 ### P1-30 DE4101 exams and lab companion
 Deps: P1-17, P1-27, P1-28, P1-29

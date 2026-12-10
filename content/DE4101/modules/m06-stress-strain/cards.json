@@ -95,10 +95,10 @@
     "template": "DE4101.m06.t.wire-test-e"
   },
   {
-    "id": "DE4101.m06.c.detector-rod-extension-card",
+    "id": "DE4101.m06.c.drive-rod-stress-card",
     "lesson": "DE4101.m06.l02",
     "kind": "template",
-    "template": "DE4101.m06.t.detector-rod-extension"
+    "template": "DE4101.m06.t.drive-rod-stress"
   },
   {
     "id": "DE4101.m06.c.factor-of-safety-card",

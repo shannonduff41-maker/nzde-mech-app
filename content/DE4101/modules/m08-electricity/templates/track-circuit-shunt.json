@@ -1,0 +1,152 @@
+{
+  "id": "DE4101.m08.t.track-circuit-shunt",
+  "title": "Train shunt on a DC track circuit",
+  "skills": ["DE4101.LO4.s03", "DE4101.LO4.s02"],
+  "outcomes": ["DE4101.LO4"],
+  "difficulty": "core",
+  "params": {
+    "Vb": {
+      "kind": "choice",
+      "values": [6, 8, 10],
+      "unit": "V"
+    },
+    "Rf": {
+      "kind": "choice",
+      "values": [2, 3, 4],
+      "unit": "ohm"
+    },
+    "Rr": {
+      "kind": "choice",
+      "values": [0.2, 0.5],
+      "unit": "ohm"
+    },
+    "Rc": {
+      "kind": "choice",
+      "values": [4, 6, 9],
+      "unit": "ohm"
+    },
+    "Rs": {
+      "kind": "choice",
+      "values": [0.05, 0.1, 0.2],
+      "unit": "ohm"
+    }
+  },
+  "stem": "A DC track circuit, which locks the electro-mechanical points machine in its section while a train is present, has a {{Vb|V}} battery, a {{Rf|Ω}} feed resistor and rails with a combined resistance of {{Rr|Ω}}. The relay coil at the far end is {{Rc|Ω}}. A train stands over the relay end, and its wheels and axles connect the rails with a resistance of {{Rs|Ω}} directly across the coil. Ignore ballast leakage. All values are assumed for this problem.",
+  "steps": [
+    {
+      "id": "parallel",
+      "prompt": "Calculate the combined resistance of the relay coil and the train shunt in Ω.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Rc*Rs/(Rc+Rs)",
+        "check": "1/(1/Rc+1/Rs)",
+        "unit": "ohm",
+        "nonZero": true
+      },
+      "workedSolution": "The axles and the coil both join the two rails, so they are in parallel: $R_p = R_cR_s/(R_c+R_s)$ with {{Rc|Ω}} and {{Rs|Ω}}. Result {{modelParallel|Ω|3sf}}, a little less than the shunt alone.",
+      "hint": [
+        "Two paths join the same pair of rails, so the smaller one dominates.",
+        "$R_p = ({{Rc|Ω}} \\times {{Rs|Ω}}) \\div ({{Rc|Ω}} + {{Rs|Ω}})$, the coil in parallel with the axles."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Rc|Ω}}*{{Rs|Ω}}/({{Rc|Ω}}+{{Rs|Ω}}) STO A",
+          "result": "{{modelParallel|Ω|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "parallel-resistors-add-directly",
+          "expr": "Rc+Rs",
+          "feedback": "Adding gives a series total. Parallel paths give a combined resistance smaller than either path."
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "prompt": "Calculate the current supplied by the battery in A.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "Vb/(Rf+Rr+$parallel)",
+        "check": "Vb*(Rc+Rs)/((Rf+Rr)*(Rc+Rs)+Rc*Rs)",
+        "unit": "A",
+        "nonZero": true
+      },
+      "workedSolution": "The feed resistor, the rails and the parallel group are in series, so the total is {{Rf|Ω}} + {{Rr|Ω}} + {{modelParallel|Ω|3sf}} and $I = V/R$ gives {{modelCurrent|A|3sf}}. The feed resistor limits this current when the rails are shunted.",
+      "hint": [
+        "With the train present, the feed resistor and the rails carry the whole battery current.",
+        "$I = {{Vb|V}} \\div ({{Rf|Ω}} + {{Rr|Ω}} + R_p)$, with the shunted parallel resistance."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "{{Vb|V}}/({{Rf|Ω}}+{{Rr|Ω}}+A) STO B",
+          "result": "{{modelCurrent|A|10sf}}"
+        }
+      ],
+      "examRole": "method"
+    },
+    {
+      "id": "relayV",
+      "prompt": "Calculate the voltage left across the relay coil in V.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$current*$parallel",
+        "check": "Vb*Rc*Rs/((Rf+Rr)*(Rc+Rs)+Rc*Rs)",
+        "unit": "V",
+        "nonZero": true
+      },
+      "workedSolution": "The whole battery current passes through the parallel group, so $V = IR_p$ = {{modelCurrent|A|3sf}} × {{modelParallel|Ω|3sf}} = {{modelRelayV|V|3sf}}. This is a small fraction of the battery voltage, so the relay drops away and the section shows occupied.",
+      "hint": [
+        "The coil shares its voltage with the axles that bridge it.",
+        "$V = I \\times R_p$, using your battery current and the shunted parallel resistance."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "B*A",
+          "result": "{{modelRelayV|V|10sf}}"
+        }
+      ],
+      "followThrough": ["current", "parallel"],
+      "misconceptions": [
+        {
+          "id": "shunt-ignored-relay-voltage",
+          "expr": "Vb*Rc/(Rf+Rr+Rc)",
+          "feedback": "That is the coil voltage with the section clear. Include the axles in parallel with the coil."
+        }
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "37",
+      "pages": "403–415"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/track-circuit-shunt.golden.json",
+  "derived": {
+    "modelParallel": "Rc*Rs/(Rc+Rs)",
+    "modelCurrent": "Vb/(Rf+Rr+modelParallel)",
+    "modelRelayV": "modelCurrent*modelParallel"
+  },
+  "contexts": ["rail"],
+  "examStyle": {
+    "section": "Electricity",
+    "typicalMarks": 3
+  }
+}
