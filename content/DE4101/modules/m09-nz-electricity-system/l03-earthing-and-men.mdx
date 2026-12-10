@@ -1,0 +1,60 @@
+---
+id: DE4101.m09.l03
+title: Earthing and the MEN system
+skills: [DE4101.LO5.s05]
+minutes: 7
+---
+
+import {
+  Why,
+  Figure,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+If an active conductor comes loose inside a metal appliance and touches the case, the case can become live. Earthing helps the protection clear that fault.
+
+</Why>
+
+## Follow the fault current to its source
+
+In a typical New Zealand **multiple-earthed neutral (MEN)** system, several connections to earth help keep the supply neutral near earth potential. At the main switchboard the **MEN link** bonds the neutral and earth bars. The earth electrode connects the earthing system to the soil. The protective earthing conductor connects the appliance case to the earth bar.
+
+During an active-to-case fault, most fault current returns through protective earth, the MEN link and supply neutral to the transformer. That low-impedance metallic return helps a fuse or circuit breaker disconnect quickly. This limits the time the case can remain at a hazardous voltage. [Electrical Workers Registration Board’s Essential Capabilities](https://www.ewrb.govt.nz/assets/documents/rules-of-the-board/essential-capabilities-for-registration-b-po-18.pdf).
+
+<Figure
+  component="electrical/MENDiagram"
+  props={{ interactive: true }}
+  caption="Switch the case fault on or off in this simplified schematic. A is active, N is neutral and PE is protective earth. Open the data table to compare the roles of each part."
+  alt="A single-phase transformer feeds a load via active and neutral. The switchboard’s MEN link connects neutral to the earth bar, which connects to the load case and an electrode. In the fault view, the main return path is case, protective earth, MEN link, supply neutral and transformer."
+/>
+
+<WorkedExample template="DE4101.m09.t.men-explain" seed={410903} />
+
+Bonding connects conductive parts so there is less voltage between them if a fault occurs. A bond to service pipework and an earth electrode have different roles. The main fault current path in this example uses the metallic conductors back to the transformer.
+
+<Check template="DE4101.m09.t.earth-examples" count={1} />
+
+<Check template="DE4101.m09.t.fault-path" count={1} />
+
+<Check template="DE4101.m09.t.interrupted-earth" count={1} />
+
+<Video id="grid-earthing-video" />
+
+<FurtherReading>
+  <Cite
+    book="nz-esr"
+    section="AS/NZS 3000, earthing arrangements and conductors"
+    note="As at 10 December 2026."
+  />
+  <Cite
+    book="ewrb-men"
+    section="Earthing and fault protection"
+    note="As at 10 December 2026."
+  />
+</FurtherReading>

@@ -810,5 +810,97 @@
   "voltmeter-in-series": {
     "description": "Placing a voltmeter in series with a component to measure the voltage across it.",
     "fixLesson": "DE4101.m08.l04"
+  },
+  "line-voltage-as-drop": {
+    "description": "The receiving-end voltage is across the load. The line heating depends on current through the line resistance.",
+    "fixLesson": "DE4101.m09.l02"
+  },
+  "line-loss-linear-voltage": {
+    "description": "Line heat depends on the square of current, so square the voltage ratio when scaling the loss.",
+    "fixLesson": "DE4101.m09.l02"
+  },
+  "line-loss-ratio-reversed": {
+    "description": "The prompt asks what share of the original loss remains. Divide the new loss by the original loss.",
+    "fixLesson": "DE4101.m09.l02"
+  },
+  "substation-generates": {
+    "description": "A transformer changes the voltage of the AC power already on the network.",
+    "fixLesson": "DE4101.m09.l01"
+  },
+  "generation-mix-all-hours": {
+    "description": "A calendar-year energy share can include hours with very different mixes.",
+    "fixLesson": "DE4101.m09.l01"
+  },
+  "retailer-runs-grid": {
+    "description": "The retailer sells electricity. Transpower operates the National Grid.",
+    "fixLesson": "DE4101.m09.l01"
+  },
+  "phase-to-phase-230": {
+    "description": "230 V is the nominal voltage between phase and neutral. The phase-to-phase voltage is 400 V.",
+    "fixLesson": "DE4101.m09.l01"
+  },
+  "single-phase-400": {
+    "description": "400 V is the nominal phase-to-phase voltage of a standard three-phase supply.",
+    "fixLesson": "DE4101.m09.l01"
+  },
+  "phase-labels-reversed": {
+    "description": "The higher nominal voltage is between two phases.",
+    "fixLesson": "DE4101.m09.l01"
+  },
+  "cook-strait-ac": {
+    "description": "The cross-strait power link carries DC, with AC–DC conversion at its ends.",
+    "fixLesson": "DE4101.m09.l02"
+  },
+  "dc-zero-resistance": {
+    "description": "A DC cable still has resistive losses. The difference here is capacitive charging current.",
+    "fixLesson": "DE4101.m09.l02"
+  },
+  "steady-dc-transformer": {
+    "description": "Induction in a stationary secondary winding requires the flux linking it to change.",
+    "fixLesson": "DE4101.m09.l02"
+  },
+  "transformer-converts-dc": {
+    "description": "Transformers change AC voltage; power-electronic converters change the current type.",
+    "fixLesson": "DE4101.m09.l02"
+  },
+  "pipe-is-earth-electrode": {
+    "description": "Bonding reduces potential differences between conductive parts. The installed electrode provides the intentional connection to the ground.",
+    "fixLesson": "DE4101.m09.l03"
+  },
+  "fault-returns-through-soil": {
+    "description": "The earth stake connects to ground. The lower-impedance path through the link and supply neutral carries most of the fault current.",
+    "fixLesson": "DE4101.m09.l03"
+  },
+  "earth-stake-clears-open-pe": {
+    "description": "An electrode does not restore the missing connection between the enclosure and the earth bar.",
+    "fixLesson": "DE4101.m09.l03"
+  },
+  "rcd-as-overcurrent": {
+    "description": "A plain RCD responds to residual current. Use a fuse, MCB or combined device for overcurrent protection.",
+    "fixLesson": "DE4101.m09.l04"
+  },
+  "rcd-detects-every-shock": {
+    "description": "An RCD measures imbalance. A shock with all current returning through monitored neutral can leave no imbalance.",
+    "fixLesson": "DE4101.m09.l04"
+  },
+  "switch-off-is-isolation": {
+    "description": "The control switch can stop the load without removing dangerous voltage. Keep clear and arrange qualified help.",
+    "fixLesson": "DE4101.m09.l05"
+  },
+  "wet-contact-no-effect": {
+    "description": "Lower contact resistance and a path back to the source can increase current through the body.",
+    "fixLesson": "DE4101.m09.l05"
+  },
+  "label-proves-dead": {
+    "description": "A tag warns others. A proved tester verifies absence of voltage at the point of work after all supplies are isolated and secured.",
+    "fixLesson": "DE4101.m09.l05"
+  },
+  "wiring-rules-are-network-tariffs": {
+    "description": "The Wiring Rules cover the safety of electrical installations, including protective measures and verification.",
+    "fixLesson": "DE4101.m09.l05"
+  },
+  "registration-alone": {
+    "description": "Check the current practising licence and that its class covers the proposed work.",
+    "fixLesson": "DE4101.m09.l05"
   }
 }

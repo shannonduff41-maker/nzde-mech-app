@@ -1,0 +1,151 @@
+{
+  "id": "DE4101.m09.t.transmission-loss",
+  "title": "Comparing transmission losses",
+  "skills": ["DE4101.LO5.s02"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "core",
+  "params": {
+    "power": {
+      "kind": "choice",
+      "values": [15, 22, 24],
+      "unit": "MW"
+    },
+    "low": {
+      "kind": "choice",
+      "values": [30, 55, 120],
+      "unit": "kV"
+    },
+    "resistance": {
+      "kind": "choice",
+      "values": [3, 4, 8],
+      "unit": "ohm"
+    },
+    "factor": {
+      "kind": "choice",
+      "values": [2, 3, 4]
+    }
+  },
+  "stem": "A model single-phase AC line at unity power factor delivers {{power|MW}} at a receiving-end voltage of either {{low|kV}} or {{high|kV}}. The total resistance of the two conductors is {{resistance|Ω}} in both cases. Ignore reactance and transformer losses.",
+  "steps": [
+    {
+      "id": "lower",
+      "prompt": "Calculate the line heating at the lower voltage, in kW.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "lowLoss",
+        "check": "(low + (power / low) * resistance) * (power / low) - power",
+        "unit": "kW",
+        "nonZero": true
+      },
+      "workedSolution": "$I=P/V$ and $L=I^2R$. At {{low|kV}}, $L = \\left(\\frac{\\text{ {{power|MW}} }}{\\text{ {{low|kV}} }}\\right)^2\\!\\left(\\text{ {{resistance|Ω}} }\\right)$ = {{lowLoss|kW|3sf}}.",
+      "hint": [
+        "Use the receiving-end power and voltage to find the current through both conductors.",
+        "$L = \\left(\\frac{\\text{ {{power|MW}} }}{\\text{ {{low|kV}} }}\\right)^2\\!\\left(\\text{ {{resistance|Ω}} }\\right)$. Apply the prefixes and express the result in kW."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "({{power|MW}}*1000/{{low|kV}})^2*{{resistance|Ω}}/1000 STO A",
+          "result": "{{lowLoss|kW|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "line-voltage-as-drop",
+          "expr": "low^2 / resistance",
+          "feedback": "The receiving-end voltage is across the load. The line heating depends on current through the line resistance."
+        }
+      ]
+    },
+    {
+      "id": "upper",
+      "prompt": "Calculate the line heating at the higher voltage, in kW.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$lower / factor^2",
+        "check": "(power / high)^2 * resistance",
+        "unit": "kW",
+        "nonZero": true
+      },
+      "workedSolution": "$L = \\left(\\frac{\\text{ {{power|MW}} }}{\\text{ {{high|kV}} }}\\right)^2\\!\\left(\\text{ {{resistance|Ω}} }\\right)$ = {{highLoss|kW|3sf}}. Equivalently divide the unrounded lower-voltage loss by $\\left(\\frac{\\text{ {{high|kV}} }}{\\text{ {{low|kV}} }}\\right)^2$.",
+      "hint": [
+        "How does the change in voltage affect the current if the receiving-end power stays fixed?",
+        "$L = \\left(\\frac{\\text{ {{power|MW}} }}{\\text{ {{high|kV}} }}\\right)^2\\!\\left(\\text{ {{resistance|Ω}} }\\right)$. Apply the prefixes and express the result in kW."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "A/({{high|kV}}/{{low|kV}})^2",
+          "result": "{{highLoss|kW|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "line-loss-linear-voltage",
+          "expr": "$lower / factor",
+          "feedback": "Line heat depends on the square of current, so square the voltage ratio when scaling the loss."
+        }
+      ],
+      "followThrough": ["lower"]
+    },
+    {
+      "id": "fraction",
+      "prompt": "What fraction of the original line loss remains at the higher voltage? Give a decimal.",
+      "marks": 1,
+      "answer": {
+        "type": "numeric",
+        "expr": "$upper / $lower",
+        "check": "fraction",
+        "unit": "1",
+        "nonZero": true
+      },
+      "workedSolution": "$L_\\mathrm{high}/L_\\mathrm{low} = \\left(\\frac{\\text{ {{low|kV}} }}{\\text{ {{high|kV}} }}\\right)^2$ = {{fraction||3sf}}. These are the higher-voltage and lower-voltage losses. Power, line resistance and the voltage units cancel.",
+      "hint": [
+        "Put the loss for the new operating point in the numerator.",
+        "$L_\\mathrm{high}/L_\\mathrm{low} = \\left(\\frac{\\text{ {{low|kV}} }}{\\text{ {{high|kV}} }}\\right)^2$."
+      ],
+      "calc": [
+        {
+          "mode": {
+            "angle": "deg",
+            "display": "norm"
+          },
+          "keys": "ANS/A",
+          "result": "{{fraction|1|10sf}}"
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "line-loss-ratio-reversed",
+          "expr": "$lower / $upper",
+          "feedback": "The prompt asks what share of the original loss remains. Divide the new loss by the original loss."
+        }
+      ],
+      "followThrough": ["lower", "upper"]
+    }
+  ],
+  "cite": [
+    {
+      "book": "bird-sme",
+      "chapter": "40",
+      "section": "40.5",
+      "pages": "438–449"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/transmission-loss.golden.json",
+  "derived": {
+    "high": "low * factor",
+    "lowLoss": "(power / low)^2 * resistance",
+    "highLoss": "(power / high)^2 * resistance",
+    "fraction": "(low / high)^2"
+  },
+  "calculator": true
+}

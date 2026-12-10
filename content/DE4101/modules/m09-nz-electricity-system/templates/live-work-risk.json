@@ -1,0 +1,57 @@
+{
+  "id": "DE4101.m09.t.live-work-risk",
+  "title": "Why wet surroundings raise shock risk",
+  "skills": ["DE4101.LO5.s07"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fictional fault report places a person on a wet concrete floor near a damaged fixed appliance.",
+        "A cleaner sees exposed wiring near a metal sink in a fictional kitchen.",
+        "A wet area around a damaged enclosure puts a person in contact with a conductive floor."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "hazard",
+      "prompt": "Why can a shock become more severe if the person makes contact with a live part?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "model",
+            "text": "Moisture can lower contact resistance so more current passes through the body at the same voltage."
+          },
+          {
+            "id": "wet-contact-no-effect",
+            "text": "The person’s contact with earth cannot affect shock current.",
+            "misconception": "wet-contact-no-effect"
+          },
+          {
+            "id": "other",
+            "text": "The main effect is that moisture increases the mains frequency."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "Wet skin or conductive surroundings can improve the current path through the body. Current magnitude, path and duration matter. Current through the chest can disrupt the heart’s rhythm. Keep clear of damaged equipment and report the hazard.",
+      "hint": [
+        "For a given voltage, consider how changing the resistance of the path affects current."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "ewrb-isolation",
+      "section": "Electrical safety and isolation"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/live-work-risk.golden.json",
+  "quick": true,
+  "calculator": false
+}

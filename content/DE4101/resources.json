@@ -873,5 +873,93 @@
     "verifiedAt": "2026-12-05",
     "verifiedTitle": "What is RMS value? (& why should we care?) | Alternating currents | Physics | Khan Academy",
     "verifiedChannel": "Khan Academy India - English"
+  },
+  {
+    "id": "grid-overview-video",
+    "type": "youtube",
+    "videoId": "v1BMWczn7JM",
+    "title": "How Does the Power Grid Work?",
+    "channel": "Practical Engineering",
+    "topic": "DE4101.LO5.s01",
+    "paper": "DE4101",
+    "whyWatch": "Follow the path from generating station to local consumers. The examples use the US grid.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "How Does the Power Grid Work?",
+    "verifiedChannel": "Practical Engineering"
+  },
+  {
+    "id": "grid-transmission-video",
+    "type": "youtube",
+    "videoId": "qjY31x0m3d8",
+    "title": "How do Electric Transmission Lines Work?",
+    "channel": "Practical Engineering",
+    "topic": "DE4101.LO5.s02",
+    "paper": "DE4101",
+    "whyWatch": "Watch a demonstration of how stepping up voltage lets a thin conductor carry the same power with less heating.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "How do Electric Transmission Lines Work?",
+    "verifiedChannel": "Practical Engineering"
+  },
+  {
+    "id": "grid-earthing-video",
+    "type": "youtube",
+    "videoId": "jduDyF2Zwd8",
+    "title": "Where Does Grounded Electricity Actually Go?",
+    "channel": "Practical Engineering",
+    "topic": "DE4101.LO5.s05",
+    "paper": "DE4101",
+    "whyWatch": "Trace a fault current back to its source. The grid examples illustrate the physics. Use the lesson for the New Zealand MEN arrangement.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Where Does Grounded Electricity Actually Go?",
+    "verifiedChannel": "Practical Engineering"
+  },
+  {
+    "id": "grid-protection-video",
+    "type": "youtube",
+    "videoId": "gqEu9t8HwW0",
+    "title": "Why Circuit Breakers DON'T Protect People (electric shocks)",
+    "channel": "The Engineering Mindset",
+    "topic": "DE4101.LO5.s06",
+    "paper": "DE4101",
+    "whyWatch": "Compare the current a breaker protects against with the imbalance that trips an RCD. The overseas examples use GFCI terminology.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Why Circuit Breakers DON'T Protect People (electric shocks)",
+    "verifiedChannel": "The Engineering Mindset",
+    "startSeconds": 12,
+    "endSeconds": 296
+  },
+  {
+    "id": "grid-lockout-video",
+    "type": "youtube",
+    "videoId": "CSmolze7q-I",
+    "title": "Isolating machinery when not in production",
+    "channel": "Work Safe Queensland",
+    "topic": "DE4101.LO5.s07",
+    "paper": "DE4101",
+    "whyWatch": "See why switching off a machine and securing its energy sources are different. Use the lesson’s New Zealand guidance for proving electrical isolation.",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Isolating machinery when not in production",
+    "verifiedChannel": "Work Safe Queensland"
+  },
+  {
+    "id": "grid-transformers-ocw",
+    "type": "ocw",
+    "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/cha12ac_circuits/",
+    "courseNumber": "8.02",
+    "courseTitle": "Physics II: Electricity and Magnetism",
+    "section": "Chapter 12, section 12.5: Transformer",
+    "resourceKind": "notes",
+    "level": "extension",
+    "topic": "DE4101.LO5.s02",
+    "paper": "DE4101",
+    "verifiedAt": "2026-12-10",
+    "verifiedTitle": "Chapter 12 | Physics II: Electricity and Magnetism | Physics | MIT OpenCourseWare",
+    "attribution": {
+      "publisher": "MIT OpenCourseWare",
+      "source": "https://ocw.mit.edu",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "term": "Spring 2007"
+    }
   }
 ]

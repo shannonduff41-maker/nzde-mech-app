@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "factor": 2
+    },
+    "expected": {
+      "fraction": 0.25
+    }
+  },
+  {
+    "params": {
+      "factor": 3
+    },
+    "expected": {
+      "fraction": 0.1111111111111111
+    }
+  },
+  {
+    "params": {
+      "factor": 4
+    },
+    "expected": {
+      "fraction": 0.0625
+    }
+  }
+]

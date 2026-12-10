@@ -1,5 +1,9 @@
+import { useState } from 'react';
+
 import { Diagram } from '../diagram';
 import { Dot, Line, WorldLabel } from '../drawing';
+import styles from './circuit.module.css';
+import { DiagramData } from '../mechanics/diagram-data';
 import { WorldPath } from '../primitives/world-path';
 
 import type { DiagramMode } from '../theme';
@@ -7,12 +11,16 @@ import type { DiagramMode } from '../theme';
 /** Explain the NZ multiple-earthed neutral (MEN) fault return path with an original schematic. */
 export function MENDiagram({
   mode,
-  showFault = false,
+  showFault: startingFault = false,
+  interactive = false,
 }: {
   mode: DiagramMode;
   showFault?: boolean;
+  interactive?: boolean;
 }) {
-  return (
+  const [selectedFault, setFault] = useState<boolean>();
+  const showFault = selectedFault ?? startingFault;
+  const drawing = (
     <Diagram
       title="New Zealand multiple-earthed neutral (MEN)"
       mode={mode}
@@ -190,5 +198,55 @@ export function MENDiagram({
         <Dot key={`${String(point.x)},${String(point.y)}`} at={point} />
       ))}
     </Diagram>
+  );
+  if (!interactive) return drawing;
+
+  return (
+    <>
+      {drawing}
+      <div className={styles.controls}>
+        <label className={styles.toggle}>
+          <input
+            type="checkbox"
+            checked={showFault}
+            onChange={(event) => {
+              setFault(event.currentTarget.checked);
+            }}
+          />
+          Show active-to-case fault
+        </label>
+      </div>
+      <DiagramData
+        title={showFault ? 'With a case fault' : 'Normal operation'}
+        columns={['Part', 'Role in this condition']}
+        rows={[
+          ['Active', showFault ? 'Feeds the case fault' : 'Feeds the load'],
+          [
+            'Neutral',
+            showFault
+              ? 'Returns fault current to the transformer'
+              : 'Returns load current to the transformer',
+          ],
+          [
+            'Protective earth',
+            showFault
+              ? 'Carries fault current from the case to the earth bar'
+              : 'Bonds the case to the earth bar',
+          ],
+          [
+            'MEN link',
+            showFault
+              ? 'Connects the fault return to supply neutral'
+              : 'Bonds the neutral and earth bars',
+          ],
+          [
+            'Overcurrent device',
+            showFault
+              ? 'Can open the circuit if the fault current is high enough'
+              : 'Remains closed during normal load',
+          ],
+        ]}
+      />
+    </>
   );
 }

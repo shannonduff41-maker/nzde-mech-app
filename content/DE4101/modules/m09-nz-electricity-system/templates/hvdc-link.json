@@ -1,0 +1,57 @@
+{
+  "id": "DE4101.m09.t.hvdc-link",
+  "title": "Tracing the Inter-Island link",
+  "skills": ["DE4101.LO5.s03"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "intro",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A National Grid map marks a bulk power connection that passes under Cook Strait.",
+        "A museum display shows an electricity route from Benmore to Haywards.",
+        "A system map shows one link joining the AC networks on either side of Cook Strait."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "route",
+      "prompt": "Which description fits the Inter-Island link?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "model",
+            "text": "A high-voltage DC link, with converters at Benmore and Haywards."
+          },
+          {
+            "id": "cook-strait-ac",
+            "text": "An AC link from Benmore to Haywards with transformers and no converters.",
+            "misconception": "cook-strait-ac"
+          },
+          {
+            "id": "other",
+            "text": "A local distribution feeder carrying the standard consumer supply."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, the Inter-Island link runs between Benmore and Haywards. Its submarine section carries DC across Cook Strait and converters connect the link to the AC networks.",
+      "hint": [
+        "Distinguish the type of current on the link from the type on the connected networks."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "transpower-hvdc",
+      "section": "3.1"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/hvdc-link.golden.json",
+  "quick": true,
+  "calculator": false
+}

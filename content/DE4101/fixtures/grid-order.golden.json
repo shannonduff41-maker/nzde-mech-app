@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "Follow electricity from a hydro station connected to the National Grid to a public library."
+    },
+    "expected": {
+      "route": ["Generation", "Transmission", "Distribution", "Consumer"],
+      "substation": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Follow electricity from a distant grid-connected wind farm to a suburban workshop."
+    },
+    "expected": {
+      "route": ["Generation", "Transmission", "Distribution", "Consumer"],
+      "substation": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "Follow electricity from a grid-connected geothermal station to a coastal clinic."
+    },
+    "expected": {
+      "route": ["Generation", "Transmission", "Distribution", "Consumer"],
+      "substation": ["model"]
+    }
+  }
+]

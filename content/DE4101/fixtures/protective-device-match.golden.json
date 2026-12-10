@@ -1,0 +1,56 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional switchboard has three protection labels to match to operating principles."
+    },
+    "expected": {
+      "devices": [
+        ["Fuse", "An element melts when sufficient overcurrent heats it."],
+        [
+          "Miniature circuit breaker",
+          "A mechanism trips on overload or short-circuit current."
+        ],
+        [
+          "Residual current device",
+          "An imbalance between outgoing and returning current causes a trip."
+        ]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "An electrician’s training display shows three devices. Identify the principle of each."
+    },
+    "expected": {
+      "devices": [
+        ["Fuse", "An element melts when sufficient overcurrent heats it."],
+        [
+          "Miniature circuit breaker",
+          "A mechanism trips on overload or short-circuit current."
+        ],
+        [
+          "Residual current device",
+          "An imbalance between outgoing and returning current causes a trip."
+        ]
+      ]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A maintenance handbook compares three separate devices fitted to different circuits."
+    },
+    "expected": {
+      "devices": [
+        ["Fuse", "An element melts when sufficient overcurrent heats it."],
+        [
+          "Miniature circuit breaker",
+          "A mechanism trips on overload or short-circuit current."
+        ],
+        [
+          "Residual current device",
+          "An imbalance between outgoing and returning current causes a trip."
+        ]
+      ]
+    }
+  }
+]

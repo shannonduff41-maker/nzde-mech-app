@@ -1,0 +1,92 @@
+{
+  "id": "DE4101.m09.t.grid-handoff",
+  "title": "The grid handover and the consumer supply",
+  "skills": ["DE4101.LO5.s01", "DE4101.LO5.s04"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A district pump station takes a standard three-phase supply from a local lines company. Its supply route starts at a distant generator.",
+        "A commercial laundry takes a standard three-phase supply from the local lines company. Its supply route starts at a distant generator.",
+        "A cold store receives a standard three-phase supply on a local network that takes bulk power from the National Grid."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "operator",
+      "prompt": "Which organisation operates the bulk transmission network up to the local network handover?",
+      "marks": 0.5,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "retailer-runs-grid",
+            "text": "The electricity retailer",
+            "misconception": "retailer-runs-grid"
+          },
+          {
+            "id": "other",
+            "text": "The local lines company"
+          },
+          {
+            "id": "model",
+            "text": "Transpower"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, Transpower operates the National Grid. Distribution companies carry electricity onward over local networks.",
+      "hint": [
+        "Distinguish the operator of the bulk network from the company identified on the bill."
+      ]
+    },
+    {
+      "id": "supply",
+      "prompt": "Choose the nominal supply between two phases, and its frequency.",
+      "marks": 0.5,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "model",
+            "text": "400 V AC at 50 Hz"
+          },
+          {
+            "id": "phase-to-phase-230",
+            "text": "230 V AC at 50 Hz",
+            "misconception": "phase-to-phase-230"
+          },
+          {
+            "id": "other",
+            "text": "400 V AC at 60 Hz"
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, a standard New Zealand three-phase supply is nominally 400 V between phases at 50 Hz.",
+      "hint": [
+        "Identify the two points being compared before choosing a voltage."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "ea-grid",
+      "section": "Transmission and distribution"
+    },
+    {
+      "book": "nz-esr",
+      "section": "Regulations 4, 28–29, 59 and 100"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/grid-handoff.golden.json",
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 1.0
+  },
+  "calculator": false
+}

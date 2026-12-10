@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m09.t.licensed-worker",
+  "title": "Checking authorisation for electrical work",
+  "skills": ["DE4101.LO5.s08"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "The manager of a fictional library wants to arrange repairs to a fixed lighting circuit.",
+        "A fictional café needs a damaged fixed socket circuit repaired.",
+        "A community workshop needs a fault in its fixed wiring investigated."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "authorisation",
+      "prompt": "What should the manager check when arranging for an electrical worker?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "registration-alone",
+            "text": "Past registration alone is proof the worker can do any electrical work.",
+            "misconception": "registration-alone"
+          },
+          {
+            "id": "other",
+            "text": "A current first-aid certificate permits the holder to repair any fixed wiring."
+          },
+          {
+            "id": "model",
+            "text": "The worker holds a current practising licence that covers the work."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, the Electrical Workers Registration Board provides a public register. Use it to check the worker’s current practising licence and class for the kind of work being arranged.",
+      "hint": [
+        "Distinguish a past qualification from current authority for the particular work."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "Regulations 4, 28–29, 59 and 100"
+    },
+    {
+      "book": "ewrb-register",
+      "section": "Public register"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/licensed-worker.golden.json",
+  "quick": true,
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 1
+  },
+  "calculator": false
+}

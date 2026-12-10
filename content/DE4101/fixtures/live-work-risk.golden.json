@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A fictional fault report places a person on a wet concrete floor near a damaged fixed appliance."
+    },
+    "expected": {
+      "hazard": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A cleaner sees exposed wiring near a metal sink in a fictional kitchen."
+    },
+    "expected": {
+      "hazard": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A wet area around a damaged enclosure puts a person in contact with a conductive floor."
+    },
+    "expected": {
+      "hazard": ["model"]
+    }
+  }
+]

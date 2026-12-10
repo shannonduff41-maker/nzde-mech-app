@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "A study diagram compares an AC overhead route and the Inter-Island link."
+    },
+    "expected": {
+      "induction": ["model"],
+      "conversion": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A network diagram shows a conventional step-up transformer and an Inter-Island converter station."
+    },
+    "expected": {
+      "induction": ["model"],
+      "conversion": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A training display compares the equipment on each side of a long DC cable with equipment on an all-AC route."
+    },
+    "expected": {
+      "induction": ["model"],
+      "conversion": ["model"]
+    }
+  }
+]

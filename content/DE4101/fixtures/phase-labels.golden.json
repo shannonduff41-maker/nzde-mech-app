@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "A training drawing labels a standard New Zealand three-phase supply “230/400 V”."
+    },
+    "expected": {
+      "labels": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A technician is reading a 230/400 V supply label on a fictional workshop plan."
+    },
+    "expected": {
+      "labels": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A drawing for a three-phase distribution board identifies the supply as 230/400 V AC."
+    },
+    "expected": {
+      "labels": ["model"]
+    }
+  }
+]

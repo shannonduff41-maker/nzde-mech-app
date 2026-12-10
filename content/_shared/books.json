@@ -136,5 +136,40 @@
       "Standards New Zealand"
     ],
     "pageOffsetNote": "Cite by regulation or Wiring Rules topic."
+  },
+  "ea-grid": {
+    "title": "New Zealand’s electricity sector",
+    "authors": ["Electricity Authority"]
+  },
+  "mbie-energy-2026": {
+    "title": "Energy in New Zealand 2026",
+    "authors": ["Ministry of Business, Innovation and Employment"],
+    "year": 2026
+  },
+  "transpower-hvdc": {
+    "title": "Cook Strait HVDC submarine cable replacement and enhancement",
+    "authors": ["Transpower"],
+    "year": 2024
+  },
+  "ewrb-isolation": {
+    "title": "How to work safely around electricity?",
+    "authors": ["Electrical Workers Registration Board"]
+  },
+  "ewrb-register": {
+    "title": "About licences",
+    "authors": ["Electrical Workers Registration Board"]
+  },
+  "worksafe-lockouts": {
+    "title": "Keeping workers safe with machine lockouts",
+    "authors": ["WorkSafe New Zealand"]
+  },
+  "ewrb-men": {
+    "title": "Essential Capabilities for Electrical Registration",
+    "authors": ["Electrical Workers Registration Board"]
+  },
+  "worksafe-protection": {
+    "title": "Electrical Wiring Work in Domestic Installations (NZECP 51:2004)",
+    "authors": ["WorkSafe New Zealand"],
+    "year": 2004
   }
 }

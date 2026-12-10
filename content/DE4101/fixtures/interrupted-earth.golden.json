@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "An inspection report describes a metal-cased pump with a broken protective earthing conductor and a later active-to-case fault."
+    },
+    "expected": {
+      "case": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional fan has an open protective earth connection when an active conductor contacts the housing."
+    },
+    "expected": {
+      "case": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A faulty metal-cased heater has lost the link from its case to the protective earthing conductor."
+    },
+    "expected": {
+      "case": ["model"]
+    }
+  }
+]

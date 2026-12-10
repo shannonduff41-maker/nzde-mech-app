@@ -1,0 +1,73 @@
+{
+  "id": "DE4101.m09.t.men-explain",
+  "title": "Explaining MEN earthing",
+  "skills": ["DE4101.LO5.s05"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "In a fictional fixed heater, an insulation fault connects active to the bonded metal case.",
+        "In a fictional commercial mixer, a damaged active conductor contacts an earthed metal enclosure.",
+        "In a fictional building ventilation unit, a wiring fault connects active to its bonded metal housing."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "explain",
+      "prompt": "Identify the MEN connection and explain how it helps the protection clear the fault.",
+      "marks": 2.0,
+      "answer": {
+        "type": "self-marked",
+        "modelAnswer": "As at 10 December 2026, in a typical New Zealand multiple-earthed neutral system, the MEN link connects the neutral and earth bars at the main switchboard. The network neutral is also earthed at multiple points, helping keep it near earth potential. If active contacts the case, fault current has a low-impedance metallic path through protective earth, the MEN link and supply neutral to the transformer. This helps the overcurrent protection disconnect the circuit quickly and limits the time the case can remain hazardous.",
+        "keyPoints": [
+          {
+            "text": "Identifies the connection between the neutral and earth bars at the main switchboard.",
+            "marks": 0.5
+          },
+          {
+            "text": "Names the metallic return through protective earth and supply neutral via the MEN link.",
+            "marks": 0.5
+          },
+          {
+            "text": "Links the low-impedance path to enough current for rapid overcurrent disconnection.",
+            "marks": 0.5
+          },
+          {
+            "text": "Explains that earthing at multiple points helps keep the neutral near earth potential.",
+            "marks": 0.5
+          }
+        ],
+        "rubric": {
+          "kind": "descriptive",
+          "count": 4,
+          "marksPerPoint": 0.5
+        }
+      },
+      "workedSolution": "As at 10 December 2026, in a typical New Zealand multiple-earthed neutral system, the MEN link connects the neutral and earth bars at the main switchboard. The network neutral is also earthed at multiple points, helping keep it near earth potential. If active contacts the case, fault current has a low-impedance metallic path through protective earth, the MEN link and supply neutral to the transformer. This helps the overcurrent protection disconnect the circuit quickly and limits the time the case can remain hazardous.",
+      "hint": [
+        "Locate the point that joins two bars at the main switchboard.",
+        "Trace a complete loop back to the transformer and consider how the protection responds."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "AS/NZS 3000, protection and earthing"
+    },
+    {
+      "book": "ewrb-men",
+      "section": "Earthing and fault protection"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/men-explain.golden.json",
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 2.0
+  },
+  "calculator": false
+}

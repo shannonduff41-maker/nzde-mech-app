@@ -1,0 +1,59 @@
+{
+  "id": "DE4101.m09.t.rcd-limit",
+  "title": "What an RCD cannot detect",
+  "skills": ["DE4101.LO5.s06"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "core",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "In a safety case study, a shock current flows from active through a person directly back to neutral, with no appreciable current to earth.",
+        "A classroom fault analysis models contact between active and neutral only. All of the resulting current returns in the monitored neutral.",
+        "In a fictional fault report, the shock path runs across two live terminals, active and neutral, downstream of a single-phase RCD. The return stays in neutral."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "limit",
+      "prompt": "Why might the RCD stay on despite the shock?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "rcd-detects-every-shock",
+            "text": "An RCD measures all shock currents directly and always trips.",
+            "misconception": "rcd-detects-every-shock"
+          },
+          {
+            "id": "other",
+            "text": "An RCD operates only on short-circuit current above the cable rating."
+          },
+          {
+            "id": "model",
+            "text": "The two monitored currents can still balance."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "A plain RCD detects a difference in the monitored active and neutral currents. It may not detect an active-to-neutral shock if those currents remain balanced. Protection does not make exposed conductors safe to touch.",
+      "hint": ["Follow the complete return path through the sensing device."]
+    }
+  ],
+  "cite": [
+    {
+      "book": "nz-esr",
+      "section": "AS/NZS 3000, protection and earthing"
+    },
+    {
+      "book": "worksafe-protection",
+      "section": "Protective devices"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/rcd-limit.golden.json",
+  "quick": true,
+  "calculator": false
+}

@@ -311,8 +311,24 @@ export const diagramSchemas = {
         message: 'The slider ranges must include the starting values.',
       },
     ),
-  'electrical/MENDiagram': z.strictObject({ showFault: bool }),
-  'electrical/GridTransmission': z.strictObject({}),
+  'electrical/MENDiagram': z.strictObject({
+    showFault: bool,
+    interactive: bool,
+  }),
+  'electrical/GridTransmission': z.strictObject({
+    interactive: z
+      .strictObject({
+        power: positive,
+        resistance: positive,
+        voltage: sliderRange
+          .extend({ initial: positive })
+          .refine(
+            ({ initial, min, max }) => initial >= min && initial <= max,
+            'The slider range must include the starting voltage.',
+          ),
+      })
+      .optional(),
+  }),
   'thermal/HeatingCurve': z.strictObject({
     mass: positive,
     start: number,

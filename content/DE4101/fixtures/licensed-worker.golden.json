@@ -1,0 +1,26 @@
+[
+  {
+    "params": {
+      "scenario": "The manager of a fictional library wants to arrange repairs to a fixed lighting circuit."
+    },
+    "expected": {
+      "authorisation": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A fictional café needs a damaged fixed socket circuit repaired."
+    },
+    "expected": {
+      "authorisation": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A community workshop needs a fault in its fixed wiring investigated."
+    },
+    "expected": {
+      "authorisation": ["model"]
+    }
+  }
+]

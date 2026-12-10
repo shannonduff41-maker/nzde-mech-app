@@ -1,0 +1,66 @@
+---
+id: DE4101.m09.l05
+title: Safe isolation and common faults
+skills: [DE4101.LO5.s07, DE4101.LO5.s08]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A silent fan or a dark lamp can still contain live parts. If a local switch opens only the neutral, the load stops but active remains connected.
+
+</Why>
+
+## Isolate, lock out and prove dead
+
+A shock needs a path through the body. Wet skin can lower contact resistance, and conductive surroundings can provide a return path. The magnitude, path and duration of current all matter. Current through the chest can disrupt the heart’s rhythm. [WorkSafe on the effects of electric shock](https://www.worksafe.govt.nz/topic-and-industry/forestry/maintenance-of-trees-around-powerlines/).
+
+For this theory lesson, assume fixed wiring and leave real faults to an appropriately licensed electrical worker. The worker identifies and isolates all sources and secures the isolation with lock and tag. They confirm absence of voltage at the point of work using **prove–test–prove**. That means checking that the voltage tester works before and after verifying the circuit is dead. A lock prevents re-energisation, a tag warns others, and the test establishes absence of voltage. [Electrical Workers Registration Board’s safe working guidance](https://www.ewrb.govt.nz/resources-2/toolbox/how-to-work-safely-around-electricity/?topic=safe-work).
+
+<WorkedExample template="DE4101.m09.t.diy-shock-scenario" seed={410905} />
+
+## Know who can do the work
+
+New Zealand’s Electricity (Safety) Regulations set electrical safety requirements. The regulations reference **the Wiring Rules** for low-voltage installation work. When arranging fixed wiring work, check the worker’s current practising licence and the class of work it covers. [New Zealand Legislation](https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2010/36/en/2026-09-23.pdf) and [Electrical Workers Registration Board](https://www.ewrb.govt.nz/for-consumers/about-licences/).
+
+<Check template="DE4101.m09.t.live-work-risk" count={1} />
+
+<Check template="DE4101.m09.t.isolation-evidence" count={1} />
+
+<Check template="DE4101.m09.t.rules-scope" count={1} />
+
+<Check template="DE4101.m09.t.licensed-worker" count={1} />
+
+<Video id="grid-lockout-video" />
+
+<FurtherReading>
+  <Cite
+    book="nz-esr"
+    section="Regulations 59 and 100"
+    note="As at 10 December 2026."
+  />
+  <Cite
+    book="ewrb-isolation"
+    section="Electrical safety and isolation"
+    note="As at 10 December 2026."
+  />
+  <Cite
+    book="ewrb-register"
+    section="About licences"
+    note="As at 10 December 2026."
+  />
+  <Cite
+    book="worksafe-lockouts"
+    section="Locking out machinery"
+    note="As at 10 December 2026."
+  />
+</FurtherReading>

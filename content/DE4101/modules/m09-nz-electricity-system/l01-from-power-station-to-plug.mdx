@@ -1,0 +1,69 @@
+---
+id: DE4101.m09.l01
+title: From power station to plug
+skills: [DE4101.LO5.s01, DE4101.LO5.s04]
+minutes: 7
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A power cut at a street transformer and a fault on the National Grid can both stop the kettle. The supply route helps you tell those parts of the system apart.
+
+</Why>
+
+## Follow the supply
+
+**Generation → transmission → distribution → consumer**
+
+A generating station converts energy into electricity. On a typical route, a step-up transformer raises the AC voltage before bulk transmission. A substation lowers the voltage for distribution, and local transformers lower it further for consumers. Some generation, such as rooftop solar, connects directly to the local network.
+
+Transpower operates the National Grid. Local lines companies run distribution networks. Retailers sell electricity to consumers. [Electricity Authority’s overview of the New Zealand electricity sector](https://www.ea.govt.nz/your-power/new-zealands-electricity-sector/).
+
+<WorkedExample template="DE4101.m09.t.grid-order" seed={410901} />
+
+## What New Zealand generated
+
+Hydro was the largest source in the annual snapshot below. Geothermal, wind and solar also contributed, with gas and coal supplying most of the energy from non-renewable sources. The mix can change from hour to hour, and hydro output depends in part on inflows and storage. [MBIE’s annual electricity report](https://www.mbie.govt.nz/building-and-energy/energy-and-natural-resources/energy-statistics-and-modelling/energy-publications-and-technical-papers/energy-in-new-zealand/energy-in-new-zealand-2026/electricity).
+
+<WorkedExample template="DE4101.m09.t.nz-generation-mix" seed={410911} />
+
+<Check template="DE4101.m09.t.nominal-supply" count={1} />
+
+## Read a supply label
+
+Standard single-phase mains is nominally **230 V AC** from active to neutral. On a standard three-phase supply, voltage is nominally **400 V AC** between phases and **230 V AC** from any phase to neutral. Both use a nominal **50 Hz** frequency. These voltages are RMS values. [Electricity (Safety) Regulations on voltage and frequency](https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2010/36/en/2026-09-23.pdf).
+
+<Check template="DE4101.m09.t.grid-handoff" count={1} />
+
+<Check template="DE4101.m09.t.phase-labels" count={1} />
+
+<Video id="grid-overview-video" />
+
+<FurtherReading>
+  <Cite book="bird-sme" chapter="36" pages="384–402" />
+  <Cite book="bird-sme" chapter="44" pages="494–510" />
+  <Cite
+    book="ea-grid"
+    section="Transmission and distribution"
+    note="As at 10 December 2026."
+  />
+  <Cite
+    book="mbie-energy-2026"
+    section="Electricity, Table B.1"
+    note="Calendar 2025 generation data, as at 20 August 2026."
+  />
+  <Cite
+    book="nz-esr"
+    section="Regulations 4 and 28–29"
+    note="As at 10 December 2026."
+  />
+</FurtherReading>

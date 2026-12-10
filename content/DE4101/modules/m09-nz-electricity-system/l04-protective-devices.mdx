@@ -1,0 +1,78 @@
+---
+id: DE4101.m09.l04
+title: Fuses, MCBs and RCDs
+skills: [DE4101.LO5.s06]
+minutes: 6
+---
+
+import {
+  Why,
+  WorkedExample,
+  Check,
+  FurtherReading,
+  Cite,
+  Video,
+} from '@lesson';
+
+<Why>
+
+A cable overload and a leakage path through a person are different faults. The devices at a switchboard detect different conditions.
+
+</Why>
+
+## Compare what each device detects
+
+<table>
+  <caption>Protection in a typical single-phase circuit</caption>
+  <thead>
+    <tr>
+      <th scope="col">Device</th>
+      <th scope="col">What makes it open</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Fuse</th>
+      <td>Sufficient overcurrent heats the fuse element until it melts.</td>
+    </tr>
+    <tr>
+      <th scope="row">Miniature circuit breaker (MCB)</th>
+      <td>
+        An overload or short circuit trips the mechanism. It can be reset after
+        the fault is resolved.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Residual current device (RCD)</th>
+      <td>
+        Some current returns outside the monitored conductors. If the imbalance
+        reaches the trip threshold, the RCD disconnects quickly.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+A fuse and an MCB protect conductors from overcurrent. An RCD compares current leaving on active with current returning on neutral and helps reduce the duration of some shocks. A plain RCD can miss an active-to-neutral shock if those currents still balance. A combined device (RCBO) provides residual-current and overcurrent protection. [WorkSafe’s electrical code of practice](https://www.worksafe.govt.nz/dmsdocument/1580-new-zealand-electrical-code-of-practice-for-homeowneroccupiers-electrical-wiring-work-in-domestic-installations-nzecp-51-2004/).
+
+<WorkedExample template="DE4101.m09.t.rcd-explain" seed={410904} />
+
+<Check template="DE4101.m09.t.protective-device-match" count={1} />
+
+<Check template="DE4101.m09.t.balanced-overload" count={1} />
+
+<Check template="DE4101.m09.t.rcd-limit" count={1} />
+
+<Video id="grid-protection-video" />
+
+<FurtherReading>
+  <Cite
+    book="nz-esr"
+    section="Regulation 24 and AS/NZS 3000 protection requirements"
+    note="As at 10 December 2026."
+  />
+  <Cite
+    book="worksafe-protection"
+    section="Protective devices"
+    note="As at 10 December 2026."
+  />
+</FurtherReading>

@@ -1,0 +1,29 @@
+[
+  {
+    "params": {
+      "scenario": "A district pump station takes a standard three-phase supply from a local lines company. Its supply route starts at a distant generator."
+    },
+    "expected": {
+      "operator": ["model"],
+      "supply": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A commercial laundry takes a standard three-phase supply from the local lines company. Its supply route starts at a distant generator."
+    },
+    "expected": {
+      "operator": ["model"],
+      "supply": ["model"]
+    }
+  },
+  {
+    "params": {
+      "scenario": "A cold store receives a standard three-phase supply on a local network that takes bulk power from the National Grid."
+    },
+    "expected": {
+      "operator": ["model"],
+      "supply": ["model"]
+    }
+  }
+]

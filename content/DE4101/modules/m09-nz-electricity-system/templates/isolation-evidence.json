@@ -1,0 +1,65 @@
+{
+  "id": "DE4101.m09.t.isolation-evidence",
+  "title": "Recognising a verified isolation",
+  "skills": ["DE4101.LO5.s07"],
+  "outcomes": ["DE4101.LO5"],
+  "difficulty": "exam",
+  "params": {
+    "scenario": {
+      "kind": "choice",
+      "values": [
+        "A fictional electrician is reviewing an isolation record for a fixed pump with an alternative supply.",
+        "A contractor is checking paperwork for isolation of a fixed workshop compressor.",
+        "A fictional maintenance report records multiple possible supplies to a ventilation unit."
+      ]
+    }
+  },
+  "stem": "{{scenario}}",
+  "steps": [
+    {
+      "id": "proof",
+      "prompt": "What provides the evidence needed before touching the relevant conductors?",
+      "marks": 1,
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "id": "label-proves-dead",
+            "text": "The tag at the switchboard by itself confirms absence of voltage.",
+            "misconception": "label-proves-dead"
+          },
+          {
+            "id": "model",
+            "text": "All sources are isolated and secured, and absence of voltage at the work point is verified with a tester proved before and afterwards."
+          },
+          {
+            "id": "other",
+            "text": "An indicator lamp goes dark when the normal control is switched off."
+          }
+        ],
+        "correct": ["model"]
+      },
+      "workedSolution": "As at 10 December 2026, the licensed worker identifies all supplies, isolates them and secures the isolation with a lock and tag. Prove–test–prove means confirming the tester works before and after the absence-of-voltage check at the point of work.",
+      "hint": [
+        "Separate controls against re-energising from evidence that there is no voltage at the work location."
+      ]
+    }
+  ],
+  "cite": [
+    {
+      "book": "ewrb-isolation",
+      "section": "Electrical safety and isolation"
+    },
+    {
+      "book": "nz-esr",
+      "section": "Regulations 4, 28–29, 59 and 100"
+    }
+  ],
+  "goldenCases": "content/DE4101/fixtures/isolation-evidence.golden.json",
+  "quick": true,
+  "examStyle": {
+    "section": "New Zealand electricity system and safety",
+    "typicalMarks": 1
+  },
+  "calculator": false
+}
